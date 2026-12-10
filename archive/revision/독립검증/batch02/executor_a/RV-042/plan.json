@@ -1,0 +1,31 @@
+{
+  "packet_id": "RV-042",
+  "created_utc": "2026-12-10T08:51:03.703643+00:00",
+  "call_identity": {
+    "packet_id": "RV-042",
+    "file": "db/sql/secret_sync.go",
+    "loop_line": 19,
+    "call_line": 20,
+    "column": 25,
+    "callee": "(sql.SqlDb).getSecretSyncPaths",
+    "expression": "d.getSecretSyncPaths(syncs[i].ID)",
+    "call_kind": "static",
+    "purpose": "syntax identity only; no prior judgment or detector result"
+  },
+  "fixture": "N Vault-type secret storage rows via CreateSecretStorage, enabled=true interval60 and one valid path each. This setup only persists configuration and does not call remote Vault. Call unchanged GetSyncEnabledSecretSyncs.",
+  "db": "Real modernc SQLite fully migrated in memory by production helper InitConfigCreateTestStore (db/sql/SqlDb.go), fresh process each run.",
+  "runs": "N1,5,20 twice independent processes",
+  "instrumentation": "gorp TraceOn only around actual caller; SQL+argument vectors+runtime stack; count coverage ./db and ./db/sql for exact callsite. Neighboring reads excluded from target counts.",
+  "observations": [
+    "caller result",
+    "loop/target coverage",
+    "target SQL count",
+    "distinct SQL argument vectors",
+    "error paths",
+    "source bounds and state dependence"
+  ],
+  "retry_policy": "one justified environment/harness repair maximum",
+  "model_identity": "unknown",
+  "repair_plan_before_rerun_utc": "2026-12-10T08:56:02.486243+00:00",
+  "operational_fixture_repair": "Add credential row and explicit params as repair.txt; previous runs invalid"
+}

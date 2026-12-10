@@ -1,0 +1,197 @@
+{
+  "packet_id": "RV-083",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "Original DeleteRole invokes UpdatePermission read/update/policy refresh per referencing permission."
+  },
+  "C2": {
+    "value": true,
+    "basis": "Measured target bound argument vectors retained separately from surrounding SQL."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Variable input list/group source; no enforced normal B<20 established. N20 test is not a bound proof."
+  },
+  "C4": {
+    "basis": "Original Casbin model/adapter and local SQL remain real; parent role deletion excluded from target attribution.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 4,
+        "event": "summary",
+        "target_read_queries": 8
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 4,
+        "event": "summary",
+        "target_read_queries": 8
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 42,
+        "event": "summary",
+        "target_read_queries": 198
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 42,
+        "event": "summary",
+        "target_read_queries": 198
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 12,
+        "event": "summary",
+        "target_read_queries": 48
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 12,
+        "event": "summary",
+        "target_read_queries": 48
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/casdoor/casdoor/object/role.go:219.3,221.17 3 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/casdoor/casdoor/object/role.go:219.3,221.17 3 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/casdoor/casdoor/object/role.go:219.3,221.17 3 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/casdoor/casdoor/object/role.go:219.3,221.17 3 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/casdoor/casdoor/object/role.go:219.3,221.17 3 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/casdoor/casdoor/object/role.go:219.3,221.17 3 5"
+        ]
+      }
+    ],
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 8,
+          "5": 48,
+          "20": 198
+        },
+        "d": {
+          "1": 4,
+          "5": 12,
+          "20": 42
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 8,
+          "5": 48,
+          "20": 198
+        },
+        "d": {
+          "1": 4,
+          "5": 12,
+          "20": 42
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      }
+    ],
+    "loop_accounting": "For the selected nonrecursive/leaf/distinct-item fixture, raw designated loop body iterations I=N and designated calls C=N; original source blocks retained above. Loop header entry count is not substituted for body iterations. Async completion/other nested loops noted separately when applicable."
+  },
+  "proposed_label": "반복쓰기",
+  "not_final_study_label": true,
+  "repair_count": 0,
+  "limitations": [
+    "Original Casbin model/adapter and local SQL remain real; parent role deletion excluded from target attribution."
+  ],
+  "source_hashes": {
+    "target_sha256": "214503a4972d8ba8bb30f9b694e290aaa5c1ce62e38484bf1a4eb9309a42414f",
+    "expected": "214503a4972d8ba8bb30f9b694e290aaa5c1ce62e38484bf1a4eb9309a42414f",
+    "matches": true,
+    "harness_sha256": "f9cd166481c5b4d8bc29e009b3b867d4e6ec3fd3ce46e33f368a184e9f242d90"
+  },
+  "evidence_files": [
+    "RV-083/build.log",
+    "RV-083/build_command.json",
+    "RV-083/callsite.json",
+    "RV-083/executed_harness.go",
+    "RV-083/harness_design.json",
+    "RV-083/n1_r1.command.json",
+    "RV-083/n1_r1.cover",
+    "RV-083/n1_r1.log",
+    "RV-083/n1_r2.command.json",
+    "RV-083/n1_r2.cover",
+    "RV-083/n1_r2.log",
+    "RV-083/n20_r1.command.json",
+    "RV-083/n20_r1.cover",
+    "RV-083/n20_r1.log",
+    "RV-083/n20_r2.command.json",
+    "RV-083/n20_r2.cover",
+    "RV-083/n20_r2.log",
+    "RV-083/n5_r1.command.json",
+    "RV-083/n5_r1.cover",
+    "RV-083/n5_r1.log",
+    "RV-083/n5_r2.command.json",
+    "RV-083/n5_r2.cover",
+    "RV-083/n5_r2.log",
+    "RV-083/observations.json",
+    "RV-083/orchestration.log",
+    "RV-083/packet.json",
+    "RV-083/plan.json",
+    "RV-083/preflight.log",
+    "RV-083/preflight_command.json",
+    "RV-083/target_source.go"
+  ],
+  "command_log": {
+    "build": "RV-083/build_command.json",
+    "runs": [
+      "RV-083/n1_r1.command.json",
+      "RV-083/n1_r2.command.json",
+      "RV-083/n20_r1.command.json",
+      "RV-083/n20_r2.command.json",
+      "RV-083/n5_r1.command.json",
+      "RV-083/n5_r2.command.json"
+    ]
+  },
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "denominator_retained": true,
+  "blinding_log": "blinding_log.json",
+  "review_status": "pending independent evidence audit"
+}

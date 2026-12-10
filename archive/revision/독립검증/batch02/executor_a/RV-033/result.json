@@ -1,0 +1,175 @@
+{
+  "packet_id": "RV-033",
+  "status": "execution_complete",
+  "C1": "recursive buildCondition memberOf -> persisted Casbin LoadPolicy SELECT plus user SELECT",
+  "C2": "Distinct actual SQL argument vectors recorded per run.",
+  "C3": "variable LDAP AND children, no fixed source list",
+  "C4": "Each term reloads current persisted policy, then reads group users; no writes in filter builder. Other equality branches can be pure. Concurrent policy changes and error swallowing not claimed batch-safe.",
+  "observations": [
+    "N actual LDAP AND memberOf equality terms parsed from a BER SearchRequest, N persisted groups and distinct users, actual Casbin persisted SQLite adapter with one user per group. Actual buildUserFilter recurses at original line334; group reads expected. No fake policy adapter.",
+    "All six independent runs completed successfully: True.",
+    "SQL selection and exact callsite block counts retained in sql_attribution.json and runs below."
+  ],
+  "runs": [
+    {
+      "N": 1,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 334,
+          "end": 335,
+          "count": 1,
+          "raw": "github.com/casdoor/casdoor/ldap/util.go:334.4,335.18 2 1"
+        }
+      ],
+      "q_target": 2,
+      "d_argument_vectors": 2,
+      "writes_in_target": null,
+      "evidence": [
+        "n1_r1.log",
+        "n1_r1.cover"
+      ]
+    },
+    {
+      "N": 1,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 334,
+          "end": 335,
+          "count": 1,
+          "raw": "github.com/casdoor/casdoor/ldap/util.go:334.4,335.18 2 1"
+        }
+      ],
+      "q_target": 2,
+      "d_argument_vectors": 2,
+      "writes_in_target": null,
+      "evidence": [
+        "n1_r2.log",
+        "n1_r2.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 334,
+          "end": 335,
+          "count": 5,
+          "raw": "github.com/casdoor/casdoor/ldap/util.go:334.4,335.18 2 5"
+        }
+      ],
+      "q_target": 10,
+      "d_argument_vectors": 6,
+      "writes_in_target": null,
+      "evidence": [
+        "n5_r1.log",
+        "n5_r1.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 334,
+          "end": 335,
+          "count": 5,
+          "raw": "github.com/casdoor/casdoor/ldap/util.go:334.4,335.18 2 5"
+        }
+      ],
+      "q_target": 10,
+      "d_argument_vectors": 6,
+      "writes_in_target": null,
+      "evidence": [
+        "n5_r2.log",
+        "n5_r2.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 334,
+          "end": 335,
+          "count": 20,
+          "raw": "github.com/casdoor/casdoor/ldap/util.go:334.4,335.18 2 20"
+        }
+      ],
+      "q_target": 40,
+      "d_argument_vectors": 21,
+      "writes_in_target": null,
+      "evidence": [
+        "n20_r1.log",
+        "n20_r1.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 334,
+          "end": 335,
+          "count": 20,
+          "raw": "github.com/casdoor/casdoor/ldap/util.go:334.4,335.18 2 20"
+        }
+      ],
+      "q_target": 40,
+      "d_argument_vectors": 21,
+      "writes_in_target": null,
+      "evidence": [
+        "n20_r2.log",
+        "n20_r2.cover"
+      ]
+    }
+  ],
+  "proposed_label": "양성",
+  "evidence_files": [
+    "callsite.json",
+    "harness.go.txt",
+    "n1_r1.cover",
+    "n1_r1.log",
+    "n1_r2.cover",
+    "n1_r2.log",
+    "n20_r1.cover",
+    "n20_r1.log",
+    "n20_r2.cover",
+    "n20_r2.log",
+    "n5_r1.cover",
+    "n5_r1.log",
+    "n5_r2.cover",
+    "n5_r2.log",
+    "packet.json",
+    "plan.json",
+    "runs.json",
+    "source_hash.json",
+    "sql_attribution.json",
+    "target_source.go.txt",
+    "../source_integrity.json",
+    "../exposure_log.json"
+  ],
+  "source_hashes": {
+    "expected": "440b77b327c86375c8990a38528bf7582b9915b48192d96954b61150e995f3f0",
+    "actual": "440b77b327c86375c8990a38528bf7582b9915b48192d96954b61150e995f3f0"
+  },
+  "command_log": [
+    "../casdoor33/build_command.json",
+    "runs.json"
+  ],
+  "limitations": [
+    "AI-assisted execution/source evidence; not human expert judgment or final study label.",
+    "Fixture-specific evidence; no universal batching semantics claim."
+  ],
+  "execution_type": "actual_original_caller",
+  "model_identity": "unknown",
+  "created_utc": "2026-12-10T09:13:33.757460+00:00"
+}

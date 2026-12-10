@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-121",
+  "repository": "mlogclub/bbs-go",
+  "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+  "file": "internal/handlers/admin/topic_handlers.go",
+  "loop_line": 85,
+  "call_line": 91,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "60: \t\t\t},\n61: \t\t},\n62: \t\tparams.QueryFilter{\n63: \t\t\tParamName: \"status\",\n64: \t\t\tOp:        params.Eq,\n65: \t\t},\n66: \t\tparams.QueryFilter{\n67: \t\t\tParamName: \"type\",\n68: \t\t\tOp:        params.Eq,\n69: \t\t},\n70: \t\tparams.QueryFilter{\n71: \t\t\tParamName: \"qaStatus\",\n72: \t\t\tOp:        params.Eq,\n73: \t\t},\n74: \t\tparams.QueryFilter{\n75: \t\t\tParamName: \"recommend\",\n76: \t\t\tOp:        params.Eq,\n77: \t\t},\n78: \t\tparams.QueryFilter{\n79: \t\t\tParamName: \"title\",\n80: \t\t\tOp:        params.Like,\n81: \t\t},\n82: \t).Desc(\"id\"))\n83: \n84: \tvar results []map[string]interface{}\n85: \tfor _, topic := range list {\n86: \t\titem := render.BuildSimpleTopic(&topic)\n87: \t\tbuilder := web.NewRspBuilder(item)\n88: \t\tbuilder.Put(\"id\", topic.Id) // Admin 端保持使用明文 ID，避免后台管理接口参数不兼容\n89: \t\tbuilder.Put(\"idEncode\", idcodec.Encode(topic.Id))\n90: \t\tbuilder.Put(\"status\", topic.Status)\n91: \t\tif vote := services.VoteService.Get(topic.VoteId); vote != nil {\n92: \t\t\tbuilder.Put(\"vote\", render.BuildVote(ctx, vote))\n93: \t\t}\n94: \t\tresults = append(results, builder.Build())\n95: \t}\n96: \n97: \tginx.WriteJSON(ctx, &web.PageResult{Results: results, Page: paging})\n98: \n99: }\n100: \n101: func TopicRecommend(ctx *gin.Context) {\n102: \tid, err := params.FormValueInt64(ctx, \"id\")\n103: \tif err != nil {\n104: \t\tginx.WriteJSON(ctx, err)\n105: \t\treturn\n106: \t}\n107: \terr = services.TopicService.SetRecommend(id, true)\n108: \tif err != nil {\n109: \t\tginx.WriteJSON(ctx, err)\n110: \t\treturn\n111: \t}\n112: \tginx.WriteJSON(ctx, nil)\n113: \n114: }\n115: \n116: func TopicRemoveRecommend(ctx *gin.Context) {\n117: \tid, err := params.FormValueInt64(ctx, \"id\")\n118: \tif err != nil {\n119: \t\tginx.WriteJSON(ctx, err)\n120: \t\treturn\n121: \t}\n122: \terr = services.TopicService.SetRecommend(id, false)\n123: \tif err != nil {\n124: \t\tginx.WriteJSON(ctx, err)\n125: \t\treturn\n126: \t}",
+  "full_source_sha256": "becd0622aafa86d35504f3bd60fc9ee582c014b7083978f71c9805fdb65af0bc",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

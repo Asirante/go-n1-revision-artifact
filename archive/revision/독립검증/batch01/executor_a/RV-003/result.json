@@ -1,0 +1,124 @@
+{
+  "packet_id": "RV-003",
+  "status": "structure_only",
+  "C1": "false by pinned callee body: fs.WithEntity returns OptionFunc assigning o.Entity; no DB call",
+  "C2": "not applicable to this option constructor",
+  "C3": "original loop consumes deserialized Entities list; variable source, no bound proved",
+  "C4": "target constructor has no pagination/state dependency. Surrounding archive I/O/GetEntitySource is outside exact target",
+  "observations": [
+    "Six runs execute actual fs.WithEntity and Apply with real fs.NewEntity wrappers.",
+    "Original SlaveCreateArchiveTask.Do callsite NOT executed. Direct-helper loop is supplemental evidence only, never original-loop execution."
+  ],
+  "runs": [
+    {
+      "N": 1,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [],
+      "q_target": null,
+      "d_argument_vectors": null,
+      "evidence": [
+        "n1_r1.log",
+        "n1_r1.cover"
+      ]
+    },
+    {
+      "N": 1,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [],
+      "q_target": null,
+      "d_argument_vectors": null,
+      "evidence": [
+        "n1_r2.log",
+        "n1_r2.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [],
+      "q_target": null,
+      "d_argument_vectors": null,
+      "evidence": [
+        "n20_r1.log",
+        "n20_r1.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [],
+      "q_target": null,
+      "d_argument_vectors": null,
+      "evidence": [
+        "n20_r2.log",
+        "n20_r2.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [],
+      "q_target": null,
+      "d_argument_vectors": null,
+      "evidence": [
+        "n5_r1.log",
+        "n5_r1.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [],
+      "q_target": null,
+      "d_argument_vectors": null,
+      "evidence": [
+        "n5_r2.log",
+        "n5_r2.cover"
+      ]
+    }
+  ],
+  "proposed_label": "음성",
+  "evidence_files": [
+    "plan.json",
+    "callsite.json",
+    "source_metadata.json",
+    "pinned_sources/",
+    "build.log",
+    "harness.go.txt",
+    "n1_r1.cover",
+    "n1_r1.log",
+    "n1_r2.cover",
+    "n1_r2.log",
+    "n20_r1.cover",
+    "n20_r1.log",
+    "n20_r2.cover",
+    "n20_r2.log",
+    "n5_r1.cover",
+    "n5_r1.log",
+    "n5_r2.cover",
+    "n5_r2.log",
+    "runs.json"
+  ],
+  "source_hashes": {
+    "pkg/filemanager/workflows/archive.go": "53a59fc01e8400b7b99348beb795a9a8f90175f25c5810e961afdbfdbee1faa4",
+    "pkg/filemanager/fs/fs.go": "510bf23cebc9cca42ca3604ebe6203be1ec7641d2b979f90b9ddfc5c80baf7c3"
+  },
+  "command_log": [
+    "build_command.json",
+    "build.log",
+    "runs.json"
+  ],
+  "limitations": [
+    "Original workflow dependency/task/policy/temp-file fixture not implemented; original site reach and I(N) unobserved.",
+    "No execution_complete claim for this packet; structural proposed label is not final study adjudication."
+  ],
+  "model_identity": "unknown",
+  "review_type": "AI-assisted execution and structural evidence; not human expert review or finalized study label",
+  "finalized_utc": "2026-12-10T08:42:28.972302+00:00"
+}

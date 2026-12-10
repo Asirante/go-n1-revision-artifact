@@ -1,0 +1,893 @@
+=== RUN   TestRV121123
+    rv_blind_test.go:3: SQL query="SELECT * FROM `topics` ORDER BY `id` DESC LIMIT 5" args=[] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4bcf8c0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x1?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x307dd4e814f0?, {0x20f57a0, 0x307dd4e8cb40}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:172 +0x107
+        github.com/mlogclub/simple/sqls.(*Cnd).Find(0x18?, 0x2198bc0?, {0x20f57a0, 0x307dd4e8cb40})
+        	/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:165 +0x4b
+        bbs-go/internal/repositories.(*topicRepository).FindPageByCnd(0x0?, 0x307dd4a58690, 0x307dd4e814f0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/topic_repository.go:55 +0x76
+        bbs-go/internal/services.(*topicService).FindPageByCnd(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/topic_service.go:56
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:41 +0x1dc
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT count(*) FROM `topics`" args=[] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4bcfc80)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x236b088?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Count(0x307dd4bcfc80, 0x307dd4e87eb8)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:497 +0x9dc
+        github.com/mlogclub/simple/sqls.(*Cnd).Count(0x307dd4e814f0, 0x2198bc0?, {0x21416b0, 0x307dd4a39b80})
+        	/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:188 +0xc5
+        bbs-go/internal/repositories.(*topicRepository).FindPageByCnd(0x0?, 0x307dd4a58690, 0x307dd4e814f0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/topic_repository.go:56 +0x9e
+        bbs-go/internal/services.(*topicService).FindPageByCnd(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/topic_service.go:56
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:41 +0x1dc
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `users` WHERE id = ? ORDER BY `users`.`id` LIMIT 1" args=[5] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4bcfdd0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x236b028?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x20?, {0x2141740, 0x307dd4a39cc0}, {0x307dd4e3a1e0, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        bbs-go/internal/repositories.(*userRepository).Get(0x497e6e?, 0x307dd4a58690, 0x5)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/user_repository.go:23 +0xd8
+        bbs-go/internal/cache.newUserCache.func1({0x22579d0?, 0x14eaea8?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/cache/user_cache.go:28 +0x3e
+        github.com/goburrow/cache.(*localCache).load(0x307dd4a31380, {0x22579d0, 0x14eaea8})
+        	/home/researcher/go/pkg/mod/github.com/goburrow/cache@v0.1.4/local.go:295 +0x95
+        github.com/goburrow/cache.(*localCache).Get(0x307dd4a31380, {0x22579d0, 0x14eaea8})
+        	/home/researcher/go/pkg/mod/github.com/goburrow/cache@v0.1.4/local.go:169 +0x299
+        bbs-go/internal/cache.(*userCache).Get(0x307dd4957860, 0x3000000000000?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/cache/user_cache.go:65 +0x47
+        bbs-go/internal/handlers/render.BuildUserInfoDefaultIfNull(0x5)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/user_render.go:24 +0x5d
+        bbs-go/internal/handlers/render._buildTopic(0x307dd46a19f0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:123 +0x145
+        bbs-go/internal/handlers/render.BuildSimpleTopic(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:80
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:86 +0x359
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `level_configs` ORDER BY `level` ASC" args=[] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4e15050)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x307dd46a142e?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x307dd46a15d0?, {0x20f5730, 0x307dd4e8d470}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:172 +0x107
+        github.com/mlogclub/simple/sqls.(*Cnd).Find(0x18?, 0x2198b50?, {0x20f5730, 0x307dd4e8d470})
+        	/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:165 +0x4b
+        bbs-go/internal/repositories.(*levelConfigRepository).Find(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/level_config_repository.go:38
+        bbs-go/internal/cache.newLevelConfigCache.func1({0x48fa78?, 0x0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/cache/level_config_cache.go:26 +0x14e
+        github.com/goburrow/cache.(*localCache).load(0x307dd4a30900, {0x2257810, 0x1466ed0})
+        	/home/researcher/go/pkg/mod/github.com/goburrow/cache@v0.1.4/local.go:295 +0x95
+        github.com/goburrow/cache.(*localCache).Get(0x307dd4a30900, {0x2257810, 0x1466ed0})
+        	/home/researcher/go/pkg/mod/github.com/goburrow/cache@v0.1.4/local.go:169 +0x299
+        bbs-go/internal/cache.(*levelConfigCache).GetByLevel(0x0?, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/cache/level_config_cache.go:49 +0x32
+        bbs-go/internal/handlers/render.BuildUserInfo(0x307dd4a39cc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/user_render.go:64 +0x2ae
+        bbs-go/internal/handlers/render.BuildUserInfoDefaultIfNull(0x5)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/user_render.go:32 +0x14a
+        bbs-go/internal/handlers/render._buildTopic(0x307dd46a19f0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:123 +0x145
+        bbs-go/internal/handlers/render.BuildSimpleTopic(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:80
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:86 +0x359
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `categories` WHERE id = ? ORDER BY `categories`.`id` LIMIT 1" args=[5] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4e15560)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x236b028?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x20?, {0x2141170, 0x307dd491ed90}, {0x307dd4e3a2a0, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        bbs-go/internal/repositories.(*categoryRepository).Get(0x307dd4f43000?, 0x307dd4a58690, 0x5)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/category_repository.go:23 +0xd8
+        bbs-go/internal/services.(*categoryService).Get(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/category_service.go:29
+        bbs-go/internal/handlers/render._buildTopic(0x307dd46a19f0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:169 +0x588
+        bbs-go/internal/handlers/render.BuildSimpleTopic(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:80
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:86 +0x359
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `topic_tags` WHERE topic_id = ?" args=[5] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4e15800)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0xabb3cb?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x307dd46a18f8?, {0x20f57d8, 0x307dd4e8dc38}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:172 +0x107
+        github.com/mlogclub/simple/sqls.(*Cnd).Find(0x18?, 0x2198bf8?, {0x20f57d8, 0x307dd4e8dc38})
+        	/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:165 +0x4b
+        bbs-go/internal/repositories.(*topicTagRepository).Find(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/topic_tag_repository.go:39
+        bbs-go/internal/services.(*topicService).GetTopicTags(0x307dd491ed90?, 0x5)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/topic_service.go:304 +0x21d
+        bbs-go/internal/handlers/render._buildTopic(0x307dd46a19f0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:173 +0x5d0
+        bbs-go/internal/handlers/render.BuildSimpleTopic(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:80
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:86 +0x359
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `votes` WHERE id = ? ORDER BY `votes`.`id` LIMIT 1" args=[5] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4e15a10)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x236b028?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x20?, {0x2141a50, 0x307dd4bcad20}, {0x307dd4e3a380, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        bbs-go/internal/repositories.(*voteRepository).Get(0x307dd4862d28?, 0x307dd4a58690, 0x5)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/vote_repository.go:23 +0xd8
+        bbs-go/internal/services.(*voteService).Get(0x21da098?, 0x307dd4e159e0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_service.go:35 +0x66
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:91 +0x4fc
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `vote_records` WHERE user_id = ? and vote_id = ? ORDER BY `vote_records`.`id` LIMIT 1" args=[6 5] err=record not found STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4e15ce0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x22dd9e8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x307dd46a1778?, {0x20f44d0, 0x307dd464c2d8}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        github.com/mlogclub/simple/sqls.(*Cnd).FindOne(0x307dd46a1778?, 0x307dd4a58690?, {0x20f44d0, 0x307dd464c2d8})
+        	/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:171 +0xb3
+        bbs-go/internal/repositories.(*voteRecordRepository).FindOne(0x0?, 0x307dd4a58690, 0x307dd46a1778)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/vote_record_repository.go:44 +0xb0
+        bbs-go/internal/services.(*voteRecordService).FindOne(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_record_service.go:34
+        bbs-go/internal/services.(*voteRecordService).GetBy(0x307dd4bd8378?, 0x6, 0x5)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_record_service.go:70 +0x205
+        bbs-go/internal/handlers/render.BuildVote(0x307dd4e9eb00, 0x307dd4bcad20)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/vote_render.go:33 +0x133
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:92 +0x51b
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+
+2026/12/10 19:14:09 [31;1m/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:171 [35;1mrecord not found
+[0m[33m[0.084ms] [34;1m[rows:0][0m SELECT * FROM `vote_records` WHERE user_id = 6 and vote_id = 5 ORDER BY `vote_records`.`id` LIMIT 1
+    rv_blind_test.go:3: SQL query="SELECT * FROM `vote_options` WHERE `vote_id` = (?) ORDER BY `sort_no` ASC,`id` ASC" args=[5] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4c184b0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x2e?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x307dd46a1770?, {0x20f5880, 0x307dd4bd86d8}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:172 +0x107
+        github.com/mlogclub/simple/sqls.(*Cnd).Find(0x18?, 0x2198ca0?, {0x20f5880, 0x307dd4bd86d8})
+        	/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:165 +0x4b
+        bbs-go/internal/repositories.(*voteOptionRepository).Find(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/vote_option_repository.go:38
+        bbs-go/internal/services.(*voteOptionService).FindByVoteId(0x307dd4bd8378?, 0x5)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_option_service.go:70 +0x2bd
+        bbs-go/internal/handlers/render.BuildVote(0x307dd4e9eb00, 0x307dd4bcad20)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/vote_render.go:43 +0x2b7
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:92 +0x51b
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `users` WHERE id = ? ORDER BY `users`.`id` LIMIT 1" args=[4] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4c18780)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x236b028?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x20?, {0x2141740, 0x307dd4982780}, {0x307dd4e3a3e0, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        bbs-go/internal/repositories.(*userRepository).Get(0x497e6e?, 0x307dd4a58690, 0x4)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/user_repository.go:23 +0xd8
+        bbs-go/internal/cache.newUserCache.func1({0x22579d0?, 0x14eaea0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/cache/user_cache.go:28 +0x3e
+        github.com/goburrow/cache.(*localCache).load(0x307dd4a31380, {0x22579d0, 0x14eaea0})
+        	/home/researcher/go/pkg/mod/github.com/goburrow/cache@v0.1.4/local.go:295 +0x95
+        github.com/goburrow/cache.(*localCache).Get(0x307dd4a31380, {0x22579d0, 0x14eaea0})
+        	/home/researcher/go/pkg/mod/github.com/goburrow/cache@v0.1.4/local.go:169 +0x299
+        bbs-go/internal/cache.(*userCache).Get(0x307dd4957860, 0x3000000000000?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/cache/user_cache.go:65 +0x47
+        bbs-go/internal/handlers/render.BuildUserInfoDefaultIfNull(0x4)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/user_render.go:24 +0x5d
+        bbs-go/internal/handlers/render._buildTopic(0x307dd46a19f0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:123 +0x145
+        bbs-go/internal/handlers/render.BuildSimpleTopic(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:80
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:86 +0x359
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `categories` WHERE id = ? ORDER BY `categories`.`id` LIMIT 1" args=[4] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4c192f0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x236b028?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x20?, {0x2141170, 0x307dd491f3b0}, {0x307dd4e3a480, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        bbs-go/internal/repositories.(*categoryRepository).Get(0x307dd4f6d000?, 0x307dd4a58690, 0x4)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/category_repository.go:23 +0xd8
+        bbs-go/internal/services.(*categoryService).Get(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/category_service.go:29
+        bbs-go/internal/handlers/render._buildTopic(0x307dd46a19f0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:169 +0x588
+        bbs-go/internal/handlers/render.BuildSimpleTopic(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:80
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:86 +0x359
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `topic_tags` WHERE topic_id = ?" args=[4] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4c19950)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0xabb3cb?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x307dd46a18f8?, {0x20f57d8, 0x307dd4bd9158}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:172 +0x107
+        github.com/mlogclub/simple/sqls.(*Cnd).Find(0x18?, 0x2198bf8?, {0x20f57d8, 0x307dd4bd9158})
+        	/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:165 +0x4b
+        bbs-go/internal/repositories.(*topicTagRepository).Find(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/topic_tag_repository.go:39
+        bbs-go/internal/services.(*topicService).GetTopicTags(0x307dd491f3b0?, 0x4)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/topic_service.go:304 +0x21d
+        bbs-go/internal/handlers/render._buildTopic(0x307dd46a19f0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:173 +0x5d0
+        bbs-go/internal/handlers/render.BuildSimpleTopic(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:80
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:86 +0x359
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `votes` WHERE id = ? ORDER BY `votes`.`id` LIMIT 1" args=[4] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4c19e60)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x236b028?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x20?, {0x2141a50, 0x307dd4bcbb60}, {0x307dd4e3a520, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        bbs-go/internal/repositories.(*voteRepository).Get(0x307dd4863520?, 0x307dd4a58690, 0x4)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/vote_repository.go:23 +0xd8
+        bbs-go/internal/services.(*voteService).Get(0x21da098?, 0x307dd4c19d70?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_service.go:35 +0x66
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:91 +0x4fc
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `vote_records` WHERE user_id = ? and vote_id = ? ORDER BY `vote_records`.`id` LIMIT 1" args=[6 4] err=record not found STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4646720)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x22dd9e8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x307dd46a1778?, {0x20f44d0, 0x307dd464c328}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        github.com/mlogclub/simple/sqls.(*Cnd).FindOne(0x307dd46a1778?, 0x307dd4a58690?, {0x20f44d0, 0x307dd464c328})
+        	/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:171 +0xb3
+        bbs-go/internal/repositories.(*voteRecordRepository).FindOne(0x0?, 0x307dd4a58690, 0x307dd46a1778)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/vote_record_repository.go:44 +0xb0
+        bbs-go/internal/services.(*voteRecordService).FindOne(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_record_service.go:34
+        bbs-go/internal/services.(*voteRecordService).GetBy(0x307dd4bd9728?, 0x6, 0x4)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_record_service.go:70 +0x205
+        bbs-go/internal/handlers/render.BuildVote(0x307dd4e9eb00, 0x307dd4bcbb60)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/vote_render.go:33 +0x133
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:92 +0x51b
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+
+2026/12/10 19:14:09 [31;1m/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:171 [35;1mrecord not found
+[0m[33m[0.080ms] [34;1m[rows:0][0m SELECT * FROM `vote_records` WHERE user_id = 6 and vote_id = 4 ORDER BY `vote_records`.`id` LIMIT 1
+    rv_blind_test.go:3: SQL query="SELECT * FROM `vote_options` WHERE `vote_id` = (?) ORDER BY `sort_no` ASC,`id` ASC" args=[4] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4646ab0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x2e?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x307dd46a1770?, {0x20f5880, 0x307dd4bd9a70}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:172 +0x107
+        github.com/mlogclub/simple/sqls.(*Cnd).Find(0x18?, 0x2198ca0?, {0x20f5880, 0x307dd4bd9a70})
+        	/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:165 +0x4b
+        bbs-go/internal/repositories.(*voteOptionRepository).Find(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/vote_option_repository.go:38
+        bbs-go/internal/services.(*voteOptionService).FindByVoteId(0x307dd4bd9728?, 0x4)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_option_service.go:70 +0x2bd
+        bbs-go/internal/handlers/render.BuildVote(0x307dd4e9eb00, 0x307dd4bcbb60)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/vote_render.go:43 +0x2b7
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:92 +0x51b
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `users` WHERE id = ? ORDER BY `users`.`id` LIMIT 1" args=[3] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4647590)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x236b028?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x20?, {0x2141740, 0x307dd49828c0}, {0x307dd4e3a580, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        bbs-go/internal/repositories.(*userRepository).Get(0x497e6e?, 0x307dd4a58690, 0x3)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/user_repository.go:23 +0xd8
+        bbs-go/internal/cache.newUserCache.func1({0x22579d0?, 0x14eae98?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/cache/user_cache.go:28 +0x3e
+        github.com/goburrow/cache.(*localCache).load(0x307dd4a31380, {0x22579d0, 0x14eae98})
+        	/home/researcher/go/pkg/mod/github.com/goburrow/cache@v0.1.4/local.go:295 +0x95
+        github.com/goburrow/cache.(*localCache).Get(0x307dd4a31380, {0x22579d0, 0x14eae98})
+        	/home/researcher/go/pkg/mod/github.com/goburrow/cache@v0.1.4/local.go:169 +0x299
+        bbs-go/internal/cache.(*userCache).Get(0x307dd4957860, 0x3000000000000?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/cache/user_cache.go:65 +0x47
+        bbs-go/internal/handlers/render.BuildUserInfoDefaultIfNull(0x3)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/user_render.go:24 +0x5d
+        bbs-go/internal/handlers/render._buildTopic(0x307dd46a19f0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:123 +0x145
+        bbs-go/internal/handlers/render.BuildSimpleTopic(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:80
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:86 +0x359
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `categories` WHERE id = ? ORDER BY `categories`.`id` LIMIT 1" args=[3] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4647ec0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x236b028?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x20?, {0x2141170, 0x307dd491f960}, {0x307dd4e3a620, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        bbs-go/internal/repositories.(*categoryRepository).Get(0x307dd46fb000?, 0x307dd4a58690, 0x3)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/category_repository.go:23 +0xd8
+        bbs-go/internal/services.(*categoryService).Get(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/category_service.go:29
+        bbs-go/internal/handlers/render._buildTopic(0x307dd46a19f0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:169 +0x588
+        bbs-go/internal/handlers/render.BuildSimpleTopic(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:80
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:86 +0x359
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `topic_tags` WHERE topic_id = ?" args=[3] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4954540)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0xabb3cb?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x307dd46a18f8?, {0x20f57d8, 0x307dd4e18900}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:172 +0x107
+        github.com/mlogclub/simple/sqls.(*Cnd).Find(0x18?, 0x2198bf8?, {0x20f57d8, 0x307dd4e18900})
+        	/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:165 +0x4b
+        bbs-go/internal/repositories.(*topicTagRepository).Find(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/topic_tag_repository.go:39
+        bbs-go/internal/services.(*topicService).GetTopicTags(0x307dd491f960?, 0x3)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/topic_service.go:304 +0x21d
+        bbs-go/internal/handlers/render._buildTopic(0x307dd46a19f0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:173 +0x5d0
+        bbs-go/internal/handlers/render.BuildSimpleTopic(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:80
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:86 +0x359
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `votes` WHERE id = ? ORDER BY `votes`.`id` LIMIT 1" args=[3] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4989500)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x236b028?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x20?, {0x2141a50, 0x307dd4e31320}, {0x307dd4e3a6c0, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        bbs-go/internal/repositories.(*voteRepository).Get(0x307dd4864e10?, 0x307dd4a58690, 0x3)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/vote_repository.go:23 +0xd8
+        bbs-go/internal/services.(*voteService).Get(0x21da098?, 0x307dd49893e0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_service.go:35 +0x66
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:91 +0x4fc
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `vote_records` WHERE user_id = ? and vote_id = ? ORDER BY `vote_records`.`id` LIMIT 1" args=[6 3] err=record not found STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4956690)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x22dd9e8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x307dd46a1778?, {0x20f44d0, 0x307dd464c370}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        github.com/mlogclub/simple/sqls.(*Cnd).FindOne(0x307dd46a1778?, 0x307dd4a58690?, {0x20f44d0, 0x307dd464c370})
+        	/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:171 +0xb3
+        bbs-go/internal/repositories.(*voteRecordRepository).FindOne(0x0?, 0x307dd4a58690, 0x307dd46a1778)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/vote_record_repository.go:44 +0xb0
+        bbs-go/internal/services.(*voteRecordService).FindOne(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_record_service.go:34
+        bbs-go/internal/services.(*voteRecordService).GetBy(0x307dd4e18ed0?, 0x6, 0x3)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_record_service.go:70 +0x205
+        bbs-go/internal/handlers/render.BuildVote(0x307dd4e9eb00, 0x307dd4e31320)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/vote_render.go:33 +0x133
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:92 +0x51b
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+
+2026/12/10 19:14:09 [31;1m/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:171 [35;1mrecord not found
+[0m[33m[0.065ms] [34;1m[rows:0][0m SELECT * FROM `vote_records` WHERE user_id = 6 and vote_id = 3 ORDER BY `vote_records`.`id` LIMIT 1
+    rv_blind_test.go:3: SQL query="SELECT * FROM `vote_options` WHERE `vote_id` = (?) ORDER BY `sort_no` ASC,`id` ASC" args=[3] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4a59380)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x2e?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x307dd46a1770?, {0x20f5880, 0x307dd4e19218}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:172 +0x107
+        github.com/mlogclub/simple/sqls.(*Cnd).Find(0x18?, 0x2198ca0?, {0x20f5880, 0x307dd4e19218})
+        	/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:165 +0x4b
+        bbs-go/internal/repositories.(*voteOptionRepository).Find(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/vote_option_repository.go:38
+        bbs-go/internal/services.(*voteOptionService).FindByVoteId(0x307dd4e18ed0?, 0x3)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_option_service.go:70 +0x2bd
+        bbs-go/internal/handlers/render.BuildVote(0x307dd4e9eb00, 0x307dd4e31320)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/vote_render.go:43 +0x2b7
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:92 +0x51b
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `users` WHERE id = ? ORDER BY `users`.`id` LIMIT 1" args=[2] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4aea6c0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x236b028?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x20?, {0x2141740, 0x307dd4982b40}, {0x307dd4e3a740, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        bbs-go/internal/repositories.(*userRepository).Get(0x497e6e?, 0x307dd4a58690, 0x2)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/user_repository.go:23 +0xd8
+        bbs-go/internal/cache.newUserCache.func1({0x22579d0?, 0x14eae90?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/cache/user_cache.go:28 +0x3e
+        github.com/goburrow/cache.(*localCache).load(0x307dd4a31380, {0x22579d0, 0x14eae90})
+        	/home/researcher/go/pkg/mod/github.com/goburrow/cache@v0.1.4/local.go:295 +0x95
+        github.com/goburrow/cache.(*localCache).Get(0x307dd4a31380, {0x22579d0, 0x14eae90})
+        	/home/researcher/go/pkg/mod/github.com/goburrow/cache@v0.1.4/local.go:169 +0x299
+        bbs-go/internal/cache.(*userCache).Get(0x307dd4957860, 0x3000000000000?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/cache/user_cache.go:65 +0x47
+        bbs-go/internal/handlers/render.BuildUserInfoDefaultIfNull(0x2)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/user_render.go:24 +0x5d
+        bbs-go/internal/handlers/render._buildTopic(0x307dd46a19f0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:123 +0x145
+        bbs-go/internal/handlers/render.BuildSimpleTopic(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:80
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:86 +0x359
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `categories` WHERE id = ? ORDER BY `categories`.`id` LIMIT 1" args=[2] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4b7a210)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x236b028?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x20?, {0x2141170, 0x307dd498c150}, {0x307dd4e3a7e0, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        bbs-go/internal/repositories.(*categoryRepository).Get(0x307dd4a61000?, 0x307dd4a58690, 0x2)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/category_repository.go:23 +0xd8
+        bbs-go/internal/services.(*categoryService).Get(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/category_service.go:29
+        bbs-go/internal/handlers/render._buildTopic(0x307dd46a19f0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:169 +0x588
+        bbs-go/internal/handlers/render.BuildSimpleTopic(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:80
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:86 +0x359
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `topic_tags` WHERE topic_id = ?" args=[2] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4b7ba40)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0xabb3cb?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x307dd46a18f8?, {0x20f57d8, 0x307dd4e19c98}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:172 +0x107
+        github.com/mlogclub/simple/sqls.(*Cnd).Find(0x18?, 0x2198bf8?, {0x20f57d8, 0x307dd4e19c98})
+        	/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:165 +0x4b
+        bbs-go/internal/repositories.(*topicTagRepository).Find(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/topic_tag_repository.go:39
+        bbs-go/internal/services.(*topicService).GetTopicTags(0x307dd498c150?, 0x2)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/topic_service.go:304 +0x21d
+        bbs-go/internal/handlers/render._buildTopic(0x307dd46a19f0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:173 +0x5d0
+        bbs-go/internal/handlers/render.BuildSimpleTopic(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:80
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:86 +0x359
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `votes` WHERE id = ? ORDER BY `votes`.`id` LIMIT 1" args=[2] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4b90f00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x236b028?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x20?, {0x2141a50, 0x307dd46f2360}, {0x307dd4e3a880, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        bbs-go/internal/repositories.(*voteRepository).Get(0x307dd4740510?, 0x307dd4a58690, 0x2)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/vote_repository.go:23 +0xd8
+        bbs-go/internal/services.(*voteService).Get(0x21da098?, 0x307dd4b90c90?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_service.go:35 +0x66
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:91 +0x4fc
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `vote_records` WHERE user_id = ? and vote_id = ? ORDER BY `vote_records`.`id` LIMIT 1" args=[6 2] err=record not found STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4c52090)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x22dd9e8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x307dd46a1778?, {0x20f44d0, 0x307dd464c3b8}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        github.com/mlogclub/simple/sqls.(*Cnd).FindOne(0x307dd46a1778?, 0x307dd4a58690?, {0x20f44d0, 0x307dd464c3b8})
+        	/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:171 +0xb3
+        bbs-go/internal/repositories.(*voteRecordRepository).FindOne(0x0?, 0x307dd4a58690, 0x307dd46a1778)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/vote_record_repository.go:44 +0xb0
+        bbs-go/internal/services.(*voteRecordService).FindOne(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_record_service.go:34
+        bbs-go/internal/services.(*voteRecordService).GetBy(0x307dd4d84378?, 0x6, 0x2)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_record_service.go:70 +0x205
+        bbs-go/internal/handlers/render.BuildVote(0x307dd4e9eb00, 0x307dd46f2360)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/vote_render.go:33 +0x133
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:92 +0x51b
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+
+2026/12/10 19:14:09 [31;1m/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:171 [35;1mrecord not found
+[0m[33m[0.070ms] [34;1m[rows:0][0m SELECT * FROM `vote_records` WHERE user_id = 6 and vote_id = 2 ORDER BY `vote_records`.`id` LIMIT 1
+    rv_blind_test.go:3: SQL query="SELECT * FROM `vote_options` WHERE `vote_id` = (?) ORDER BY `sort_no` ASC,`id` ASC" args=[2] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4c52510)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x2e?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x307dd46a1770?, {0x20f5880, 0x307dd4d846c0}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:172 +0x107
+        github.com/mlogclub/simple/sqls.(*Cnd).Find(0x18?, 0x2198ca0?, {0x20f5880, 0x307dd4d846c0})
+        	/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:165 +0x4b
+        bbs-go/internal/repositories.(*voteOptionRepository).Find(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/vote_option_repository.go:38
+        bbs-go/internal/services.(*voteOptionService).FindByVoteId(0x307dd4d84378?, 0x2)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_option_service.go:70 +0x2bd
+        bbs-go/internal/handlers/render.BuildVote(0x307dd4e9eb00, 0x307dd46f2360)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/vote_render.go:43 +0x2b7
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:92 +0x51b
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `users` WHERE id = ? ORDER BY `users`.`id` LIMIT 1" args=[1] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4c52b10)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x236b028?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x20?, {0x2141740, 0x307dd4982c80}, {0x307dd4e3a8e0, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        bbs-go/internal/repositories.(*userRepository).Get(0x497e6e?, 0x307dd4a58690, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/user_repository.go:23 +0xd8
+        bbs-go/internal/cache.newUserCache.func1({0x22579d0?, 0x14eae88?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/cache/user_cache.go:28 +0x3e
+        github.com/goburrow/cache.(*localCache).load(0x307dd4a31380, {0x22579d0, 0x14eae88})
+        	/home/researcher/go/pkg/mod/github.com/goburrow/cache@v0.1.4/local.go:295 +0x95
+        github.com/goburrow/cache.(*localCache).Get(0x307dd4a31380, {0x22579d0, 0x14eae88})
+        	/home/researcher/go/pkg/mod/github.com/goburrow/cache@v0.1.4/local.go:169 +0x299
+        bbs-go/internal/cache.(*userCache).Get(0x307dd4957860, 0x3000000000000?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/cache/user_cache.go:65 +0x47
+        bbs-go/internal/handlers/render.BuildUserInfoDefaultIfNull(0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/user_render.go:24 +0x5d
+        bbs-go/internal/handlers/render._buildTopic(0x307dd46a19f0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:123 +0x145
+        bbs-go/internal/handlers/render.BuildSimpleTopic(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:80
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:86 +0x359
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `categories` WHERE id = ? ORDER BY `categories`.`id` LIMIT 1" args=[1] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4c52ea0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x236b028?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x20?, {0x2141170, 0x307dd498c770}, {0x307dd4e3a980, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        bbs-go/internal/repositories.(*categoryRepository).Get(0x307dd4c6d000?, 0x307dd4a58690, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/category_repository.go:23 +0xd8
+        bbs-go/internal/services.(*categoryService).Get(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/category_service.go:29
+        bbs-go/internal/handlers/render._buildTopic(0x307dd46a19f0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:169 +0x588
+        bbs-go/internal/handlers/render.BuildSimpleTopic(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:80
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:86 +0x359
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `topic_tags` WHERE topic_id = ?" args=[1] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4c53110)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0xabb3cb?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x307dd46a18f8?, {0x20f57d8, 0x307dd4d85140}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:172 +0x107
+        github.com/mlogclub/simple/sqls.(*Cnd).Find(0x18?, 0x2198bf8?, {0x20f57d8, 0x307dd4d85140})
+        	/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:165 +0x4b
+        bbs-go/internal/repositories.(*topicTagRepository).Find(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/topic_tag_repository.go:39
+        bbs-go/internal/services.(*topicService).GetTopicTags(0x307dd498c770?, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/topic_service.go:304 +0x21d
+        bbs-go/internal/handlers/render._buildTopic(0x307dd46a19f0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:173 +0x5d0
+        bbs-go/internal/handlers/render.BuildSimpleTopic(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/topic_render.go:80
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:86 +0x359
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `votes` WHERE id = ? ORDER BY `votes`.`id` LIMIT 1" args=[1] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4c53320)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x236b028?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x20?, {0x2141a50, 0x307dd46f31a0}, {0x307dd4e3aa20, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        bbs-go/internal/repositories.(*voteRepository).Get(0x307dd4741710?, 0x307dd4a58690, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/vote_repository.go:23 +0xd8
+        bbs-go/internal/services.(*voteService).Get(0x21da098?, 0x307dd4c532f0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_service.go:35 +0x66
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:91 +0x4fc
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `vote_records` WHERE user_id = ? and vote_id = ? ORDER BY `vote_records`.`id` LIMIT 1" args=[6 1] err=record not found STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4c535c0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x22dd9e8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x307dd46a1778?, {0x20f44d0, 0x307dd464c400}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        github.com/mlogclub/simple/sqls.(*Cnd).FindOne(0x307dd46a1778?, 0x307dd4a58690?, {0x20f44d0, 0x307dd464c400})
+        	/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:171 +0xb3
+        bbs-go/internal/repositories.(*voteRecordRepository).FindOne(0x0?, 0x307dd4a58690, 0x307dd46a1778)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/vote_record_repository.go:44 +0xb0
+        bbs-go/internal/services.(*voteRecordService).FindOne(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_record_service.go:34
+        bbs-go/internal/services.(*voteRecordService).GetBy(0x307dd4d85758?, 0x6, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_record_service.go:70 +0x205
+        bbs-go/internal/handlers/render.BuildVote(0x307dd4e9eb00, 0x307dd46f31a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/vote_render.go:33 +0x133
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:92 +0x51b
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+
+2026/12/10 19:14:09 [31;1m/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:171 [35;1mrecord not found
+[0m[33m[0.064ms] [34;1m[rows:0][0m SELECT * FROM `vote_records` WHERE user_id = 6 and vote_id = 1 ORDER BY `vote_records`.`id` LIMIT 1
+    rv_blind_test.go:3: SQL query="SELECT * FROM `vote_options` WHERE `vote_id` = (?) ORDER BY `sort_no` ASC,`id` ASC" args=[1] err=<nil> STACK=goroutine 62 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/handlers/admin.rvDB.func2(0x307dd4c53860)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x307dd4b3e460, 0x2e?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x307dd46a1770?, {0x20f5880, 0x307dd4d85aa0}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:172 +0x107
+        github.com/mlogclub/simple/sqls.(*Cnd).Find(0x18?, 0x2198ca0?, {0x20f5880, 0x307dd4d85aa0})
+        	/home/researcher/go/pkg/mod/github.com/mlogclub/simple@v1.2.41/sqls/cnd.go:165 +0x4b
+        bbs-go/internal/repositories.(*voteOptionRepository).Find(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/vote_option_repository.go:38
+        bbs-go/internal/services.(*voteOptionService).FindByVoteId(0x307dd4d85758?, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/vote_option_service.go:70 +0x2bd
+        bbs-go/internal/handlers/render.BuildVote(0x307dd4e9eb00, 0x307dd46f31a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/render/vote_render.go:43 +0x2b7
+        bbs-go/internal/handlers/admin.TopicList(0x307dd4e9eb00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/topic_handlers.go:92 +0x51b
+        bbs-go/internal/handlers/admin.TestRV121123(0x307dd4afeb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/handlers/admin/rv_blind_test.go:5 +0x812
+        testing.tRunner(0x307dd4afeb48, 0x23774f8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:5: OBS N=5 rendered_topics=5 HTTP_status=200 cold_distinct_user_category_cache=true
+--- PASS: TestRV121123 (0.02s)
+PASS
+coverage: 3.5% of statements in bbs-go/internal/handlers/admin, bbs-go/internal/handlers/render, bbs-go/internal/services, bbs-go/internal/repositories

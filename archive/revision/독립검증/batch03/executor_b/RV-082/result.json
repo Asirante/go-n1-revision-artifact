@@ -1,0 +1,218 @@
+{
+  "packet_id": "RV-082",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "Original queued Regenerate reads per-user durations, heartbeat stream and language mappings then deletes old durations."
+  },
+  "C2": {
+    "value": true,
+    "basis": "See per-template sql_templates.json and raw SQL/arguments; exact bound/effective query distinction retained."
+  },
+  "C3": {
+    "value": true,
+    "proven_bound": null,
+    "basis": "Variable input/DB/timer source. No enforced normal B<20 established; missing numeric bound is not by itself uncertainty."
+  },
+  "C4": {
+    "basis": "Original lazy GetQueue single-worker configuration, not general StartJobs HalfCPUs concurrency. Actual persisted users without heartbeat history; read/delete behavior preserved; unused mail/key dependencies not invoked.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 2,
+        "event": "summary",
+        "queue_completion": "N real per-user DELETE completions and no original Regenerate goroutine frame; original lazy-init single-worker queue",
+        "scope": "persisted users without heartbeat history; original regeneration deletes old durations",
+        "target_read_queries": 3,
+        "target_write_operations": 1
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 2,
+        "event": "summary",
+        "queue_completion": "N real per-user DELETE completions and no original Regenerate goroutine frame; original lazy-init single-worker queue",
+        "scope": "persisted users without heartbeat history; original regeneration deletes old durations",
+        "target_read_queries": 3,
+        "target_write_operations": 1
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 40,
+        "event": "summary",
+        "queue_completion": "N real per-user DELETE completions and no original Regenerate goroutine frame; original lazy-init single-worker queue",
+        "scope": "persisted users without heartbeat history; original regeneration deletes old durations",
+        "target_read_queries": 60,
+        "target_write_operations": 20
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 40,
+        "event": "summary",
+        "queue_completion": "N real per-user DELETE completions and no original Regenerate goroutine frame; original lazy-init single-worker queue",
+        "scope": "persisted users without heartbeat history; original regeneration deletes old durations",
+        "target_read_queries": 60,
+        "target_write_operations": 20
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 10,
+        "event": "summary",
+        "queue_completion": "N real per-user DELETE completions and no original Regenerate goroutine frame; original lazy-init single-worker queue",
+        "scope": "persisted users without heartbeat history; original regeneration deletes old durations",
+        "target_read_queries": 15,
+        "target_write_operations": 5
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 10,
+        "event": "summary",
+        "queue_completion": "N real per-user DELETE completions and no original Regenerate goroutine frame; original lazy-init single-worker queue",
+        "scope": "persisted users without heartbeat history; original regeneration deletes old durations",
+        "target_read_queries": 15,
+        "target_write_operations": 5
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/muety/wakapi/services/duration.go:167.4,168.1 1 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/muety/wakapi/services/duration.go:167.4,168.1 1 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/muety/wakapi/services/duration.go:167.4,168.1 1 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/muety/wakapi/services/duration.go:167.4,168.1 1 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/muety/wakapi/services/duration.go:167.4,168.1 1 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/muety/wakapi/services/duration.go:167.4,168.1 1 5"
+        ]
+      }
+    ],
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 3,
+          "5": 15,
+          "20": 60
+        },
+        "d_bound_argument_vectors": {
+          "1": 2,
+          "5": 10,
+          "20": 40
+        },
+        "read_growth_predicate": true,
+        "distinct_bound_argument_growth_predicate": true
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 3,
+          "5": 15,
+          "20": 60
+        },
+        "d_bound_argument_vectors": {
+          "1": 2,
+          "5": 10,
+          "20": 40
+        },
+        "read_growth_predicate": true,
+        "distinct_bound_argument_growth_predicate": true
+      }
+    ],
+    "loop_accounting": "I=C=N original queue jobs; completion uses N actual DELETE observations and no Regenerate goroutine frame."
+  },
+  "proposed_label": "반복쓰기",
+  "not_final_study_label": true,
+  "repair_count": 1,
+  "limitations": [
+    "I=C=N original queue jobs; completion uses N actual DELETE observations and no Regenerate goroutine frame.",
+    "Original lazy GetQueue single-worker configuration, not general StartJobs HalfCPUs concurrency. Actual persisted users without heartbeat history; read/delete behavior preserved; unused mail/key dependencies not invoked."
+  ],
+  "source_hashes": {
+    "target_sha256": "fb68b3b6a07ed7eaf727996de180e460ee6acff1a624426448384740270dd574",
+    "expected": "fb68b3b6a07ed7eaf727996de180e460ee6acff1a624426448384740270dd574",
+    "matches": true,
+    "harness_sha256": "6b773e3a649f573d39e568db782d64224162a05e2ed8151d95d24eede23ba023"
+  },
+  "command_log": {
+    "build": "RV-082/build_command.json",
+    "runs": [
+      "RV-082/n1_r1.command.json",
+      "RV-082/n1_r2.command.json",
+      "RV-082/n20_r1.command.json",
+      "RV-082/n20_r2.command.json",
+      "RV-082/n5_r1.command.json",
+      "RV-082/n5_r2.command.json"
+    ]
+  },
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "denominator_retained": true,
+  "blinding_log": "blinding_log.json",
+  "review_status": "pending independent evidence audit",
+  "evidence_files": [
+    "RV-082/build.log",
+    "RV-082/build_command.json",
+    "RV-082/callsite.json",
+    "RV-082/executed_harness.go",
+    "RV-082/harness_design.json",
+    "RV-082/n1_r1.command.json",
+    "RV-082/n1_r1.cover",
+    "RV-082/n1_r1.log",
+    "RV-082/n1_r2.command.json",
+    "RV-082/n1_r2.cover",
+    "RV-082/n1_r2.log",
+    "RV-082/n20_r1.command.json",
+    "RV-082/n20_r1.cover",
+    "RV-082/n20_r1.log",
+    "RV-082/n20_r2.command.json",
+    "RV-082/n20_r2.cover",
+    "RV-082/n20_r2.log",
+    "RV-082/n5_r1.command.json",
+    "RV-082/n5_r1.cover",
+    "RV-082/n5_r1.log",
+    "RV-082/n5_r2.command.json",
+    "RV-082/n5_r2.cover",
+    "RV-082/n5_r2.log",
+    "RV-082/observations.json",
+    "RV-082/orchestration.log",
+    "RV-082/packet.json",
+    "RV-082/plan.json",
+    "RV-082/preflight.log",
+    "RV-082/preflight_command.json",
+    "RV-082/repair.json",
+    "RV-082/target_source.go"
+  ]
+}

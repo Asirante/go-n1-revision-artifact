@@ -1,0 +1,37 @@
+{
+  "packet_id": "C3-003",
+  "C3": "X",
+  "exclusion_kind": "closed_local_literal_list",
+  "proven_bound": 4,
+  "variable_source": "Per-entry source is a function-local four-element array of watch-time strategies; user/feed/entry inputs select branch but cannot enlarge it.",
+  "operating_entrypoints": [
+    "updateEntryReadingTime internal/reader/processor/reading_time.go:61"
+  ],
+  "evidence_files": [
+    {
+      "repository": "miniflux/v2",
+      "commit": "4e6d7f93b2e9c036bd7a0b5299d0bd70f36718b4",
+      "path": "internal/reader/processor/reading_time.go",
+      "loop_line": 80,
+      "call_line": 83,
+      "sha256": "3f75003ea97924d78e9382f93d99fd596e2b877858d1c20dd35506a5c96cc8fb",
+      "packet_hash_match": true
+    }
+  ],
+  "checked_alternative_paths": [
+    "All four literal array entries73-76 checked; no append, alias mutation or external parameter supplies the array.",
+    "Both entryIsNew branches inspected. Unconditional break99 after the first matching shouldFetch means designated fetch83 runs at most once; loop upper bound remains4, separate from call bound1."
+  ],
+  "assumptions": [
+    "Scope is this designated loop in the pinned commit; repeated invocations or nested callback work do not change its per-invocation bound."
+  ],
+  "C1_structural_observation": "Target is one of four external watch-time fetch functions. No new execution or complete C1 callgraph claim.",
+  "limitations": [
+    "Source-only; no runtime test and no final reference label.",
+    "Not an added execution sample or AI-error-rate denominator."
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "supporting_path_evidence": [],
+  "supporting_path_artifact": "quality_review/path_traces.json"
+}

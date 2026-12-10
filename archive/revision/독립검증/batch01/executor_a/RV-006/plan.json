@@ -1,0 +1,30 @@
+{
+  "packet_id": "RV-006",
+  "phase": "pre-execution",
+  "created_utc": "2026-12-10T08:29:05.215881+00:00",
+  "call_identity": "admin.go:293",
+  "input_plan": "Inspect pinned implementation and normal input origin, then construct N=1,5,20 inputs only where operationally permitted. Execute each twice in independent processes.",
+  "branch_plan": "Reach the specified callee at its original call site; distinguish other calls on same line if applicable. Record fixed-source bounds or branch failures explicitly.",
+  "instrumentation": "Add tests and runtime tracing only to archived workspace copies. Record target reach, iteration count, SQL with arguments and call stack; exclude setup/cleanup from observation window. Real database driver where SQL is reachable.",
+  "observations": [
+    "I(N)",
+    "target C(N)",
+    "SQL q(N)",
+    "distinct arguments d(N)",
+    "branch reach",
+    "errors",
+    "cross-iteration state dependency"
+  ],
+  "retry_policy": "At most one justified environment/harness repair after an execution failure.",
+  "model_identity": "unknown",
+  "exposure": "No prohibited old result or label seen. Initial protocol read had encoding corruption; reread UTF-8.",
+  "concrete_plan": {
+    "caller": "handleViewAdminUser",
+    "callee": "app.db.GetAPFollowers(&c)",
+    "fixture": "Actual MySQL8.4 isolated server port58306, unique per-process rv_a_006_PID database, actual schema+migrations. Seed authenticated admin ID1 and N collections via CreateCollection. Config Federation=true, MaxBlogs=0 supported unlimited setting. No remote follower rows required for valid SELECT.",
+    "branch": "Valid existing user request with mux username and authenticated User; actual handler called. Minimal test template outputs len(Colls), avoids unrelated template assets.",
+    "instrumentation": "database/sql driver wrapper delegates all prepared Query/Exec to real mysql driver, logs SQL,args,runtime stacks only during handler. Count coverage admin.go plus database.go distinguishes follower queries from other reads.",
+    "runs": "N1,5,20 twice independent processes. Fresh DB per process; drop on exit. Default build tags unchanged."
+  },
+  "refined_before_execution_utc": "2026-12-10T08:36:25.687910+00:00"
+}

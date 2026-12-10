@@ -1,0 +1,24 @@
+{
+  "packet_id": "RV-127",
+  "created_utc": "2026-12-10T10:14:16.636739+00:00",
+  "call_identity": {
+    "packet_id": "RV-127",
+    "file": "server/api/v1/user_service_memo_import.go",
+    "loop_line": 164,
+    "call_line": 168,
+    "column": 13,
+    "callee": "(v1.memoImporter).importMemo",
+    "expression": "importer.importMemo(record)",
+    "call_kind": "static",
+    "purpose": "syntax identity only; no prior judgment or detector result"
+  },
+  "fixture": "Actual ImportMemoExport with real store facade/new isolated MySQL fullschema, real user1, original NewAPIV1Service. Build original memoexport.Writer ZIP with manifest + N valid distinct new PRIVATE NORMAL memos, open using actual validating Read. No attachments/spaces/relations; SKIP policy but no UID collisions. Assert report.Created=N and actual memo rowsN. Same explicit user argument; selected create path does not fetch authenticated ctx. Transport upload/auth outside fixture.",
+  "instrumentation": "Inherited own real mysql driver delegation and add-only connection constructor. Active SQL+args+stacks around actual ImportMemoExport; subtree importMemo only excludes upfront batched lookup/settings and later relations. Count exact168.",
+  "harness_reuse": {
+    "own_path": "archive/revision\\독립검증\\batch03\\executor_a\\..\\..\\batch02\\executor_a\\memos_harness.go.txt",
+    "sha256": "3bda73660c75aaed5d2d057f4acf2dd3c96f964ff0898845d781a2ca5df12eec"
+  },
+  "runs": "N1,5,20 twice independent processes",
+  "retry_policy": "one justified repair max",
+  "model_identity": "unknown"
+}

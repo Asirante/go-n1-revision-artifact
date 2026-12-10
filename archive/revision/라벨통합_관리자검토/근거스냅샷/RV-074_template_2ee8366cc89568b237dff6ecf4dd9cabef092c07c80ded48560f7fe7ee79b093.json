@@ -1,0 +1,130 @@
+{
+  "limits": [
+    "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+    "Same-row writes and cross-iteration independence are separate source facts.",
+    "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+    "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+  ],
+  "logs": [
+    {
+      "N": 1,
+      "attributed_reads": 1,
+      "file": "executor_b/RV-074/n1_r1.log",
+      "rep": 1,
+      "sha256": "821be666c6d397705ae56cad0ddb9cb42fb604d79d262d700c526fb0031e4b6c"
+    },
+    {
+      "N": 1,
+      "attributed_reads": 1,
+      "file": "executor_b/RV-074/n1_r2.log",
+      "rep": 2,
+      "sha256": "ef8bdd1985a0c846e20332735386677a4dde6f0c3be5a0b0d718c2044239543e"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 20,
+      "file": "executor_b/RV-074/n20_r1.log",
+      "rep": 1,
+      "sha256": "a9d15f7e4e9a6df025a4847f5c401f3cc14b72391c737303db1865b9a65a735c"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 20,
+      "file": "executor_b/RV-074/n20_r2.log",
+      "rep": 2,
+      "sha256": "9d8a7032e98122fd5683eae2dba70f4a399e478bc60f5378e66bb58d8c93b8a0"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 5,
+      "file": "executor_b/RV-074/n5_r1.log",
+      "rep": 1,
+      "sha256": "3a0f6d3f906fd2e38199121e02b68761814bc970d713433c4c6b4eaf5b95cc44"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 5,
+      "file": "executor_b/RV-074/n5_r2.log",
+      "rep": 2,
+      "sha256": "5a7dbb5d85ac595f2f41409cb62070c122927cf365acc826ea26279ef5891d59"
+    }
+  ],
+  "no_parsed_reads_logs": [],
+  "packet_id": "RV-074",
+  "qualified_template_ids": [
+    "cdc640512a69acba"
+  ],
+  "same_read_template_qualifies": true,
+  "same_row_write_review_needed": true,
+  "status": "per_template_verified",
+  "templates": [
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT * FROM `sys_apis` WHERE (path = ? AND method = ? AND api_group = ? ) AND `sys_apis`.`deleted_at` IS NULL ORDER BY `sys_apis`.`id` LIMIT 1",
+      "template_id": "cdc640512a69acba"
+    }
+  ]
+}

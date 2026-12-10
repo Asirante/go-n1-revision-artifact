@@ -1,0 +1,22 @@
+{
+  "packet_id": "RV-031",
+  "created_utc": "2026-12-10T08:49:32.937128+00:00",
+  "call_identity": {
+    "packet_id": "RV-031",
+    "file": "server/api/v1/memo_attachment_service.go",
+    "loop_line": 271,
+    "call_line": 279,
+    "column": 22,
+    "callee": "(store.Store).GetAttachment",
+    "expression": "s.Store.GetAttachment(ctx, &store.FindAttachment{UID: &attachmentUID})",
+    "call_kind": "static",
+    "purpose": "syntax identity only; no prior judgment or detector result"
+  },
+  "runs": "N1,5,20 twice independent processes",
+  "fixture": "Fresh per-process isolated MySQL DB with original LATEST.sql schema. Actual store facade and MySQL driver; active USER actor1. Add-only instrumentation exposes existing mysql.DB over trace-wrapped real sql.DB, no original source edits.",
+  "branch": "N distinct unlinked attachments owned by actor, valid attachments/UID names, same-author target memo; normalizer called unchanged.",
+  "attribution": "GetAttachment target stack + UID-filter SQL, count coverage at memo_attachment_service.go279.",
+  "operational_constraints": "No fabricated query mocks; actual schema, rows, driver and app methods. All setup/cleanup outside measurement. For authorization, retain current-state reads inside deletion transaction; no semantics-preserving batching claim.",
+  "retry_policy": "one justified environment/harness repair maximum",
+  "model_identity": "unknown"
+}

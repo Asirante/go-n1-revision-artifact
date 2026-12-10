@@ -1,0 +1,208 @@
+{
+  "review_type": "post_result_source_only_followup",
+  "review_date": "2026-12-10",
+  "blinded": false,
+  "human_expert_review": false,
+  "model_identity": "unknown",
+  "prior_results_accessed": true,
+  "application_execution_performed": false,
+  "external_calls_performed": false,
+  "runtime_tests_created": false,
+  "count_as_successful_execution": false,
+  "original_callsite_runtime_reach": "not_observed_in_this_followup",
+  "satisfies_additional_execution_validation_request": false,
+  "count_in_primary_validation_success_denominator": false,
+  "statistical_role": "후속 소스 보조근거만; 주 검증성공 분모·통계·기존 라벨 변경 없음",
+  "final_reference_label": null,
+  "previous_results_modified": false,
+  "recommendation_scope": "고정 커밋의 원 지정 호출 단위에 대한 소스 기반 추천; 행정상 최종 라벨 변경이나 실행 검증 성공 처리 아님",
+  "C2": "not_applicable_no_DB_query_from_target",
+  "C3": "not_reassessed; no loop cardinality inference used",
+  "C4": "not_required_for_C1_exclusion",
+  "target_call_bound": null,
+  "runtime_limitation": "기존 보조 helper 실행은 원 호출 도달 증거가 아니며 그 한계는 그대로 남는다. 이번 검토는 원 호출과 구체 구현을 정적으로 연결하여 C1 판단 근거를 보완한다.",
+  "packet_id": "RV-003",
+  "target": {
+    "repository": "cloudreve/Cloudreve",
+    "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+    "file": "pkg/filemanager/workflows/archive.go",
+    "loop_line": 615,
+    "call_line": 625
+  },
+  "callsite": {
+    "packet_id": "RV-003",
+    "file": "pkg/filemanager/workflows/archive.go",
+    "loop_line": 615,
+    "call_line": 625,
+    "column": 4,
+    "callee": "fs.WithEntity",
+    "expression": "fs.WithEntity(entity)",
+    "call_kind": "static",
+    "purpose": "syntax identity only; no prior judgment or detector result"
+  },
+  "prior_result": {
+    "status": "structure_only",
+    "proposed_label": "음성",
+    "path": "독립검증\\batch01\\executor_a\\RV-003\\result.json",
+    "sha256": "b201d2a31b4d014fe797a1cb52d4b023f233ee614cc66bb643d5a6253166531a"
+  },
+  "prior_administrative_row": {
+    "packet_id": "RV-003",
+    "unit_id": "V259-4",
+    "source": "primary_validation",
+    "original_label": "아님",
+    "original_how": "AI 3개 일치",
+    "final_label": "아님",
+    "final_how": "재심 검증 보류(기존 유지): AI 3개 일치",
+    "label_changed": "False",
+    "verification_status": "추가 검증 미확정·원 참조 유지",
+    "change_cause": "새 근거 불충분",
+    "criterion": "unresolved",
+    "reason": "보조 옵션 생성 함수의 직접 실행과 원 지정 호출의 도달을 구분한다. 원 호출 실행 검증은 미확정이다.",
+    "administrator_blinded": "False",
+    "human_expert_verification": "False",
+    "primary_candidate_unresolved": "True"
+  },
+  "packet_sha256": "87931a9390865d800cea700d46ffd5df6963cb8695c35198650bb5e2dfee4a7b",
+  "callsite_identity_sha256": "fbbeab15ea4ddf73882bb23bc25d01cae9fa56b04cd7a03294e0afaab2961ec8",
+  "concrete_types": [
+    "fs.WithEntity: package-level static function",
+    "entity: fs.Entity interface holding *fs.DbEntity from fs.NewEntity(*ent.Entity)",
+    "returned fs.Option: concrete fs.OptionFunc",
+    "normal consumer: *manager via NewFileManager(dep,nil) -> newStatelessFileManager"
+  ],
+  "call_propagation": [
+    "SlaveCreateArchiveTask.Do:625 -> fs.WithEntity(entity):530-534 returns a closure; no Entity method is invoked.",
+    "Enclosing GetEntitySource:315-319 applies options; fs.OptionFunc.Apply:432-434 calls the exact closure, which only assigns o.Entity=e.",
+    "GetEntitySource:326-329 uses the supplied Entity and skips its fallback GetEntity fetch. Remaining policy/driver/source work belongs to the enclosing call; not a callee of WithEntity."
+  ],
+  "C1": "X",
+  "DB_access_from_designated_call": "none; neither immediate option construction nor the returned closure reads or writes a DB",
+  "pure_conversion": false,
+  "other_effects": "closure allocation/capture and later in-memory option field assignment",
+  "recommended_label": "아님",
+  "recommendation_basis": "C1 불충족을 고정 원 호출 및 옵션 소비 경로로 확인; 인터페이스 Entity를 보관할 뿐 메서드 호출·사용자 콜백·DB 호출 없음",
+  "source_closure_status": "closed_for_designated_call_including_returned_option_application",
+  "limitations": [
+    "압축 작업 전체, GetEntitySource의 모든 다른 분기 또는 io.Copy의 DB·파일·원격 I/O 부재를 주장하지 않는다.",
+    "원 Do 함수의 실행 도달 및 정상 입력별 빈도는 검증하지 않았다."
+  ],
+  "evidence": [
+    {
+      "repository": "cloudreve__Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/filemanager/workflows/archive.go",
+      "sha256": "53a59fc01e8400b7b99348beb795a9a8f90175f25c5810e961afdbfdbee1faa4",
+      "line_count": 705,
+      "local_copy": "sources\\cloudreve\\pkg\\filemanager\\workflows\\archive.go",
+      "read_command": [
+        "wsl",
+        "-e",
+        "git",
+        "-C",
+        "/home/researcher/projects/go-n1/repos/cloudreve__Cloudreve",
+        "show",
+        "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3:pkg/filemanager/workflows/archive.go"
+      ],
+      "line_ranges": [
+        [
+          565,
+          577
+        ],
+        [
+          614,
+          632
+        ]
+      ],
+      "observation": "원 지정625는 GetEntitySource624의 인자인 WithEntity 호출이며 entity는 NewEntity로 생성된다."
+    },
+    {
+      "repository": "cloudreve__Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/filemanager/fs/fs.go",
+      "sha256": "510bf23cebc9cca42ca3604ebe6203be1ec7641d2b979f90b9ddfc5c80baf7c3",
+      "line_count": 887,
+      "local_copy": "sources\\cloudreve\\pkg\\filemanager\\fs\\fs.go",
+      "read_command": [
+        "wsl",
+        "-e",
+        "git",
+        "-C",
+        "/home/researcher/projects/go-n1/repos/cloudreve__Cloudreve",
+        "show",
+        "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3:pkg/filemanager/fs/fs.go"
+      ],
+      "line_ranges": [
+        [
+          335,
+          340
+        ],
+        [
+          432,
+          434
+        ],
+        [
+          529,
+          534
+        ],
+        [
+          744,
+          750
+        ]
+      ],
+      "observation": "구체 wrapper·OptionFunc·Apply·closure 전체가 닫힌다."
+    },
+    {
+      "repository": "cloudreve__Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/filemanager/manager/manager.go",
+      "sha256": "4b5fd30b310673f5cb78f96069fc472a9df003c2e0f620797561692ba34f9993",
+      "line_count": 196,
+      "local_copy": "sources\\cloudreve\\pkg\\filemanager\\manager\\manager.go",
+      "read_command": [
+        "wsl",
+        "-e",
+        "git",
+        "-C",
+        "/home/researcher/projects/go-n1/repos/cloudreve__Cloudreve",
+        "show",
+        "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3:pkg/filemanager/manager/manager.go"
+      ],
+      "line_ranges": [
+        [
+          154,
+          185
+        ],
+        [
+          194,
+          196
+        ]
+      ],
+      "observation": "nil user인 정상 slave 호출에서 stateless *manager 및 *fs.FsOption 생성."
+    },
+    {
+      "repository": "cloudreve__Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/filemanager/manager/entity.go",
+      "sha256": "1edd8a59e1f5fd7481bb6053778db7a9b0eba1af7b3e068251cef2fb7e0ebc87",
+      "line_count": 412,
+      "local_copy": "sources\\cloudreve\\pkg\\filemanager\\manager\\entity.go",
+      "read_command": [
+        "wsl",
+        "-e",
+        "git",
+        "-C",
+        "/home/researcher/projects/go-n1/repos/cloudreve__Cloudreve",
+        "show",
+        "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3:pkg/filemanager/manager/entity.go"
+      ],
+      "line_ranges": [
+        [
+          315,
+          345
+        ]
+      ],
+      "observation": "option 적용과 Entity fallback 조회의 분기; enclosing operation과 대상 옵션 생성 구분."
+    }
+  ]
+}

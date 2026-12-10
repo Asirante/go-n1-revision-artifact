@@ -1,0 +1,48 @@
+{
+  "decision": "accepted_evidence",
+  "evidence_type": "actual_app_execution_single_activity_type",
+  "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+  "justification": "Real timeline service, SQLite/xorm repositories and real in-memory cache run six times. Target activity.go:133 coverage is N. Config ID3 is fetched once, subsequent target calls use cache; hidden vote entries are filtered only after designated call. This is valid narrow execution evidence, not sufficient evidence for a universal negative or all variable-type workloads.",
+  "limitations": [
+    "All activities share valid activity type3. C2 distinct-argument scaling remains unresolved; no closed production cardinality bound proved.",
+    "Initial fixture ID format repair must remain recorded; no further repair inference."
+  ],
+  "observations": {
+    "N": [
+      1,
+      5,
+      20
+    ],
+    "distinct_argument_vectors": [
+      1,
+      1,
+      1
+    ],
+    "repetitions": 2,
+    "target_calls": [
+      1,
+      5,
+      20
+    ],
+    "target_reads": [
+      1,
+      1,
+      1
+    ]
+  },
+  "packet_id": "RV-002",
+  "protocol_compliance": "Original callsite execution accepted; distinct-type positive-growth conditions remain unresolved.",
+  "references": [
+    "executor_a/RV-002/plan.json",
+    "executor_a/RV-002/harness.go.txt",
+    "executor_a/RV-002/n20_r1.log",
+    "executor_a/RV-002/n20_r2.cover",
+    "quality_review/independent_observations.json",
+    "quality_review/copy_integrity.json",
+    "executor_a/RV-002/result.json"
+  ],
+  "required_next_steps": [
+    "Retain proposed study classification unresolved unless additional valid independent evidence resolves variable activity-type behavior."
+  ],
+  "verification_basis": "actual_app_execution_single_activity_type"
+}

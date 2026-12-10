@@ -1,0 +1,446 @@
+=== RUN   TestRV119
+    rv_blind_test.go:9: SQL query="SELECT `attachments`.`id`, `attachments`.`created_at`, `attachments`.`updated_at`, `attachments`.`type`, `attachments`.`primary`, `attachments`.`title`, `attachments`.`path`, `attachments`.`mime_type` FROM `attachments` WHERE EXISTS (SELECT `entities`.`id` FROM `entities` WHERE `attachments`.`entity_attachments` = `entities`.`id` AND EXISTS (SELECT `groups`.`id` FROM `groups` WHERE `entities`.`group_entities` = `groups`.`id` AND `groups`.`id` = ?)) AND `attachments`.`type` <> ?" args=[ff52551a-3cd1-4534-bb35-a53d19b17fed thumbnail] STACK=goroutine 20 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/sysadminsmedia/homebox/backend/app/api.rvStmt.Query({{0x6154688, 0xf69f15c6f48}, {0xf69f1593c00, 0x1e2}, {{0x6113720, 0xf69f15b9140}, 0xf69f13e7d48, 0xf69f1742b70}}, {0xf69f18058a0, 0x2, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x6154298, 0xf69f14221b0}, {0x6154228, 0xf69f1679640}, {0xf69f1662640, 0x2, 0x2?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x6154298, 0xf69f14221b0}, {0x614f050, 0xf69f15b51a0}, 0xf69f16796c0, {0xf69f1805860, 0x2, 0x2})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1?, {0x6154298, 0xf69f14221b0}, {0x0, 0x0}, 0xf69f142ef80, 0xf69f14022e0, {0xf69f1593c00, 0x1e2}, {0xf69f1805860, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf69f11a09c0, {0x6154298, 0xf69f14221b0}, {0xf69f1593c00, 0x1e2}, {0xf69f1805860, 0x2, 0x2}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x90?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0xdb?, 0xf69f112f348)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0x6140bf0?, {0x6154298?, 0xf69f14221b0?}, {0xf69f1593c00?, 0x6154298?}, {0xf69f1805860?, 0x1?, 0xf69f1649ee0?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        entgo.io/ent/dialect/sql.Conn.Query({{0x6140bf0?, 0xf69f11a09c0?}, {0x2c254dc?, 0xf69f112f520?}}, {0x6154298, 0xf69f14221b0}, {0xf69f1593c00, 0x1e2}, {0x5a7acf0, 0xf69f15c6f30}, ...)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/driver.go:178 +0x151
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0xf69f112f640, {0x6154298, 0xf69f14221b0}, {0x6157440, 0xf69f15b49c0})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:1004 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x6154298, 0xf69f14221b0}, {0x6157440, 0xf69f15b49c0}, 0xf69f15d9d40)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:940 +0x7e
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentQuery).sqlAll(0xf69f1651550, {0x6154298, 0xf69f14221b0}, {0x0, 0x0, 0xf69f15d9c80?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_query.go:434 +0x2c7
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.querierAll[...].func1({0x58b4190?, 0xf69f1651550?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/ent.go:576 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428b49?, {0x6154298?, 0xf69f14221b0?}, {0x58b4190?, 0xf69f1651550?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/ent.go:466 +0x37
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.withInterceptors[...]({0x6154298, 0xf69f14221b0}, {0x58b4190, 0xf69f1651550}, {0x6114140, 0xf69f1649ef0?}, {0x0, 0x0, 0x0})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/ent.go:596 +0xbb
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentQuery).All(0xf69f1651550, {0x6154298?, 0xf69f1422120?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_query.go:217 +0xe9
+        github.com/sysadminsmedia/homebox/backend/internal/data/repo.(*AttachmentRepo).CreateMissingThumbnails(0xf69f1759e00, {0x61541b8, 0x65543e0}, {0xff, 0x52, 0x55, 0x1a, 0x3c, 0xd1, 0x45, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/repo/repo_item_attachments.go:878 +0x58d
+        github.com/sysadminsmedia/homebox/backend/app/api.TestRV119(0xf69f13e7d48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/rv_blind_test.go:13 +0xf9b
+        testing.tRunner(0xf69f13e7d48, 0x6167208)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT DISTINCT `attachments`.`id` FROM `attachments` WHERE `attachment_thumbnail` = ? LIMIT 1" args=[689addc6-b238-4c35-bcb8-1d04842c8da4] STACK=goroutine 20 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/sysadminsmedia/homebox/backend/app/api.rvStmt.Query({{0x6154688, 0xf69f15c7470}, {0xf69f1248ae0, 0x5e}, {{0x6113720, 0xf69f15b9140}, 0xf69f13e7d48, 0xf69f1742b70}}, {0xf69f1402680, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x6154298, 0xf69f1422660}, {0x6154228, 0xf69f16799c0}, {0xf69f1422750, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x6154298, 0xf69f1422660}, {0x614f050, 0xf69f15b51a0}, 0xf69f1679a00, {0xf69f1402620, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1?, {0x6154298, 0xf69f1422660}, {0x0, 0x0}, 0xf69f142ef80, 0xf69f1402630, {0xf69f1248ae0, 0x5e}, {0xf69f1402620, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf69f11a09c0, {0x6154298, 0xf69f1422660}, {0xf69f1248ae0, 0x5e}, {0xf69f1402620, 0x1, 0x1}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0xb0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x35?, 0xf69f112f238)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0x6140bf0?, {0x6154298?, 0xf69f1422660?}, {0xf69f1248ae0?, 0x6154298?}, {0xf69f1402620?, 0x1?, 0xf69f18059a0?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        entgo.io/ent/dialect/sql.Conn.Query({{0x6140bf0?, 0xf69f11a09c0?}, {0x2c254dc?, 0xf69f112f410?}}, {0x6154298, 0xf69f1422660}, {0xf69f1248ae0, 0x5e}, {0x5a7acf0, 0xf69f15c7458}, ...)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/driver.go:178 +0x151
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentSelect).sqlScan(0xf69f16798c0, {0x6154298, 0xf69f1422660}, 0x7?, {0x584b500, 0xf69f15c7440})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_query.go:684 +0x359
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.scanWithInterceptors[...].func1({0x58b4190?, 0xf69f1651810?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/ent.go:616 +0x92
+        entgo.io/ent.QuerierFunc.Query(0x40?, {0x6154298?, 0xf69f1422660?}, {0x58b4190?, 0xf69f1651810?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/ent.go:466 +0x37
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.scanWithInterceptors[...]({0x6154298, 0xf69f1422660}, 0xf69f1651810, 0xf69f16798c0, {0x0, 0x0, 0x7bbd70f362f8}, {0x584b500, 0xf69f15c7440})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/ent.go:627 +0x20f
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentSelect).Scan(0xf69f16798c0, {0x6154298?, 0xf69f1422660?}, {0x584b500, 0xf69f15c7440})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_query.go:667 +0xc5
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentQuery).IDs(0xf69f1651810, {0x6154298, 0xf69f1422660})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_query.go:235 +0x2b1
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentQuery).FirstID(0xf69f1651810, {0x6154298, 0xf69f1422660})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_query.go:136 +0x95
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentQuery).Exist(0xf69f1651810, {0x6154298?, 0xf69f1422120?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_query.go:271 +0x4f
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentQuery).ExistX(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_query.go:283
+        github.com/sysadminsmedia/homebox/backend/internal/data/repo.(*AttachmentRepo).CreateMissingThumbnails(0xf69f1759e00, {0x61541b8, 0x65543e0}, {0xff, 0x52, 0x55, 0x1a, 0x3c, 0xd1, 0x45, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/repo/repo_item_attachments.go:895 +0x986
+        github.com/sysadminsmedia/homebox/backend/app/api.TestRV119(0xf69f13e7d48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/rv_blind_test.go:13 +0xf9b
+        testing.tRunner(0xf69f13e7d48, 0x6167208)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT COUNT(`attachments`.`id`) FROM `attachments` WHERE `attachments`.`type` = ?" args=[thumbnail] STACK=goroutine 20 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/sysadminsmedia/homebox/backend/app/api.rvStmt.Query({{0x6154688, 0xf69f15c7a10}, {0xf69f15e5100, 0x52}, {{0x6113720, 0xf69f15b9140}, 0xf69f13e7d48, 0xf69f1742b70}}, {0xf69f1402c20, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x6154298, 0xf69f1422960}, {0x6154228, 0xf69f1679ac0}, {0xf69f1422a50, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x6154298, 0xf69f1422960}, {0x614f050, 0xf69f15b51a0}, 0xf69f1679c80, {0xf69f1402b70, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1?, {0x6154298, 0xf69f1422960}, {0x0, 0x0}, 0xf69f142ef80, 0xf69f1402bd0, {0xf69f15e5100, 0x52}, {0xf69f1402b70, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf69f11a09c0, {0x6154298, 0xf69f1422960}, {0xf69f15e5100, 0x52}, {0xf69f1402b70, 0x1, 0x1}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0xc0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x33?, 0xf69f112f6f0)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0x6140bf0?, {0x6154298?, 0xf69f1422960?}, {0xf69f15e5100?, 0x6154298?}, {0xf69f1402b70?, 0x772c7b?, 0x7bbd280d9680?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        entgo.io/ent/dialect/sql.Conn.Query({{0x6140bf0?, 0xf69f11a09c0?}, {0x2c254dc?, 0xf69f112f8c8?}}, {0x6154298, 0xf69f1422960}, {0xf69f15e5100, 0x52}, {0x5a7acf0, 0xf69f15c79f8}, ...)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/driver.go:178 +0x151
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).count(0xf69f112fa10, {0x6154298, 0xf69f1422960}, {0x6157440, 0xf69f15b49c0})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:1059 +0x2f4
+        entgo.io/ent/dialect/sql/sqlgraph.CountNodes({0x6154298, 0xf69f1422960}, {0x6157440, 0xf69f15b49c0}, 0xf69f144c240)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:947 +0x7e
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentQuery).sqlCount(0xf69f1651a20, {0x6154298, 0xf69f1422960})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_query.go:526 +0x9d
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.querierCount[...].func1({0x58b4190?, 0xf69f1651a20?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/ent.go:588 +0x42
+        entgo.io/ent.QuerierFunc.Query(0x428b49?, {0x6154298?, 0xf69f1422960?}, {0x58b4190?, 0xf69f1651a20?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/ent.go:466 +0x37
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.withInterceptors[...]({0x6154298, 0xf69f1422960}, {0x58b4190, 0xf69f1651a20}, {0x6114140, 0xf69f1402b10?}, {0x0, 0x0, 0x0})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/ent.go:596 +0xbb
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentQuery).Count(0xf69f1651a20, {0x61541b8?, 0x65543e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_query.go:256 +0xe5
+        github.com/sysadminsmedia/homebox/backend/app/api.TestRV119(0xf69f13e7d48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/rv_blind_test.go:13 +0x12e5
+        testing.tRunner(0xf69f13e7d48, 0x6167208)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT `groups`.`id`, `groups`.`created_at`, `groups`.`updated_at`, `groups`.`name`, `groups`.`currency` FROM `groups` WHERE `groups`.`id` = ? LIMIT 2" args=[ff52551a-3cd1-4534-bb35-a53d19b17fed] STACK=goroutine 70 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/sysadminsmedia/homebox/backend/app/api.rvStmt.Query({{0x6154688, 0xf69f13f4048}, {0xf69f124a240, 0x96}, {{0x6113720, 0xf69f15b9140}, 0xf69f13e7d48, 0xf69f1742b70}}, {0xf69f152a900, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x6154298, 0xf69f194a360}, {0x6154228, 0xf69f16e4000}, {0xf69f194a450, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x6154298, 0xf69f194a360}, {0x614f050, 0xf69f168e960}, 0xf69f16e4080, {0xf69f152a8d0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1?, {0x6154298, 0xf69f194a360}, {0x0, 0x0}, 0xf69f14c8100, 0xf69f152a8e0, {0xf69f124a240, 0x96}, {0xf69f152a8d0, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf69f11a09c0, {0x6154298, 0xf69f194a360}, {0xf69f124a240, 0x96}, {0xf69f152a8d0, 0x1, 0x1}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x76?, 0xf69f11c6600)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0x6140bf0?, {0x6154298?, 0xf69f194a360?}, {0xf69f124a240?, 0x6154298?}, {0xf69f152a8d0?, 0x0?, 0xf69f1182018?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        entgo.io/ent/dialect/sql.Conn.Query({{0x6140bf0?, 0xf69f11a09c0?}, {0x2c254dc?, 0xf69f11c67d8?}}, {0x6154298, 0xf69f194a360}, {0xf69f124a240, 0x96}, {0x5a7acf0, 0xf69f13f4030}, ...)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/driver.go:178 +0x151
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0xf69f11c68f8, {0x6154298, 0xf69f194a360}, {0x6157440, 0xf69f15b49c0})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:1004 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x6154298, 0xf69f194a360}, {0x6157440, 0xf69f15b49c0}, 0xf69f1382000)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:940 +0x7e
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*GroupQuery).sqlAll(0xf69f1236380, {0x6154298, 0xf69f194a360}, {0x0, 0x0, 0x655a0a0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/group_query.go:687 +0x225
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.querierAll[...].func1({0x58c39f8?, 0xf69f1236380?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/ent.go:576 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428bd1?, {0x6154298?, 0xf69f194a360?}, {0x58c39f8?, 0xf69f1236380?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/ent.go:466 +0x37
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.withInterceptors[...]({0x6154298, 0xf69f194a360}, {0x58c39f8, 0xf69f1236380}, {0x6114140, 0xf69f152a890?}, {0x0, 0x0, 0x0})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/ent.go:596 +0xbb
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*GroupQuery).All(0xf69f1236380, {0x6154298?, 0xf69f194a360?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/group_query.go:386 +0xe9
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*GroupQuery).Only(0xf69f1236380, {0x6154298, 0xf69f194a600})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/group_query.go:328 +0x8b
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*GroupClient).Get(0xf69f15b4bd0, {0x6154298, 0xf69f194a600}, {0xff, 0x52, 0x55, 0x1a, 0x3c, 0xd1, 0x45, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/client.go:2028 +0x293
+        github.com/sysadminsmedia/homebox/backend/internal/data/repo.(*AttachmentRepo).processThumbnailFromImage(0xf69f1759e00, {0x6154298, 0xf69f168f830}, {0xff, 0x52, 0x55, 0x1a, 0x3c, 0xd1, 0x45, ...}, ...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/repo/repo_item_attachments.go:1059 +0x60f
+        github.com/sysadminsmedia/homebox/backend/internal/data/repo.(*AttachmentRepo).CreateThumbnail(0xf69f1759e00, {0x6154420, 0xf69f1242000}, {0xff, 0x52, 0x55, 0x1a, 0x3c, 0xd1, 0x45, ...}, ...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/repo/repo_item_attachments.go:755 +0x1d8c
+        github.com/sysadminsmedia/homebox/backend/app/api.registerRecurringTasks.func9({0x6154420, 0xf69f1242000})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/recurring.go:160 +0x685
+        github.com/hay-kot/httpkit/graceful.(*pluginFunc).Start(0x0?, {0x6154420?, 0xf69f1242000?})
+        	/home/researcher/go/pkg/mod/github.com/hay-kot/httpkit@v0.0.11/graceful/plugin.go:43 +0x27
+        github.com/hay-kot/httpkit/graceful.(*Runner).Start.func2({0x6140c40?, 0xf69f15c6be8?})
+        	/home/researcher/go/pkg/mod/github.com/hay-kot/httpkit@v0.0.11/graceful/runner.go:108 +0x75
+        created by github.com/hay-kot/httpkit/graceful.(*Runner).Start in goroutine 25
+        	/home/researcher/go/pkg/mod/github.com/hay-kot/httpkit@v0.0.11/graceful/runner.go:103 +0x237
+    rv_blind_test.go:9: SQL query="SELECT COUNT(`attachments`.`id`) FROM `attachments` WHERE `attachments`.`type` = ?" args=[thumbnail] STACK=goroutine 20 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/sysadminsmedia/homebox/backend/app/api.rvStmt.Query({{0x6154688, 0xf69f17fc018}, {0xf69f1172680, 0x52}, {{0x6113720, 0xf69f15b9140}, 0xf69f13e7d48, 0xf69f1742b70}}, {0xf69f112a860, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x6154298, 0xf69f154e930}, {0x6154228, 0xf69f1242040}, {0xf69f154ea20, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x6154298, 0xf69f154e930}, {0x614f050, 0xf69f168e960}, 0xf69f1242780, {0xf69f112a630, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1?, {0x6154298, 0xf69f154e930}, {0x0, 0x0}, 0xf69f14c8100, 0xf69f112a640, {0xf69f1172680, 0x52}, {0xf69f112a630, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf69f11a09c0, {0x6154298, 0xf69f154e930}, {0xf69f1172680, 0x52}, {0xf69f112a630, 0x1, 0x1}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x60?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x33?, 0xf69f112f6f0)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0x6140bf0?, {0x6154298?, 0xf69f154e930?}, {0xf69f1172680?, 0x6154298?}, {0xf69f112a630?, 0xf69f19237c8?, 0x43eee5?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        entgo.io/ent/dialect/sql.Conn.Query({{0x6140bf0?, 0xf69f11a09c0?}, {0x2c254dc?, 0xf69f19238c8?}}, {0x6154298, 0xf69f154e930}, {0xf69f1172680, 0x52}, {0x5a7acf0, 0xf69f17fc000}, ...)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/driver.go:178 +0x151
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).count(0xf69f1923a10, {0x6154298, 0xf69f154e930}, {0x6157440, 0xf69f15b49c0})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:1059 +0x2f4
+        entgo.io/ent/dialect/sql/sqlgraph.CountNodes({0x6154298, 0xf69f154e930}, {0x6157440, 0xf69f15b49c0}, 0xf69f17ec000)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:947 +0x7e
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentQuery).sqlCount(0xf69f121e0b0, {0x6154298, 0xf69f154e930})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_query.go:526 +0x9d
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.querierCount[...].func1({0x58b4190?, 0xf69f121e0b0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/ent.go:588 +0x42
+        entgo.io/ent.QuerierFunc.Query(0x428bd1?, {0x6154298?, 0xf69f154e930?}, {0x58b4190?, 0xf69f121e0b0?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/ent.go:466 +0x37
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.withInterceptors[...]({0x6154298, 0xf69f154e930}, {0x58b4190, 0xf69f121e0b0}, {0x6114140, 0xf69f112a020?}, {0x0, 0x0, 0x0})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/ent.go:596 +0xbb
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentQuery).Count(0xf69f121e0b0, {0x61541b8?, 0x65543e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_query.go:256 +0xe5
+        github.com/sysadminsmedia/homebox/backend/app/api.TestRV119(0xf69f13e7d48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/rv_blind_test.go:13 +0x12e5
+        testing.tRunner(0xf69f13e7d48, 0x6167208)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:10: WRITE query="INSERT INTO `attachments` (`created_at`, `updated_at`, `type`, `primary`, `title`, `path`, `mime_type`, `id`) VALUES (?, ?, ?, ?, ?, ?, ?, ?)" args=[2026-12-10 19:26:34.951794431 +0900 KST m=+1.053044163 2026-12-10 19:26:34.951794747 +0900 KST m=+1.053044479 thumbnail false review0.png-thumb ff52551a-3cd1-4534-bb35-a53d19b17fed/documents/73eeb9f672c3a7480bdb671cfe8b1e1b6281a02fe596b349c208faa9b7156032 image/webp aefc89c4-67a2-42a6-b570-fe3e2814f2ec] STACK=goroutine 70 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/sysadminsmedia/homebox/backend/app/api.rvStmt.Exec({{0x6154688, 0xf69f13f47b0}, {0xf69f13ca700, 0x8d}, {{0x6113720, 0xf69f15b9140}, 0xf69f13e7d48, 0xf69f1742b70}}, {0xf69f14c8c80, 0x8, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/rv_blind_test.go:10 +0x65
+        database/sql.ctxDriverStmtExec({0x6154298, 0xf69f168f830}, {0x6154228, 0xf69f16e4480}, {0xf69f12dcdc0, 0x8, 0x8?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:77 +0x18a
+        database/sql.resultFromStatement({0x6154298, 0xf69f168f830}, {0x614f050, 0xf69f15b51a0}, 0xf69f11c6590, {0xf69f14c8c00, 0x8, 0x8})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2685 +0x125
+        database/sql.(*DB).execDC(0x0?, {0x6154298, 0xf69f168f830}, 0xf69f142ef80, 0x0?, {0xf69f13ca700, 0x8d}, {0xf69f14c8c00, 0x8, 0x8})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1737 +0x3c5
+        database/sql.(*Tx).ExecContext(0xf69f172a000, {0x6154298, 0xf69f168f830}, {0xf69f13ca700, 0x8d}, {0xf69f14c8c00, 0x8, 0x8})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2521 +0xad
+        entgo.io/ent/dialect/sql.Conn.Exec({{0x61411e0?, 0xf69f172a000?}, {0x2c254dc?, 0x7bbd280cda60?}}, {0x6154298, 0xf69f168f830}, {0xf69f13ca700, 0x8d}, {0x5a7acf0, 0xf69f13f4798}, ...)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/driver.go:149 +0x2f3
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*txDriver).Exec(0xf69f14c8c00?, {0x6154298?, 0xf69f168f830?}, {0xf69f13ca700?, 0x5fdc478?}, {0x5a7acf0?, 0xf69f13f4798?}, {0x0?, 0x0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/tx.go:253 +0x4b
+        entgo.io/ent/dialect/sql/sqlgraph.(*creator).insert(0xf69f164a3c0, {0x6154298, 0xf69f168f830}, 0xf69f11c69f8)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:1472 +0x3ab
+        entgo.io/ent/dialect/sql/sqlgraph.(*creator).node.func1(...)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:1425
+        entgo.io/ent/dialect/sql/sqlgraph.(*creator).node(0xf69f164a3c0, {0x6154298, 0xf69f168f830}, {0x6157540, 0xf69f1382600})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:1432 +0x2ef
+        entgo.io/ent/dialect/sql/sqlgraph.CreateNode({0x6154298, 0xf69f168f830}, {0x6157540, 0xf69f1382600}, 0xf69f1374d20)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:753 +0x127
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentCreate).sqlSave(0xf69f14c4280, {0x6154298, 0xf69f168f830})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_create.go:280 +0x65
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.withHooks[...]({0x6154298?, 0xf69f168f830?}, 0x5cdeb28?, 0x7bbd280ce1e0?, {0x0?, 0xf69f1374a80?, 0x0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/ent.go:531 +0xe6
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentCreate).Save(0xf69f14c4280, {0x6154298, 0xf69f168f830})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_create.go:183 +0x90
+        github.com/sysadminsmedia/homebox/backend/internal/data/repo.(*AttachmentRepo).CreateThumbnail(0xf69f1759e00, {0x6154420, 0xf69f1242000}, {0xff, 0x52, 0x55, 0x1a, 0x3c, 0xd1, 0x45, ...}, ...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/repo/repo_item_attachments.go:851 +0x1f4b
+        github.com/sysadminsmedia/homebox/backend/app/api.registerRecurringTasks.func9({0x6154420, 0xf69f1242000})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/recurring.go:160 +0x685
+        github.com/hay-kot/httpkit/graceful.(*pluginFunc).Start(0x0?, {0x6154420?, 0xf69f1242000?})
+        	/home/researcher/go/pkg/mod/github.com/hay-kot/httpkit@v0.0.11/graceful/plugin.go:43 +0x27
+        github.com/hay-kot/httpkit/graceful.(*Runner).Start.func2({0x6140c40?, 0xf69f15c6be8?})
+        	/home/researcher/go/pkg/mod/github.com/hay-kot/httpkit@v0.0.11/graceful/runner.go:108 +0x75
+        created by github.com/hay-kot/httpkit/graceful.(*Runner).Start in goroutine 25
+        	/home/researcher/go/pkg/mod/github.com/hay-kot/httpkit@v0.0.11/graceful/runner.go:103 +0x237
+    rv_blind_test.go:10: WRITE query="UPDATE `attachments` SET `updated_at` = ?, `attachment_thumbnail` = ? WHERE `id` = ?" args=[2026-12-10 19:26:34.952099461 +0900 KST m=+1.053349193 aefc89c4-67a2-42a6-b570-fe3e2814f2ec 689addc6-b238-4c35-bcb8-1d04842c8da4] STACK=goroutine 70 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/sysadminsmedia/homebox/backend/app/api.rvStmt.Exec({{0x6154688, 0xf69f13f4c18}, {0xf69f1248300, 0x54}, {{0x6113720, 0xf69f15b9140}, 0xf69f13e7d48, 0xf69f1742b70}}, {0xf69f194abd0, 0x3, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/rv_blind_test.go:10 +0x65
+        database/sql.ctxDriverStmtExec({0x6154298, 0xf69f168f830}, {0x6154228, 0xf69f16e4640}, {0xf69f14c8d80, 0x3, 0x3?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:77 +0x18a
+        database/sql.resultFromStatement({0x6154298, 0xf69f168f830}, {0x614f050, 0xf69f15b51a0}, 0xf69f11c60d0, {0xf69f16e4600, 0x3, 0x4})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2685 +0x125
+        database/sql.(*DB).execDC(0x0?, {0x6154298, 0xf69f168f830}, 0xf69f142ef80, 0x0?, {0xf69f1248300, 0x54}, {0xf69f16e4600, 0x3, 0x4})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1737 +0x3c5
+        database/sql.(*Tx).ExecContext(0xf69f172a000, {0x6154298, 0xf69f168f830}, {0xf69f1248300, 0x54}, {0xf69f16e4600, 0x3, 0x4})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2521 +0xad
+        entgo.io/ent/dialect/sql.Conn.Exec({{0x61411e0?, 0xf69f172a000?}, {0x2c254dc?, 0x7bbd280cda60?}}, {0x6154298, 0xf69f168f830}, {0xf69f1248300, 0x54}, {0x5a7acf0, 0xf69f13f4c00}, ...)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/driver.go:153 +0x18e
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*txDriver).Exec(0xf69f16e4600?, {0x6154298?, 0xf69f168f830?}, {0xf69f1248300?, 0xf69f10baa00?}, {0x5a7acf0?, 0xf69f13f4c00?}, {0x59e6578?, 0xf69f1806470?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/tx.go:253 +0x4b
+        entgo.io/ent/dialect/sql/sqlgraph.(*updater).node(0xf69f11c6a70, {0x6154298, 0xf69f168f830}, {0x7bbd1a5c5be0, 0xf69f1382600})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:1147 +0xcf1
+        entgo.io/ent/dialect/sql/sqlgraph.UpdateNode({0x6154298, 0xf69f168f830}, {0x6157540, 0xf69f1382600}, 0xf69f13f2210)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:849 +0x145
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentUpdateOne).sqlSave(0xf69f1374e00, {0x6154298, 0xf69f168f830})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_update.go:616 +0x1867
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.withHooks[...]({0x6154298?, 0xf69f168f830?}, 0xf69f1644680?, 0x7bbd70f3e560?, {0x0?, 0xf69f10ba9f0?, 0x6527460?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/ent.go:531 +0xe6
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentUpdateOne).Save(0xf69f1374e00, {0x6154298, 0xf69f168f830})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_update.go:465 +0x90
+        github.com/sysadminsmedia/homebox/backend/internal/data/repo.(*AttachmentRepo).CreateThumbnail(0xf69f1759e00, {0x6154420, 0xf69f1242000}, {0xff, 0x52, 0x55, 0x1a, 0x3c, 0xd1, 0x45, ...}, ...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/repo/repo_item_attachments.go:856 +0x2005
+        github.com/sysadminsmedia/homebox/backend/app/api.registerRecurringTasks.func9({0x6154420, 0xf69f1242000})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/recurring.go:160 +0x685
+        github.com/hay-kot/httpkit/graceful.(*pluginFunc).Start(0x0?, {0x6154420?, 0xf69f1242000?})
+        	/home/researcher/go/pkg/mod/github.com/hay-kot/httpkit@v0.0.11/graceful/plugin.go:43 +0x27
+        github.com/hay-kot/httpkit/graceful.(*Runner).Start.func2({0x6140c40?, 0xf69f15c6be8?})
+        	/home/researcher/go/pkg/mod/github.com/hay-kot/httpkit@v0.0.11/graceful/runner.go:108 +0x75
+        created by github.com/hay-kot/httpkit/graceful.(*Runner).Start in goroutine 25
+        	/home/researcher/go/pkg/mod/github.com/hay-kot/httpkit@v0.0.11/graceful/runner.go:103 +0x237
+    rv_blind_test.go:10: WRITE query="UPDATE `attachments` SET `attachment_thumbnail` = ? WHERE `id` = ? AND `attachment_thumbnail` IS NULL" args=[689addc6-b238-4c35-bcb8-1d04842c8da4 aefc89c4-67a2-42a6-b570-fe3e2814f2ec] STACK=goroutine 70 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/sysadminsmedia/homebox/backend/app/api.rvStmt.Exec({{0x6154688, 0xf69f13f5008}, {0xf69f124a540, 0x65}, {{0x6113720, 0xf69f15b9140}, 0xf69f13e7d48, 0xf69f1742b70}}, {0xf69f164a720, 0x2, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/rv_blind_test.go:10 +0x65
+        database/sql.ctxDriverStmtExec({0x6154298, 0xf69f168f830}, {0x6154228, 0xf69f16e4680}, {0xf69f14c4370, 0x2, 0x2?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:77 +0x18a
+        database/sql.resultFromStatement({0x6154298, 0xf69f168f830}, {0x614f050, 0xf69f15b51a0}, 0xf69f11c5d70, {0xf69f164a6e0, 0x2, 0x2})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2685 +0x125
+        database/sql.(*DB).execDC(0x0?, {0x6154298, 0xf69f168f830}, 0xf69f142ef80, 0x0?, {0xf69f124a540, 0x65}, {0xf69f164a6e0, 0x2, 0x2})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1737 +0x3c5
+        database/sql.(*Tx).ExecContext(0xf69f172a000, {0x6154298, 0xf69f168f830}, {0xf69f124a540, 0x65}, {0xf69f164a6e0, 0x2, 0x2})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2521 +0xad
+        entgo.io/ent/dialect/sql.Conn.Exec({{0x61411e0?, 0xf69f172a000?}, {0x2c254dc?, 0x7bbd280cda60?}}, {0x6154298, 0xf69f168f830}, {0xf69f124a540, 0x65}, {0x5a7acf0, 0xf69f13f4ff0}, ...)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/driver.go:153 +0x18e
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*txDriver).Exec(0xf69f164a6e0?, {0x6154298?, 0xf69f168f830?}, {0xf69f124a540?, 0x5ad5cb0?}, {0x5a7acf0?, 0xf69f13f4ff0?}, {0x59e6578?, 0xf69f1806560?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/tx.go:253 +0x4b
+        entgo.io/ent/dialect/sql/sqlgraph.(*graph).addFKEdges(0xf69f11c6a70, {0x6154298, 0xf69f168f830}, {0xf69f18064f0?, 0x59e9810?, 0x1?}, {0xf69f1182110, 0x1, 0x758daa?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:1838 +0xa62
+        entgo.io/ent/dialect/sql/sqlgraph.(*updater).setExternalEdges(0xf69f11c6a70, {0x6154298, 0xf69f168f830}, {0xf69f18064f0, 0x1, 0x1}, 0xf69f11c69d8, 0xf69f11c68a0)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:1301 +0x346
+        entgo.io/ent/dialect/sql/sqlgraph.(*updater).node(0xf69f11c6a70, {0x6154298, 0xf69f168f830}, {0x7bbd1a5c5be0, 0xf69f1382600})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:1164 +0xdfa
+        entgo.io/ent/dialect/sql/sqlgraph.UpdateNode({0x6154298, 0xf69f168f830}, {0x6157540, 0xf69f1382600}, 0xf69f13f2210)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:849 +0x145
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentUpdateOne).sqlSave(0xf69f1374e00, {0x6154298, 0xf69f168f830})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_update.go:616 +0x1867
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.withHooks[...]({0x6154298?, 0xf69f168f830?}, 0xf69f1644680?, 0x7bbd70f3e560?, {0x0?, 0xf69f10ba9f0?, 0x6527460?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/ent.go:531 +0xe6
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentUpdateOne).Save(0xf69f1374e00, {0x6154298, 0xf69f168f830})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_update.go:465 +0x90
+        github.com/sysadminsmedia/homebox/backend/internal/data/repo.(*AttachmentRepo).CreateThumbnail(0xf69f1759e00, {0x6154420, 0xf69f1242000}, {0xff, 0x52, 0x55, 0x1a, 0x3c, 0xd1, 0x45, ...}, ...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/repo/repo_item_attachments.go:856 +0x2005
+        github.com/sysadminsmedia/homebox/backend/app/api.registerRecurringTasks.func9({0x6154420, 0xf69f1242000})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/recurring.go:160 +0x685
+        github.com/hay-kot/httpkit/graceful.(*pluginFunc).Start(0x0?, {0x6154420?, 0xf69f1242000?})
+        	/home/researcher/go/pkg/mod/github.com/hay-kot/httpkit@v0.0.11/graceful/plugin.go:43 +0x27
+        github.com/hay-kot/httpkit/graceful.(*Runner).Start.func2({0x6140c40?, 0xf69f15c6be8?})
+        	/home/researcher/go/pkg/mod/github.com/hay-kot/httpkit@v0.0.11/graceful/runner.go:108 +0x75
+        created by github.com/hay-kot/httpkit/graceful.(*Runner).Start in goroutine 25
+        	/home/researcher/go/pkg/mod/github.com/hay-kot/httpkit@v0.0.11/graceful/runner.go:103 +0x237
+    rv_blind_test.go:9: SQL query="SELECT `id`, `created_at`, `updated_at`, `type`, `primary`, `title`, `path`, `mime_type` FROM `attachments` WHERE `id` = ?" args=[689addc6-b238-4c35-bcb8-1d04842c8da4] STACK=goroutine 70 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/sysadminsmedia/homebox/backend/app/api.rvStmt.Query({{0x6154688, 0xf69f13f5440}, {0xf69f15e4100, 0x7a}, {{0x6113720, 0xf69f15b9140}, 0xf69f13e7d48, 0xf69f1742b70}}, {0xf69f1806620, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x6154298, 0xf69f168f830}, {0x6154228, 0xf69f16e46c0}, {0xf69f194ac60, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x6154298, 0xf69f168f830}, {0x614f050, 0xf69f15b51a0}, 0xf69f16e4700, {0xf69f18065f0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xd?, {0x6154298, 0xf69f168f830}, {0x61542d0, 0xf69f14c4230}, 0xf69f142ef80, 0xf69f1806600, {0xf69f15e4100, 0x7a}, {0xf69f18065f0, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0xf69f172a000, {0x6154298, 0xf69f168f830}, {0xf69f15e4100, 0x7a}, {0xf69f18065f0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        entgo.io/ent/dialect/sql.Conn.Query({{0x61411e0?, 0xf69f172a000?}, {0x2c254dc?, 0x7bbd280cda60?}}, {0x6154298, 0xf69f168f830}, {0xf69f15e4100, 0x7a}, {0x5a7acf0, 0xf69f13f5428}, ...)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/driver.go:178 +0x151
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*txDriver).Query(0xf69f18065f0?, {0x6154298?, 0xf69f168f830?}, {0xf69f15e4100?, 0x1?}, {0x5a7acf0?, 0xf69f13f5428?}, {0x59e6618?, 0xf69f18065d0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/tx.go:258 +0x4b
+        entgo.io/ent/dialect/sql/sqlgraph.(*updater).node(0xf69f11c6a70, {0x6154298, 0xf69f168f830}, {0x7bbd1a5c5be0, 0xf69f1382600})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:1181 +0x11c5
+        entgo.io/ent/dialect/sql/sqlgraph.UpdateNode({0x6154298, 0xf69f168f830}, {0x6157540, 0xf69f1382600}, 0xf69f13f2210)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:849 +0x145
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentUpdateOne).sqlSave(0xf69f1374e00, {0x6154298, 0xf69f168f830})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_update.go:616 +0x1867
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.withHooks[...]({0x6154298?, 0xf69f168f830?}, 0xf69f1644680?, 0x7bbd70f3e560?, {0x0?, 0xf69f10ba9f0?, 0x6527460?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/ent.go:531 +0xe6
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentUpdateOne).Save(0xf69f1374e00, {0x6154298, 0xf69f168f830})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_update.go:465 +0x90
+        github.com/sysadminsmedia/homebox/backend/internal/data/repo.(*AttachmentRepo).CreateThumbnail(0xf69f1759e00, {0x6154420, 0xf69f1242000}, {0xff, 0x52, 0x55, 0x1a, 0x3c, 0xd1, 0x45, ...}, ...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/repo/repo_item_attachments.go:856 +0x2005
+        github.com/sysadminsmedia/homebox/backend/app/api.registerRecurringTasks.func9({0x6154420, 0xf69f1242000})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/recurring.go:160 +0x685
+        github.com/hay-kot/httpkit/graceful.(*pluginFunc).Start(0x0?, {0x6154420?, 0xf69f1242000?})
+        	/home/researcher/go/pkg/mod/github.com/hay-kot/httpkit@v0.0.11/graceful/plugin.go:43 +0x27
+        github.com/hay-kot/httpkit/graceful.(*Runner).Start.func2({0x6140c40?, 0xf69f15c6be8?})
+        	/home/researcher/go/pkg/mod/github.com/hay-kot/httpkit@v0.0.11/graceful/runner.go:108 +0x75
+        created by github.com/hay-kot/httpkit/graceful.(*Runner).Start in goroutine 25
+        	/home/researcher/go/pkg/mod/github.com/hay-kot/httpkit@v0.0.11/graceful/runner.go:103 +0x237
+    rv_blind_test.go:9: SQL query="SELECT COUNT(`attachments`.`id`) FROM `attachments` WHERE `attachments`.`type` = ?" args=[thumbnail] STACK=goroutine 20 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/sysadminsmedia/homebox/backend/app/api.rvStmt.Query({{0x6154688, 0xf69f17fc4b0}, {0xf69f1172700, 0x52}, {{0x6113720, 0xf69f15b9140}, 0xf69f13e7d48, 0xf69f1742b70}}, {0xf69f112ace0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x6154298, 0xf69f154eb40}, {0x6154228, 0xf69f1242e00}, {0xf69f154ee70, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x6154298, 0xf69f154eb40}, {0x614f050, 0xf69f15b51a0}, 0xf69f1242e80, {0xf69f112aaf0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1?, {0x6154298, 0xf69f154eb40}, {0x0, 0x0}, 0xf69f142ef80, 0xf69f112abe0, {0xf69f1172700, 0x52}, {0xf69f112aaf0, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf69f11a09c0, {0x6154298, 0xf69f154eb40}, {0xf69f1172700, 0x52}, {0xf69f112aaf0, 0x1, 0x1}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x60?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x33?, 0xf69f112f6f0)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0x6140bf0?, {0x6154298?, 0xf69f154eb40?}, {0xf69f1172700?, 0x6154298?}, {0xf69f112aaf0?, 0x772c7b?, 0x7bbd2801d5c8?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        entgo.io/ent/dialect/sql.Conn.Query({{0x6140bf0?, 0xf69f11a09c0?}, {0x2c254dc?, 0xf69f112f8c8?}}, {0x6154298, 0xf69f154eb40}, {0xf69f1172700, 0x52}, {0x5a7acf0, 0xf69f17fc498}, ...)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/driver.go:178 +0x151
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).count(0xf69f112fa10, {0x6154298, 0xf69f154eb40}, {0x6157440, 0xf69f15b49c0})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:1059 +0x2f4
+        entgo.io/ent/dialect/sql/sqlgraph.CountNodes({0x6154298, 0xf69f154eb40}, {0x6157440, 0xf69f15b49c0}, 0xf69f17ec300)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/dialect/sql/sqlgraph/graph.go:947 +0x7e
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentQuery).sqlCount(0xf69f121f4a0, {0x6154298, 0xf69f154eb40})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_query.go:526 +0x9d
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.querierCount[...].func1({0x58b4190?, 0xf69f121f4a0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/ent.go:588 +0x42
+        entgo.io/ent.QuerierFunc.Query(0x428b49?, {0x6154298?, 0xf69f154eb40?}, {0x58b4190?, 0xf69f121f4a0?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.14.6/ent.go:466 +0x37
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.withInterceptors[...]({0x6154298, 0xf69f154eb40}, {0x58b4190, 0xf69f121f4a0}, {0x6114140, 0xf69f112aa40?}, {0x0, 0x0, 0x0})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/ent.go:596 +0xbb
+        github.com/sysadminsmedia/homebox/backend/internal/data/ent.(*AttachmentQuery).Count(0xf69f121f4a0, {0x61541b8?, 0x65543e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/internal/data/ent/attachment_query.go:256 +0xe5
+        github.com/sysadminsmedia/homebox/backend/app/api.TestRV119(0xf69f13e7d48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/sysadminsmedia__homebox/backend/app/api/rv_blind_test.go:13 +0x12e5
+        testing.tRunner(0xf69f13e7d48, 0x6167208)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:13: OBS N=1 original_producer_messages=1 actual_thumbnail_associations=1 runner_cancelled=true
+--- PASS: TestRV119 (1.12s)
+PASS
+coverage: 5.2% of statements in github.com/sysadminsmedia/homebox/backend/app/api, github.com/sysadminsmedia/homebox/backend/internal/data/repo
+{"level":"debug","time":"2026-12-10T19:26:34+09:00","message":"received thumbnail generation request from pubsub topic"}
+{"level":"debug","time":"2026-12-10T19:26:34+09:00","message":"starting thumbnail creation"}
+{"level":"debug","time":"2026-12-10T19:26:34+09:00","message":"set initial database transaction"}
+{"level":"debug","time":"2026-12-10T19:26:34+09:00","message":"opening original file"}
+{"level":"debug","time":"2026-12-10T19:26:34+09:00","message":"stat original file for file size"}
+{"level":"debug","time":"2026-12-10T19:26:34+09:00","message":"reading original file content"}
+{"level":"debug","time":"2026-12-10T19:26:34+09:00","message":"detecting content type of original file"}
+{"level":"debug","time":"2026-12-10T19:26:34+09:00","message":"creating thumbnail for image file"}
+{"level":"debug","time":"2026-12-10T19:26:34+09:00","message":"uploading thumbnail file"}
+{"level":"debug","time":"2026-12-10T19:26:34+09:00","message":"saving thumbnail attachment to database"}
+{"level":"debug","time":"2026-12-10T19:26:34+09:00","message":"finishing thumbnail creation transaction"}
+{"level":"debug","time":"2026-12-10T19:26:34+09:00","message":"received thumbnail generation request from pubsub topic"}
+{"level":"error","error":"context canceled","time":"2026-12-10T19:26:34+09:00","message":"failed to receive message from pubsub topic"}
+{"level":"error","error":"context canceled","time":"2026-12-10T19:26:34+09:00","message":"fail to shutdown pubsub topic"}
+{"level":"error","error":"context canceled","time":"2026-12-10T19:26:34+09:00","message":"fail to shutdown pubsub topic"}
+{"level":"error","error":"context canceled","topic":"collection_export","time":"2026-12-10T19:26:34+09:00","message":"failed to receive message from pubsub topic"}
+{"level":"error","error":"context canceled","topic":"collection_import","time":"2026-12-10T19:26:34+09:00","message":"failed to receive message from pubsub topic"}
+{"level":"error","error":"context canceled","topic":"collection_import","time":"2026-12-10T19:26:34+09:00","message":"failed to shutdown pubsub subscription"}
+{"level":"error","error":"context canceled","topic":"collection_import","time":"2026-12-10T19:26:34+09:00","message":"failed to shutdown pubsub topic"}
+{"level":"error","error":"context canceled","topic":"collection_export","time":"2026-12-10T19:26:34+09:00","message":"failed to shutdown pubsub subscription"}
+{"level":"error","error":"context canceled","topic":"collection_export","time":"2026-12-10T19:26:34+09:00","message":"failed to shutdown pubsub topic"}

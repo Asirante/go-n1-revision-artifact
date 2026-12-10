@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-125",
+  "repository": "go-admin-team/go-admin",
+  "commit": "e6b9fea4241480fb8da3c72b05adebff9d68e0f1",
+  "file": "app/admin/service/sys_api.go",
+  "loop_line": 122,
+  "call_line": 127,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "97: \t}\n98: \n99: \treturn nil\n100: }\n101: \n102: // Remove 删除SysApi\n103: func (e *SysApi) Remove(d *dto.SysApiDeleteReq, p *actions.DataPermission) error {\n104: \tvar data models.SysApi\n105: \n106: \tdb := e.Orm.Model(&data).\n107: \t\tScopes(\n108: \t\t\tactions.Permission(data.TableName(), p),\n109: \t\t).Delete(&data, d.GetId())\n110: \tif err := db.Error; err != nil {\n111: \t\te.Log.Errorf(\"Service RemoveSysApi error:%s\", err)\n112: \t\treturn err\n113: \t}\n114: \tif db.RowsAffected == 0 {\n115: \t\treturn errors.New(\"无权删除该数据\")\n116: \t}\n117: \treturn nil\n118: }\n119: \n120: // CheckStorageSysApi 创建SysApi对象\n121: func (e *SysApi) CheckStorageSysApi(c *[]runtime.Router) error {\n122: \tfor _, v := range *c {\n123: \t\terr := e.Orm.Debug().Where(models.SysApi{Path: v.RelativePath, Action: v.HttpMethod}).\n124: \t\t\tAttrs(models.SysApi{Handle: v.Handler}).\n125: \t\t\tFirstOrCreate(&models.SysApi{}).Error\n126: \t\tif err != nil {\n127: \t\t\terr := fmt.Errorf(\"Service CheckStorageSysApi error: %s \\r\\n \", err.Error())\n128: \t\t\treturn err\n129: \t\t}\n130: \t}\n131: \treturn nil\n132: }",
+  "full_source_sha256": "23970b5605a97eba37687e651354890487c539ea0602239603296b2aa11e7d32",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

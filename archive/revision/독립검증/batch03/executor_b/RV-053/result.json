@@ -1,0 +1,272 @@
+{
+  "packet_id": "RV-053",
+  "status": "execution_complete",
+  "C1": {
+    "value": false,
+    "basis": "Actual database/sql.Rows.Scan converts already-fetched row values; the one preceding SELECT is outside the designated call."
+  },
+  "C2": {
+    "value": "not_applicable",
+    "basis": "No accepted target read sequence."
+  },
+  "C3": {
+    "value": true,
+    "basis": "No enforced normal B<20 established; tested size is not a bound proof."
+  },
+  "C4": {
+    "basis": "Original row streaming retains one preceding SELECT and N Scan calls. No Scan SQL attributed from its surrounding query.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "ids": [
+          1
+        ],
+        "surrounding_query_count": 1,
+        "target_calls": 1,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "ids": [
+          1
+        ],
+        "surrounding_query_count": 1,
+        "target_calls": 1,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "surrounding_query_count": 1,
+        "target_calls": 20,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "surrounding_query_count": 1,
+        "target_calls": 20,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "surrounding_query_count": 1,
+        "target_calls": 5,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "surrounding_query_count": 1,
+        "target_calls": 5,
+        "target_read_queries": 0
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/usememos/memos/store/db/sqlite/user_delete.go:151.3,152.40 2 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/usememos/memos/store/db/sqlite/user_delete.go:151.3,152.40 2 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/usememos/memos/store/db/sqlite/user_delete.go:151.3,152.40 2 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/usememos/memos/store/db/sqlite/user_delete.go:151.3,152.40 2 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/usememos/memos/store/db/sqlite/user_delete.go:151.3,152.40 2 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/usememos/memos/store/db/sqlite/user_delete.go:151.3,152.40 2 5"
+        ]
+      }
+    ],
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "d": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "read_growth_predicate": false,
+        "distinct_growth_predicate": false
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "d": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "read_growth_predicate": false,
+        "distinct_growth_predicate": false
+      }
+    ],
+    "loop_accounting": "Original loop body and designated call count N; selected coverage blocks plus unchanged source establish attribution. Loop header entry count is not substituted for body iterations."
+  },
+  "proposed_label": "음성",
+  "not_final_study_label": true,
+  "repair_count": 0,
+  "limitations": [
+    "Original row streaming retains one preceding SELECT and N Scan calls. No Scan SQL attributed from its surrounding query."
+  ],
+  "source_hashes": {
+    "target_sha256": "9ff9eb135df0bd3a896ceedf974d22aa7b86dbb205f0414d8d36e35525548d8f",
+    "expected": "9ff9eb135df0bd3a896ceedf974d22aa7b86dbb205f0414d8d36e35525548d8f",
+    "matches": true,
+    "harness_sha256": "4152663f97f09dbc36a81a60b4f2a4e4a88fb40df59064cb48e056f141fc803d"
+  },
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "denominator_retained": true,
+  "prohibited_exposure": "No old labels/results read; prior batch02 incidental NEW fixture-type exposure documented in its exposure_log.json.",
+  "evidence_files": [
+    "RV-053/build.log",
+    "RV-053/build_command.json",
+    "RV-053/callsite.json",
+    "RV-053/executed_harness.go",
+    "RV-053/n1_r1.command.json",
+    "RV-053/n1_r1.cover",
+    "RV-053/n1_r1.log",
+    "RV-053/n1_r2.command.json",
+    "RV-053/n1_r2.cover",
+    "RV-053/n1_r2.log",
+    "RV-053/n20_r1.command.json",
+    "RV-053/n20_r1.cover",
+    "RV-053/n20_r1.log",
+    "RV-053/n20_r2.command.json",
+    "RV-053/n20_r2.cover",
+    "RV-053/n20_r2.log",
+    "RV-053/n5_r1.command.json",
+    "RV-053/n5_r1.cover",
+    "RV-053/n5_r1.log",
+    "RV-053/n5_r2.command.json",
+    "RV-053/n5_r2.cover",
+    "RV-053/n5_r2.log",
+    "RV-053/observations.json",
+    "RV-053/orchestration.log",
+    "RV-053/packet.json",
+    "RV-053/plan.json",
+    "RV-053/preflight.log",
+    "RV-053/preflight_command.json",
+    "RV-053/target_source.go"
+  ],
+  "command_log": {
+    "preflight": "RV-053/preflight_command.json",
+    "build": "RV-053/build_command.json",
+    "runs": [
+      "RV-053/n1_r1.command.json",
+      "RV-053/n1_r2.command.json",
+      "RV-053/n20_r1.command.json",
+      "RV-053/n20_r2.command.json",
+      "RV-053/n5_r1.command.json",
+      "RV-053/n5_r2.command.json"
+    ]
+  }
+}

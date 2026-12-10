@@ -1,0 +1,15 @@
+{
+  "different_row_facts": "Page/comment writes are different rows; Link is an insertion Attr and not an unconditional update of existing user in this helper.",
+  "packet_id": "RV-039",
+  "read_templates": [
+    {
+      "branches": "Observed absent identity creates. Existing unchanged user branch is read-only; case-fold-equivalent keys must be treated as same identity.",
+      "same_iteration_write": "FirstOrCreate inserts same normalized identity when absent. Present row is unchanged inside target; caller may update badge fields of that same non-admin user if nonempty supplied badge differs.",
+      "table_key": "users, LOWER(name) AND LOWER(email)"
+    }
+  ],
+  "source_refs": [
+    "batch02 Artalk internal/artransfer/importer_query.go:11-21",
+    "internal/artransfer/importer.go:141-159"
+  ]
+}

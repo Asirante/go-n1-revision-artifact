@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-040",
+  "repository": "AlistGo/alist",
+  "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "internal/model/user.go",
+  "loop_line": 231,
+  "call_line": 235,
+  "column": 16,
+  "kind": "dynamic",
+  "callee": "(함수 값)",
+  "expression": "FetchRole(uint(rid))",
+  "source_sha256": "79b0d9b2233118d9d9f575ad13a720f1cb4f22641c7704a9da247aca24c6e4bf",
+  "code_excerpt": "216: }\n217: \n218: func (u *User) WebAuthnIcon() string {\n219: \treturn \"https://alistgo.com/logo.svg\"\n220: }\n221: \n222: // FetchRole is used to load role details by id. It should be set by the op package\n223: // to avoid an import cycle between model and op.\n224: var FetchRole func(uint) (*Role, error)\n225: \n226: // GetAllBasePathsFromRoles returns all permission paths from user's roles\n227: func GetAllBasePathsFromRoles(u *User) []string {\n228: \tbasePaths := make([]string, 0)\n229: \tseen := make(map[string]struct{})\n230: \n231: \tfor _, rid := range u.Role {\n232: \t\tif FetchRole == nil {\n233: \t\t\tcontinue\n234: \t\t}\n235: \t\trole, err := FetchRole(uint(rid))\n236: \t\tif err != nil || role == nil {\n237: \t\t\tcontinue\n238: \t\t}\n239: \t\tfor _, entry := range role.PermissionScopes {\n240: \t\t\tif entry.Path == \"\" {\n241: \t\t\t\tcontinue\n242: \t\t\t}\n243: \t\t\tif _, ok := seen[entry.Path]; !ok {\n244: \t\t\t\tbasePaths = append(basePaths, entry.Path)\n245: \t\t\t\tseen[entry.Path] = struct{}{}\n246: \t\t\t}\n247: \t\t}\n248: \t}\n249: \treturn basePaths\n250: }"
+}

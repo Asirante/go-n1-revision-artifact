@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-012",
+  "repository": "apache/answer",
+  "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "internal/repo/activity/vote_repo.go",
+  "loop_line": 242,
+  "call_line": 248,
+  "column": 18,
+  "kind": "iface",
+  "callee": "(rank.UserRankRepo).CheckReachLimit",
+  "expression": "vr.userRankRepo.CheckReachLimit(ctx, session, activity.ActivityUserID, maxDailyRank)",
+  "source_sha256": "bdf1c25c519c00ed41249b5b8470b93e99fe483b1ecc42cdf67319013d187626",
+  "code_excerpt": "227: \tif err != nil {\n228: \t\tlog.Error(err)\n229: \t\treturn nil, err\n230: \t}\n231: \n232: \tusers := make(map[string]*entity.User, 0)\n233: \tfor _, u := range us {\n234: \t\tusers[u.ID] = u\n235: \t}\n236: \treturn users, nil\n237: }\n238: \n239: func (vr *VoteRepo) setActivityRankToZeroIfUserReachLimit(ctx context.Context, session *xorm.Session,\n240: \top *schema.VoteOperationInfo, userInfoMapping map[string]*entity.User, maxDailyRank int) (err error) {\n241: \t// check if user reach daily rank limit\n242: \tfor _, activity := range op.Activities {\n243: \t\tif userInfoMapping[activity.ActivityUserID] == nil {\n244: \t\t\tcontinue\n245: \t\t}\n246: \t\tif activity.Rank > 0 {\n247: \t\t\t// check if reach max daily rank\n248: \t\t\treach, err := vr.userRankRepo.CheckReachLimit(ctx, session, activity.ActivityUserID, maxDailyRank)\n249: \t\t\tif err != nil {\n250: \t\t\t\tlog.Error(err)\n251: \t\t\t\treturn err\n252: \t\t\t}\n253: \t\t\tif reach {\n254: \t\t\t\tactivity.Rank = 0\n255: \t\t\t\tcontinue\n256: \t\t\t}\n257: \t\t} else {\n258: \t\t\t// If user rank is lower than 1 after this action, then user rank will be set to 1 only.\n259: \t\t\tuserCurrentScore := userInfoMapping[activity.ActivityUserID].Rank\n260: \t\t\tif userCurrentScore+activity.Rank < 1 {\n261: \t\t\t\tactivity.Rank = 1 - userCurrentScore\n262: \t\t\t}\n263: \t\t}\n264: \t}\n265: \treturn nil\n266: }\n267: \n268: func (vr *VoteRepo) changeUserRank(ctx context.Context, session *xorm.Session,\n269: \top *schema.VoteOperationInfo,\n270: \tuserInfoMapping map[string]*entity.User) (err error) {\n271: \tfor _, activity := range op.Activities {\n272: \t\tif activity.Rank == 0 {\n273: \t\t\tcontinue\n274: \t\t}\n275: \t\tuser := userInfoMapping[activity.ActivityUserID]\n276: \t\tif user == nil {\n277: \t\t\tcontinue"
+}

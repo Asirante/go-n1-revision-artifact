@@ -1,0 +1,123 @@
+{
+  "decision": "accepted_evidence",
+  "final_result_consistency_review": {
+    "conclusion": "Consistent with retained source, harness, logs, coverage and disclosed limitations; proposed label not adjudicated.",
+    "executor_status": "execution_complete",
+    "result_sha256": "8c9672cea13c05a24b3f2b803190c59a57e7aacac537fd3e5bcf6466a3813a20",
+    "status": "reviewed"
+  },
+  "limitations": [
+    "Snapshot/authorization reads occur before deletion loop. Preserve transaction and authorization semantics; reviewer corrected false nondefault-isolation concern before execution.",
+    "Evidence acceptance does not finalize proposed study labels or prove all C3/C4 prerequisites."
+  ],
+  "observations": [
+    {
+      "failed": false,
+      "json_summary": [],
+      "json_target_distinct_argument_vectors": null,
+      "json_target_reads_independent_count": null,
+      "log": "executor_a/RV-036/n1_r1.log",
+      "packet_id": "RV-036",
+      "panic": false,
+      "pass": true,
+      "target_callsite_blocks": [
+        "github.com/usememos/memos/store/db/mysql/attachment_delete.go:88.5,89.19 2 1"
+      ],
+      "trace_target_distinct_args": 1,
+      "trace_target_query_count": 1
+    },
+    {
+      "failed": false,
+      "json_summary": [],
+      "json_target_distinct_argument_vectors": null,
+      "json_target_reads_independent_count": null,
+      "log": "executor_a/RV-036/n1_r2.log",
+      "packet_id": "RV-036",
+      "panic": false,
+      "pass": true,
+      "target_callsite_blocks": [
+        "github.com/usememos/memos/store/db/mysql/attachment_delete.go:88.5,89.19 2 1"
+      ],
+      "trace_target_distinct_args": 1,
+      "trace_target_query_count": 1
+    },
+    {
+      "failed": false,
+      "json_summary": [],
+      "json_target_distinct_argument_vectors": null,
+      "json_target_reads_independent_count": null,
+      "log": "executor_a/RV-036/n20_r1.log",
+      "packet_id": "RV-036",
+      "panic": false,
+      "pass": true,
+      "target_callsite_blocks": [
+        "github.com/usememos/memos/store/db/mysql/attachment_delete.go:88.5,89.19 2 20"
+      ],
+      "trace_target_distinct_args": 20,
+      "trace_target_query_count": 20
+    },
+    {
+      "failed": false,
+      "json_summary": [],
+      "json_target_distinct_argument_vectors": null,
+      "json_target_reads_independent_count": null,
+      "log": "executor_a/RV-036/n20_r2.log",
+      "packet_id": "RV-036",
+      "panic": false,
+      "pass": true,
+      "target_callsite_blocks": [
+        "github.com/usememos/memos/store/db/mysql/attachment_delete.go:88.5,89.19 2 20"
+      ],
+      "trace_target_distinct_args": 20,
+      "trace_target_query_count": 20
+    },
+    {
+      "failed": false,
+      "json_summary": [],
+      "json_target_distinct_argument_vectors": null,
+      "json_target_reads_independent_count": null,
+      "log": "executor_a/RV-036/n5_r1.log",
+      "packet_id": "RV-036",
+      "panic": false,
+      "pass": true,
+      "target_callsite_blocks": [
+        "github.com/usememos/memos/store/db/mysql/attachment_delete.go:88.5,89.19 2 5"
+      ],
+      "trace_target_distinct_args": 5,
+      "trace_target_query_count": 5
+    },
+    {
+      "failed": false,
+      "json_summary": [],
+      "json_target_distinct_argument_vectors": null,
+      "json_target_reads_independent_count": null,
+      "log": "executor_a/RV-036/n5_r2.log",
+      "packet_id": "RV-036",
+      "panic": false,
+      "pass": true,
+      "target_callsite_blocks": [
+        "github.com/usememos/memos/store/db/mysql/attachment_delete.go:88.5,89.19 2 5"
+      ],
+      "trace_target_distinct_args": 5,
+      "trace_target_query_count": 5
+    }
+  ],
+  "packet_id": "RV-036",
+  "protocol_compliance": "Snapshot/authorization reads occur before deletion loop. Preserve transaction and authorization semantics; reviewer corrected false nondefault-isolation concern before execution.",
+  "references": [
+    "executor_a/RV-036/plan.json",
+    "executor_a/RV-036/result.json",
+    "quality_review/independent_source_identity.json",
+    "quality_review/independent_callee_extracts.json",
+    "quality_review/copy_integrity.json",
+    "quality_review/independent_observations.json",
+    "executor_a/memos_harness.go.txt",
+    "executor_a/semaphore_harness.go.txt",
+    "executor_a/artalk_harness.go.txt",
+    "executor_a/goploy_harness.go.txt",
+    "quality_review/additional_audit.json",
+    "executor_a/RV-036/sql_attribution.json"
+  ],
+  "required_fixes": [],
+  "verification_basis": "Actual DeleteAttachmentsWithPolicy with N distinct memos/spaces and active nonadmin memberships reaches mysqlSpaceMemberActive q=d=N in real MySQL transaction."
+}

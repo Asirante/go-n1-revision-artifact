@@ -1,0 +1,176 @@
+{
+  "packet_id": "RV-081",
+  "method": "Group actual target READ events by whitespace-normalized emitted SQL, preserving placeholders and SQL literal offsets. Distinctness uses actual serialized argument vectors separately within each template/run. No reruns or synthetic queries.",
+  "runs": [
+    {
+      "N": 1,
+      "rep": 1,
+      "file": "n1_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT EXISTS(SELECT 1 FROM space WHERE id = $1), EXISTS(SELECT 1 FROM space_member WHERE space_id = $1 AND user_id = $2 AND status = 'ACTIVE' AND role IN ('ADMIN', 'USER'))",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":1},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 1,
+      "rep": 2,
+      "file": "n1_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT EXISTS(SELECT 1 FROM space WHERE id = $1), EXISTS(SELECT 1 FROM space_member WHERE space_id = $1 AND user_id = $2 AND status = 'ACTIVE' AND role IN ('ADMIN', 'USER'))",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":1},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "rep": 1,
+      "file": "n20_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT EXISTS(SELECT 1 FROM space WHERE id = $1), EXISTS(SELECT 1 FROM space_member WHERE space_id = $1 AND user_id = $2 AND status = 'ACTIVE' AND role IN ('ADMIN', 'USER'))",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":10},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":11},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":12},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":13},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":14},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":15},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":16},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":17},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":18},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":19},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":1},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":20},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":2},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":3},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":4},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":5},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":6},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":7},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":8},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":9},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "rep": 2,
+      "file": "n20_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT EXISTS(SELECT 1 FROM space WHERE id = $1), EXISTS(SELECT 1 FROM space_member WHERE space_id = $1 AND user_id = $2 AND status = 'ACTIVE' AND role IN ('ADMIN', 'USER'))",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":10},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":11},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":12},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":13},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":14},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":15},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":16},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":17},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":18},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":19},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":1},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":20},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":2},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":3},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":4},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":5},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":6},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":7},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":8},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":9},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 5,
+      "rep": 1,
+      "file": "n5_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT EXISTS(SELECT 1 FROM space WHERE id = $1), EXISTS(SELECT 1 FROM space_member WHERE space_id = $1 AND user_id = $2 AND status = 'ACTIVE' AND role IN ('ADMIN', 'USER'))",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":1},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":2},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":3},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":4},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":5},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 5,
+      "rep": 2,
+      "file": "n5_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT EXISTS(SELECT 1 FROM space WHERE id = $1), EXISTS(SELECT 1 FROM space_member WHERE space_id = $1 AND user_id = $2 AND status = 'ACTIVE' AND role IN ('ADMIN', 'USER'))",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":1},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":2},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":3},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":4},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":5},{\"Name\":\"\",\"Ordinal\":2,\"Value\":1}]"
+          ]
+        }
+      ]
+    }
+  ],
+  "per_template_growth": [
+    {
+      "sql_template": "SELECT EXISTS(SELECT 1 FROM space WHERE id = $1), EXISTS(SELECT 1 FROM space_member WHERE space_id = $1 AND user_id = $2 AND status = 'ACTIVE' AND role IN ('ADMIN', 'USER'))",
+      "rep": 1,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT EXISTS(SELECT 1 FROM space WHERE id = $1), EXISTS(SELECT 1 FROM space_member WHERE space_id = $1 AND user_id = $2 AND status = 'ACTIVE' AND role IN ('ADMIN', 'USER'))",
+      "rep": 2,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    }
+  ]
+}

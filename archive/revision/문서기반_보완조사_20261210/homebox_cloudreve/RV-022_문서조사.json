@@ -1,0 +1,143 @@
+{
+  "packet_id": "RV-022",
+  "repository": "cloudreve",
+  "target": "pkg/filemanager/manager/entity.go:71 dbfs.WithRequiredCapabilities",
+  "conclusion": "nil encoder를 정상 초기화로 보완할 구체 API 근거를 찾음. 실제 반복 실행은 수행하지 않음.",
+  "previous_gap": "과거 unsupported authority fixture에서 첫 옵션 호출 뒤 DBFS navigatorId의 nil hash encoder로 중단되었다.",
+  "required_changes": [
+    "고정 API 명칭은 hashid.New(salt)이다. dependency.HashIDEncoder는 설정 provider의 HashIDSalt를 읽어 생성·캐시하고 WithHashIDEncoder는 명시 주입 지점이다.",
+    "실제 dependency/config/DB/schema·설정 및 user/group 문맥을 갖춘 manager.NewFileManager를 사용하도록 새 harness 초기화 설계를 보완한다. 이 생성자가 DBFS와 manager 모두에 encoder를 전달한다.",
+    "공식 cloudreve URI 규칙과 고정 DBFS navigator가 지원하는 authority·소유권을 사용하여 정상 파일 목록을 제공한다. unsupported authority 실패를 정상 lookup 성공으로 대체 해석하지 않는다.",
+    "공식 backend build 문서의 frontend assets 절차와 API-only 개발 방식을 고정 코드에 맞춰 구분한다. 과거 inert assets.zip은 정상 bootstrap 완성 근거가 아니다."
+  ],
+  "uncertainties": [
+    "encoder 누락 해결은 다음 의존성·권한·DB fixture까지 모두 해결됨을 뜻하지 않는다.",
+    "지정71줄은 옵션 생성이고 주변 fs.Get의 SQL과 구별해야 한다. 소스 C1 보조검토는 유지하되 새 실행성공으로 계상하지 않는다.",
+    "고정 official *_test.go 검색에서 GetDirectLink/GetEntitySource 직접 통합테스트를 찾지 못했다. 미발견은 다른 이름의 간접 테스트가 없다는 증명은 아니다."
+  ],
+  "evidence": [
+    {
+      "path": "pkg/hashid/hash.go",
+      "line_start": 47,
+      "line_end": 55,
+      "sha256": "a57485d99e33183a7b04ebc604db5cb024a21b45846e74ad2069aa5873f9a87a",
+      "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\hashid\\hash.go",
+      "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/hashid/hash.go#L47-L55",
+      "observation": "실제 hashid.New 생성자"
+    },
+    {
+      "path": "application/dependency/dependency.go",
+      "line_start": 839,
+      "line_end": 850,
+      "sha256": "4881bccea08394097b287503c80f40a829a2d71c224c67ff04b4f3ebdab0642f",
+      "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\application\\dependency\\dependency.go",
+      "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/application/dependency/dependency.go#L839-L850",
+      "observation": "정상 lazy HashIDEncoder 초기화"
+    },
+    {
+      "path": "application/dependency/options.go",
+      "line_start": 135,
+      "line_end": 139,
+      "sha256": "bab8a340bf860dca567a4f17969bc1115def04ff8bec32c2e1c1dfd95a99fdd1",
+      "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\application\\dependency\\options.go",
+      "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/application/dependency/options.go#L135-L139",
+      "observation": "WithHashIDEncoder 주입점"
+    },
+    {
+      "path": "pkg/filemanager/manager/manager.go",
+      "line_start": 154,
+      "line_end": 172,
+      "sha256": "4b5fd30b310673f5cb78f96069fc472a9df003c2e0f620797561692ba34f9993",
+      "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\filemanager\\manager\\manager.go",
+      "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/manager.go#L154-L172",
+      "observation": "정상 user manager와 DBFS에 encoder 전달"
+    },
+    {
+      "path": "cmd/server.go",
+      "line_start": 20,
+      "line_end": 39,
+      "sha256": "650ae9486b32b81cbe0428576f16e3bd349043c6651976c13abb79bdd02c889d",
+      "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\cmd\\server.go",
+      "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/cmd/server.go#L20-L39",
+      "observation": "정상 CLI dependency→NewServer→Start 흐름; 읽기만 수행"
+    },
+    {
+      "path": "pkg/filemanager/manager/entity.go",
+      "line_start": 60,
+      "line_end": 75,
+      "sha256": "1edd8a59e1f5fd7481bb6053778db7a9b0eba1af7b3e068251cef2fb7e0ebc87",
+      "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\filemanager\\manager\\entity.go",
+      "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/entity.go#L60-L75",
+      "observation": "정확한 원 옵션 호출과 surrounding Get 구분"
+    }
+  ],
+  "review_type": "read_only_official_documentation_and_pinned_source_review",
+  "application_execution_performed": false,
+  "new_runtime_observations": 0,
+  "server_started": false,
+  "network_dependency_downloaded": false,
+  "reference_labels_modified": false,
+  "statistics_modified": false,
+  "manuscript_modified": false,
+  "count_as_validation_success": false,
+  "previous_results_accessed": true,
+  "blinded": false,
+  "human_expert_review": false,
+  "administrative_status": "미확정 유지; 재검증 선행조건 조사만",
+  "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+  "callsite_identity": {
+    "path": "가림패킷\\RV-022_callsite.json",
+    "sha256": "7dc3fae19e682a321c04eef8867e31313627a56a1717f2295f55cb371a85d1c3"
+  },
+  "web_sources": [
+    {
+      "id": "C-README",
+      "url": "https://github.com/cloudreve/Cloudreve",
+      "scope": "현재 master README; v4 공식 문서로 연결",
+      "finding": "로컬 저장소 지원과 quick start/build/contributing 안내 경로를 제공한다."
+    },
+    {
+      "id": "C-QUICK",
+      "url": "https://docs.cloudreve.org/en/overview/quickstart",
+      "scope": "현재 v4 공식 문서",
+      "finding": "기본 포트 5212와 초기 사용자 등록 절차를 안내한다. 이번 조사에서 실행하지 않았다."
+    },
+    {
+      "id": "C-CONFIG",
+      "url": "https://docs.cloudreve.org/en/overview/configure",
+      "scope": "현재 v4 공식 문서",
+      "finding": "운영 설정 파일과 DB 저장 애플리케이션 설정을 구분하며 SQLite 기본 지원을 설명한다."
+    },
+    {
+      "id": "C-BUILD",
+      "url": "https://docs.cloudreve.org/en/overview/build",
+      "scope": "현재 v4 공식 문서, 고정 go.mod보다 느슨한 도구 버전 설명",
+      "finding": "백엔드/프런트엔드 분리와 frontend assets.zip 빌드를 안내한다. 웹 최소 Go 1.23 설명보다 고정 go.mod의 1.26.0/toolchain 1.26.5가 우선한다."
+    },
+    {
+      "id": "C-DEV",
+      "url": "https://docs.cloudreve.org/en/api/contributing",
+      "scope": "현재 v4 공식 개발 문서",
+      "finding": "개발 백엔드 API와 별도 프런트엔드 서버를 구분한다. 명령을 이번에 실행하거나 의존성을 다운로드하지 않았다."
+    },
+    {
+      "id": "C-URI",
+      "url": "https://docs.cloudreve.org/en/api/file-uri",
+      "scope": "현재 v4 공식 API 문서",
+      "finding": "cloudreve scheme과 my/shared_with_me/trash 파일시스템 authority를 설명한다. 허용 URI와 사용자 문맥은 고정 소스로 다시 확인해야 한다."
+    },
+    {
+      "id": "C-HASH-PINNED",
+      "url": "https://raw.githubusercontent.com/cloudreve/Cloudreve/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/hashid/hash.go",
+      "scope": "고정 커밋 웹 원문 열람 성공",
+      "finding": "생성자 명칭은 hashid.New(salt)이며 Encoder를 반환한다. NewHashID라는 이름을 고정 API로 사용하지 않는다."
+    }
+  ],
+  "version_scope": {
+    "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+    "module_major": "v4",
+    "go_directive": "1.26.0",
+    "toolchain": "go1.26.5",
+    "note": "현재 웹 build의 Go>=1.23 안내는 이 커밋의 구체 요구를 대체하지 못한다. main.go의 주석 처리된 옛 bootstrap이 아니라 cmd/server.go를 따른다."
+  }
+}

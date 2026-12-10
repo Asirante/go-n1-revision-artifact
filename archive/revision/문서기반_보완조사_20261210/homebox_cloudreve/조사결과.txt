@@ -1,0 +1,174 @@
+Homebox / Cloudreve 공식 문서 기반 보완 조사
+상태: 읽기 조사 완료. 신규 실행 0건, 검증 성공 추가 0건. 원 라벨·통계·원고 변경 없음.
+
+고정 커밋과 버전
+- homebox: {'commit': '3d84c421a225e78eb9d71a533c5601a0b76aceb9', 'go_directive': '1.26.0', 'ent': 'v0.14.6', 'note': '고정 CONTRIBUTING의 Go1.19+와 Node16+는 오래된 일반 안내. 실제 커밋 go.mod/Taskfile를 우선하고 현재 main 지침을 동일 버전으로 가정하지 않는다.'}
+- cloudreve: {'commit': '9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3', 'module_major': 'v4', 'go_directive': '1.26.0', 'toolchain': 'go1.26.5', 'note': '현재 웹 build의 Go>=1.23 안내는 이 커밋의 구체 요구를 대체하지 못한다. main.go의 주석 처리된 옛 bootstrap이 아니라 cmd/server.go를 따른다.'}
+
+공식 테스트·문서의 역할
+Homebox: task go:test는 Go 테스트, task test:ci는 실제 API 서버를 시작하는 TypeScript 통합테스트다. 이번에는 둘 다 실행하지 않았다. task setup/generate는 의존성 다운로드·생성물 변경을 포함하므로 읽기조사의 명령으로 실행하지 않았다.
+Cloudreve: 정상 생성자는 hashid.New이며 NewHashID가 아니다. 고정 소스의 dependency.HashIDEncoder와 WithHashIDEncoder, NewFileManager 연결을 확인했다.
+현재 문서의 실행 안내를 과거 하네스 성공으로 소급하지 않는다. 파일행은 고정 Git blob 기준이다.
+
+RV-015 — backend/internal/data/repo/repo_entities.go:1563 AttachmentRepo.Delete
+보완에 직접 도움이 되는 공식 원 호출 테스트를 찾음. 실행 성공을 확인한 것은 아님.
+기존 공백: 이전 실행은 external-link 삭제 범위였고 local path·공유 path·thumbnail 분기는 실행되지 않았다.
+재검증 선행조건/필요 보완:
+- 공식 TestEntityRepository_DeleteByGroupWithAttachments의 정상 EntityRepository.DeleteByGroup 경로를 새 fixture 설계의 기준으로 삼는다. 하위 AttachmentRepo.Delete 직접 호출만으로 대체하지 않는다.
+- 공식 TestMain의 실제 SQLite/Ent schema, group/user, eventbus, file:// 저장소 초기화를 참고하되 새 작업 전용 임시 디렉터리·DB로 격리한다.
+- N별 로컬 첨부를 정상 업로드 경로로 만들고 실제 파일 존재·DB 첨부 관계를 확인한 뒤 원 1563줄 도달과 인자·실제 SQL을 기록할 설계가 필요하다.
+- 고유 path, 같은 path의 복수 참조, 마지막 참조, thumbnail 유무를 구분한다. 원본+thumbnail 파일과 FK관계의 정상 상태가 필요하다.
+남은 불확실성:
+- 공식 직접 테스트는 첨부 1개이고 TestMain에서 thumbnail이 비활성이다. N=1/5/20 각2회 및 thumbnail 분기를 검증한 자료가 아니다.
+- 공유 path 참조수는 앞선 삭제에 따라 달라진다. 일부 성공만으로 전체 호출을 음성 또는 반복쓰기로 확정하지 않는다.
+- SetNillableThumbnailID(nil)를 실제 FK 해제로 가정하면 안 된다. 이전 고정 generated-source 검토 한계가 유지된다.
+고정 출처(파일·행·SHA256·원문URL):
+- backend/internal/data/repo/repo_entities_test.go:606-642 | 149e1d1dbcb44195e9f924f5d8f9fbd27a164d7d9abb56b04be8954c7296d426 | 공식 DeleteByGroupWithAttachments 테스트와 실제 원 caller 호출630줄
+https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/repo_entities_test.go#L606-L642
+- backend/internal/data/repo/main_test.go:27-80 | ca3afdc0175d618363bc8e9e4215b4269ac8eb6a5aff675114e95ca6af721bfc | 실제 SQLite schema/group/user/file:// bootstrap, thumbnail 비활성
+https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/main_test.go#L27-L80
+- backend/internal/data/repo/repo_item_attachments_test.go:131-138 | 6c871f00c5d713983a0297fbd383c4b7871498c408df6d1f8f2fde91fb1df3f5 | 로컬 첨부 직접 삭제 테스트
+https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/repo_item_attachments_test.go#L131-L138
+- backend/internal/data/repo/repo_item_attachments.go:538-602 | 0a78a48d3cd34b5d1d32055cd3c6a99d85f359ed2cf09a2253eb059096a90d5f | 원 target 전체의 local/shared-path/thumbnail 분기
+https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/repo_item_attachments.go#L538-L602
+- backend/app/api/handlers/v1/v1_ctrl_entities.go:282-295 | e1857cfce91a51d460c13bf110cf8719d2cd8f52c36553ebfbe005bc9737a6dd | 실제 API handler에서 DeleteByGroup 호출
+https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/app/api/handlers/v1/v1_ctrl_entities.go#L282-L295
+- docs/src/content/docs/en/quick-start/configure/storage.mdx:6-17 | 2be86cd23cd86fc62a58af239223c0951961f92f178b0e0b73cc9914768690b4 | 로컬 저장소 설정·권한 요구
+https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/docs/src/content/docs/en/quick-start/configure/storage.mdx#L6-L17
+공식 웹 대조:
+https://github.com/sysadminsmedia/homebox — 현재 main README; 고정 커밋과 동일하다고 가정하지 않음
+https://raw.githubusercontent.com/sysadminsmedia/homebox/main/docs/src/content/docs/en/contribute/development/index.mdx — 현재 main 공식 개발 문서
+https://raw.githubusercontent.com/sysadminsmedia/homebox/main/CONTRIBUTING.md — 현재 main; 고정 CONTRIBUTING.md와 내용 차이 있음
+https://github.com/sysadminsmedia/homebox/blob/main/docs/src/content/docs/en/quick-start/configure/storage.mdx — 현재 main; 핵심 local-storage 설정은 고정 소스와 대조
+
+RV-119 — backend/app/api/recurring.go:160 AttachmentRepo.CreateThumbnail
+공식 저장소·queue 초기화 문서는 도움이 되지만 동일 소비자 성공경로를 보장하는 공식 테스트는 찾지 못함.
+기존 공백: 기존 partial 실행의 소비자 도달과 별도로 실제 이미지 변환·저장·thumbnail 관계 갱신까지의 정상 성공 증거가 부족하다.
+재검증 선행조건/필요 보완:
+- 정상 app startup의 repo/storage/thumbnail 설정과 recurring task 등록을 참고하고, 실제 업로드가 발행하는 thumbnails 메시지를 같은 in-memory pubsub 인스턴스에서 소비하도록 설계한다.
+- 존재하는 group와 attachment, 유효한 작은 이미지, 저장소 root/prefix와 일치하는 path, 양의 thumbnail width/height가 필요하다. 메시지의 group_id/attachment_id/title/path를 정상 업로드와 일치시킨다.
+- 외부 객체 저장소 없이 공식 file:// provider와 mem:// pubsub를 사용할 수 있으나 실제 worker의 160줄 및 SQL·파일·관계 생성 결과를 모두 관측해야 한다.
+- 종료를 위한 Receive 실패나 취소 반복은 실제 메시지 처리 수와 별도로 기록해야 한다. 단순 하위 함수 직접 호출은 원 소비자 검증을 대신하지 않는다.
+남은 불확실성:
+- 고정 Go 테스트 bootstrap은 thumbnail Enabled:false이고 공식 attachment API 테스트도 text 파일이다. 그대로 실행해도 이미지 thumbnail 성공을 증명하지 않는다.
+- 공식 export 테스트는 thumbnail row를 직접 만들어 export를 검사한다. 실제 CreateThumbnail 변환 실행 근거가 아니다.
+- PNG/JPEG 등 하나의 정상 경로 성공을 다른 codec·크기 제한·오류·rollback 분기 전체 성공으로 확대할 수 없다.
+- 이미지 출력은 WebP encoder를 거친다. 정확한 로컬 도구·codec 의존성 지원 여부는 이번 읽기 조사로 실행 확인하지 않았다.
+고정 출처(파일·행·SHA256·원문URL):
+- backend/app/api/recurring.go:125-167 | 764d9c17d7f75bed95351fea70dc7dd308b0f1d16f687cf4ea6cfab5fb0fb1cb | 실제 subscription 소비자와 지정160줄
+https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/app/api/recurring.go#L125-L167
+- backend/internal/data/repo/repo_item_attachments.go:398-429 | 0a78a48d3cd34b5d1d32055cd3c6a99d85f359ed2cf09a2253eb059096a90d5f | 정상 첨부 생성의 thumbnail 메시지 발행·metadata
+https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/repo_item_attachments.go#L398-L429
+- backend/internal/data/repo/repo_item_attachments.go:621-665 | 0a78a48d3cd34b5d1d32055cd3c6a99d85f359ed2cf09a2253eb059096a90d5f | transaction·실제 blob provider 초기화
+https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/repo_item_attachments.go#L621-L665
+- backend/internal/data/repo/repo_item_attachments.go:848-866 | 0a78a48d3cd34b5d1d32055cd3c6a99d85f359ed2cf09a2253eb059096a90d5f | thumbnail INSERT·관계 UPDATE·commit 결과 확인 지점
+https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/repo_item_attachments.go#L848-L866
+- backend/internal/data/repo/repo_item_attachments.go:1028-1073 | 0a78a48d3cd34b5d1d32055cd3c6a99d85f359ed2cf09a2253eb059096a90d5f | 실제 resize·WebP encode·group조회·UploadFile
+https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/repo_item_attachments.go#L1028-L1073
+- backend/internal/sys/config/conf.go:138-142 | 018f5b763d53220cdc91df80b2d375c0762c5b3e3653f4711aede0aa7f100a30 | thumbnail 기본 활성·500x500 설정
+https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/sys/config/conf.go#L138-L142
+- backend/internal/data/repo/main_test.go:60-67 | ca3afdc0175d618363bc8e9e4215b4269ac8eb6a5aff675114e95ca6af721bfc | 공식 테스트 thumbnail 비활성
+https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/main_test.go#L60-L67
+- backend/internal/core/services/service_exports_test.go:73-101 | e9991fc299aa1d8381e37198e5f5348700ec2374afb46bf0a9a73ee0daebd23b | 직접 만든 thumbnail fixture이며 codec 성공 테스트가 아님
+https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/core/services/service_exports_test.go#L73-L101
+공식 웹 대조:
+https://raw.githubusercontent.com/sysadminsmedia/homebox/main/docs/src/content/docs/en/contribute/development/index.mdx — 현재 main 공식 개발 문서
+https://raw.githubusercontent.com/sysadminsmedia/homebox/main/CONTRIBUTING.md — 현재 main; 고정 CONTRIBUTING.md와 내용 차이 있음
+https://github.com/sysadminsmedia/homebox/blob/main/docs/src/content/docs/en/quick-start/configure/storage.mdx — 현재 main; 핵심 local-storage 설정은 고정 소스와 대조
+
+RV-022 — pkg/filemanager/manager/entity.go:71 dbfs.WithRequiredCapabilities
+nil encoder를 정상 초기화로 보완할 구체 API 근거를 찾음. 실제 반복 실행은 수행하지 않음.
+기존 공백: 과거 unsupported authority fixture에서 첫 옵션 호출 뒤 DBFS navigatorId의 nil hash encoder로 중단되었다.
+재검증 선행조건/필요 보완:
+- 고정 API 명칭은 hashid.New(salt)이다. dependency.HashIDEncoder는 설정 provider의 HashIDSalt를 읽어 생성·캐시하고 WithHashIDEncoder는 명시 주입 지점이다.
+- 실제 dependency/config/DB/schema·설정 및 user/group 문맥을 갖춘 manager.NewFileManager를 사용하도록 새 harness 초기화 설계를 보완한다. 이 생성자가 DBFS와 manager 모두에 encoder를 전달한다.
+- 공식 cloudreve URI 규칙과 고정 DBFS navigator가 지원하는 authority·소유권을 사용하여 정상 파일 목록을 제공한다. unsupported authority 실패를 정상 lookup 성공으로 대체 해석하지 않는다.
+- 공식 backend build 문서의 frontend assets 절차와 API-only 개발 방식을 고정 코드에 맞춰 구분한다. 과거 inert assets.zip은 정상 bootstrap 완성 근거가 아니다.
+남은 불확실성:
+- encoder 누락 해결은 다음 의존성·권한·DB fixture까지 모두 해결됨을 뜻하지 않는다.
+- 지정71줄은 옵션 생성이고 주변 fs.Get의 SQL과 구별해야 한다. 소스 C1 보조검토는 유지하되 새 실행성공으로 계상하지 않는다.
+- 고정 official *_test.go 검색에서 GetDirectLink/GetEntitySource 직접 통합테스트를 찾지 못했다. 미발견은 다른 이름의 간접 테스트가 없다는 증명은 아니다.
+고정 출처(파일·행·SHA256·원문URL):
+- pkg/hashid/hash.go:47-55 | a57485d99e33183a7b04ebc604db5cb024a21b45846e74ad2069aa5873f9a87a | 실제 hashid.New 생성자
+https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/hashid/hash.go#L47-L55
+- application/dependency/dependency.go:839-850 | 4881bccea08394097b287503c80f40a829a2d71c224c67ff04b4f3ebdab0642f | 정상 lazy HashIDEncoder 초기화
+https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/application/dependency/dependency.go#L839-L850
+- application/dependency/options.go:135-139 | bab8a340bf860dca567a4f17969bc1115def04ff8bec32c2e1c1dfd95a99fdd1 | WithHashIDEncoder 주입점
+https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/application/dependency/options.go#L135-L139
+- pkg/filemanager/manager/manager.go:154-172 | 4b5fd30b310673f5cb78f96069fc472a9df003c2e0f620797561692ba34f9993 | 정상 user manager와 DBFS에 encoder 전달
+https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/manager.go#L154-L172
+- cmd/server.go:20-39 | 650ae9486b32b81cbe0428576f16e3bd349043c6651976c13abb79bdd02c889d | 정상 CLI dependency→NewServer→Start 흐름; 읽기만 수행
+https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/cmd/server.go#L20-L39
+- pkg/filemanager/manager/entity.go:60-75 | 1edd8a59e1f5fd7481bb6053778db7a9b0eba1af7b3e068251cef2fb7e0ebc87 | 정확한 원 옵션 호출과 surrounding Get 구분
+https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/entity.go#L60-L75
+공식 웹 대조:
+https://github.com/cloudreve/Cloudreve — 현재 master README; v4 공식 문서로 연결
+https://docs.cloudreve.org/en/overview/quickstart — 현재 v4 공식 문서
+https://docs.cloudreve.org/en/overview/configure — 현재 v4 공식 문서
+https://docs.cloudreve.org/en/overview/build — 현재 v4 공식 문서, 고정 go.mod보다 느슨한 도구 버전 설명
+https://docs.cloudreve.org/en/api/contributing — 현재 v4 공식 개발 문서
+https://docs.cloudreve.org/en/api/file-uri — 현재 v4 공식 API 문서
+https://raw.githubusercontent.com/cloudreve/Cloudreve/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/hashid/hash.go — 고정 커밋 웹 원문 열람 성공
+
+RV-035 — pkg/filemanager/manager/entity.go:117 fs.URI.String
+정상 bootstrap만으로 지정117줄을 보장하지 못함. 문서 기반 보완 가능성과 도달 문제를 분리해야 함.
+기존 공백: URI.String 보조 직접 실행은 있었으나 GetDirectLink 안의 정확한 정책/driver 오류분기117줄 실행이 없었다.
+재검증 선행조건/필요 보완:
+- RV022와 같은 정상 encoder·DBFS·user/group/파일/primary entity 초기화가 선행되어야 한다.
+- RedirectedSource=false의 direct-source 경로에서 getEntityPolicyDriver가 오류를 반환하는 실제 지원 조건이 무엇인지 근거가 필요하다. 정상 local policy 성공은117줄을 건너뛴다.
+- 정상 API 입력·정책 상태로 원117줄이 도달하는 사례를 설명할 수 없으면 원 미확정을 유지한다. URI.String 직접 호출이나 unsupported URI의74줄 오류를117줄 증거로 바꾸지 않는다.
+남은 불확실성:
+- 현재 공식 로컬 저장소/URI 문서는 정상 성공 설정을 설명하며 특정117줄 오류 발생을 보장하지 않는다.
+- 인위적인 unsupported policy·깨진 외래키 fixture를 정상 앱 자료로 간주할 근거를 확보하지 않았다.
+- 소스상 문자열 변환의 C1 보조근거와 원 caller 실행 검증은 별개다. 이번 조사로 라벨을 변경하지 않는다.
+고정 출처(파일·행·SHA256·원문URL):
+- pkg/filemanager/manager/entity.go:99-129 | 1edd8a59e1f5fd7481bb6053778db7a9b0eba1af7b3e068251cef2fb7e0ebc87 | 정확한117줄은 direct-source 정책/driver 오류 분기에만 있음
+https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/entity.go#L99-L129
+- pkg/filemanager/manager/fs.go:65-89 | c8ed3f97fea8e339bc69ff74c78ad4d12bc49717d400993251701218ae757e15 | local driver 성공과 provider별 생성자 분기
+https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/fs.go#L65-L89
+- pkg/filemanager/manager/fs.go:92-116 | c8ed3f97fea8e339bc69ff74c78ad4d12bc49717d400993251701218ae757e15 | 정책조회/driver 생성 오류 반환 경로
+https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/fs.go#L92-L116
+- pkg/filemanager/manager/manager.go:154-172 | 4b5fd30b310673f5cb78f96069fc472a9df003c2e0f620797561692ba34f9993 | 정상 user manager bootstrap
+https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/manager.go#L154-L172
+공식 웹 대조:
+https://docs.cloudreve.org/en/api/contributing — 현재 v4 공식 개발 문서
+https://docs.cloudreve.org/en/usage/storage/local — 현재 v4 공식 문서
+https://docs.cloudreve.org/en/api/file-uri — 현재 v4 공식 API 문서
+https://raw.githubusercontent.com/cloudreve/Cloudreve/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/hashid/hash.go — 고정 커밋 웹 원문 열람 성공
+
+RV-050 — pkg/filemanager/workflows/archive.go:624 manager.GetEntitySource
+공식 local provider는 한정된 추가 환경 확인에 도움. 미확정 사유인 전체 provider·설정 분기 범위를 닫지는 못함.
+기존 공백: 기존 slave task의 entity/policy 제공 경로에서는 실제 SQL0이지만 모든 provider·설정 조회 경로까지 입증되지 않았다.
+재검증 선행조건/필요 보완:
+- 원 SlaveCreateArchiveTask.Do의 entity/policy state와 Node 문맥을 유지한다. manager를 임의로 다른 caller로 교체하지 않는다.
+- 공식 local policy와 작업 전용 임시 Blob 디렉터리를 사용하면 외부 저장소 없이 local driver 경로를 구성할 수 있다. 다만 master-local/slave-remote 정책 변환 규칙을 먼저 일치시켜야 한다.
+- 원624줄이 WithEntity와 WithPolicy를 함께 전달하므로 GetEntitySource의 DB 재조회 생략 여부는 실제 전달 policy ID와 entity PolicyID의 일치에 의존한다.
+- 정상 dependency의 Settings/MimeDetector/EncryptorFactory 등 lazy dependency 초기화가 실행 구간 안에서 DB를 읽는지 별도로 구분할 관측 설계가 필요하다.
+남은 불확실성:
+- 공식 local-storage 문서는 모든 cloud provider 생성자가 SQL을 읽지 않는다는 보장이 아니다.
+- 하나의 local 또는 slave 경로 추가 성공을 전체 지정 호출의 음성으로 확대하지 않는다. 기존 범위 미확정 이유를 그대로 유지한다.
+- 공식 직접 통합테스트 검색에서 이 target을 다루는 테스트를 찾지 못했다. 외부 provider나 운영자료에 접근하지 않았다.
+고정 출처(파일·행·SHA256·원문URL):
+- pkg/filemanager/workflows/archive.go:565-577 | 53a59fc01e8400b7b99348beb795a9a8f90175f25c5810e961afdbfdbee1faa4 | 원 slave task와 nil-user stateless manager
+https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/workflows/archive.go#L565-L577
+- pkg/filemanager/workflows/archive.go:615-631 | 53a59fc01e8400b7b99348beb795a9a8f90175f25c5810e961afdbfdbee1faa4 | 원624줄 entity/policy 전달
+https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/workflows/archive.go#L615-L631
+- pkg/filemanager/manager/entity.go:315-345 | 1edd8a59e1f5fd7481bb6053778db7a9b0eba1af7b3e068251cef2fb7e0ebc87 | Entity 제공 시 재조회 생략과 후속 dependency 생성
+https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/entity.go#L315-L345
+- pkg/filemanager/manager/fs.go:31-62 | c8ed3f97fea8e339bc69ff74c78ad4d12bc49717d400993251701218ae757e15 | slave policy 변환 규칙
+https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/fs.go#L31-L62
+- pkg/filemanager/manager/fs.go:65-116 | c8ed3f97fea8e339bc69ff74c78ad4d12bc49717d400993251701218ae757e15 | provider 선택과 policy override 일치조건
+https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/fs.go#L65-L116
+- application/dependency/dependency.go:231-242 | 4881bccea08394097b287503c80f40a829a2d71c224c67ff04b4f3ebdab0642f | EncryptorFactory의 설정 공급자 의존
+https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/application/dependency/dependency.go#L231-L242
+공식 웹 대조:
+https://docs.cloudreve.org/en/overview/configure — 현재 v4 공식 문서
+https://docs.cloudreve.org/en/api/contributing — 현재 v4 공식 개발 문서
+https://docs.cloudreve.org/en/usage/storage/local — 현재 v4 공식 문서
+
+한계
+일부 고정 커밋 GitHub/Raw URL은 브라우징 도구에서 접근 오류였다. 원문 파일·행·SHA는 로컬 git show COMMIT:path로 확인했다.
+웹 응답은 줄바꿈/공백 정규화가 있어 원바이트 SHA로 사용하지 않았다. manifest SHA는 고정 Git blob 사본의 해시다.
+현재 웹 문서는 조회시점 자료이며 고정 커밋의 내용과 동일하다고 주장하지 않는다.
+RV054/076/086/113/117 및 동일 실행경로 재실행·우회 없음. 이번 범위의 앱/테스트/서버도 실행하지 않음.
+코드 사본은 출처 보존용이며 실행가능 패키지나 전체 재현환경이 아니다. 프로젝트별 LICENSE 사본을 함께 보존했다.

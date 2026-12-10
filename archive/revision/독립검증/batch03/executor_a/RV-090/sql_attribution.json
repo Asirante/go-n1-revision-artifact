@@ -1,0 +1,824 @@
+[
+  {
+    "N": 1,
+    "repetition": 1,
+    "selected_SQL": [
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0000 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0000] error=<nil> STACK=goroutine 62 [running]:",
+        "arguments": "rv-user-0000 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0000",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0000] error=<nil> STACK=goroutine 62 [running]:",
+        "arguments": "rv-user-0000",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0000] error=<nil> STACK=goroutine 6 [running]:",
+        "arguments": "rv-user-0000",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      }
+    ],
+    "selected_writes": []
+  },
+  {
+    "N": 1,
+    "repetition": 2,
+    "selected_SQL": [
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0000 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0000] error=<nil> STACK=goroutine 48 [running]:",
+        "arguments": "rv-user-0000 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0000",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0000] error=<nil> STACK=goroutine 48 [running]:",
+        "arguments": "rv-user-0000",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0000] error=<nil> STACK=goroutine 51 [running]:",
+        "arguments": "rv-user-0000",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      }
+    ],
+    "selected_writes": []
+  },
+  {
+    "N": 5,
+    "repetition": 1,
+    "selected_SQL": [
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0004 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0004] error=<nil> STACK=goroutine 55 [running]:",
+        "arguments": "rv-user-0004 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0004",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0004] error=<nil> STACK=goroutine 55 [running]:",
+        "arguments": "rv-user-0004",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0001 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0001] error=<nil> STACK=goroutine 55 [running]:",
+        "arguments": "rv-user-0001 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0001",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0004] error=<nil> STACK=goroutine 36 [running]:",
+        "arguments": "rv-user-0004",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0001] error=<nil> STACK=goroutine 55 [running]:",
+        "arguments": "rv-user-0001",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0001] error=<nil> STACK=goroutine 30 [running]:",
+        "arguments": "rv-user-0001",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0000 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0000] error=<nil> STACK=goroutine 55 [running]:",
+        "arguments": "rv-user-0000 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0000",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0000] error=<nil> STACK=goroutine 55 [running]:",
+        "arguments": "rv-user-0000",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0002 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0002] error=<nil> STACK=goroutine 55 [running]:",
+        "arguments": "rv-user-0002 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0002",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0000] error=<nil> STACK=goroutine 37 [running]:",
+        "arguments": "rv-user-0000",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0002] error=<nil> STACK=goroutine 55 [running]:",
+        "arguments": "rv-user-0002",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0003 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0003] error=<nil> STACK=goroutine 55 [running]:",
+        "arguments": "rv-user-0003 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0003",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0002] error=<nil> STACK=goroutine 62 [running]:",
+        "arguments": "rv-user-0002",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0003] error=<nil> STACK=goroutine 55 [running]:",
+        "arguments": "rv-user-0003",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0003] error=<nil> STACK=goroutine 63 [running]:",
+        "arguments": "rv-user-0003",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      }
+    ],
+    "selected_writes": []
+  },
+  {
+    "N": 5,
+    "repetition": 2,
+    "selected_SQL": [
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0004 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0004] error=<nil> STACK=goroutine 53 [running]:",
+        "arguments": "rv-user-0004 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0004",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0004] error=<nil> STACK=goroutine 53 [running]:",
+        "arguments": "rv-user-0004",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0001 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0001] error=<nil> STACK=goroutine 53 [running]:",
+        "arguments": "rv-user-0001 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0001",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0004] error=<nil> STACK=goroutine 60 [running]:",
+        "arguments": "rv-user-0004",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0001] error=<nil> STACK=goroutine 53 [running]:",
+        "arguments": "rv-user-0001",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0000 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0000] error=<nil> STACK=goroutine 53 [running]:",
+        "arguments": "rv-user-0000 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0000",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0001] error=<nil> STACK=goroutine 38 [running]:",
+        "arguments": "rv-user-0001",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0000] error=<nil> STACK=goroutine 53 [running]:",
+        "arguments": "rv-user-0000",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0002 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0002] error=<nil> STACK=goroutine 53 [running]:",
+        "arguments": "rv-user-0002 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0002",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0000] error=<nil> STACK=goroutine 39 [running]:",
+        "arguments": "rv-user-0000",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0002] error=<nil> STACK=goroutine 53 [running]:",
+        "arguments": "rv-user-0002",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0003 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0003] error=<nil> STACK=goroutine 53 [running]:",
+        "arguments": "rv-user-0003 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0003",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0002] error=<nil> STACK=goroutine 30 [running]:",
+        "arguments": "rv-user-0002",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0003] error=<nil> STACK=goroutine 53 [running]:",
+        "arguments": "rv-user-0003",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0003] error=<nil> STACK=goroutine 40 [running]:",
+        "arguments": "rv-user-0003",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      }
+    ],
+    "selected_writes": []
+  },
+  {
+    "N": 20,
+    "repetition": 1,
+    "selected_SQL": [
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0019 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0019] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0019 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0019",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0019] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0019",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0009 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0009] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0009 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0009",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0019] error=<nil> STACK=goroutine 44 [running]:",
+        "arguments": "rv-user-0019",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0009] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0009",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0000 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0000] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0000 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0000",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0000] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0000",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0001 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0001] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0001 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0001",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0009] error=<nil> STACK=goroutine 75 [running]:",
+        "arguments": "rv-user-0009",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0000] error=<nil> STACK=goroutine 76 [running]:",
+        "arguments": "rv-user-0000",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0001] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0001",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0002 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0002] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0002 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0002",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0001] error=<nil> STACK=goroutine 117 [running]:",
+        "arguments": "rv-user-0001",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0002] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0002",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0003 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0003] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0003 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0003",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0002] error=<nil> STACK=goroutine 45 [running]:",
+        "arguments": "rv-user-0002",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0003] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0003",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0004 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0004] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0004 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0004",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0003] error=<nil> STACK=goroutine 2 [running]:",
+        "arguments": "rv-user-0003",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0004] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0004",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0005 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0005] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0005 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0005",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0004] error=<nil> STACK=goroutine 118 [running]:",
+        "arguments": "rv-user-0004",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0005] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0005",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0006 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0006] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0006 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0006",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0005] error=<nil> STACK=goroutine 119 [running]:",
+        "arguments": "rv-user-0005",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0006] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0006",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0007 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0007] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0007 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0007",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0006] error=<nil> STACK=goroutine 3 [running]:",
+        "arguments": "rv-user-0006",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0007] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0007",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0008 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0008] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0008 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0008",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0007] error=<nil> STACK=goroutine 46 [running]:",
+        "arguments": "rv-user-0007",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0008] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0008",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0014 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0014] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0014 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0014",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0008] error=<nil> STACK=goroutine 47 [running]:",
+        "arguments": "rv-user-0008",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0014] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0014",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0010 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0010] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0010 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0010",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0014] error=<nil> STACK=goroutine 120 [running]:",
+        "arguments": "rv-user-0014",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0010] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0010",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0011 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0011] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0011 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0011",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0010] error=<nil> STACK=goroutine 77 [running]:",
+        "arguments": "rv-user-0010",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0011] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0011",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0011] error=<nil> STACK=goroutine 48 [running]:",
+        "arguments": "rv-user-0011",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0012 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0012] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0012 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0012",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0012] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0012",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0013 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0013] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0013 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0013",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0012] error=<nil> STACK=goroutine 121 [running]:",
+        "arguments": "rv-user-0012",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0013] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0013",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0016 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0016] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0016 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0016",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0013] error=<nil> STACK=goroutine 49 [running]:",
+        "arguments": "rv-user-0013",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0016] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0016",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0015 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0015] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0015 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0015",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0016] error=<nil> STACK=goroutine 130 [running]:",
+        "arguments": "rv-user-0016",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0015] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0015",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0017 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0017] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0017 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0017",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0015] error=<nil> STACK=goroutine 131 [running]:",
+        "arguments": "rv-user-0015",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0017] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0017",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0018 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0018] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0018 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0018",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0017] error=<nil> STACK=goroutine 132 [running]:",
+        "arguments": "rv-user-0017",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0018] error=<nil> STACK=goroutine 95 [running]:",
+        "arguments": "rv-user-0018",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0018] error=<nil> STACK=goroutine 122 [running]:",
+        "arguments": "rv-user-0018",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      }
+    ],
+    "selected_writes": []
+  },
+  {
+    "N": 20,
+    "repetition": 2,
+    "selected_SQL": [
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0019 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0019] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0019 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0019",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0019] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0019",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0009 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0009] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0009 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0009",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0019] error=<nil> STACK=goroutine 74 [running]:",
+        "arguments": "rv-user-0019",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0009] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0009",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0000 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0000] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0000 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0000",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0009] error=<nil> STACK=goroutine 114 [running]:",
+        "arguments": "rv-user-0009",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0000] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0000",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0001 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0001] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0001 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0001",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0000] error=<nil> STACK=goroutine 75 [running]:",
+        "arguments": "rv-user-0000",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0001] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0001",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0002 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0002] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0002 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0002",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0001] error=<nil> STACK=goroutine 115 [running]:",
+        "arguments": "rv-user-0001",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0002] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0002",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0003 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0003] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0003 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0003",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0002] error=<nil> STACK=goroutine 116 [running]:",
+        "arguments": "rv-user-0002",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0003] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0003",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0004 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0004] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0004 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0004",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0003] error=<nil> STACK=goroutine 117 [running]:",
+        "arguments": "rv-user-0003",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0004] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0004",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0005 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0005] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0005 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0005",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0004] error=<nil> STACK=goroutine 102 [running]:",
+        "arguments": "rv-user-0004",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0005] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0005",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0006 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0006] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0006 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0006",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0005] error=<nil> STACK=goroutine 76 [running]:",
+        "arguments": "rv-user-0005",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0006] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0006",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0007 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0007] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0007 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0007",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0006] error=<nil> STACK=goroutine 77 [running]:",
+        "arguments": "rv-user-0006",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0007] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0007",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0008 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0008] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0008 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0008",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0007] error=<nil> STACK=goroutine 103 [running]:",
+        "arguments": "rv-user-0007",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0008] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0008",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0014 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0014] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0014 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0014",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0008] error=<nil> STACK=goroutine 104 [running]:",
+        "arguments": "rv-user-0008",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0014] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0014",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0010 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0010] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0010 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0010",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0014] error=<nil> STACK=goroutine 118 [running]:",
+        "arguments": "rv-user-0014",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0010] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0010",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0011 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0011] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0011 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0011",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0010] error=<nil> STACK=goroutine 105 [running]:",
+        "arguments": "rv-user-0010",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0011] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0011",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0012 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0012] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0012 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0012",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0011] error=<nil> STACK=goroutine 119 [running]:",
+        "arguments": "rv-user-0011",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0012] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0012",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0013 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0013] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0013 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0013",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0012] error=<nil> STACK=goroutine 120 [running]:",
+        "arguments": "rv-user-0012",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0013] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0013",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0016 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0016] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0016 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0016",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0013] error=<nil> STACK=goroutine 29 [running]:",
+        "arguments": "rv-user-0013",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0016] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0016",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0015 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0015] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0015 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0015",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0016] error=<nil> STACK=goroutine 106 [running]:",
+        "arguments": "rv-user-0016",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0015] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0015",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0017 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0017] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0017 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0017",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0015] error=<nil> STACK=goroutine 30 [running]:",
+        "arguments": "rv-user-0015",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0017] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0017",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1\" args=[rv-user-0018 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0018] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0018 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0018",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0017] error=<nil> STACK=goroutine 31 [running]:",
+        "arguments": "rv-user-0017",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?\" args=[rv-user-0018] error=<nil> STACK=goroutine 72 [running]:",
+        "arguments": "rv-user-0018",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      },
+      {
+        "sql_log": "rv_blind_test.go:4: SQL query=\"SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?\" args=[rv-user-0018] error=<nil> STACK=goroutine 107 [running]:",
+        "arguments": "rv-user-0018",
+        "attribution": "original target stack or source-linked descendant goroutine"
+      }
+    ],
+    "selected_writes": []
+  }
+]

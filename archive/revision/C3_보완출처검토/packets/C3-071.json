@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-071",
+  "repository": "apache/answer",
+  "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "internal/repo/activity/vote_repo.go",
+  "loop_line": 393,
+  "call_line": 395,
+  "column": 17,
+  "kind": "sink",
+  "callee": "(xorm.Session).Get",
+  "expression": "vr.data.DB.Context(ctx). Where(builder.Eq{\"user_id\": action.ActivityUserID}). And(builder.Eq{\"trigge…",
+  "source_sha256": "bdf1c25c519c00ed41249b5b8470b93e99fe483b1ecc42cdf67319013d187626",
+  "code_excerpt": "378: \t\t}\n379: \t\tif _, err = session.ID(activity.ID).Cols(\"cancelled\", \"cancelled_at\").\n380: \t\t\tUpdate(&entity.Activity{\n381: \t\t\t\tCancelled:   entity.ActivityCancelled,\n382: \t\t\t\tCancelledAt: time.Now(),\n383: \t\t\t}); err != nil {\n384: \t\t\tlog.Error(err)\n385: \t\t\treturn err\n386: \t\t}\n387: \t}\n388: \treturn nil\n389: }\n390: \n391: func (vr *VoteRepo) getExistActivity(ctx context.Context, op *schema.VoteOperationInfo) ([]*entity.Activity, error) {\n392: \tvar activities []*entity.Activity\n393: \tfor _, action := range op.Activities {\n394: \t\tt := &entity.Activity{}\n395: \t\texist, err := vr.data.DB.Context(ctx).\n396: \t\t\tWhere(builder.Eq{\"user_id\": action.ActivityUserID}).\n397: \t\t\tAnd(builder.Eq{\"trigger_user_id\": action.TriggerUserID}).\n398: \t\t\tAnd(builder.Eq{\"activity_type\": action.ActivityType}).\n399: \t\t\tAnd(builder.Eq{\"object_id\": op.ObjectID}).\n400: \t\t\tGet(t)\n401: \t\tif err != nil {\n402: \t\t\treturn nil, errors.InternalServer(reason.DatabaseError).WithError(err).WithStack()\n403: \t\t}\n404: \t\tif exist {\n405: \t\t\tactivities = append(activities, t)\n406: \t\t}\n407: \t}\n408: \treturn activities, nil\n409: }\n410: \n411: func (vr *VoteRepo) countVoteUp(ctx context.Context, objectID, objectType string) (count int64) {\n412: \tcount, err := vr.countVote(ctx, objectID, objectType, constant.ActVoteUp)\n413: \tif err != nil {\n414: \t\tlog.Errorf(\"get vote up count error: %v\", err)\n415: \t}\n416: \treturn count\n417: }\n418: \n419: func (vr *VoteRepo) countVoteDown(ctx context.Context, objectID, objectType string) (count int64) {\n420: \tcount, err := vr.countVote(ctx, objectID, objectType, constant.ActVoteDown)\n421: \tif err != nil {\n422: \t\tlog.Errorf(\"get vote down count error: %v\", err)\n423: \t}\n424: \treturn count\n425: }\n426: \n427: func (vr *VoteRepo) countVote(ctx context.Context, objectID, objectType, action string) (count int64, err error) {\n428: \tactivity := &entity.Activity{}"
+}

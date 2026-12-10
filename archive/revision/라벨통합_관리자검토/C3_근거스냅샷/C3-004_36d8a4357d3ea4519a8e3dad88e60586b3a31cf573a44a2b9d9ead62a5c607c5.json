@@ -1,0 +1,90 @@
+{
+  "C3": "X",
+  "proven_bound": 1,
+  "exclusion_kind": "closed_application_configuration",
+  "bound_scope": "Per selected route-middleware loop in the pinned application",
+  "variable_source": "Route.middlewares starts empty; Middleware appends one function. Every production route construction found uses either zero or one Middleware call.",
+  "operating_entrypoints": [
+    "cmd/server/main.go registers the fixed route handlers; Router dispatches each Route.middlewares at router.go203."
+  ],
+  "checked_alternative_paths": [
+    "Searched all pinned production Middleware invocations and middlewares assignments. Agent has five separate routes with one CheckSign each; Deploy has four separate routes with one middleware each.",
+    "Router global middleware collection and its earlier loop are a different collection and target."
+  ],
+  "assumptions": [
+    "Closed current application wiring, excluding external programs that import and repeatedly call the exported Route.Middleware API."
+  ],
+  "C1_structural_observation": "Callbacks differ; no blanket pure-call or DB-read determination is made.",
+  "limitations": [
+    "The exported route construction API itself permits arbitrarily many appended middleware functions. Bound 1 is not a universal library contract.",
+    "C3 supplement only: not a new execution sample, not an AI-error-rate denominator addition, and not a final N+1/reference label."
+  ],
+  "packet_id": "C3-004",
+  "repository": "zhenorzz/goploy",
+  "commit": "436d5e3f34718eb53e123e58d46e35857709a9dd",
+  "target": {
+    "file": "internal/server/router.go",
+    "loop_line": 203,
+    "call_line": 204,
+    "callee": "(함수 값)",
+    "expression": "middleware(gp)"
+  },
+  "evidence_files": [
+    {
+      "repository": "zhenorzz/goploy",
+      "commit": "436d5e3f34718eb53e123e58d46e35857709a9dd",
+      "path": "internal/server/router.go",
+      "line_start": 203,
+      "line_end": 204,
+      "sha256": "75ba22c0f5becfd3f6e7db6b58bb3d7e8b5638668b7c3272ee6938db9cd9dbd2",
+      "snapshot": "sources/C3-004/internal/server/router.go"
+    },
+    {
+      "repository": "zhenorzz/goploy",
+      "commit": "436d5e3f34718eb53e123e58d46e35857709a9dd",
+      "path": "internal/server/route.go",
+      "line_start": 9,
+      "line_end": 51,
+      "sha256": "1be491bb443826fc1fac2aad23f5341f14d0a216e0fd6e7ab7992662c3f39c86",
+      "snapshot": "sources/C3-004/internal/server/route.go"
+    },
+    {
+      "repository": "zhenorzz/goploy",
+      "commit": "436d5e3f34718eb53e123e58d46e35857709a9dd",
+      "path": "cmd/server/api/agent/handler.go",
+      "line_start": 15,
+      "line_end": 27,
+      "sha256": "4052b52238ed9532d53f88e5e5e69b3fac49ce870f827d66c0318ad4a3777acb",
+      "snapshot": "sources/C3-004/cmd/server/api/agent/handler.go"
+    },
+    {
+      "repository": "zhenorzz/goploy",
+      "commit": "436d5e3f34718eb53e123e58d46e35857709a9dd",
+      "path": "cmd/server/api/deploy/handler.go",
+      "line_start": 45,
+      "line_end": 60,
+      "sha256": "c515677f77c23d3888ef6fb6b69d7985b2980390a892f685d0ef7d0fe3bea90a",
+      "snapshot": "sources/C3-004/cmd/server/api/deploy/handler.go"
+    },
+    {
+      "repository": "zhenorzz/goploy",
+      "commit": "436d5e3f34718eb53e123e58d46e35857709a9dd",
+      "path": "cmd/server/main.go",
+      "line_start": 122,
+      "line_end": 135,
+      "sha256": "5fbb1d4e72459820b911372582c9a7b0f5cdd59b540c0c9d2cab857a931deefd",
+      "snapshot": "sources/C3-004/cmd/server/main.go"
+    }
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "execution_performed": false,
+  "model_identity": "unknown",
+  "created_at": "2026-12-10T10:47:24.615067+00:00",
+  "search_evidence": [
+    "C3-004/search_193253717132.json",
+    "C3-004/search_193315881421.json",
+    "C3-004/search_193510626624.json",
+    "C3-004/search_194113575485.json"
+  ]
+}

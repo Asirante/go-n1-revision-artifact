@@ -1,0 +1,197 @@
+{
+  "packet_id": "RV-057",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "Actual GetTemplates calls GetTemplateEnvironments per template."
+  },
+  "C2": {
+    "value": true,
+    "basis": "Measured target bound argument vectors retained separately from surrounding SQL."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Variable input list/group source; no enforced normal B<20 established. N20 test is not a bound proof."
+  },
+  "C4": {
+    "basis": "Empty environment results tested, preserving normal repository/project setup and other template reads.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "target_read_queries": 5
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "target_read_queries": 5
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/semaphoreui/semaphore/db/sql/template.go:419.3,420.17 2 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/semaphoreui/semaphore/db/sql/template.go:419.3,420.17 2 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/semaphoreui/semaphore/db/sql/template.go:419.3,420.17 2 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/semaphoreui/semaphore/db/sql/template.go:419.3,420.17 2 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/semaphoreui/semaphore/db/sql/template.go:419.3,420.17 2 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/semaphoreui/semaphore/db/sql/template.go:419.3,420.17 2 5"
+        ]
+      }
+    ],
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      }
+    ],
+    "loop_accounting": "For the selected nonrecursive/leaf/distinct-item fixture, raw designated loop body iterations I=N and designated calls C=N; original source blocks retained above. Loop header entry count is not substituted for body iterations. Async completion/other nested loops noted separately when applicable."
+  },
+  "proposed_label": "양성",
+  "not_final_study_label": true,
+  "repair_count": 0,
+  "limitations": [
+    "Empty environment results tested, preserving normal repository/project setup and other template reads."
+  ],
+  "source_hashes": {
+    "target_sha256": "807239ceb48f11a422eeb9b4d5e59e0f6f3385807167734867d223f1defd0b2f",
+    "expected": "807239ceb48f11a422eeb9b4d5e59e0f6f3385807167734867d223f1defd0b2f",
+    "matches": true,
+    "harness_sha256": "c319e757d0213ed0888f180ab0065bcc671bd0e514d1e1c49fae7732a5028e43"
+  },
+  "evidence_files": [
+    "RV-057/build.log",
+    "RV-057/build_command.json",
+    "RV-057/callsite.json",
+    "RV-057/executed_harness.go",
+    "RV-057/harness_design.json",
+    "RV-057/n1_r1.command.json",
+    "RV-057/n1_r1.cover",
+    "RV-057/n1_r1.log",
+    "RV-057/n1_r2.command.json",
+    "RV-057/n1_r2.cover",
+    "RV-057/n1_r2.log",
+    "RV-057/n20_r1.command.json",
+    "RV-057/n20_r1.cover",
+    "RV-057/n20_r1.log",
+    "RV-057/n20_r2.command.json",
+    "RV-057/n20_r2.cover",
+    "RV-057/n20_r2.log",
+    "RV-057/n5_r1.command.json",
+    "RV-057/n5_r1.cover",
+    "RV-057/n5_r1.log",
+    "RV-057/n5_r2.command.json",
+    "RV-057/n5_r2.cover",
+    "RV-057/n5_r2.log",
+    "RV-057/observations.json",
+    "RV-057/orchestration.log",
+    "RV-057/packet.json",
+    "RV-057/plan.json",
+    "RV-057/preflight.log",
+    "RV-057/preflight_command.json",
+    "RV-057/target_source.go"
+  ],
+  "command_log": {
+    "build": "RV-057/build_command.json",
+    "runs": [
+      "RV-057/n1_r1.command.json",
+      "RV-057/n1_r2.command.json",
+      "RV-057/n20_r1.command.json",
+      "RV-057/n20_r2.command.json",
+      "RV-057/n5_r1.command.json",
+      "RV-057/n5_r2.command.json"
+    ]
+  },
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "denominator_retained": true,
+  "blinding_log": "blinding_log.json",
+  "review_status": "pending independent evidence audit"
+}

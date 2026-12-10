@@ -1,0 +1,197 @@
+{
+  "packet_id": "RV-055",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "One real order SELECT per distinct payment owner group; GetPayments empty-owner list is the selected all-organizations route."
+  },
+  "C2": {
+    "value": true,
+    "basis": "Measured target bound argument vectors retained separately from surrounding SQL."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Variable input list/group source; no enforced normal B<20 established. N20 test is not a bound proof."
+  },
+  "C4": {
+    "basis": "Already batches all order names within each owner. Tested N is distinct owners, not number of payments; no owner-count upper bound established.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "target_read_queries": 5
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "target_read_queries": 5
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/casdoor/casdoor/object/payment.go:129.3,131.17 3 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/casdoor/casdoor/object/payment.go:129.3,131.17 3 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/casdoor/casdoor/object/payment.go:129.3,131.17 3 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/casdoor/casdoor/object/payment.go:129.3,131.17 3 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/casdoor/casdoor/object/payment.go:129.3,131.17 3 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/casdoor/casdoor/object/payment.go:129.3,131.17 3 5"
+        ]
+      }
+    ],
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      }
+    ],
+    "loop_accounting": "For the selected nonrecursive/leaf/distinct-item fixture, raw designated loop body iterations I=N and designated calls C=N; original source blocks retained above. Loop header entry count is not substituted for body iterations. Async completion/other nested loops noted separately when applicable."
+  },
+  "proposed_label": "양성",
+  "not_final_study_label": true,
+  "repair_count": 0,
+  "limitations": [
+    "Already batches all order names within each owner. Tested N is distinct owners, not number of payments; no owner-count upper bound established."
+  ],
+  "source_hashes": {
+    "target_sha256": "130bff535e08f08d2985ce29b86728520e64f907a495c4afa396bcf52a3c708f",
+    "expected": "130bff535e08f08d2985ce29b86728520e64f907a495c4afa396bcf52a3c708f",
+    "matches": true,
+    "harness_sha256": "f9cd166481c5b4d8bc29e009b3b867d4e6ec3fd3ce46e33f368a184e9f242d90"
+  },
+  "evidence_files": [
+    "RV-055/build.log",
+    "RV-055/build_command.json",
+    "RV-055/callsite.json",
+    "RV-055/executed_harness.go",
+    "RV-055/harness_design.json",
+    "RV-055/n1_r1.command.json",
+    "RV-055/n1_r1.cover",
+    "RV-055/n1_r1.log",
+    "RV-055/n1_r2.command.json",
+    "RV-055/n1_r2.cover",
+    "RV-055/n1_r2.log",
+    "RV-055/n20_r1.command.json",
+    "RV-055/n20_r1.cover",
+    "RV-055/n20_r1.log",
+    "RV-055/n20_r2.command.json",
+    "RV-055/n20_r2.cover",
+    "RV-055/n20_r2.log",
+    "RV-055/n5_r1.command.json",
+    "RV-055/n5_r1.cover",
+    "RV-055/n5_r1.log",
+    "RV-055/n5_r2.command.json",
+    "RV-055/n5_r2.cover",
+    "RV-055/n5_r2.log",
+    "RV-055/observations.json",
+    "RV-055/orchestration.log",
+    "RV-055/packet.json",
+    "RV-055/plan.json",
+    "RV-055/preflight.log",
+    "RV-055/preflight_command.json",
+    "RV-055/target_source.go"
+  ],
+  "command_log": {
+    "build": "RV-055/build_command.json",
+    "runs": [
+      "RV-055/n1_r1.command.json",
+      "RV-055/n1_r2.command.json",
+      "RV-055/n20_r1.command.json",
+      "RV-055/n20_r2.command.json",
+      "RV-055/n5_r1.command.json",
+      "RV-055/n5_r2.command.json"
+    ]
+  },
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "denominator_retained": true,
+  "blinding_log": "blinding_log.json",
+  "review_status": "pending independent evidence audit"
+}

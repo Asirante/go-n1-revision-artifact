@@ -1,0 +1,80 @@
+{
+  "C3": "X",
+  "proven_bound": 36,
+  "exclusion_kind": "closed_application_migration_registry",
+  "bound_scope": "Closed migration list; normal version progression ranges a subset of36 entries",
+  "variable_source": "migrations is a package-local literal of36 NewMigration entries. ExpectedVersion uses its length; the loop advances currentDBVersion until that bound. A persisted current version or upgrade selector determines a subset, not newly supplied migration entries.",
+  "operating_entrypoints": [
+    "Migrate -> current version/expected version loop -> migrationFunc.Migrate failure -> err.Error182 -> return183"
+  ],
+  "checked_alternative_paths": [
+    "Successful migrations can continue; they never reach selected182.",
+    "Cache-flush error187 can continue and is a different call identity. Version-update error192 is also distinct."
+  ],
+  "assumptions": [
+    "Normal currentDBVersion is a valid migration index or later version; arbitrary corrupted negative versions are not used to infer operational bounds."
+  ],
+  "C1_structural_observation": "Error formatting is visible, but the dynamic error implementation was not executed or universally classified.",
+  "limitations": [
+    "Closed-list exclusion is separate from the B<20 rule:36 is not a small bound. target_call_bound1 follows the selected error branch return and is not the raw-loop bound. GetMigrations exposes elements to callers, but cannot change the original slice length; no production registry replacement/append was found.",
+    "C3 supplement only: not a new execution sample, not an AI-error-rate denominator addition, and not a final N+1/reference label."
+  ],
+  "target_call_bound": 1,
+  "packet_id": "C3-058",
+  "repository": "apache/answer",
+  "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+  "target": {
+    "file": "internal/migrations/migrations.go",
+    "loop_line": 176,
+    "call_line": 182,
+    "callee": "(error).Error",
+    "expression": "err.Error()"
+  },
+  "evidence_files": [
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/migrations/migrations.go",
+      "line_start": 176,
+      "line_end": 182,
+      "sha256": "23eca8e9ac115cb6972ceae47b8055cb84d00d37a7550a877db1cca19ac9cfe6",
+      "snapshot": "sources/C3-058/internal/migrations/migrations.go"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/migrations/migrations.go",
+      "line_start": 76,
+      "line_end": 118,
+      "sha256": "23eca8e9ac115cb6972ceae47b8055cb84d00d37a7550a877db1cca19ac9cfe6",
+      "snapshot": "sources/C3-058/internal/migrations/migrations.go"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/migrations/migrations.go",
+      "line_start": 140,
+      "line_end": 144,
+      "sha256": "23eca8e9ac115cb6972ceae47b8055cb84d00d37a7550a877db1cca19ac9cfe6",
+      "snapshot": "sources/C3-058/internal/migrations/migrations.go"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/migrations/migrations.go",
+      "line_start": 161,
+      "line_end": 196,
+      "sha256": "23eca8e9ac115cb6972ceae47b8055cb84d00d37a7550a877db1cca19ac9cfe6",
+      "snapshot": "sources/C3-058/internal/migrations/migrations.go"
+    }
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "execution_performed": false,
+  "model_identity": "unknown",
+  "created_at": "2026-12-10T10:47:24.640764+00:00",
+  "search_evidence": [
+    "C3-058/search_193349312733.json",
+    "C3-058/search_194550110033.json"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "packet_id": "C3-042",
+  "C3": "O",
+  "exclusion_kind": "none_small_bound",
+  "proven_bound": 200,
+  "variable_source": "ProjectExporter loads DB projects; SQL GetAllProjects limits200, then loaded project keys feed TaskExporter.",
+  "operating_entrypoints": [
+    "services/export/Project.go:9",
+    "services/export/Exporter.go:220,333",
+    "db/sql/project.go:26",
+    "services/export/Task.go:14"
+  ],
+  "evidence_files": [
+    {
+      "repository": "semaphoreui/semaphore",
+      "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+      "path": "services/export/Task.go",
+      "loop_line": 20,
+      "call_line": 21,
+      "sha256": "1a3401ab9e66f9edc8cd1d2dcce9846f677e106c38958183290ff3e9e8ed7eab",
+      "packet_hash_match": true
+    }
+  ],
+  "checked_alternative_paths": [
+    "Explicit SQL Limit200 is >=20 and does not justify small-bound exclusion.",
+    "Bound200 is scoped to normal SQL-store ExporterChain path; generic Store/DataExporter implementations are not proven globally bounded."
+  ],
+  "assumptions": [
+    "Scope is this designated loop in the pinned commit; repeated invocations or nested callback work do not change its per-invocation bound."
+  ],
+  "C1_structural_observation": "GetProjectTasks reads task data; no execution in supplement.",
+  "limitations": [
+    "Source-only; no runtime test and no final reference label.",
+    "Not an added execution sample or AI-error-rate denominator."
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "supporting_path_evidence": [
+    {
+      "repository": "semaphoreui/semaphore",
+      "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+      "path": "api/projects/projects.go",
+      "sha256": "18e4fff15c9b3870c04193c9fd289c5d31f28e05c7fc341e2b06d3c7b8ad66dd",
+      "matching_lines": [
+        27,
+        35
+      ]
+    },
+    {
+      "repository": "semaphoreui/semaphore",
+      "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+      "path": "db/Store.go",
+      "sha256": "34977211f4de9b273efb5c3084c7262b860f18ef3bbdafbb6763847265917536",
+      "matching_lines": [
+        243
+      ]
+    },
+    {
+      "repository": "semaphoreui/semaphore",
+      "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+      "path": "db/sql/project.go",
+      "sha256": "92f6d2eadfe1bf7fb9761408cdbc4c62db63af79f7c5416eeb7bf82d8a60c9d0",
+      "matching_lines": [
+        42
+      ]
+    },
+    {
+      "repository": "semaphoreui/semaphore",
+      "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+      "path": "services/export/Exporter.go",
+      "sha256": "952684d4b7429ae2ec2a0e78f48edc724a22c484758a27b82f230753a92a6f8e",
+      "matching_lines": [
+        220,
+        333
+      ]
+    },
+    {
+      "repository": "semaphoreui/semaphore",
+      "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+      "path": "services/export/Project.go",
+      "sha256": "4661d49f300fece8ce12c84e57db8cf86d29f16cbe1683e7717218843444581a",
+      "matching_lines": [
+        9
+      ]
+    }
+  ],
+  "supporting_path_artifact": "quality_review/path_traces.json"
+}

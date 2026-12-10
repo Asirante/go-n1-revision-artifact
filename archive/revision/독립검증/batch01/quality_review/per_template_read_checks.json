@@ -1,0 +1,931 @@
+{
+  "review_type": "retained_log_per_template_checks",
+  "model_snapshot": "unknown",
+  "thresholds": "q20>=20; q20-q1>=19; q5-q1>=4; d20>=20; d20-d1>=19, for one identical READ template in both repetitions",
+  "packets": [
+    {
+      "packet_id": "RV-002",
+      "same_read_template_qualifies": false,
+      "qualified_template_ids": [],
+      "status": "threshold_not_established",
+      "templates": [
+        {
+          "template_id": "fedc5bb28913009a",
+          "sql_template": "SELECT `id`, `key`, `value` FROM `config` WHERE `id`=? LIMIT 1",
+          "method": "independent_original_stack_filter",
+          "runs": [
+            {
+              "N": 1,
+              "rep": 1,
+              "q": 1,
+              "d": 1
+            },
+            {
+              "N": 1,
+              "rep": 2,
+              "q": 1,
+              "d": 1
+            },
+            {
+              "N": 5,
+              "rep": 1,
+              "q": 1,
+              "d": 1
+            },
+            {
+              "N": 5,
+              "rep": 2,
+              "q": 1,
+              "d": 1
+            },
+            {
+              "N": 20,
+              "rep": 1,
+              "q": 1,
+              "d": 1
+            },
+            {
+              "N": 20,
+              "rep": 2,
+              "q": 1,
+              "d": 1
+            }
+          ],
+          "per_template_checks": [
+            {
+              "rep": 1,
+              "q1": 1,
+              "q5": 1,
+              "q20": 1,
+              "d1": 1,
+              "d5": 1,
+              "d20": 1,
+              "read_growth": false,
+              "distinct_growth": false
+            },
+            {
+              "rep": 2,
+              "q1": 1,
+              "q5": 1,
+              "q20": 1,
+              "d1": 1,
+              "d5": 1,
+              "d20": 1,
+              "read_growth": false,
+              "distinct_growth": false
+            }
+          ],
+          "qualifies_both_repetitions": false
+        }
+      ],
+      "logs": [
+        {
+          "file": "executor_a/RV-002/n1_r1.log",
+          "sha256": "4b70299e003a3bd918d83da4453d3c5261f0a992219b44487739a882a6ae687c",
+          "N": 1,
+          "rep": 1,
+          "attributed_reads": 1
+        },
+        {
+          "file": "executor_a/RV-002/n1_r2.log",
+          "sha256": "89065a3eec1aca5dbd35512208b711f1b3072749804d76af7dad13a4103de8dc",
+          "N": 1,
+          "rep": 2,
+          "attributed_reads": 1
+        },
+        {
+          "file": "executor_a/RV-002/n20_r1.log",
+          "sha256": "f5766875bd981f4777dbf618b4d08bfbb005325d59e35e3b5dc74b3b924bbdcb",
+          "N": 20,
+          "rep": 1,
+          "attributed_reads": 1
+        },
+        {
+          "file": "executor_a/RV-002/n20_r2.log",
+          "sha256": "1c5677dc9bb6d732a0298dad9907bbe1fcd6e6d1f4aa7531dec2a06ff882fa12",
+          "N": 20,
+          "rep": 2,
+          "attributed_reads": 1
+        },
+        {
+          "file": "executor_a/RV-002/n5_r1.log",
+          "sha256": "122da004cb542aa274525e1c949cded98aaa1269386f6368e5a0da04bb28dc8c",
+          "N": 5,
+          "rep": 1,
+          "attributed_reads": 1
+        },
+        {
+          "file": "executor_a/RV-002/n5_r2.log",
+          "sha256": "3ae5960790ac5682581b07967910f40e2f83c2bfc479d880daf3fe8e1b31e310",
+          "N": 5,
+          "rep": 2,
+          "attributed_reads": 1
+        }
+      ],
+      "no_parsed_reads_logs": [],
+      "same_row_write_review_needed": false,
+      "limits": [
+        "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+        "Same-row writes and cross-iteration independence are separate source facts.",
+        "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+        "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+      ]
+    },
+    {
+      "packet_id": "RV-005",
+      "same_read_template_qualifies": true,
+      "qualified_template_ids": [
+        "d336ad5d1587ff0d",
+        "4937f516742ca672",
+        "707b8ed90b2d5c41"
+      ],
+      "status": "per_template_verified",
+      "templates": [
+        {
+          "template_id": "d336ad5d1587ff0d",
+          "sql_template": "select * from `user` where id=?",
+          "method": "independent_original_stack_filter",
+          "runs": [
+            {
+              "N": 1,
+              "rep": 1,
+              "q": 1,
+              "d": 1
+            },
+            {
+              "N": 1,
+              "rep": 2,
+              "q": 1,
+              "d": 1
+            },
+            {
+              "N": 5,
+              "rep": 1,
+              "q": 5,
+              "d": 5
+            },
+            {
+              "N": 5,
+              "rep": 2,
+              "q": 5,
+              "d": 5
+            },
+            {
+              "N": 20,
+              "rep": 1,
+              "q": 20,
+              "d": 20
+            },
+            {
+              "N": 20,
+              "rep": 2,
+              "q": 20,
+              "d": 20
+            }
+          ],
+          "per_template_checks": [
+            {
+              "rep": 1,
+              "q1": 1,
+              "q5": 5,
+              "q20": 20,
+              "d1": 1,
+              "d5": 5,
+              "d20": 20,
+              "read_growth": true,
+              "distinct_growth": true
+            },
+            {
+              "rep": 2,
+              "q1": 1,
+              "q5": 5,
+              "q20": 20,
+              "d1": 1,
+              "d5": 5,
+              "d20": 20,
+              "read_growth": true,
+              "distinct_growth": true
+            }
+          ],
+          "qualifies_both_repetitions": true
+        },
+        {
+          "template_id": "4937f516742ca672",
+          "sql_template": "select * from `user__totp` where user_id=?",
+          "method": "independent_original_stack_filter",
+          "runs": [
+            {
+              "N": 1,
+              "rep": 1,
+              "q": 1,
+              "d": 1
+            },
+            {
+              "N": 1,
+              "rep": 2,
+              "q": 1,
+              "d": 1
+            },
+            {
+              "N": 5,
+              "rep": 1,
+              "q": 5,
+              "d": 5
+            },
+            {
+              "N": 5,
+              "rep": 2,
+              "q": 5,
+              "d": 5
+            },
+            {
+              "N": 20,
+              "rep": 1,
+              "q": 20,
+              "d": 20
+            },
+            {
+              "N": 20,
+              "rep": 2,
+              "q": 20,
+              "d": 20
+            }
+          ],
+          "per_template_checks": [
+            {
+              "rep": 1,
+              "q1": 1,
+              "q5": 5,
+              "q20": 20,
+              "d1": 1,
+              "d5": 5,
+              "d20": 20,
+              "read_growth": true,
+              "distinct_growth": true
+            },
+            {
+              "rep": 2,
+              "q1": 1,
+              "q5": 5,
+              "q20": 20,
+              "d1": 1,
+              "d5": 5,
+              "d20": 20,
+              "read_growth": true,
+              "distinct_growth": true
+            }
+          ],
+          "qualifies_both_repetitions": true
+        },
+        {
+          "template_id": "707b8ed90b2d5c41",
+          "sql_template": "select * from `user__email_otp` where user_id=?",
+          "method": "independent_original_stack_filter",
+          "runs": [
+            {
+              "N": 1,
+              "rep": 1,
+              "q": 1,
+              "d": 1
+            },
+            {
+              "N": 1,
+              "rep": 2,
+              "q": 1,
+              "d": 1
+            },
+            {
+              "N": 5,
+              "rep": 1,
+              "q": 5,
+              "d": 5
+            },
+            {
+              "N": 5,
+              "rep": 2,
+              "q": 5,
+              "d": 5
+            },
+            {
+              "N": 20,
+              "rep": 1,
+              "q": 20,
+              "d": 20
+            },
+            {
+              "N": 20,
+              "rep": 2,
+              "q": 20,
+              "d": 20
+            }
+          ],
+          "per_template_checks": [
+            {
+              "rep": 1,
+              "q1": 1,
+              "q5": 5,
+              "q20": 20,
+              "d1": 1,
+              "d5": 5,
+              "d20": 20,
+              "read_growth": true,
+              "distinct_growth": true
+            },
+            {
+              "rep": 2,
+              "q1": 1,
+              "q5": 5,
+              "q20": 20,
+              "d1": 1,
+              "d5": 5,
+              "d20": 20,
+              "read_growth": true,
+              "distinct_growth": true
+            }
+          ],
+          "qualifies_both_repetitions": true
+        }
+      ],
+      "logs": [
+        {
+          "file": "executor_a/RV-005/n1_r1.log",
+          "sha256": "c1ac0418e86631bf63279a34b5c8703aa491e6f8a1be9e61a6a8b82748aecfd5",
+          "N": 1,
+          "rep": 1,
+          "attributed_reads": 3
+        },
+        {
+          "file": "executor_a/RV-005/n1_r2.log",
+          "sha256": "a12111aab9210a1632349f25c50cb11495d256432a40abfe633d5b2c5948117d",
+          "N": 1,
+          "rep": 2,
+          "attributed_reads": 3
+        },
+        {
+          "file": "executor_a/RV-005/n20_r1.log",
+          "sha256": "fc50c551487aa11fb962871ab71a3c9029ef58b8a816f260b0defd07e969cb28",
+          "N": 20,
+          "rep": 1,
+          "attributed_reads": 60
+        },
+        {
+          "file": "executor_a/RV-005/n20_r2.log",
+          "sha256": "8db2c8891f0118128b3cfe438f165142a4a8108d1b04897cba132ce40fae3cf0",
+          "N": 20,
+          "rep": 2,
+          "attributed_reads": 60
+        },
+        {
+          "file": "executor_a/RV-005/n5_r1.log",
+          "sha256": "30004c946383d5ad2aa0525b23e2530a982e15c3c34e5119d46d42a3b401e12d",
+          "N": 5,
+          "rep": 1,
+          "attributed_reads": 15
+        },
+        {
+          "file": "executor_a/RV-005/n5_r2.log",
+          "sha256": "16ee17e9caa230861f721b2f68634c4c7c8ecd2ee113737e4de689d4b74ba404",
+          "N": 5,
+          "rep": 2,
+          "attributed_reads": 15
+        }
+      ],
+      "no_parsed_reads_logs": [],
+      "same_row_write_review_needed": false,
+      "limits": [
+        "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+        "Same-row writes and cross-iteration independence are separate source facts.",
+        "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+        "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+      ]
+    },
+    {
+      "packet_id": "RV-006",
+      "same_read_template_qualifies": true,
+      "qualified_template_ids": [
+        "1d8b64c0a96c5816"
+      ],
+      "status": "per_template_verified",
+      "templates": [
+        {
+          "template_id": "1d8b64c0a96c5816",
+          "sql_template": "SELECT actor_id, inbox, shared_inbox, f.created FROM remotefollows f INNER JOIN remoteusers u ON f.remote_user_id = u.id WHERE collection_id = ? ORDER BY created DESC",
+          "method": "independent_original_stack_filter",
+          "runs": [
+            {
+              "N": 1,
+              "rep": 1,
+              "q": 1,
+              "d": 1
+            },
+            {
+              "N": 1,
+              "rep": 2,
+              "q": 1,
+              "d": 1
+            },
+            {
+              "N": 5,
+              "rep": 1,
+              "q": 5,
+              "d": 5
+            },
+            {
+              "N": 5,
+              "rep": 2,
+              "q": 5,
+              "d": 5
+            },
+            {
+              "N": 20,
+              "rep": 1,
+              "q": 20,
+              "d": 20
+            },
+            {
+              "N": 20,
+              "rep": 2,
+              "q": 20,
+              "d": 20
+            }
+          ],
+          "per_template_checks": [
+            {
+              "rep": 1,
+              "q1": 1,
+              "q5": 5,
+              "q20": 20,
+              "d1": 1,
+              "d5": 5,
+              "d20": 20,
+              "read_growth": true,
+              "distinct_growth": true
+            },
+            {
+              "rep": 2,
+              "q1": 1,
+              "q5": 5,
+              "q20": 20,
+              "d1": 1,
+              "d5": 5,
+              "d20": 20,
+              "read_growth": true,
+              "distinct_growth": true
+            }
+          ],
+          "qualifies_both_repetitions": true
+        }
+      ],
+      "logs": [
+        {
+          "file": "executor_a/RV-006/n1_r1.log",
+          "sha256": "892f39f55757f646c0f0e53a3a1a7a8d23b3ca53c5d199c5301fe67d0cafa319",
+          "N": 1,
+          "rep": 1,
+          "attributed_reads": 1
+        },
+        {
+          "file": "executor_a/RV-006/n1_r2.log",
+          "sha256": "2dfa6aeeb56266ac287dfc992c13c2215adec90788e8bfb13a4e948fbd7dfd62",
+          "N": 1,
+          "rep": 2,
+          "attributed_reads": 1
+        },
+        {
+          "file": "executor_a/RV-006/n20_r1.log",
+          "sha256": "04f524a8fba4ce6d0530ad6d795b575fef920f38d1209db1cb768c935ab3e52f",
+          "N": 20,
+          "rep": 1,
+          "attributed_reads": 20
+        },
+        {
+          "file": "executor_a/RV-006/n20_r2.log",
+          "sha256": "9c844912fd128b40ad84f758a8cc00ba67b0af8cff98723c1027e0fdb3ed3505",
+          "N": 20,
+          "rep": 2,
+          "attributed_reads": 20
+        },
+        {
+          "file": "executor_a/RV-006/n5_r1.log",
+          "sha256": "0a4e8b7748f51a9a6cc79a885e7da88f77623b38f32e543c5a49421c064ce046",
+          "N": 5,
+          "rep": 1,
+          "attributed_reads": 5
+        },
+        {
+          "file": "executor_a/RV-006/n5_r2.log",
+          "sha256": "76bd71f3ca10a7638cecf49ddf2c933e50d0416f2982d5e272245b714c0ce6bc",
+          "N": 5,
+          "rep": 2,
+          "attributed_reads": 5
+        }
+      ],
+      "no_parsed_reads_logs": [],
+      "same_row_write_review_needed": false,
+      "limits": [
+        "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+        "Same-row writes and cross-iteration independence are separate source facts.",
+        "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+        "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+      ]
+    },
+    {
+      "packet_id": "RV-008",
+      "same_read_template_qualifies": true,
+      "qualified_template_ids": [
+        "77dbadd99192158a",
+        "317368bb4b3f67e6"
+      ],
+      "status": "per_template_verified",
+      "templates": [
+        {
+          "template_id": "77dbadd99192158a",
+          "sql_template": "SELECT `id` FROM `comments` WHERE `comments`.`rid` = ? AND `comments`.`deleted_at` IS NULL",
+          "method": "json_target_stack_flag",
+          "runs": [
+            {
+              "N": 1,
+              "rep": 1,
+              "q": 2,
+              "d": 2
+            },
+            {
+              "N": 1,
+              "rep": 2,
+              "q": 2,
+              "d": 2
+            },
+            {
+              "N": 5,
+              "rep": 1,
+              "q": 10,
+              "d": 10
+            },
+            {
+              "N": 5,
+              "rep": 2,
+              "q": 10,
+              "d": 10
+            },
+            {
+              "N": 20,
+              "rep": 1,
+              "q": 40,
+              "d": 40
+            },
+            {
+              "N": 20,
+              "rep": 2,
+              "q": 40,
+              "d": 40
+            }
+          ],
+          "per_template_checks": [
+            {
+              "rep": 1,
+              "q1": 2,
+              "q5": 10,
+              "q20": 40,
+              "d1": 2,
+              "d5": 10,
+              "d20": 40,
+              "read_growth": true,
+              "distinct_growth": true
+            },
+            {
+              "rep": 2,
+              "q1": 2,
+              "q5": 10,
+              "q20": 40,
+              "d1": 2,
+              "d5": 10,
+              "d20": 40,
+              "read_growth": true,
+              "distinct_growth": true
+            }
+          ],
+          "qualifies_both_repetitions": true
+        },
+        {
+          "template_id": "317368bb4b3f67e6",
+          "sql_template": "SELECT * FROM `comments` WHERE id = ? AND `comments`.`deleted_at` IS NULL ORDER BY `comments`.`id` LIMIT 1",
+          "method": "json_target_stack_flag",
+          "runs": [
+            {
+              "N": 1,
+              "rep": 1,
+              "q": 1,
+              "d": 1
+            },
+            {
+              "N": 1,
+              "rep": 2,
+              "q": 1,
+              "d": 1
+            },
+            {
+              "N": 5,
+              "rep": 1,
+              "q": 5,
+              "d": 5
+            },
+            {
+              "N": 5,
+              "rep": 2,
+              "q": 5,
+              "d": 5
+            },
+            {
+              "N": 20,
+              "rep": 1,
+              "q": 20,
+              "d": 20
+            },
+            {
+              "N": 20,
+              "rep": 2,
+              "q": 20,
+              "d": 20
+            }
+          ],
+          "per_template_checks": [
+            {
+              "rep": 1,
+              "q1": 1,
+              "q5": 5,
+              "q20": 20,
+              "d1": 1,
+              "d5": 5,
+              "d20": 20,
+              "read_growth": true,
+              "distinct_growth": true
+            },
+            {
+              "rep": 2,
+              "q1": 1,
+              "q5": 5,
+              "q20": 20,
+              "d1": 1,
+              "d5": 5,
+              "d20": 20,
+              "read_growth": true,
+              "distinct_growth": true
+            }
+          ],
+          "qualifies_both_repetitions": true
+        }
+      ],
+      "logs": [
+        {
+          "file": "executor_b/RV-008/n1_r1.log",
+          "sha256": "ce93ce42435ec895c49ccc195091ab21378af0d5f831069f794117276400e81b",
+          "N": 1,
+          "rep": 1,
+          "attributed_reads": 3
+        },
+        {
+          "file": "executor_b/RV-008/n1_r2.log",
+          "sha256": "8c5910cac8ad0f283fa826bb86ab05082104eb7cad3ca7b68055e1a93f110903",
+          "N": 1,
+          "rep": 2,
+          "attributed_reads": 3
+        },
+        {
+          "file": "executor_b/RV-008/n20_r1.log",
+          "sha256": "aec23f7913fa42d651f8a3b0f878cdfaf91874f88dbd52ac0af1e17e2b827a99",
+          "N": 20,
+          "rep": 1,
+          "attributed_reads": 60
+        },
+        {
+          "file": "executor_b/RV-008/n20_r2.log",
+          "sha256": "3c6546badd36be9bb12c851e36d818c4784ea5df59866482fc40b5e03b0961d5",
+          "N": 20,
+          "rep": 2,
+          "attributed_reads": 60
+        },
+        {
+          "file": "executor_b/RV-008/n5_r1.log",
+          "sha256": "e3645235834ea480016929905b08e7ac12de9eb6c20b1f042a9336cefd88457e",
+          "N": 5,
+          "rep": 1,
+          "attributed_reads": 15
+        },
+        {
+          "file": "executor_b/RV-008/n5_r2.log",
+          "sha256": "2673e10959dc98c3db31b6860c21f1e1701328b58638e46b2aad4d078767c58f",
+          "N": 5,
+          "rep": 2,
+          "attributed_reads": 15
+        }
+      ],
+      "no_parsed_reads_logs": [],
+      "same_row_write_review_needed": true,
+      "limits": [
+        "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+        "Same-row writes and cross-iteration independence are separate source facts.",
+        "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+        "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+      ]
+    },
+    {
+      "packet_id": "RV-010",
+      "same_read_template_qualifies": true,
+      "qualified_template_ids": [
+        "0cb5e714dd5a1d3f",
+        "f2c7ff65408747c8"
+      ],
+      "status": "per_template_verified",
+      "templates": [
+        {
+          "template_id": "0cb5e714dd5a1d3f",
+          "sql_template": "SELECT * FROM `t_vote_record` WHERE user_id = ? and vote_id = ? ORDER BY `t_vote_record`.`id` LIMIT 1",
+          "method": "json_target_stack_flag",
+          "runs": [
+            {
+              "N": 1,
+              "rep": 1,
+              "q": 1,
+              "d": 1
+            },
+            {
+              "N": 1,
+              "rep": 2,
+              "q": 1,
+              "d": 1
+            },
+            {
+              "N": 5,
+              "rep": 1,
+              "q": 5,
+              "d": 5
+            },
+            {
+              "N": 5,
+              "rep": 2,
+              "q": 5,
+              "d": 5
+            },
+            {
+              "N": 20,
+              "rep": 1,
+              "q": 20,
+              "d": 20
+            },
+            {
+              "N": 20,
+              "rep": 2,
+              "q": 20,
+              "d": 20
+            }
+          ],
+          "per_template_checks": [
+            {
+              "rep": 1,
+              "q1": 1,
+              "q5": 5,
+              "q20": 20,
+              "d1": 1,
+              "d5": 5,
+              "d20": 20,
+              "read_growth": true,
+              "distinct_growth": true
+            },
+            {
+              "rep": 2,
+              "q1": 1,
+              "q5": 5,
+              "q20": 20,
+              "d1": 1,
+              "d5": 5,
+              "d20": 20,
+              "read_growth": true,
+              "distinct_growth": true
+            }
+          ],
+          "qualifies_both_repetitions": true
+        },
+        {
+          "template_id": "f2c7ff65408747c8",
+          "sql_template": "SELECT * FROM `t_vote_option` WHERE `vote_id` = (?) ORDER BY `sort_no` ASC,`id` ASC",
+          "method": "json_target_stack_flag",
+          "runs": [
+            {
+              "N": 1,
+              "rep": 1,
+              "q": 1,
+              "d": 1
+            },
+            {
+              "N": 1,
+              "rep": 2,
+              "q": 1,
+              "d": 1
+            },
+            {
+              "N": 5,
+              "rep": 1,
+              "q": 5,
+              "d": 5
+            },
+            {
+              "N": 5,
+              "rep": 2,
+              "q": 5,
+              "d": 5
+            },
+            {
+              "N": 20,
+              "rep": 1,
+              "q": 20,
+              "d": 20
+            },
+            {
+              "N": 20,
+              "rep": 2,
+              "q": 20,
+              "d": 20
+            }
+          ],
+          "per_template_checks": [
+            {
+              "rep": 1,
+              "q1": 1,
+              "q5": 5,
+              "q20": 20,
+              "d1": 1,
+              "d5": 5,
+              "d20": 20,
+              "read_growth": true,
+              "distinct_growth": true
+            },
+            {
+              "rep": 2,
+              "q1": 1,
+              "q5": 5,
+              "q20": 20,
+              "d1": 1,
+              "d5": 5,
+              "d20": 20,
+              "read_growth": true,
+              "distinct_growth": true
+            }
+          ],
+          "qualifies_both_repetitions": true
+        }
+      ],
+      "logs": [
+        {
+          "file": "executor_b/RV-010/n1_r1.log",
+          "sha256": "b2078070d6f3fd3062bcce382e7f4c51ec48dc8e9a614050326e3d2d6393afc6",
+          "N": 1,
+          "rep": 1,
+          "attributed_reads": 2
+        },
+        {
+          "file": "executor_b/RV-010/n1_r2.log",
+          "sha256": "91cd5a50a804c2d81a5b5d3a018bcfdfd5518ff5d6150326e8dba3e8a6db7857",
+          "N": 1,
+          "rep": 2,
+          "attributed_reads": 2
+        },
+        {
+          "file": "executor_b/RV-010/n20_r1.log",
+          "sha256": "fa4a6b54f3838e81aa3ea4b0fcf4a42110eb7ba118c121668902cbe800a97a0f",
+          "N": 20,
+          "rep": 1,
+          "attributed_reads": 40
+        },
+        {
+          "file": "executor_b/RV-010/n20_r2.log",
+          "sha256": "73f0814164a71c726c6ed53105f03972f37467a0cc0e8bc081782a60ba891620",
+          "N": 20,
+          "rep": 2,
+          "attributed_reads": 40
+        },
+        {
+          "file": "executor_b/RV-010/n5_r1.log",
+          "sha256": "fb1753252923b9a0972fee14d530fd7e39a9e74eaf641b703fa542743adf5d71",
+          "N": 5,
+          "rep": 1,
+          "attributed_reads": 10
+        },
+        {
+          "file": "executor_b/RV-010/n5_r2.log",
+          "sha256": "ce0daff3ed2c9e13ebe3a7b42bdd705c827af268e4d780a9ad1eee4434e04d80",
+          "N": 5,
+          "rep": 2,
+          "attributed_reads": 10
+        }
+      ],
+      "no_parsed_reads_logs": [],
+      "same_row_write_review_needed": false,
+      "limits": [
+        "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+        "Same-row writes and cross-iteration independence are separate source facts.",
+        "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+        "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+      ]
+    }
+  ]
+}

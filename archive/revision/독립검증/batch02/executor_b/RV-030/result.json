@@ -1,0 +1,236 @@
+{
+  "packet_id": "RV-030",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "First query executes for each root and child during unchanged recursive menu import."
+  },
+  "C2": {
+    "value": true,
+    "basis": "Distinct target read argument vectors and per-run stack logs retained."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Caller input/DB/HTTP-derived list variable; no source-enforced B<20 established. Execution size is not a bound proof."
+  },
+  "C4": {
+    "basis": "First read checks persisted menu before recursive create/update workflow; existing roots/children selected; no batch equivalence proven.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 2,
+        "event": "summary",
+        "raw_loop_iterations": 2,
+        "target_read_queries": 2
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 2,
+        "event": "summary",
+        "raw_loop_iterations": 2,
+        "target_read_queries": 2
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 40,
+        "event": "summary",
+        "raw_loop_iterations": 40,
+        "target_read_queries": 40
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 40,
+        "event": "summary",
+        "raw_loop_iterations": 40,
+        "target_read_queries": 40
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 10,
+        "event": "summary",
+        "raw_loop_iterations": 10,
+        "target_read_queries": 10
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 10,
+        "event": "summary",
+        "raw_loop_iterations": 10,
+        "target_read_queries": 10
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "loop_and_target_blocks": [
+          "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_version.go:105.2,105.29 1 2",
+          "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_version.go:107.3,108.108 2 2"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_version.go:107.3,108.108 2 2"
+      },
+      {
+        "file": "n1_r2.cover",
+        "loop_and_target_blocks": [
+          "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_version.go:105.2,105.29 1 2",
+          "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_version.go:107.3,108.108 2 2"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_version.go:107.3,108.108 2 2"
+      },
+      {
+        "file": "n20_r1.cover",
+        "loop_and_target_blocks": [
+          "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_version.go:105.2,105.29 1 21",
+          "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_version.go:107.3,108.108 2 40"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_version.go:107.3,108.108 2 40"
+      },
+      {
+        "file": "n20_r2.cover",
+        "loop_and_target_blocks": [
+          "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_version.go:105.2,105.29 1 21",
+          "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_version.go:107.3,108.108 2 40"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_version.go:107.3,108.108 2 40"
+      },
+      {
+        "file": "n5_r1.cover",
+        "loop_and_target_blocks": [
+          "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_version.go:105.2,105.29 1 6",
+          "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_version.go:107.3,108.108 2 10"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_version.go:107.3,108.108 2 10"
+      },
+      {
+        "file": "n5_r2.cover",
+        "loop_and_target_blocks": [
+          "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_version.go:105.2,105.29 1 6",
+          "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_version.go:107.3,108.108 2 10"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_version.go:107.3,108.108 2 10"
+      }
+    ],
+    "C4_semantics": "First read checks persisted menu before recursive create/update workflow; existing roots/children selected; no batch equivalence proven.",
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 2,
+          "5": 10,
+          "20": 40
+        },
+        "d": {
+          "1": 2,
+          "5": 10,
+          "20": 40
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 2,
+          "5": 10,
+          "20": 40
+        },
+        "d": {
+          "1": 2,
+          "5": 10,
+          "20": 40
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      }
+    ]
+  },
+  "proposed_label": "반복쓰기",
+  "not_final_study_label": true,
+  "evidence_files": [
+    "RV-030/build.log",
+    "RV-030/build_command.json",
+    "RV-030/callsite.json",
+    "RV-030/executed_harness.go",
+    "RV-030/n1_r1.command.json",
+    "RV-030/n1_r1.cover",
+    "RV-030/n1_r1.log",
+    "RV-030/n1_r2.command.json",
+    "RV-030/n1_r2.cover",
+    "RV-030/n1_r2.log",
+    "RV-030/n20_r1.command.json",
+    "RV-030/n20_r1.cover",
+    "RV-030/n20_r1.log",
+    "RV-030/n20_r2.command.json",
+    "RV-030/n20_r2.cover",
+    "RV-030/n20_r2.log",
+    "RV-030/n5_r1.command.json",
+    "RV-030/n5_r1.cover",
+    "RV-030/n5_r1.log",
+    "RV-030/n5_r2.command.json",
+    "RV-030/n5_r2.cover",
+    "RV-030/n5_r2.log",
+    "RV-030/observations.json",
+    "RV-030/orchestration.log",
+    "RV-030/packet.json",
+    "RV-030/plan.json",
+    "RV-030/target_source.go"
+  ],
+  "source_hashes": {
+    "target_sha256": "8510cc647891e3f955cf0372b740fabac570dd6778f04158375394c162ef7192",
+    "expected": "8510cc647891e3f955cf0372b740fabac570dd6778f04158375394c162ef7192",
+    "matches": true,
+    "harness_sha256": "bc408e8817ae320a184951842d869295a61dfad9beb4243c52221d5337d1d179"
+  },
+  "command_log": {
+    "build": "RV-030/build_command.json",
+    "runs": [
+      "RV-030/n1_r1.command.json",
+      "RV-030/n1_r2.command.json",
+      "RV-030/n20_r1.command.json",
+      "RV-030/n20_r2.command.json",
+      "RV-030/n5_r1.command.json",
+      "RV-030/n5_r2.command.json"
+    ],
+    "setup_scripts": [
+      "amend28.py",
+      "finalize.py",
+      "plans.py",
+      "preflight.py",
+      "prepare.py",
+      "repair21.py",
+      "repair_cloud.py",
+      "repair_group2.py",
+      "runner_config.py",
+      "run_group1.py",
+      "run_group2.py",
+      "run_group3.py",
+      "run_harness.py",
+      "run_last.py",
+      "summarize.py",
+      "write_harnesses1.py",
+      "write_harnesses2.py"
+    ]
+  },
+  "limitations": [
+    "Existing-menu root+child tree only; total loop2N and target First2N. Read/create/update semantics remain."
+  ],
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "prohibited_exposure": null,
+  "source_integrity_manifest": "production_source_integrity.json",
+  "instrumentation_inventory": "added_instrumentation.json"
+}

@@ -1,0 +1,162 @@
+{
+  "packet_id": "RV-006",
+  "status": "execution_complete",
+  "C1": "true: GetAPFollowers performs SELECT join remotefollows/remoteusers during actual admin handler",
+  "C2": "true: collection_id changes across distinct persisted collections; q=d=N",
+  "C3": "GetCollections unpaginated; supported MaxBlogs<=0 config permits unlimited collection creation; actual CreateCollection accepted N20",
+  "C4": "eager collection slice and independent follower reads; no per-item mutation or latest-state dependency in examined handler",
+  "observations": [
+    "Actual default-build handleViewAdminUser, federation enabled, authenticated admin and real MySQL8.4 per-process DB.",
+    "Target call coverage and follower SQL counts1/5/20 both repetitions. Other handler reads excluded."
+  ],
+  "runs": [
+    {
+      "N": 1,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 293,
+          "end": 294,
+          "count": 1
+        }
+      ],
+      "q_target": 1,
+      "d_argument_vectors": 1,
+      "evidence": [
+        "n1_r1.log",
+        "n1_r1.cover"
+      ]
+    },
+    {
+      "N": 1,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 293,
+          "end": 294,
+          "count": 1
+        }
+      ],
+      "q_target": 1,
+      "d_argument_vectors": 1,
+      "evidence": [
+        "n1_r2.log",
+        "n1_r2.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 293,
+          "end": 294,
+          "count": 20
+        }
+      ],
+      "q_target": 20,
+      "d_argument_vectors": 20,
+      "evidence": [
+        "n20_r1.log",
+        "n20_r1.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 293,
+          "end": 294,
+          "count": 20
+        }
+      ],
+      "q_target": 20,
+      "d_argument_vectors": 20,
+      "evidence": [
+        "n20_r2.log",
+        "n20_r2.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 293,
+          "end": 294,
+          "count": 5
+        }
+      ],
+      "q_target": 5,
+      "d_argument_vectors": 5,
+      "evidence": [
+        "n5_r1.log",
+        "n5_r1.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 293,
+          "end": 294,
+          "count": 5
+        }
+      ],
+      "q_target": 5,
+      "d_argument_vectors": 5,
+      "evidence": [
+        "n5_r2.log",
+        "n5_r2.cover"
+      ]
+    }
+  ],
+  "proposed_label": "양성",
+  "evidence_files": [
+    "plan.json",
+    "callsite.json",
+    "source_metadata.json",
+    "pinned_sources/",
+    "build.log",
+    "harness.go.txt",
+    "n1_r1.cover",
+    "n1_r1.log",
+    "n1_r2.cover",
+    "n1_r2.log",
+    "n20_r1.cover",
+    "n20_r1.log",
+    "n20_r2.cover",
+    "n20_r2.log",
+    "n5_r1.cover",
+    "n5_r1.log",
+    "n5_r2.cover",
+    "n5_r2.log",
+    "runs.json"
+  ],
+  "source_hashes": {
+    "admin.go": "d37b046d013172c55a381a6e71406f081545679902876d4d95d84de751ad1d61",
+    "database.go": "52d22272c0139baec134dedf560c4f618bad57adecffdccd245ba4815d1ec9ca",
+    "config/funcs.go": "4e1f39413ef4e5b950a2ee887345f1b92493e0c593373151125faf2206ba659e",
+    "database-no-sqlite.go": "3d7c2316b763e27d9f85b4204ee458767d7c355be340297725407c961430820d"
+  },
+  "command_log": [
+    "build_command.json",
+    "build.log",
+    "runs.json"
+  ],
+  "limitations": [
+    "Test overrides downstream view template only to render collection count.",
+    "Fresh server lifecycle evidence owned by parent; unique rv_a_006_PID databases created/dropped by each run."
+  ],
+  "model_identity": "unknown",
+  "review_type": "AI-assisted execution and structural evidence; not human expert review or finalized study label",
+  "finalized_utc": "2026-12-10T08:42:29.366531+00:00"
+}

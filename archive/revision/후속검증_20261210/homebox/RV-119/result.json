@@ -1,0 +1,59 @@
+{
+  "packet_id": "RV-119",
+  "status": "structure_only",
+  "review_status": "full_application_target_source_context_closed_with_runtime_limits",
+  "followup_not_blind": true,
+  "human_expert_review": false,
+  "model_identity": "unknown",
+  "not_final_study_label": true,
+  "proposed_label": "반복쓰기",
+  "C1": {
+    "value": "source_supported",
+    "basis": "All identified app DB read routes are enumerated in full_target_source_review.json. No new SQL measurements."
+  },
+  "C2": {
+    "value": "source_argument_origins_only",
+    "basis": "Per-read argument sources enumerated; prior runtime distinctness not generalized to unexecuted branches."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Persistent pubsub receive stream; number of delivered messages is not a closed-list size"
+  },
+  "C4": {
+    "value": "stream_consumed_file_and_database_mutation",
+    "basis": "Whole target consumes a persistent message stream and performs file creation plus DB insert/update. Common supported image branches converge on group lookup before upload and post-update attachment hydration; both are retained, rather than selecting only the known PNG branch or only mutation-adjacent SQL."
+  },
+  "source_hashes": {
+    "commit": "3d84c421a225e78eb9d71a533c5601a0b76aceb9",
+    "expected": "764d9c17d7f75bed95351fea70dc7dd308b0f1d16f687cf4ea6cfab5fb0fb1cb",
+    "target_sha256": "764d9c17d7f75bed95351fea70dc7dd308b0f1d16f687cf4ea6cfab5fb0fb1cb",
+    "matches": true,
+    "additional_sources": "../source_closure/manifest.json"
+  },
+  "observations": {
+    "new_runtime_runs": 0,
+    "new_runtime_query_counts": null,
+    "source_review": "full_target_source_review.json"
+  },
+  "prior_result": "독립검증/batch03/executor_a/RV-119/result.json",
+  "prior_result_sha256": "a5f56f0b4490da9c0d3ac2a00c1acfbb8e0025b2c4d8cd16c7e53c5fa43beb27",
+  "evidence_files": [
+    "plan.json",
+    "packet.json",
+    "callsite.json",
+    "target_source.go",
+    "full_target_source_review.json",
+    "../source_closure/manifest.json"
+  ],
+  "command_log": {
+    "source_snapshot_script": "../snapshot_source_closure.py",
+    "runtime_commands": []
+  },
+  "limitations": [
+    "Source-only followup after old results viewed; not new execution completion.",
+    "Prior completed runs remain limited to their explicit fixtures and are not relabeled or overwritten.",
+    "Unexecuted branches and error/transaction/storage behavior remain explicitly listed; no all-branches runtime or semantic batching equivalence claim.",
+    "The write-context candidate is based on complete original application target control flow, not only a previously successful branch.",
+    "Study labels, integration ledgers and statistics were not changed."
+  ]
+}

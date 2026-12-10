@@ -1,0 +1,3 @@
+package fs
+import("testing";"os";"strconv";"github.com/cloudreve/Cloudreve/v4/ent")
+func TestRV003(t *testing.T){n,e:=strconv.Atoi(os.Getenv("RV_N"));if e!=nil{t.Fatal(e)};for i:=0;i<n;i++ {entity:=NewEntity(&ent.Entity{ID:i+1});opt:=WithEntity(entity);var state FsOption;opt.Apply(&state);if state.Entity!=entity {t.Fatal("entity option mismatch")}};t.Logf("OBS callee_only=true N=%d WithEntity_calls=%d original_workflow_site_reached=false",n,n)}

@@ -1,0 +1,178 @@
+{
+  "packet_id": "RV-012",
+  "status": "unresolved",
+  "C1": {
+    "value": "auxiliary_only",
+    "basis": "Alternate SQLite harness executes EmailSubsEnabled -> CollectionHasAttribute SELECT N times, but pinned default build support not established."
+  },
+  "C2": {
+    "value": "auxiliary_only",
+    "basis": "Normal /posts/claim supports per-item collection alias; auxiliary counts q=N,d=N with valid distinct existing owned collections."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Decoded claim request list and distinct destination collections variable; no demonstrated B<20 enforced limit on this claim path."
+  },
+  "C4": {
+    "type": "post_claim_reads",
+    "basis": "ClaimPosts completes its writes before result-loop helper reads collection attributes; all email_subs attributes absent so no job goroutines. Federation disabled."
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "target_read_queries": 5
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "target_read_queries": 5
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "target_blocks": [
+          "github.com/writefreely/writefreely/posts.go:1017.3,1017.73 1 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "target_blocks": [
+          "github.com/writefreely/writefreely/posts.go:1017.3,1017.73 1 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "target_blocks": [
+          "github.com/writefreely/writefreely/posts.go:1017.3,1017.73 1 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "target_blocks": [
+          "github.com/writefreely/writefreely/posts.go:1017.3,1017.73 1 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "target_blocks": [
+          "github.com/writefreely/writefreely/posts.go:1017.3,1017.73 1 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "target_blocks": [
+          "github.com/writefreely/writefreely/posts.go:1017.3,1017.73 1 5"
+        ]
+      }
+    ],
+    "notes": [
+      "Six independent auxiliary runs pass N1/5/20 twice; exact source call coverage and SQL stacks retained.",
+      "Initial compile lacked cached required sqlite3 v1.14.28; one local go.mod replacement used cached v1.14.32.",
+      "Packet has empty build_tags; application SQLite setup is sqlite-tag-gated, while test directly injects SQLite datastore."
+    ]
+  },
+  "proposed_label": "미확정",
+  "not_final_study_label": true,
+  "evidence_files": [
+    "RV-012/build.log",
+    "RV-012/build_command.json",
+    "RV-012/callsite.json",
+    "RV-012/copy_manifest.json",
+    "RV-012/go.mod.original",
+    "RV-012/n1_r1.command.json",
+    "RV-012/n1_r1.cover",
+    "RV-012/n1_r1.log",
+    "RV-012/n1_r2.command.json",
+    "RV-012/n1_r2.cover",
+    "RV-012/n1_r2.log",
+    "RV-012/n20_r1.command.json",
+    "RV-012/n20_r1.cover",
+    "RV-012/n20_r1.log",
+    "RV-012/n20_r2.command.json",
+    "RV-012/n20_r2.cover",
+    "RV-012/n20_r2.log",
+    "RV-012/n5_r1.command.json",
+    "RV-012/n5_r1.cover",
+    "RV-012/n5_r1.log",
+    "RV-012/n5_r2.command.json",
+    "RV-012/n5_r2.cover",
+    "RV-012/n5_r2.log",
+    "RV-012/observations.json",
+    "RV-012/plan.json",
+    "RV-012/plan_amendment.json",
+    "RV-012/repair.json",
+    "RV-012/target_source.go",
+    "RV-012/tree_paths.json",
+    "RV-012/attempt1/build.log",
+    "RV-012/attempt1/build_command.json"
+  ],
+  "source_hashes": {
+    "target_sha256": "2c0df3e887e96c4fdb8ae3c8daba23317a0065653bb74de9637971d17454f7fc",
+    "packet_expected": "2c0df3e887e96c4fdb8ae3c8daba23317a0065653bb74de9637971d17454f7fc",
+    "matches": true
+  },
+  "command_log": {
+    "build": "RV-012/build_command.json",
+    "runs": [
+      "RV-012/n1_r1.command.json",
+      "RV-012/n1_r2.command.json",
+      "RV-012/n20_r1.command.json",
+      "RV-012/n20_r2.command.json",
+      "RV-012/n5_r1.command.json",
+      "RV-012/n5_r2.command.json"
+    ],
+    "setup_scripts": [
+      "inspect.py",
+      "prepare.py",
+      "run_harness.py",
+      "repair.py",
+      "amend12.py",
+      "driver_source.py"
+    ],
+    "environment_access": "environment_access.log"
+  },
+  "limitations": [
+    "Do not count as exact pinned supported-configuration execution completion.",
+    "No more retries under protocol.",
+    "Requires fresh default-build MySQL harness using original dependencies, or separately prespecified supported SQLite-tag validation.",
+    "Alternate-driver observations do not finalize label."
+  ],
+  "model_identity": "unknown",
+  "prohibited_exposure": null,
+  "human_expert_review": false
+}

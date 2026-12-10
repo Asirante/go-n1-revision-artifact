@@ -1,0 +1,22 @@
+{
+  "packet_id": "RV-041",
+  "created_utc": "2026-12-10T09:03:31.847697+00:00",
+  "call_identity": {
+    "packet_id": "RV-041",
+    "file": "cmd/server/task/deploy/deploy.go",
+    "loop_line": 109,
+    "call_line": 122,
+    "column": 26,
+    "callee": "(model.ProjectServer).GetBindServerListByProjectID",
+    "expression": "model.ProjectServer{ProjectID: projectTask.ProjectID}.GetBindServerListByProjectID()",
+    "call_kind": "static",
+    "purpose": "syntax identity only; no prior judgment or detector result"
+  },
+  "caller": "cronTask",
+  "fixture": "N due enabled unrun task rows, N distinct valid projects, one real server mapped to all projects, admin user1. Pinned original MySQL schema in unique process database. Actual cronTask marks run, reads bindings/user, publishes project, adds trace and queues all N. Websocket channel buffered N to record notifications; deployment worker intentionally not started, so no remote execution.",
+  "instrumentation": "Real MySQL driver wrapper SQL args stack within cronTask, cover exact designated source block. Attribute only ProjectServer.GetBindServerListByProjectID queries; preserve other reads/writes.",
+  "C4_plan": "Explicit task SetRun and project Publish writes. State dependence and write order retained. No unsafe batching conclusion from query growth.",
+  "runs": "N1,5,20 twice independent processes",
+  "retry_policy": "one justified repair maximum",
+  "model_identity": "unknown"
+}

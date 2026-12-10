@@ -1,0 +1,198 @@
+{
+  "packet_id": "RV-058",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "Original CSV existing-import-ref update branch calls GetByRef per item."
+  },
+  "C2": {
+    "value": true,
+    "basis": "Measured target bound argument vectors retained separately from surrounding SQL."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Variable input list/group source; no enforced normal B<20 established. N20 test is not a bound proof."
+  },
+  "C4": {
+    "basis": "CSV read-modify-write interactions remain real; no equivalent prefetch claimed.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 4,
+        "event": "summary",
+        "target_read_queries": 7
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 4,
+        "event": "summary",
+        "target_read_queries": 7
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 42,
+        "event": "summary",
+        "target_read_queries": 140
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 42,
+        "event": "summary",
+        "target_read_queries": 140
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 12,
+        "event": "summary",
+        "target_read_queries": 35
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 12,
+        "event": "summary",
+        "target_read_queries": 35
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:390.4,391.18 2 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:390.4,391.18 2 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:390.4,391.18 2 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:390.4,391.18 2 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:390.4,391.18 2 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:390.4,391.18 2 5"
+        ]
+      }
+    ],
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 7,
+          "5": 35,
+          "20": 140
+        },
+        "d": {
+          "1": 4,
+          "5": 12,
+          "20": 42
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 7,
+          "5": 35,
+          "20": 140
+        },
+        "d": {
+          "1": 4,
+          "5": 12,
+          "20": 42
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      }
+    ],
+    "loop_accounting": "For the selected nonrecursive/leaf/distinct-item fixture, raw designated loop body iterations I=N and designated calls C=N; original source blocks retained above. Loop header entry count is not substituted for body iterations. Async completion/other nested loops noted separately when applicable."
+  },
+  "proposed_label": "반복쓰기",
+  "not_final_study_label": true,
+  "repair_count": 1,
+  "limitations": [
+    "CSV read-modify-write interactions remain real; no equivalent prefetch claimed."
+  ],
+  "source_hashes": {
+    "target_sha256": "d250987604786f3d032ae1bf1b6975f534f774dcd1a7b897e0a962d22a0e1dc1",
+    "expected": "d250987604786f3d032ae1bf1b6975f534f774dcd1a7b897e0a962d22a0e1dc1",
+    "matches": true,
+    "harness_sha256": "eb34d4e110c91f59b28312d7d2e16e95fe1cb9a1b8f2abfd2d0d8bd883d632ea"
+  },
+  "evidence_files": [
+    "RV-058/build.log",
+    "RV-058/build_command.json",
+    "RV-058/callsite.json",
+    "RV-058/executed_harness.go",
+    "RV-058/harness_design.json",
+    "RV-058/n1_r1.command.json",
+    "RV-058/n1_r1.cover",
+    "RV-058/n1_r1.log",
+    "RV-058/n1_r2.command.json",
+    "RV-058/n1_r2.cover",
+    "RV-058/n1_r2.log",
+    "RV-058/n20_r1.command.json",
+    "RV-058/n20_r1.cover",
+    "RV-058/n20_r1.log",
+    "RV-058/n20_r2.command.json",
+    "RV-058/n20_r2.cover",
+    "RV-058/n20_r2.log",
+    "RV-058/n5_r1.command.json",
+    "RV-058/n5_r1.cover",
+    "RV-058/n5_r1.log",
+    "RV-058/n5_r2.command.json",
+    "RV-058/n5_r2.cover",
+    "RV-058/n5_r2.log",
+    "RV-058/observations.json",
+    "RV-058/orchestration.log",
+    "RV-058/packet.json",
+    "RV-058/plan.json",
+    "RV-058/preflight.log",
+    "RV-058/preflight_command.json",
+    "RV-058/repair.json",
+    "RV-058/target_source.go"
+  ],
+  "command_log": {
+    "build": "RV-058/build_command.json",
+    "runs": [
+      "RV-058/n1_r1.command.json",
+      "RV-058/n1_r2.command.json",
+      "RV-058/n20_r1.command.json",
+      "RV-058/n20_r2.command.json",
+      "RV-058/n5_r1.command.json",
+      "RV-058/n5_r2.command.json"
+    ]
+  },
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "denominator_retained": true,
+  "blinding_log": "blinding_log.json",
+  "review_status": "pending independent evidence audit"
+}

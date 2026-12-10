@@ -1,0 +1,141 @@
+{
+  "packet_id": "C3-047",
+  "C3": "X",
+  "exclusion_kind": "enforced_small_bound",
+  "proven_bound": 1,
+  "bound_scope": "고정 커밋의 확인된 정상 앱 경로에서 해당 반복문 1회 진입의 목록 길이. 다른 커밋·외부 라이브러리 호출·직접 소스 변조로 일반화하지 않음.",
+  "variable_source": "현재 앱의 Editor 필터는 HTTP query.Get(editor) 또는 editor badge의 단일 문자열로 생성된다.",
+  "operating_entrypoints": [
+    "ParseSummaryFilters → Filters.With(Editor,q) → SummaryService.Aliased → WithAliases",
+    "badge 필터 → NewFiltersWith(Editor,filterKey) → 동일 summary 경로"
+  ],
+  "checked_alternative_paths": [
+    "운영 Filters 리터럴/With/WithMultiple/NewFiltersWith/NewFilterWithMultiple 및 Editor 대입 참조를 전체 검색.",
+    "공개 WithMultiple은 임의 길이를 받을 수 있으나 정상 앱의 Editor 생성에서는 singleton helper만 사용.",
+    "WithProjectLabels는 Project만 늘린다. WithAliases의 결과 Editor는 커질 수 있지만 hasResolvedAliases guard가 재확장을 막고 range는 확장 전 목록을 순회한다."
+  ],
+  "evidence_files": [
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "models/filters.go",
+      "lines": [
+        263,
+        273
+      ],
+      "sha256": "8006ed7a47fcae1d3abe283b1ab0cc606d684fb3487721029826d915d4147515",
+      "local_copy": "sources\\muety__wakapi\\models\\filters.go",
+      "supports": "패킷 지정 반복문 및 지정 호출"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "helpers/summary.go",
+      "lines": [
+        48,
+        77
+      ],
+      "sha256": "246cf69dc9046ea0eb18e32ed33c9810fa395aed49bd3b960cbf566180b838d3",
+      "local_copy": "sources\\muety__wakapi\\helpers\\summary.go",
+      "supports": "query.Get 한 문자열만 전달"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/utils/badge_utils.go",
+      "lines": [
+        53,
+        79
+      ],
+      "sha256": "0e49a235e042eba13976dcbde515a1db28143d2b2b341d59bd244c69c3e02ca3",
+      "local_copy": "sources\\muety__wakapi\\routes\\utils\\badge_utils.go",
+      "supports": "badge singleton 생성"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "models/filters.go",
+      "lines": [
+        48,
+        79
+      ],
+      "sha256": "8006ed7a47fcae1d3abe283b1ab0cc606d684fb3487721029826d915d4147515",
+      "local_copy": "sources\\muety__wakapi\\models\\filters.go",
+      "supports": "singleton helper와 append"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "services/summary.go",
+      "lines": [
+        101,
+        112
+      ],
+      "sha256": "979c7c34096bbf6784e1503b4960c584e6e07a62c7b6af5595cd0f3d6f14030d",
+      "local_copy": "sources\\muety__wakapi\\services\\summary.go",
+      "supports": "정상 alias 처리 연결"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "models/filters.go",
+      "lines": [
+        228,
+        235
+      ],
+      "sha256": "8006ed7a47fcae1d3abe283b1ab0cc606d684fb3487721029826d915d4147515",
+      "local_copy": "sources\\muety__wakapi\\models\\filters.go",
+      "supports": "재진입 확장 방지"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "models/filters.go",
+      "lines": [
+        264,
+        271
+      ],
+      "sha256": "8006ed7a47fcae1d3abe283b1ab0cc606d684fb3487721029826d915d4147515",
+      "local_copy": "sources\\muety__wakapi\\models\\filters.go",
+      "supports": "입력 Editor와 출력 확장 분리"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "models/filters.go",
+      "lines": [
+        311,
+        322
+      ],
+      "sha256": "8006ed7a47fcae1d3abe283b1ab0cc606d684fb3487721029826d915d4147515",
+      "local_copy": "sources\\muety__wakapi\\models\\filters.go",
+      "supports": "guard 설정 및 Project-only 확장"
+    }
+  ],
+  "assumptions": [
+    "정상 운영 코드와 패킷의 고정 커밋만 사용; 테스트/mock은 출처·상한 근거에서 제외.",
+    "C3는 반복 목록 출처/길이에 적용하고, 지정 호출의 return/break 상한은 target_call_bound에 별도 기록."
+  ],
+  "target_call_bound": 1,
+  "C1_structural_observation": null,
+  "limitations": [
+    "구조 분석만 수행했으며 앱·DB·테스트를 실행하지 않음. 실제 SQL 횟수나 최종 라벨은 판정하지 않음.",
+    "공개 모델 API에 임의 Editor 배열을 넣는 외부 사용에는 이 상한을 적용하지 않는다. 기존 테스트 fixture 노출은 exposure_log.json에 보존되어 있으며 이 근거에서 제외."
+  ],
+  "target": {
+    "file": "models/filters.go",
+    "loop_line": 266,
+    "call_line": 268,
+    "callee": "(함수 값)",
+    "expression": "resolve(SummaryEditor, e)",
+    "column": 30
+  },
+  "search_evidence": [
+    "searches.jsonl",
+    "continuation_searches.jsonl"
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "model_identity": "unknown",
+  "review_session": "continuation_session.json"
+}

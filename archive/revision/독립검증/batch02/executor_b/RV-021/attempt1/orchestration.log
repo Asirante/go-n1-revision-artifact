@@ -1,0 +1,25 @@
+RV-021 build 0
+RV-021 1 1 2
+=== RUN   TestBlindRV021
+--- FAIL: TestBlindRV021 (0.01s)
+panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]
+[signal SIGSEGV: segmentation violation code=0x1 addr=0x1f8 pc=0x86b8d2]
+
+goroutine 33 [running]:
+testing.tRunner.func1.2({0xd96ee0, 0xe7af00})
+	/home/researcher/.local/go/src/testing/testing.go:2123 +0x232
+testing.tRunner.func1()
+	/home/researcher/.local/go/src/testing/testing.go:2126 +0x329
+panic({0xd96ee0?, 0xe7af00?})
+	/home/researcher/.local/go/src/runtime/panic.go:859 +0x125
+github.com/alist-org/alist/v3/drivers/base.NewRestyClient()
+	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_b/copies/AlistGo__alist/drivers/base/client.go:39 +0x132
+github.com/alist-org/alist/v3/drivers/wukong.(*Wukong).Init(0x2b9c44361da0, {0x2b9c44488980?, 0xbb8380?})
+	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_b/copies/AlistGo__alist/drivers/wukong/driver.go:56 +0x45
+github.com/alist-org/alist/v3/drivers/wukong.TestBlindRV021(0x2b9c442ab208)
+	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_b/copies/AlistGo__alist/drivers/wukong/blind_rv021_test.go:3 +0x192
+testing.tRunner(0x2b9c442ab208, 0xe147e8)
+	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+

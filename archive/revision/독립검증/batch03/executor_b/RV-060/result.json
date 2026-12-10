@@ -1,0 +1,215 @@
+{
+  "packet_id": "RV-060",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "Original Forbidden async topic deletion invokes actual TopicService.Delete and registered event handlers."
+  },
+  "C2": {
+    "value": true,
+    "basis": "Measured target bound argument vectors retained separately from surrounding SQL."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Variable input list/group source; no enforced normal B<20 established. N20 test is not a bound proof."
+  },
+  "C4": {
+    "basis": "Topic status changes, counters, index and event-handler writes preserved. Completion observed before ending window.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "awaited_topic_events": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "final_empty_comment_scan_observed": true,
+        "scope": "self-owned operator fixture, real registered topic-delete handlers, no messages to other users",
+        "target_read_queries": 2
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "awaited_topic_events": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "final_empty_comment_scan_observed": true,
+        "scope": "self-owned operator fixture, real registered topic-delete handlers, no messages to other users",
+        "target_read_queries": 2
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "awaited_topic_events": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "final_empty_comment_scan_observed": true,
+        "scope": "self-owned operator fixture, real registered topic-delete handlers, no messages to other users",
+        "target_read_queries": 40
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "awaited_topic_events": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "final_empty_comment_scan_observed": true,
+        "scope": "self-owned operator fixture, real registered topic-delete handlers, no messages to other users",
+        "target_read_queries": 40
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "awaited_topic_events": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "final_empty_comment_scan_observed": true,
+        "scope": "self-owned operator fixture, real registered topic-delete handlers, no messages to other users",
+        "target_read_queries": 10
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "awaited_topic_events": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "final_empty_comment_scan_observed": true,
+        "scope": "self-owned operator fixture, real registered topic-delete handlers, no messages to other users",
+        "target_read_queries": 10
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "designated_call_containing_blocks": [
+          "bbs-go/internal/services/user_service.go:157.8,158.1 1 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "designated_call_containing_blocks": [
+          "bbs-go/internal/services/user_service.go:157.8,158.1 1 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "designated_call_containing_blocks": [
+          "bbs-go/internal/services/user_service.go:157.8,158.1 1 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "designated_call_containing_blocks": [
+          "bbs-go/internal/services/user_service.go:157.8,158.1 1 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "designated_call_containing_blocks": [
+          "bbs-go/internal/services/user_service.go:157.8,158.1 1 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "designated_call_containing_blocks": [
+          "bbs-go/internal/services/user_service.go:157.8,158.1 1 5"
+        ]
+      }
+    ],
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 2,
+          "5": 10,
+          "20": 40
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 2,
+          "5": 10,
+          "20": 40
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      }
+    ],
+    "loop_accounting": "For the selected nonrecursive/leaf/distinct-item fixture, raw designated loop body iterations I=N and designated calls C=N; original source blocks retained above. Loop header entry count is not substituted for body iterations. Async completion/other nested loops noted separately when applicable."
+  },
+  "proposed_label": "반복쓰기",
+  "not_final_study_label": true,
+  "repair_count": 0,
+  "limitations": [
+    "Topic status changes, counters, index and event-handler writes preserved. Completion observed before ending window."
+  ],
+  "source_hashes": {
+    "target_sha256": "6c28c5f26fa5f60433275380fb2d14bd60b4a0a62d54a9bdcc8bf5f9b066ada5",
+    "expected": "6c28c5f26fa5f60433275380fb2d14bd60b4a0a62d54a9bdcc8bf5f9b066ada5",
+    "matches": true,
+    "harness_sha256": "fcc1b97e1bfb47b7b1bec7361ff0393d84255dc259c2cb64cdead704021f65d5"
+  },
+  "evidence_files": [
+    "RV-060/build.log",
+    "RV-060/build_command.json",
+    "RV-060/callsite.json",
+    "RV-060/executed_harness.go",
+    "RV-060/harness_design.json",
+    "RV-060/n1_r1.command.json",
+    "RV-060/n1_r1.cover",
+    "RV-060/n1_r1.log",
+    "RV-060/n1_r2.command.json",
+    "RV-060/n1_r2.cover",
+    "RV-060/n1_r2.log",
+    "RV-060/n20_r1.command.json",
+    "RV-060/n20_r1.cover",
+    "RV-060/n20_r1.log",
+    "RV-060/n20_r2.command.json",
+    "RV-060/n20_r2.cover",
+    "RV-060/n20_r2.log",
+    "RV-060/n5_r1.command.json",
+    "RV-060/n5_r1.cover",
+    "RV-060/n5_r1.log",
+    "RV-060/n5_r2.command.json",
+    "RV-060/n5_r2.cover",
+    "RV-060/n5_r2.log",
+    "RV-060/observations.json",
+    "RV-060/orchestration.log",
+    "RV-060/packet.json",
+    "RV-060/plan.json",
+    "RV-060/preflight.log",
+    "RV-060/preflight_command.json",
+    "RV-060/target_source.go"
+  ],
+  "command_log": {
+    "build": "RV-060/build_command.json",
+    "runs": [
+      "RV-060/n1_r1.command.json",
+      "RV-060/n1_r2.command.json",
+      "RV-060/n20_r1.command.json",
+      "RV-060/n20_r2.command.json",
+      "RV-060/n5_r1.command.json",
+      "RV-060/n5_r2.command.json"
+    ]
+  },
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "denominator_retained": true,
+  "blinding_log": "blinding_log.json",
+  "review_status": "pending independent evidence audit"
+}

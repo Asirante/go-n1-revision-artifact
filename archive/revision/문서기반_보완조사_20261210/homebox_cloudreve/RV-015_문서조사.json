@@ -1,0 +1,124 @@
+{
+  "packet_id": "RV-015",
+  "repository": "homebox",
+  "target": "backend/internal/data/repo/repo_entities.go:1563 AttachmentRepo.Delete",
+  "conclusion": "보완에 직접 도움이 되는 공식 원 호출 테스트를 찾음. 실행 성공을 확인한 것은 아님.",
+  "previous_gap": "이전 실행은 external-link 삭제 범위였고 local path·공유 path·thumbnail 분기는 실행되지 않았다.",
+  "required_changes": [
+    "공식 TestEntityRepository_DeleteByGroupWithAttachments의 정상 EntityRepository.DeleteByGroup 경로를 새 fixture 설계의 기준으로 삼는다. 하위 AttachmentRepo.Delete 직접 호출만으로 대체하지 않는다.",
+    "공식 TestMain의 실제 SQLite/Ent schema, group/user, eventbus, file:// 저장소 초기화를 참고하되 새 작업 전용 임시 디렉터리·DB로 격리한다.",
+    "N별 로컬 첨부를 정상 업로드 경로로 만들고 실제 파일 존재·DB 첨부 관계를 확인한 뒤 원 1563줄 도달과 인자·실제 SQL을 기록할 설계가 필요하다.",
+    "고유 path, 같은 path의 복수 참조, 마지막 참조, thumbnail 유무를 구분한다. 원본+thumbnail 파일과 FK관계의 정상 상태가 필요하다."
+  ],
+  "uncertainties": [
+    "공식 직접 테스트는 첨부 1개이고 TestMain에서 thumbnail이 비활성이다. N=1/5/20 각2회 및 thumbnail 분기를 검증한 자료가 아니다.",
+    "공유 path 참조수는 앞선 삭제에 따라 달라진다. 일부 성공만으로 전체 호출을 음성 또는 반복쓰기로 확정하지 않는다.",
+    "SetNillableThumbnailID(nil)를 실제 FK 해제로 가정하면 안 된다. 이전 고정 generated-source 검토 한계가 유지된다."
+  ],
+  "evidence": [
+    {
+      "path": "backend/internal/data/repo/repo_entities_test.go",
+      "line_start": 606,
+      "line_end": 642,
+      "sha256": "149e1d1dbcb44195e9f924f5d8f9fbd27a164d7d9abb56b04be8954c7296d426",
+      "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\backend\\internal\\data\\repo\\repo_entities_test.go",
+      "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/repo_entities_test.go#L606-L642",
+      "observation": "공식 DeleteByGroupWithAttachments 테스트와 실제 원 caller 호출630줄"
+    },
+    {
+      "path": "backend/internal/data/repo/main_test.go",
+      "line_start": 27,
+      "line_end": 80,
+      "sha256": "ca3afdc0175d618363bc8e9e4215b4269ac8eb6a5aff675114e95ca6af721bfc",
+      "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\backend\\internal\\data\\repo\\main_test.go",
+      "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/main_test.go#L27-L80",
+      "observation": "실제 SQLite schema/group/user/file:// bootstrap, thumbnail 비활성"
+    },
+    {
+      "path": "backend/internal/data/repo/repo_item_attachments_test.go",
+      "line_start": 131,
+      "line_end": 138,
+      "sha256": "6c871f00c5d713983a0297fbd383c4b7871498c408df6d1f8f2fde91fb1df3f5",
+      "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\backend\\internal\\data\\repo\\repo_item_attachments_test.go",
+      "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/repo_item_attachments_test.go#L131-L138",
+      "observation": "로컬 첨부 직접 삭제 테스트"
+    },
+    {
+      "path": "backend/internal/data/repo/repo_item_attachments.go",
+      "line_start": 538,
+      "line_end": 602,
+      "sha256": "0a78a48d3cd34b5d1d32055cd3c6a99d85f359ed2cf09a2253eb059096a90d5f",
+      "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\backend\\internal\\data\\repo\\repo_item_attachments.go",
+      "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/repo_item_attachments.go#L538-L602",
+      "observation": "원 target 전체의 local/shared-path/thumbnail 분기"
+    },
+    {
+      "path": "backend/app/api/handlers/v1/v1_ctrl_entities.go",
+      "line_start": 282,
+      "line_end": 295,
+      "sha256": "e1857cfce91a51d460c13bf110cf8719d2cd8f52c36553ebfbe005bc9737a6dd",
+      "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\backend\\app\\api\\handlers\\v1\\v1_ctrl_entities.go",
+      "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/app/api/handlers/v1/v1_ctrl_entities.go#L282-L295",
+      "observation": "실제 API handler에서 DeleteByGroup 호출"
+    },
+    {
+      "path": "docs/src/content/docs/en/quick-start/configure/storage.mdx",
+      "line_start": 6,
+      "line_end": 17,
+      "sha256": "2be86cd23cd86fc62a58af239223c0951961f92f178b0e0b73cc9914768690b4",
+      "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\docs\\src\\content\\docs\\en\\quick-start\\configure\\storage.mdx",
+      "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/docs/src/content/docs/en/quick-start/configure/storage.mdx#L6-L17",
+      "observation": "로컬 저장소 설정·권한 요구"
+    }
+  ],
+  "review_type": "read_only_official_documentation_and_pinned_source_review",
+  "application_execution_performed": false,
+  "new_runtime_observations": 0,
+  "server_started": false,
+  "network_dependency_downloaded": false,
+  "reference_labels_modified": false,
+  "statistics_modified": false,
+  "manuscript_modified": false,
+  "count_as_validation_success": false,
+  "previous_results_accessed": true,
+  "blinded": false,
+  "human_expert_review": false,
+  "administrative_status": "미확정 유지; 재검증 선행조건 조사만",
+  "commit": "3d84c421a225e78eb9d71a533c5601a0b76aceb9",
+  "callsite_identity": {
+    "path": "가림패킷\\RV-015_callsite.json",
+    "sha256": "0cbe856dc8431dfc49ba74080905ba3489077bfcdf399b0ef63c815822848efb"
+  },
+  "web_sources": [
+    {
+      "id": "H-README",
+      "url": "https://github.com/sysadminsmedia/homebox",
+      "scope": "현재 main README; 고정 커밋과 동일하다고 가정하지 않음",
+      "finding": "SQLite와 내장 웹 UI, 이미지·문서 첨부 기능을 안내한다."
+    },
+    {
+      "id": "H-DEV",
+      "url": "https://raw.githubusercontent.com/sysadminsmedia/homebox/main/docs/src/content/docs/en/contribute/development/index.mdx",
+      "scope": "현재 main 공식 개발 문서",
+      "finding": "Task 기반 준비, backend와 frontend의 별도 개발 서버, API 포트 7745를 안내한다."
+    },
+    {
+      "id": "H-CONTRIB",
+      "url": "https://raw.githubusercontent.com/sysadminsmedia/homebox/main/CONTRIBUTING.md",
+      "scope": "현재 main; 고정 CONTRIBUTING.md와 내용 차이 있음",
+      "finding": "Go 단위테스트와 TypeScript 클라이언트 통합테스트를 구분하고 후자는 API 서버가 필요하다고 설명한다."
+    },
+    {
+      "id": "H-STORAGE",
+      "url": "https://github.com/sysadminsmedia/homebox/blob/main/docs/src/content/docs/en/quick-start/configure/storage.mdx",
+      "scope": "현재 main; 핵심 local-storage 설정은 고정 소스와 대조",
+      "finding": "HBOX_STORAGE_CONN_STRING의 file:// 경로와 prefix, 사용자 지정 디렉터리의 존재·쓰기 권한을 요구한다."
+    }
+  ],
+  "version_scope": {
+    "commit": "3d84c421a225e78eb9d71a533c5601a0b76aceb9",
+    "go_directive": "1.26.0",
+    "ent": "v0.14.6",
+    "note": "고정 CONTRIBUTING의 Go1.19+와 Node16+는 오래된 일반 안내. 실제 커밋 go.mod/Taskfile를 우선하고 현재 main 지침을 동일 버전으로 가정하지 않는다."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-052",
+  "repository": "apache/answer",
+  "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+  "file": "internal/controller/template_render/comment.go",
+  "loop_line": 38,
+  "call_line": 49,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "13:  * software distributed under the License is distributed on an\n14:  * \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY\n15:  * KIND, either express or implied.  See the License for the\n16:  * specific language governing permissions and limitations\n17:  * under the License.\n18:  */\n19: \n20: package templaterender\n21: \n22: import (\n23: \t\"context\"\n24: \n25: \t\"github.com/apache/answer/internal/base/pager\"\n26: \t\"github.com/apache/answer/internal/schema\"\n27: )\n28: \n29: func (t *TemplateRenderController) CommentList(\n30: \tctx context.Context,\n31: \tobjectIDs []string,\n32: ) (\n33: \tcomments map[string][]*schema.GetCommentResp,\n34: \terr error,\n35: ) {\n36: \tcomments = make(map[string][]*schema.GetCommentResp, len(objectIDs))\n37: \n38: \tfor _, objectID := range objectIDs {\n39: \t\tvar (\n40: \t\t\treq = &schema.GetCommentWithPageReq{\n41: \t\t\t\tPage:      1,\n42: \t\t\t\tPageSize:  3,\n43: \t\t\t\tObjectID:  objectID,\n44: \t\t\t\tQueryCond: \"vote\",\n45: \t\t\t\tUserID:    \"\",\n46: \t\t\t}\n47: \t\t\tpageModel *pager.PageModel\n48: \t\t)\n49: \t\tpageModel, err = t.commentService.GetCommentWithPage(ctx, req)\n50: \t\tif err != nil {\n51: \t\t\treturn\n52: \t\t}\n53: \t\tli := pageModel.List\n54: \t\tcomments[objectID] = li.([]*schema.GetCommentResp)\n55: \t}\n56: \treturn\n57: }",
+  "full_source_sha256": "dc3d0d66f4d864396c9f0aef547b72015a58651ae309c814d353642cfa42485f",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

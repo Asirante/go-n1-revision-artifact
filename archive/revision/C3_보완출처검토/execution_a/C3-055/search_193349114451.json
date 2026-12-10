@@ -1,0 +1,22 @@
+{
+  "args": [
+    "git",
+    "-C",
+    "/home/researcher/projects/go-n1/repos/muety__wakapi",
+    "grep",
+    "-n",
+    "-E",
+    "EventHeartbeatCreate|func.*GetLatestBySingleUser",
+    "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+    "--",
+    "*.go",
+    ":(exclude)**/*_test.go",
+    ":(exclude)**/test/**",
+    ":(exclude)**/tests/**",
+    ":(exclude)**/testdata/**",
+    ":(exclude)**/eval/**",
+    ":(exclude)**/dyn/**"
+  ],
+  "exit": 0,
+  "output": "config/eventbus.go:17:\tEventHeartbeatCreate         = \"heartbeat.create\"\nmocks/summary_service.go:33:func (m *SummaryServiceMock) GetLatestBySingleUser(s string) (time.Time, error) {\nservices/duration.go:50:\tsub1 := srv.eventBus.Subscribe(0, config.EventHeartbeatCreate)\nservices/heartbeat.go:40:\tsub1 := srv.eventBus.Subscribe(0, config.EventHeartbeatCreate)\nservices/heartbeat.go:361:\t\t\tName:   config.EventHeartbeatCreate,\nservices/project.go:39:\tsub1 := srv.eventBus.Subscribe(0, config.EventHeartbeatCreate)\nservices/summary.go:56:\tsub2 := srv.eventBus.Subscribe(0, config.EventHeartbeatCreate)\nservices/summary.go:279:func (srv *SummaryService) GetLatestBySingleUser(userId string) (time.Time, error) {\nservices/user.go:73:\tsub2 := srv.eventBus.Subscribe(0, config.EventHeartbeatCreate)\n"
+}

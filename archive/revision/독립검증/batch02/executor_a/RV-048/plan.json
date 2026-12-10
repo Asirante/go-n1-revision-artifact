@@ -1,0 +1,29 @@
+{
+  "packet_id": "RV-048",
+  "created_utc": "2026-12-10T08:51:03.715536+00:00",
+  "call_identity": {
+    "packet_id": "RV-048",
+    "file": "db/sql/template.go",
+    "loop_line": 385,
+    "call_line": 413,
+    "column": 27,
+    "callee": "(sql.SqlDb).GetTemplateVaults",
+    "expression": "d.GetTemplateVaults(projectID, template.ID)",
+    "call_kind": "static",
+    "purpose": "syntax identity only; no prior judgment or detector result"
+  },
+  "fixture": "N templates via CreateTemplate under real project/repository, valid legacy-default app and playbook; no task/vault/environment rows. Call public GetTemplates which passes loadVaults=true; explicit empty-vault branch still executes GetTemplateVaults SQL.",
+  "db": "Real modernc SQLite fully migrated in memory by production helper InitConfigCreateTestStore (db/sql/SqlDb.go), fresh process each run.",
+  "runs": "N1,5,20 twice independent processes",
+  "instrumentation": "gorp TraceOn only around actual caller; SQL+argument vectors+runtime stack; count coverage ./db and ./db/sql for exact callsite. Neighboring reads excluded from target counts.",
+  "observations": [
+    "caller result",
+    "loop/target coverage",
+    "target SQL count",
+    "distinct SQL argument vectors",
+    "error paths",
+    "source bounds and state dependence"
+  ],
+  "retry_policy": "one justified environment/harness repair maximum",
+  "model_identity": "unknown"
+}

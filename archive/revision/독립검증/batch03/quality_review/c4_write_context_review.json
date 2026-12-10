@@ -1,0 +1,92 @@
+{
+  "review_type": "source_fact_addendum",
+  "model_snapshot": "unknown",
+  "scope": "Incremental review of designated call subtrees and caller ordering. No reruns, changes to frozen executor results, or final labels. A nearby write is not itself grounds to exclude an independent read route. No formal equivalence across every workload is asserted.",
+  "source_provenance": [
+    "independent_source_identity.json",
+    "independent_callee_extracts.json",
+    "copy_integrity.json"
+  ],
+  "packets": [
+    {
+      "packet_id": "RV-049",
+      "target_writes": "No: designated GORM First reads one config.",
+      "caller_writes": "SetSysConfig saves that config after Generate.",
+      "independent_read_route": "Distinct existing config keys retain an independent read route; previous-key saves do not modify later-key records.",
+      "barriers": "Repeated same key can observe earlier saves; transaction/concurrency and error semantics still matter.",
+      "source": "go-admin app/admin/service/sys_config.go:85-103"
+    },
+    {
+      "packet_id": "RV-055",
+      "target_writes": "No: designated Find reads owner-grouped orders.",
+      "caller_writes": "ExtendPaymentWithOrder fills in-memory OrderObj fields only.",
+      "independent_read_route": "Input payments are grouped by owner before reads; distinct owner groups are independent of prior object hydration.",
+      "barriers": "Loop cardinality is distinct owners, not every payment. Existing IN batching within each owner must not be mistaken for one query per payment.",
+      "source": "casdoor object/payment.go:116-148"
+    },
+    {
+      "packet_id": "RV-059",
+      "target_writes": "No: buildCasbinRule creates a value from the supplied rule slice.",
+      "caller_writes": "UpdatePolicies executes transaction updates after oldLine90/newLine91 conversion.",
+      "independent_read_route": "Target has no database read route; transaction SQL is outside this designated call.",
+      "barriers": "Do not attribute the later update to the pure constructor.",
+      "source": "casdoor object/adapter_safe.go:87-111,127-150"
+    },
+    {
+      "packet_id": "RV-074",
+      "target_writes": "Yes: FirstOrCreate can SELECT and then INSERT.",
+      "caller_writes": "RegisterApis wraps the loop in a transaction and updates an in-memory plugin map outside it.",
+      "independent_read_route": "Distinct API path/method/group tuples have an independent existence-read route even on create branches.",
+      "barriers": "Duplicate tuples depend on earlier inserts and uniqueness/race/error behavior; full create semantics cannot be reduced to reads alone.",
+      "source": "gin-vue-admin server/plugin/plugin-tool/utils/check.go RegisterApis:40-60"
+    },
+    {
+      "packet_id": "RV-083",
+      "target_writes": "Yes: UpdatePermission reads oldPermission, validates the model, updates the permission, then refreshes policies if affected.",
+      "caller_writes": "DeleteRole removes the role ID from each in-memory permission before invoking target, and deletes the role after the loop.",
+      "independent_read_route": "The oldPermission lookup for distinct permission owner/name keys is independent of previous distinct-key permission updates.",
+      "barriers": "Shared model/adapter policy refresh can have cross-permission state; no equivalence of prefetching all target-internal reads is claimed. Preserve current policy rebuilding and transaction/error effects.",
+      "source": "casdoor object/role.go:211-226; object/permission.go:162-201"
+    },
+    {
+      "packet_id": "RV-097",
+      "target_writes": "No: designated QueryRowContext123 is a locking existence SELECT.",
+      "caller_writes": "Bindings loop89-108 performs UPDATE105, then removedAttachments loop109-119 performs DELETE110; BOTH loops finish before the designated nearest RequiredAttachmentIDs loop121-129 begins. No write occurs inside that nearest loop. Memo/reference writes follow at131-142.",
+      "independent_read_route": "At entry to RequiredAttachmentIDs loop121, the full required-ID input is available and all prior binding/deletion phases have completed. The distinct required-ID reads have no inter-iteration writes. A batch read immediately before121 could remain AFTER those mutations; it need not move ahead of89-119. Valid already-bound route also uses no earlier attachment changes.",
+      "barriers": "Preserve post-mutation state, SELECT FOR UPDATE locking, serializable transaction, conflict/error reporting and lock-order/concurrency behavior. These are limits on a broad equivalence claim, not proof that pre-loop batching is structurally impossible.",
+      "source": "memos store/db/mysql/memo_attachment.go:15-147, especially89-129"
+    },
+    {
+      "packet_id": "RV-099",
+      "target_writes": "Yes: recursive createMenusRecursively169 can read existing children and insert child menus/parameters/buttons.",
+      "caller_writes": "The parent menu is inserted before selected recursive call and supplies newMenu.ID.",
+      "independent_read_route": "Child existence reads use name/path input rather than the generated parent ID, so distinct child identity reads can remain independent of earlier unrelated inserts.",
+      "barriers": "Child insertion requires the generated parent ID; repeated name/path keys observe prior inserts and recursion imposes ordering. No claim that the complete recursive workflow is a pure read.",
+      "source": "gin-vue-admin server/service/system/sys_version.go:104-174"
+    },
+    {
+      "packet_id": "RV-104",
+      "target_writes": "No: QueryRowContext84 reads memo authorization/content snapshot.",
+      "caller_writes": "Public attachment deletion runs authorization first and later deletes attachments.",
+      "independent_read_route": "Distinct memo snapshots in authorizePostgresAttachmentMutation have no inter-iteration writes, including optional space-state reads and pure validation.",
+      "barriers": "Expected-content/authorization validation, transaction snapshot and deletion ordering must remain; surrounding delete does not automatically exclude the read route.",
+      "source": "memos store/db/postgres/attachment_delete.go:71-111"
+    },
+    {
+      "packet_id": "RV-116",
+      "target_writes": "Yes: prepareSite reads by name, creates missing site, or merges additional URLs into an existing site.",
+      "caller_writes": "importArtrans also creates/updates pages/users and later batch-inserts/comments and updates timestamps.",
+      "independent_read_route": "Distinct site-name inputs retain independent initial site reads. Later page/user/comment writes do not change another distinct site identity.",
+      "barriers": "Repeated site names observe earlier creates or URL merges, so duplicated-key workloads have state dependencies. Generated site state and error semantics remain material.",
+      "source": "Artalk internal/artransfer/importer.go:86-203,305-357"
+    },
+    {
+      "packet_id": "RV-118",
+      "target_writes": "No: selected Time.T66 is concrete timestamp conversion.",
+      "caller_writes": "Historical heartbeat handling performs summary reads and deletes later summaries outside the conversion.",
+      "independent_read_route": "No database-read route inside the designated conversion; neighboring deletion is not target SQL.",
+      "barriers": "Original asynchronous callback completion and exact historical branch must be observed; no claim that all subscriber work is pure.",
+      "source": "wakapi services/summary.go historical-heartbeat callback exact66"
+    }
+  ]
+}

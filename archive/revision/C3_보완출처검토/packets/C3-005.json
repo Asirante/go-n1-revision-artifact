@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-005",
+  "repository": "knadh/listmonk",
+  "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "cmd/public.go",
+  "loop_line": 365,
+  "call_line": 367,
+  "column": 12,
+  "kind": "iface",
+  "callee": "(v4.Context).Render",
+  "expression": "c.Render(http.StatusBadRequest, tplMessage, makeMsgTpl(a.i18n.T(\"public.errorTitle\"), \"\", a.i18n.T(\"…",
+  "source_sha256": "021d9f53439a090db103c79f11a066c30ccbdb2ffc6750c42cfc594e280ceccd",
+  "code_excerpt": "350: // OptinPage renders the double opt-in confirmation page that subscribers\n351: // see when they click on the \"Confirm subscription\" button in double-optin\n352: // notifications.\n353: func (a *App) OptinPage(c echo.Context) error {\n354: \tvar (\n355: \t\tsubUUID    = c.Param(\"subUUID\")\n356: \t\tconfirm, _ = strconv.ParseBool(c.FormValue(\"confirm\"))\n357: \t\treq        optinReq\n358: \t)\n359: \tif err := c.Bind(&req); err != nil {\n360: \t\treturn err\n361: \t}\n362: \n363: \t// Validate list UUIDs if there are incoming UUIDs in the request.\n364: \tif len(req.ListUUIDs) > 0 {\n365: \t\tfor _, l := range req.ListUUIDs {\n366: \t\t\tif !reUUID.MatchString(l) {\n367: \t\t\t\treturn c.Render(http.StatusBadRequest, tplMessage,\n368: \t\t\t\t\tmakeMsgTpl(a.i18n.T(\"public.errorTitle\"), \"\", a.i18n.T(\"globals.messages.invalidUUID\")))\n369: \t\t\t}\n370: \t\t}\n371: \t}\n372: \n373: \t// Get the list of subscription lists where the subscriber hasn't confirmed.\n374: \tlists, err := a.core.GetSubscriberLists(0, subUUID, nil, req.ListUUIDs, models.SubscriptionStatusUnconfirmed, \"\")\n375: \tif err != nil {\n376: \t\treturn c.Render(http.StatusInternalServerError, tplMessage,\n377: \t\t\tmakeMsgTpl(a.i18n.T(\"public.errorTitle\"), \"\", a.i18n.Ts(\"public.errorFetchingLists\")))\n378: \t}\n379: \n380: \t// There are no lists to confirm.\n381: \tif len(lists) == 0 {\n382: \t\treturn c.Render(http.StatusOK, tplMessage,\n383: \t\t\tmakeMsgTpl(a.i18n.T(\"public.noSubTitle\"), \"\", a.i18n.Ts(\"public.noSubInfo\")))\n384: \t}\n385: \n386: \tif confirm || !a.cfg.ShowOptinPage {\n387: \t\treturn a.confirmOptinSubscription(c, subUUID, req.ListUUIDs, lists)\n388: \t}\n389: \n390: \tvar out optinTpl\n391: \tout.Lists = lists\n392: \tout.SubUUID = subUUID\n393: \tout.Title = a.i18n.T(\"public.confirmOptinSubTitle\")\n394: \n395: \treturn c.Render(http.StatusOK, \"optin\", out)\n396: }\n397: \n398: func (a *App) confirmOptinSubscription(c echo.Context, subUUID string, listUUIDs []string, lists []models.List) error {\n399: \tif len(listUUIDs) == 0 {\n400: \t\tlistUUIDs = make([]string, 0, len(lists))"
+}

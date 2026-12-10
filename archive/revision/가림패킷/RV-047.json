@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-047",
+  "repository": "muety/wakapi",
+  "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+  "file": "models/compat/wakatime/v1/summaries.go",
+  "loop_line": 232,
+  "call_line": 233,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "207: \t\tdefer wg.Done()\n208: \t\tfor i, e := range s.OperatingSystems {\n209: \t\t\tdata.OperatingSystems[i] = convertEntry(e, s.TotalTimeBy(models.SummaryOS))\n210: \t\t}\n211: \t}, data)\n212: \n213: \twg.Add(1)\n214: \tgo utils.WithRecovery1[*SummariesData](func(data *SummariesData) {\n215: \t\tdefer wg.Done()\n216: \t\tfor i, e := range s.Machines {\n217: \t\t\tdata.Machines[i] = convertEntry(e, s.TotalTimeBy(models.SummaryMachine))\n218: \t\t}\n219: \t}, data)\n220: \n221: \twg.Add(1)\n222: \tgo utils.WithRecovery1[*SummariesData](func(data *SummariesData) {\n223: \t\tdefer wg.Done()\n224: \t\tfor i, e := range s.Branches {\n225: \t\t\tdata.Branches[i] = convertEntry(e, s.TotalTimeBy(models.SummaryBranch))\n226: \t\t}\n227: \t}, data)\n228: \n229: \twg.Add(1)\n230: \tgo utils.WithRecovery1[*SummariesData](func(data *SummariesData) {\n231: \t\tdefer wg.Done()\n232: \t\tfor i, e := range s.Entities {\n233: \t\t\tdata.Entities[i] = convertEntry(e, s.TotalTimeBy(models.SummaryEntity))\n234: \t\t}\n235: \t}, data)\n236: \n237: \twg.Add(1)\n238: \tgo utils.WithRecovery1[*SummariesData](func(data *SummariesData) {\n239: \t\tdefer wg.Done()\n240: \t\tfor i, e := range s.Categories {\n241: \t\t\tdata.Categories[i] = convertEntry(e, s.TotalTimeBy(models.SummaryCategory))\n242: \t\t}\n243: \t}, data)\n244: \n245: \tif s.Branches == nil {\n246: \t\tdata.Branches = nil\n247: \t}\n248: \tif s.Entities == nil {\n249: \t\tdata.Entities = nil\n250: \t}\n251: \n252: \twg.Wait()\n253: \treturn data\n254: }\n255: \n256: func convertEntry(e *models.SummaryItem, entityTotal time.Duration) *SummariesEntry {\n257: \ttotal := e.TotalFixed()\n258: \thrs := int(total.Hours())\n259: \tmins := int((total - time.Duration(hrs)*time.Hour).Minutes())\n260: \tsecs := int((total - time.Duration(hrs)*time.Hour - time.Duration(mins)*time.Minute).Seconds())\n261: \tpercentage := math.Round((total.Seconds()/entityTotal.Seconds())*1e4) / 100\n262: \tif math.IsNaN(percentage) || math.IsInf(percentage, 0) {\n263: \t\tpercentage = 0\n264: \t}\n265: \n266: \treturn &SummariesEntry{\n267: \t\tDigital:      fmt.Sprintf(\"%d:%d:%d\", hrs, mins, secs),\n268: \t\tHours:        hrs,",
+  "full_source_sha256": "02fffe84b669f38acbc1324c1f4126d12d8002837c2f47ce68011656b08a278e",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

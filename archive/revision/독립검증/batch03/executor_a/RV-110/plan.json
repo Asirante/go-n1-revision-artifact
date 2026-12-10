@@ -1,0 +1,20 @@
+{
+  "packet_id": "RV-110",
+  "created_utc": "2026-12-10T09:43:33.065328+00:00",
+  "call_identity": {
+    "packet_id": "RV-110",
+    "file": "services/server/secret_storage_sync_scheduler.go",
+    "loop_line": 59,
+    "call_line": 64,
+    "column": 4,
+    "callee": "(server.SecretStorageSyncScheduler).tick",
+    "expression": "s.tick()",
+    "call_kind": "static",
+    "purpose": "syntax identity only; no prior judgment or detector result"
+  },
+  "fixture": "Actual scheduler.Start/run/tick/Stop with original60second ticker, real fully migrated SQLite store and valid empty enabled-sync configuration. Concrete real SecretStorageService supplied; no sync clients reached when zero rows. No synthetic timer or direct tick substitution.",
+  "instrumentation": "Real gorp SQL+args+stack each tick, observer counts first/only enabled-sync SELECT and signals test afterN. Stop waits worker completion before trace close. Exact64 count coverage.",
+  "runs": "N1,5,20 twice independent processes; independent runtime processes may overlap for wallclock efficiency; each retains60second timing and distinct in-memory DB.",
+  "retry_policy": "one justified repair maximum",
+  "model_identity": "unknown"
+}

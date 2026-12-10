@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-10",
+  "scope": "documentation_review_only",
+  "reviewer_type": "AI code and documentation review after viewing prior results",
+  "blinded": false,
+  "human_expert_validation": false,
+  "new_application_runs": 0,
+  "new_validation_successes": 0,
+  "labels_changed": false,
+  "statistics_changed": false,
+  "original_go_files_modified": false,
+  "evidence_manifest": "고정문서_파일해시.json",
+  "source_verification": "35 files byte-equal to local git show at fixed commits; manifest includes SHA-256 and fixed GitHub URL for every file",
+  "fixed_github_web_access": "Fixed blob/raw URLs were inaccessible through web tool; fixed content verified via local git, not represented as retrieved from web.",
+  "commits": {
+    "semaphore": "a74639670a106d6a832f778b0a0798602602c9c4",
+    "listmonk": "c13bba4e2f840b3d2628eb636202a878fd91e984"
+  },
+  "cases": [
+    {
+      "packet_id": "RV-020",
+      "project": "semaphore",
+      "status": "documentation_review_only",
+      "resolved_by_documents": false,
+      "target": "services/project/backup.go:258 GetIntegrationAliases, loop:256",
+      "finding": "공식 로그 설정은 gorp 포인터 주소를 실제 SQL 바인딩 값으로 변환해 기록한다는 보장이 없다. 기존 q=N 관측과 d 미확정을 구분해야 한다. 후속 계측 컴파일 실패는 Sql().Db.Db의 잘못된 필드 깊이와 일치한다.",
+      "evidence": [
+        "CONTRIBUTING.md:44-106,108-159",
+        "go.mod:3,10",
+        "db/sql/integration_alias.go:26-42",
+        "db/sql/SqlDb.go:34-35,80",
+        "services/project/backup.go:256-258"
+      ],
+      "prior_evidence": [
+        "후속검증_20261210/semaphore/RV-020.json",
+        "후속검증_20261210/semaphore/build.log"
+      ],
+      "prerequisites_for_future_revalidation": [
+        "별도 승인된 새 검증 계획 및 기존 재시도 한도 처리",
+        "정상 project/integration/alias fixture와 지원 DB",
+        "Sql().Db의 올바른 공개 accessor 깊이를 쓰는 실제 DB 경계 계측",
+        "변환된 SQL 인수·스택·지정 호출 coverage 확보; 포인터 주소 distinct를 값 distinct로 간주하지 않음"
+      ],
+      "action_this_round": "문서와 타입 관계 확인만 수행; 계측 수정·컴파일·재실행 없음",
+      "proposed_label": null
+    },
+    {
+      "packet_id": "RV-098",
+      "project": "semaphore",
+      "status": "documentation_review_only",
+      "resolved_by_documents": false,
+      "target": "services/tasks/TaskPool.go:983 populateDetails, loop:957",
+      "finding": "고정 OSS workflow 저장소·서비스·API가 명시적 no-op이다. 정상 workflow 생성에는 별도 실제 Pro 구현이 필요하며 README/feature/license 설정만으로 stub 구현이 생성되지 않는다.",
+      "evidence": [
+        "pro/db/sql/workflow.go:7-28,46-64",
+        "pro/services/server/workflow_svc.go:8-34",
+        "pro/api/projects/workflows.go:7-56",
+        "pro/pkg/features/features.go:8-10",
+        "go.mod:39",
+        "deployment/docker/server/Dockerfile:16-30",
+        "AGENTS/tools/wf-stand/README.md:3-6,34-43",
+        "services/tasks/TaskPool.go:947-983"
+      ],
+      "prerequisites_for_future_revalidation": [
+        "해당 커밋과 호환되고 정당하게 제공받은 실제 Pro 구현 또는 공급자 배포물 및 해시/라이선스 확인",
+        "정상 workflow template 생성→run→stop",
+        "같은 project/run의 unfinished task이며 이미 처리된 로컬 task 집합에서 제외",
+        "GetTask 성공 후 nil인 분기와 populateDetails 지정 호출 coverage; 유효 template/repository/inventory 관계"
+      ],
+      "action_this_round": "OSS stub/Pro 구현 경계 및 정상 stand 문서 확인; 모듈 취득·키 활성화·실행 없음",
+      "proposed_label": null
+    },
+    {
+      "packet_id": "RV-128",
+      "project": "semaphore",
+      "status": "documentation_review_only",
+      "resolved_by_documents": false,
+      "target": "services/tasks/TaskPool.go:972 GetTask, loop:957",
+      "finding": "RV-098과 동일한 Pro 실제 구현 선행조건이 있으나 지정 호출은 GetTask 자체다. populateDetails의 추가 nil 조건을 RV-128의 성공 조건으로 혼동하지 않는다.",
+      "evidence": [
+        "pro/db/sql/workflow.go:7-28,46-64",
+        "pro/services/server/workflow_svc.go:8-34",
+        "go.mod:39",
+        "deployment/docker/server/Dockerfile:16-30",
+        "AGENTS/tools/wf-stand/README.md:34-43",
+        "services/tasks/TaskPool.go:947-983"
+      ],
+      "prerequisites_for_future_revalidation": [
+        "호환되는 정당한 Pro 구현/배포물과 정상 workflow run 생성·중지",
+        "같은 project/run의 unfinished task이며 stoppedTasks에 아직 없는 상태",
+        "972 지정 호출·task 인수·스택·SQL로 캐시/저장소 경로 구별; 임의 workflow_run_id 삽입으로 정상 생성 대체 금지"
+      ],
+      "action_this_round": "정상 경로와 별도 callsite 조건 문서화만 수행",
+      "proposed_label": null
+    },
+    {
+      "packet_id": "RV-103",
+      "project": "listmonk",
+      "status": "documentation_review_only",
+      "resolved_by_documents": false,
+      "target": "internal/manager/manager.go:481 p.Stop(false), loop:463",
+      "finding": "공식 PostgreSQL/Mailhog 개발·캠페인 lifecycle은 확인했으나 nextPipes 포화 지정분기의 지원 재현 recipe는 없다. nextPipes 용량은 1000 고정이며 concurrency/message_rate는 다른 메시지 큐 설정이다. 고정 git tree에 추적된 Go 테스트가 없다.",
+      "evidence": [
+        "docs/docs/content/developer-setup.md:5-45",
+        "dev/README.md:17-43",
+        "Makefile:96-99",
+        "CONTRIBUTING.md:3-4",
+        "docs/docs/content/apis/campaigns.md:356-402",
+        "cmd/init.go:594-616",
+        "cmd/main.go:262,311-337",
+        "internal/manager/manager.go:190-192,282-296,432-485",
+        "internal/manager/pipe.go:61-69,158-172,190-244",
+        "queries/campaigns.sql:174-232"
+      ],
+      "prerequisites_for_future_revalidation": [
+        "고정 Vue/Yarn 세대의 정상 PostgreSQL·Mailhog 설정 및 유효 messenger/template/list/subscriber 관계",
+        "passive가 아닌 정상 manager Run/scanner/consumer lifecycle",
+        "내부 큐 변조 없이 481 포화 분기의 실제 도달과 프로세스 수명/종료 방안 입증",
+        "Stop(false) atomic 표시와 별도 wg.Done으로 시작되는 cleanup SQL을 인과적으로 분리",
+        "지원 lifecycle에서 지정 분기 도달을 입증하지 못하면 미확정 유지"
+      ],
+      "non_equivalent_evidence": [
+        "일반 캠페인 전송 또는 API test 성공",
+        "API pause/cancel로 436 Stop 호출",
+        "동시간대 cleanup SQL을 481의 직접 하위 호출로 간주",
+        "최신 SSR/Bun Playwright 테스트를 고정 Vue/Yarn 버전의 queue 테스트로 간주"
+      ],
+      "action_this_round": "문서·고정 소스 lifecycle 검토만 수행; 캠페인 생성·큐 변경·메일 발송·테스트 없음",
+      "proposed_label": null
+    }
+  ],
+  "version_caveats": [
+    "현재 Semaphore 라이선스 문서의 다른 빌드 불필요 안내는 배포 제품의 활성화 안내다. 고정 OSS 소스의 ./pro no-op과 구분하며 subscription 입력 스키마가 실제 구현 포함을 뜻하지 않는다.",
+    "Semaphore CONTRIBUTING의 Go >=1.21과 고정 go.mod의 Go 1.26.4 요구가 다르다.",
+    "현재 listmonk 웹 개발 문서는 SSR/Bun 및 Playwright tests/를 설명하지만 고정 소스·문서는 Vue/Yarn이며 tracked Go tests가 없다.",
+    "온라인 문서는 움직이는 최신 자료다. 고정 버전 판단은 파일 해시가 확인된 로컬 git 내용을 우선했다."
+  ],
+  "official_web_sources": [
+    {
+      "url": "https://semaphoreui.com/docs/user-guide/workflows",
+      "role": "현재 Pro workflow 기능·정상 사용 안내"
+    },
+    {
+      "url": "https://semaphoreui.com/docs/editions",
+      "role": "현재 Community/Pro 구분"
+    },
+    {
+      "url": "https://semaphoreui.com/docs/admin-guide/license",
+      "role": "현재 배포물 활성화·subscription key/key_file 안내; 고정 OSS 구현에 자동 적용하지 않음"
+    },
+    {
+      "url": "https://github.com/semaphoreui/semaphore/blob/develop/deployment/docker/server/Dockerfile",
+      "role": "공식 GitHub 현재 빌드 경로 검색; 고정 파일과 별도 취급"
+    },
+    {
+      "url": "https://listmonk.app/docs/developer-setup/",
+      "role": "현재 정상 개발·Mailhog·SSR/Bun/Playwright 안내; 버전 차이 확인"
+    },
+    {
+      "url": "https://listmonk.app/docs/apis/campaigns/",
+      "role": "정상 생성·상태 변경 API; 포화 분기 재현법 아님"
+    },
+    {
+      "url": "https://listmonk.app/docs/maintenance/performance/",
+      "role": "집계 캐시/DB 유지보수 문서; 내부 queue lifecycle test recipe 없음"
+    },
+    {
+      "url": "https://github.com/knadh/listmonk/issues/3111",
+      "role": "공식 저장소 사용자 issue 검색에서 과거 Vue/Yarn 개발 문서 맥락 확인; 규범적 근거로 사용하지 않음"
+    }
+  ]
+}

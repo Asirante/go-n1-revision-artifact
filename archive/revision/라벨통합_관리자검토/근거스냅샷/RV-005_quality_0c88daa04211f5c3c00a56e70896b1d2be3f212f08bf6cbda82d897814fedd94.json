@@ -1,0 +1,45 @@
+{
+  "decision": "accepted_evidence",
+  "evidence_type": "actual_app_execution",
+  "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+  "justification": "Real FillEvents and SQLite-backed GetUser run with N distinct valid created users. Nil object fields validly bypass unrelated object lookup. Six process logs and coverage show target line99 reached N times; trace stacks include getEventUsername/FillEvents. Real user lookup performs three reads per user (user, TOTP, email OTP).",
+  "limitations": [
+    "User cache suppresses repeats within a call; results establish the distinct-user branch, not all input distributions.",
+    "SQL trace is at real gorp boundary and successful application completion corroborates execution; no DB-server trace collected."
+  ],
+  "observations": {
+    "N": [
+      1,
+      5,
+      20
+    ],
+    "distinct_argument_vectors": [
+      1,
+      5,
+      20
+    ],
+    "repetitions": 2,
+    "target_calls": [
+      1,
+      5,
+      20
+    ],
+    "target_reads": [
+      3,
+      15,
+      60
+    ]
+  },
+  "packet_id": "RV-005",
+  "protocol_compliance": "Evidence accepted only within stated branch and limitations; final study classification remains separate.",
+  "references": [
+    "executor_a/RV-005/plan.json",
+    "executor_a/semaphore_harness.go.txt",
+    "executor_a/RV-005/n1_r1.log",
+    "executor_a/RV-005/n20_r2.cover",
+    "quality_review/independent_observations.json",
+    "quality_review/copy_integrity.json",
+    "executor_a/RV-005/result.json"
+  ],
+  "verification_basis": "actual_app_execution"
+}

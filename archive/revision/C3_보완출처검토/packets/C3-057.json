@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-057",
+  "repository": "AlistGo/alist",
+  "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "internal/bootstrap/patch.go",
+  "loop_line": 67,
+  "call_line": 68,
+  "column": 15,
+  "kind": "static",
+  "callee": "bootstrap.safeCall",
+  "expression": "safeCall(vp.Version, i, p)",
+  "source_sha256": "0174831e1d36e14e9daa1bc08212d112e887d288a47f2700155562e4be5118a1",
+  "code_excerpt": "52: \t\tprevious = \"v0.0.0\"\n53: \t}\n54: \tmajor, minor, patchNum, err := getVersion(previous)\n55: \tif err != nil {\n56: \t\t// Development builds can predate any migration. Replay idempotent\n57: \t\t// patches rather than marking an unknown database as already upgraded.\n58: \t\tutils.Log.Warnf(\"Cannot parse last launched version %q; checking all upgrade patches\", previous)\n59: \t\tmajor, minor, patchNum = 0, 0, 0\n60: \t}\n61: \tfor _, vp := range patch.UpgradePatches {\n62: \t\tma, mi, pn, err := getVersion(vp.Version)\n63: \t\tif err != nil {\n64: \t\t\treturn fmt.Errorf(\"invalid patch version %s: %w\", vp.Version, err)\n65: \t\t}\n66: \t\tif !release || compareVersion(ma, mi, pn, major, minor, patchNum) {\n67: \t\t\tfor i, p := range vp.Patches {\n68: \t\t\t\tif err := safeCall(vp.Version, i, p); err != nil {\n69: \t\t\t\t\treturn err\n70: \t\t\t\t}\n71: \t\t\t}\n72: \t\t}\n73: \t}\n74: \tif release {\n75: \t\treturn recordLaunchedVersion()\n76: \t}\n77: \treturn nil\n78: }\n79: \n80: // Persist only the version field from the on-disk config. Runtime config may\n81: // contain environment overrides and must not be written back here.\n82: func recordLaunchedVersion() error {\n83: \tconfigPath := filepath.Join(flags.DataDir, \"config.json\")\n84: \tbody, err := os.ReadFile(configPath)\n85: \tif err != nil {\n86: \t\treturn err\n87: \t}\n88: \tvar fields map[string]json.RawMessage\n89: \tif err := json.Unmarshal(body, &fields); err != nil {\n90: \t\treturn err\n91: \t}\n92: \tif fields == nil {\n93: \t\treturn fmt.Errorf(\"invalid config object in %s\", configPath)\n94: \t}\n95: \tfields[\"last_launched_version\"], err = json.Marshal(conf.Version)\n96: \tif err != nil {\n97: \t\treturn err\n98: \t}\n99: \tbody, err = json.MarshalIndent(fields, \"\", \"  \")\n100: \tif err != nil {\n101: \t\treturn err\n102: \t}"
+}

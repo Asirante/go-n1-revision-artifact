@@ -1,0 +1,624 @@
+=== RUN   TestRV093
+    rv_blind_test.go:9: SQL query="SELECT id,url,title,excerpt,author,public,created_at,modified_at,content <> '' has_content\n\t\tFROM bookmark WHERE TRUE ORDER BY id" args=[] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc533680}, {0x3feffc54a240, 0x81}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x101f200, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a880}, {0x101f200, 0x0, 0x0?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a8c0, {0x101f200, 0x0, 0x0})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1?, {0xf5edd0, 0x101f200}, {0x0, 0x0}, 0x3feffc3fef00, 0x3feffc50d030, {0x3feffc54a240, 0x81}, {0x101f200, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0x3feffc3d9ad0, {0xf5edd0, 0x101f200}, {0x3feffc54a240, 0x81}, {0x101f200, 0x0, 0x0}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x48b813?, 0x3feffc4f1868)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0x0?, {0xf5edd0?, 0x101f200?}, {0x3feffc54a240?, 0x0?}, {0x101f200?, 0x4a10a9?, 0x0?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        github.com/jmoiron/sqlx.(*DB).QueryxContext(0x3feffc4cba70, {0xf5edd0?, 0x101f200?}, {0x3feffc54a240?, 0xa2ec80?}, {0x101f200?, 0x3feffc4f1970?, 0x1?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:162 +0x39
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e708?, 0x3feffc4cba70?}, {0xe8a3f0, 0x3feffc50a588}, {0x3feffc54a240?, 0x0?}, {0x101f200, 0x0, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*DB).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:141
+        github.com/go-shiori/shiori/internal/database.(*dbbase).SelectContext(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/database.go:94
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:395 +0xb89
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[1] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc50d5b0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc5076e0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc50d590, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x60?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x0?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc50d590, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c130, {0xf5edd0?, 0x101f200?}, {0x3feffc4f1980?, 0x4239fb?}, {0x3feffc50d590?, 0xf51b80?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c130?}, {0xe8a428, 0x3feffc569018}, {0x0?, 0x0?}, {0x3feffc50d590, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[2] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc50d700, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc507980, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc50d6e0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x60?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x2?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc50d6e0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c148, {0xf5edd0?, 0x101f200?}, {0x3feffc4f1980?, 0x4239fb?}, {0x3feffc50d6e0?, 0xf51b80?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c148?}, {0xe8a428, 0x3feffc569288}, {0x0?, 0x0?}, {0x3feffc50d6e0, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[3] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc50d790, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc507a40, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc50d770, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x60?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x2?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc50d770, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c158, {0xf5edd0?, 0x101f200?}, {0x3feffc4f1980?, 0x4239fb?}, {0x3feffc50d770?, 0xf51b80?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c158?}, {0xe8a428, 0x3feffc569358}, {0x0?, 0x0?}, {0x3feffc50d770, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[4] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc50d820, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc507b00, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc50d800, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x60?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x2?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc50d800, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c168, {0xf5edd0?, 0x101f200?}, {0x3feffc4f1980?, 0x4239fb?}, {0x3feffc50d800?, 0xf51b80?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c168?}, {0xe8a428, 0x3feffc569428}, {0x0?, 0x0?}, {0x3feffc50d800, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[5] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc50d8b0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc507bc0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc50d890, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x60?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x2?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc50d890, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c178, {0xf5edd0?, 0x101f200?}, {0x3feffc4f1980?, 0x4239fb?}, {0x3feffc50d890?, 0xf51b80?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c178?}, {0xe8a428, 0x3feffc5694f8}, {0x0?, 0x0?}, {0x3feffc50d890, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[6] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc50d940, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc507c80, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc50d920, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x60?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x2?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc50d920, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c188, {0xf5edd0?, 0x101f200?}, {0x3feffc4f1980?, 0x4239fb?}, {0x3feffc50d920?, 0xf51b80?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c188?}, {0xe8a428, 0x3feffc5695c8}, {0x0?, 0x0?}, {0x3feffc50d920, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[7] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc50d9d0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc507d40, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc50d9b0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x60?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x2?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc50d9b0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c198, {0xf5edd0?, 0x101f200?}, {0x3feffc4f1980?, 0x4239fb?}, {0x3feffc50d9b0?, 0xf51b80?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c198?}, {0xe8a428, 0x3feffc569698}, {0x0?, 0x0?}, {0x3feffc50d9b0, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[8] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc50da60, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc507e00, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc50da40, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x60?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x2?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc50da40, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c1a8, {0xf5edd0?, 0x101f200?}, {0x3feffc4f1980?, 0x4239fb?}, {0x3feffc50da40?, 0xf51b80?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c1a8?}, {0xe8a428, 0x3feffc569768}, {0x0?, 0x0?}, {0x3feffc50da40, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[9] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc50daf0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc507ec0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc50dad0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x60?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x2?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc50dad0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c1b8, {0xf5edd0?, 0x101f200?}, {0x3feffc4f1980?, 0x4239fb?}, {0x3feffc50dad0?, 0xf51b80?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c1b8?}, {0xe8a428, 0x3feffc569838}, {0x0?, 0x0?}, {0x3feffc50dad0, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[10] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc50db80, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc5c0090, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc50db60, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x60?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x2?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc50db60, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c1c8, {0xf5edd0?, 0x101f200?}, {0x3feffc4f1980?, 0x4239fb?}, {0x3feffc50db60?, 0xf51b80?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c1c8?}, {0xe8a428, 0x3feffc569908}, {0x0?, 0x0?}, {0x3feffc50db60, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[11] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc50dc10, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc5c0150, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc50dbf0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x60?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x2?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc50dbf0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c1d8, {0xf5edd0?, 0x101f200?}, {0x7afe899102f8?, 0x4239fb?}, {0x3feffc50dbf0?, 0xf51b80?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c1d8?}, {0xe8a428, 0x3feffc5699d8}, {0x0?, 0x0?}, {0x3feffc50dbf0, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[12] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc50dca0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc5c0210, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc50dc80, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x60?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x2?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc50dc80, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c1e8, {0xf5edd0?, 0x101f200?}, {0x3feffc4f1980?, 0x4239fb?}, {0x3feffc50dc80?, 0xf51b80?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c1e8?}, {0xe8a428, 0x3feffc569aa8}, {0x0?, 0x0?}, {0x3feffc50dc80, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[13] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc50dd30, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc5c02d0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc50dd10, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x60?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x2?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc50dd10, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c1f8, {0xf5edd0?, 0x101f200?}, {0x3feffc4f19a8?, 0x4239fb?}, {0x3feffc50dd10?, 0xf51b02?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c1f8?}, {0xe8a428, 0x3feffc569b78}, {0x0?, 0x0?}, {0x3feffc50dd10, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[14] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc50ddc0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc5c0390, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc50dda0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x60?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x2?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc50dda0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c208, {0xf5edd0?, 0x101f200?}, {0x3feffc4f1980?, 0x4239fb?}, {0x3feffc50dda0?, 0xf51b80?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c208?}, {0xe8a428, 0x3feffc569c48}, {0x0?, 0x0?}, {0x3feffc50dda0, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[15] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc50de50, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc5c0450, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc50de30, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x60?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x2?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc50de30, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c218, {0xf5edd0?, 0x101f200?}, {0x3feffc4f1980?, 0x4239fb?}, {0x3feffc50de30?, 0xf51b80?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c218?}, {0xe8a428, 0x3feffc569d18}, {0x0?, 0x0?}, {0x3feffc50de30, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[16] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc50dee0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc5c0510, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc50dec0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x60?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x2?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc50dec0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c228, {0xf5edd0?, 0x101f200?}, {0x3feffc4f1980?, 0x4239fb?}, {0x3feffc50dec0?, 0xf51b80?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c228?}, {0xe8a428, 0x3feffc569de8}, {0x0?, 0x0?}, {0x3feffc50dec0, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[17] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc5ec070, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc5c05d0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc5ec050, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x60?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x2?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc5ec050, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c238, {0xf5edd0?, 0x101f200?}, {0x3feffc4f1980?, 0x4239fb?}, {0x3feffc5ec050?, 0xf51b80?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c238?}, {0xe8a428, 0x3feffc569eb8}, {0x0?, 0x0?}, {0x3feffc5ec050, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[18] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc5ec100, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc5c0690, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc5ec0e0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x1e?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x200000002?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc5ec0e0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c248, {0xf5edd0?, 0x101f200?}, {0x3feffc4f1980?, 0x4239fb?}, {0x3feffc5ec0e0?, 0xf51b80?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c248?}, {0xe8a428, 0x3feffc5f60a8}, {0x0?, 0x0?}, {0x3feffc5ec0e0, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[19] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc5ec190, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc5c0750, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc5ec170, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x1e?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x2?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc5ec170, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c258, {0xf5edd0?, 0x101f200?}, {0x3feffc4f1980?, 0x4239fb?}, {0x3feffc5ec170?, 0xf51b80?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c258?}, {0xe8a428, 0x3feffc5f6178}, {0x0?, 0x0?}, {0x3feffc5ec170, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT t.id, t.name\n\t\tFROM bookmark_tag bt\n\t\tLEFT JOIN tag t ON bt.tag_id = t.id\n\t\tWHERE bt.bookmark_id = $1\n\t\tORDER BY t.name" args=[20] STACK=goroutine 8 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/go-shiori/shiori/internal/database.rvStmt.Query({{0xf5f070, 0x3feffc5337c0}, {0xa07b50, 0x7e}, {{0xf5bd40, 0x101f200}, 0x3feffc3fcb48, 0x3feffc33f8aa}}, {0x3feffc5ec220, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xf5edd0, 0x101f200}, {0xf5ee40, 0x3feffc53a940}, {0x3feffc5c0810, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xf5edd0, 0x101f200}, {0xf5e6d8, 0x3feffc4f60f0}, 0x3feffc53a980, {0x3feffc5ec200, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*Stmt).QueryContext.func1(0x1e?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2803 +0xc5
+        database/sql.(*DB).retry(0x2?, 0x3feffc4f1860)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*Stmt).QueryContext(0x3feffc533860, {0xf5edd0, 0x101f200}, {0x3feffc5ec200, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2797 +0x152
+        github.com/jmoiron/sqlx.(*qStmt).QueryxContext(0x3feffc53c268, {0xf5edd0?, 0x101f200?}, {0x3feffc4f1980?, 0x4239fb?}, {0x3feffc5ec200?, 0xf51b80?, 0xa07b50?})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:401 +0x3d
+        github.com/jmoiron/sqlx.SelectContext({0xf5edd0?, 0x101f200?}, {0xf5e738?, 0x3feffc53c268?}, {0xe8a428, 0x3feffc5f6248}, {0x0?, 0x0?}, {0x3feffc5ec200, 0x1, ...})
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:56 +0x89
+        github.com/jmoiron/sqlx.(*Stmt).SelectContext(...)
+        	/home/researcher/go/pkg/mod/github.com/jmoiron/sqlx@v1.4.0/sqlx_context.go:365
+        github.com/go-shiori/shiori/internal/database.(*PGDatabase).GetBookmarks(0x3feffc4f1e80, {0xf5edd0, 0x101f200}, {{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/pg.go:413 +0x10cc
+        github.com/go-shiori/shiori/internal/database.TestRV093(0x3feffc3fcb48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-shiori__shiori/internal/database/rv_blind_test.go:13 +0x856
+        testing.tRunner(0x3feffc3fcb48, 0xf60598)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:13: OBS N=20 bookmarks=20 tag_count_each=1
+--- PASS: TestRV093 (0.09s)
+PASS
+coverage: 6.6% of statements in github.com/go-shiori/shiori/internal/database
+2026/12/10 19:15:29 error during commit: sql: transaction has already been committed or rolled back
+2026/12/10 19:15:29 error during commit: sql: transaction has already been committed or rolled back
+2026/12/10 19:15:29 error during commit: sql: transaction has already been committed or rolled back
+2026/12/10 19:15:29 error during commit: sql: transaction has already been committed or rolled back

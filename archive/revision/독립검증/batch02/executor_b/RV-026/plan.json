@@ -1,0 +1,27 @@
+{
+  "packet_id": "RV-026",
+  "saved_before_execution": true,
+  "entrypoint": "V1Service import archive method",
+  "inputs_and_branch_requirements": "Valid archive containing N rows that fail a source-supported validation (e.g. content limit) after normal authentication/settings/lookup setup.",
+  "instrumentation": "Exact err.Error170 coverage and concrete error type source; never inject arbitrary synthetic errors or rewrite loop.",
+  "sizes": [
+    1,
+    5,
+    20
+  ],
+  "independent_process_repetitions": 2,
+  "compile_preflight": "Build actual target package offline without original tests; preserve failure logs as concrete blockers, no inference from build failure.",
+  "observations": [
+    "target reachability",
+    "I(N) and C(N)",
+    "SQL/args/stack only in observation window",
+    "distinct read args",
+    "branch validity",
+    "source/hash integrity",
+    "C4 semantics"
+  ],
+  "repair_policy": "At most one justified environment/harness repair after initial attempt. No module fetch or pinned dependency upgrade.",
+  "expected_label": null,
+  "model_identity": "unknown",
+  "exposure_log": null
+}

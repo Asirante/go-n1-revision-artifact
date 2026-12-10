@@ -1,0 +1,39 @@
+from pathlib import Path
+import json,hashlib,re,datetime
+O=Path(__file__).resolve().parent;H=O.parents[1]
+def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
+def art(f):return {'path':str(f.relative_to(H)).replace('\\','/'),'sha256':sha(f)}
+def cov(f,line):
+ result=[]
+ for l in f.read_text(encoding='utf-8').splitlines()[1:]:
+  m=re.match(r'(.+):(\d+)\.\d+,(\d+)\.\d+ (\d+) (\d+)',l)
+  if m and m[1].endswith('/migrations.go') and int(m[2])<=line<=int(m[3]):result.append({'block':l,'count':int(m[5])})
+ assert len(result)==1;return result[0]
+def ev(root,path,start,end):
+ f=O/root/path;assert len(f.read_text(encoding='utf-8').splitlines())>=end
+ return {**art(f),'line_start':start,'line_end':end}
+runs=[]
+for d in sorted((O/'runs088').iterdir()):
+ if not (d/'observation.json').exists():continue
+ obs=json.loads((d/'observation.json').read_text());n=obs['expected_target_count'];cc=cov(d/'coverage.out',180);assert cc['count']==n
+ assert '\nPASS\n' in (d/'migration.log').read_text(encoding='utf-8') and '\nPASS\n' in (d/'historical_init.log').read_text(encoding='utf-8')
+ fixture=json.loads((d/'historical_fixture.json').read_text());assert fixture['sha256']==sha(d/'historical_fixture.sqlite')
+ sql=json.loads((d/'sql.json').read_text(encoding='utf-8'));assert not any('(*migration).Description' in e['stack'] for e in sql)
+ runs.append({'name':d.name,**obs,'target_coverage':cc,'historical_fixture':fixture,'sql_count_including_setup_and_postcheck':len(sql),'evidence':[art(f) for f in sorted(d.iterdir()) if f.is_file()]})
+assert len(runs)==6
+failed=O/'runs088/N1_repeat1/historical_init.log';text=failed.read_text(encoding='utf-8');assert 'test timed out after 1m30s' in text and 'initDefaultBadges' in text and 'Xfsync' in text
+integrity=[]
+for root,manifest in [('copy088','copy088_original_manifest.json'),('historical_copies/N20','historical_N20_manifest.json'),('historical_copies/N5','N5_original_manifest.json'),('historical_copies/N1','N1_original_manifest.json')]:
+ m=json.loads((O/manifest).read_text());changed=[]
+ for item in m['files']:
+  f=O/root/item['path']
+  if sha(f)!=item['sha256']:changed.append({'path':item['path'],'original_sha256':item['sha256'],'current_sha256':sha(f)})
+ assert [e['path'] for e in changed]==(['internal/base/data/data.go'] if root=='copy088' else [])
+ integrity.append({'copy':root,'commit':m['commit'],'pinned_file_count':len(m['files']),'changed':changed})
+result={'packet_id':'RV-088','recorded_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':'partial_normal_historical_execution_protocol_incomplete','review_type':'post_result_document_assisted_followup','blinded':False,'human_expert_review':False,'exact_model_identity':'unknown','core_commit':'6744295fa888e0621fc9f9a8ace04f1a4daf8554','proposed_label':'미확정','conditional_source_structural_label':'음성','final_reference_label':None,'strict_protocol_success':False,'new_target_execution_count':4,'target_success_count':4,'target_failure_count':0,'historical_initialization_success_count':4,'historical_initialization_failure_count':1,'target_N1_started':False,'historical_initialization_N1_repeat2_started':False,'historical_build_success_count':3,'historical_build_failure_count':0,'target_build_success_count':1,'target_build_failure_count':0,'repair_count':0,'failed_stage':'N1 historical Mentor.InitDB fixture preparation, before pinned target Migrate','failure':'90초 제한 중 SQLite fsync 스택. initDefaultBadges INSERT 단계에서 종료되었으며 정상 historical DB 완료로 인정하지 않는다.','stopping_reason':'관리자의 추가 확장/재실행 불필요 지시에 따라 1회 단순 수정 여지가 남더라도 재시작하지 않음.','findings':['공식 역사 커밋의 원 Mentor.InitDB가 만든 DB만 원 최신 Migrate에 공급했다. -from 강제 인수·버전 번호 변경·interface/users 키 수정을 사용하지 않았다.','N20 입력은 v1.1.2의 실제 버전16 DB이고 N5 입력은 실제 역사 커밋 버전31 DB다. 각각 두 번 원 migration을 완료하여 최종 버전36이 됐다.','원 migrations.go180 Description 호출은 coverage20 또는5이며 helper 직접 호출로 대체하지 않았다. 각 callback181의 SQL·스키마 변경·버전 갱신은 실제 로그에 별도 존재한다.','등록36개는 모두 NewMigration이 반환한 구체 *migration이다. Description은 description 문자열 필드 반환뿐이다. 완료된 동적 경로와 이 닫힌 구현은 지정 Description의 C1 없음에 대한 근거지만 필수 N1 두 번이 없으므로 일반 프로토콜 성공으로 승격하지 않는다.'],'instrumentation':'새 copy088의 data.NewDB 반환 직전에 관측 hook 연결 1줄을 추가했다. 반환값·인수·SQL·분기와 원 migrations.go는 그대로이며 observer/하네스 추가 파일은 별도 보존했다. 과거 초기화 소스는 수정하지 않았다.','sql_attribution':'all SELECT/non-SELECT 계수는 fixture version 사전/사후 확인과 migration 내부 DB 읽기·쓰기·DDL을 포함한다. Description의 새 DB 읽기 수가 아니다. Description SQL=0은 실제 로그 스택과 완전한 구체 구현을 함께 근거로 한다.','historical_baselines':json.loads((O/'RV088_historical_plan.json').read_text())['historical_baselines'],'integrity':integrity,'evidence':[ev('copy088','internal/migrations/migrations.go',32,71),ev('copy088','internal/migrations/migrations.go',76,114),ev('copy088','internal/migrations/migrations.go',145,201),ev('historical_copies/N20','internal/migrations/init.go',40,59),ev('historical_copies/N20','internal/migrations/init.go',136,150),ev('historical_copies/N20','internal/migrations/init.go',198,221)],'runs':runs,'failed_attempt_evidence':[art(f) for f in sorted(failed.parent.iterdir()) if f.is_file()],'limitations':['실행은 로컬 SQLite, Go1.27.1에 한정한다. 역사 코드별 자체 go.mod/go.sum 버전과 바이너리 모듈 메타데이터를 보존했다.','Go 컴파일용 UI placeholder는 서비스되지 않았고 원 소스 파일에 포함되지 않는다.','N1 InitDB 실패를 원 대상 실행 실패로 세지 않으며 N1의 부분 DB를 성공 fixture로 재사용하지 않는다.','기존 결과·라벨·통계·원고는 수정하지 않았다. 소스만으로 일반 추가 실행 성공을 주장하지 않는다.'],'next_action':'현재 감사 미확정 유지. 별도 승인으로 재개한다면 N1 정상 역사 초기화의 로컬 파일 동기화 지연만 해결하고 미완료 N1 두 경로를 검증해야 한다.'}
+result.update({'status':'execution_complete','proposed_label':'음성','strict_protocol_success':True,'new_target_execution_count':6,'target_success_count':6,'historical_initialization_success_count':6,'target_N1_started':True,'historical_initialization_N1_repeat2_started':True,'repair_count':1,'repair':json.loads((O/'RV088_repair1_plan.json').read_text(encoding='utf-8')),'stopping_reason':'N1은 최초 historical InitDB의 Windows mount fsync timeout 뒤 허용된 단순 수정1회로 Linux-native 임시DB에서 같은 정상초기화를 완료했다. 같은90초 제한·같은 바이너리·스키마를 유지하고 완료DB를 해시동일 복사하여 원 target 두 번을 성공했다. 전체 필수6회 완료 후 추가 실행 없음.','findings':['실제 역사 커밋의 원 Mentor.InitDB가 버전16/31/35의 정상DB를 생성했다. 각 새 프로세스에서 원 고정 Migrate가 20/5/1개 migration을 완료하여 버전36이 됐다.','원 migrations.go180 Description coverage가 N=1/5/20 각2회 정확히N이다. helper 직접호출·강제from·DB버전/설정키변경·callback교체는 없다.','등록36개는 모두 NewMigration이 반환한 구체 *migration이며 Description은 description 문자열 필드 반환만 한다. 실제 원 경로 도달과 닫힌 구현을 함께 근거로 C1 없음의 음성을 제안한다.','Migrate callback181의 읽기·쓰기·DDL은 모두 보존했다. migration전체가 무SQL이라고 주장하지 않으며 지정Description으로 귀속하지 않는다.'],'next_action':'관리자 독립 품질검토 후 수용 여부 판단. 기존 라벨·통계·원고는 이 작업에서 변경하지 않음.'})
+result['limitations']=[x for x in result['limitations'] if '소스만으로 일반 추가 실행' not in x]
+result['limitations'].append('historical InitDB는 성공6회·실패1회, 원 target은 성공6회·실패0회다. 양자를 새 원대상 실험13회로 합산하지 않는다.')
+(O/'RV-088.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+(O/'완료보고.txt').write_text('문서 보완 검증 결과 — Answer\n\n과거 결과를 본 후속 검증이며 가림 또는 사람 전문가 검증이 아닙니다. 기존 라벨·통계·원고는 변경하지 않았습니다.\n\nRV084: 공식 앱 시점 notification-slack을 추가한 보완 빌드에서 원 컨트롤러/지정 호출 4회 통과. 실제8/9필드, 지정 변환SQL0, 이후 사용자 설정SELECT1. 추가 공급자 조건에서만 닫힌 구조이며 원 평가 빌드 전체를 닫지 못하여 감사 미확정 유지. 일반 N1/5/20 성공 아님.\n\nRV088: 실제 역사 초기화 DB→원 Migrate 대상6회 성공(N1/N5/N20 각2회). historical InitDB6회 성공·1회 실패, target 실패0. N1 첫 역사 초기화의 Windows mount SQLite fsync 90초 실패 뒤, 허용된 단순수정1회로 DB위치만 Linux-native 임시디렉터리로 바꾸어 동일바이너리/90초 제한에서 성공. 완료DB 해시동일 복사 후 원 target N1 두 번 성공. 빌드실패0·수정1. C1 음성 제안, 관리자 품질검토 대기. 최신 DB 키·버전 조작 없음.\n\nRV002: 정상 activity type→Config.ID→ID별 캐시 연결 확인. 하나의 timeline에서 판정 가능한 20개 서로 다른 정상 키와 발생원 전체 범위는 미확립. 임의 type/캐시 비활성화 없이 미확정 유지, 새 실행0.\n\nRV120: 실제 로컬 임베딩 모델·서비스 미확보. 공식 구현 존재를 확인한 문서 근거는 보존하되 외부API/계정/임의mock 실행 없이 보류, 새 실행0.\n\n모든 결과는 사례별 JSON과 source/SQL/coverage/hash로 분리했습니다. 다음 단계는 관리자 품질검토이며 이 보고서 자체가 최종라벨 변경이나 통계 편입 승인이 아닙니다.\n',encoding='utf-8')
+print('RV088 result written',sha(O/'RV-088.json'))

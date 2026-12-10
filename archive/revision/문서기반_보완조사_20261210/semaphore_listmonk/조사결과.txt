@@ -1,0 +1,51 @@
+Semaphore / listmonk 문서 기반 보완 조사 — 2026-12-10
+
+범위: RV-020, RV-098, RV-128, RV-103의 기존 미확정 원인을 공식 문서와 고정 소스로 재검토했다. 과거 결과를 본 AI 문서·코드 조사이며 가림 검증, 사람 전문가 검증, 새 실행 성공이 아니다. 새 앱 실행·테스트·다운로드·라이선스 활성화·라벨/통계 수정은 하지 않았다. 로컬 git show/ls-tree와 문서 검색만 수행했다. 기존 Go 파일은 읽기만 했다.
+
+고정 버전·근거 보존
+Semaphore: a74639670a106d6a832f778b0a0798602602c9c4 (커밋 일시 2026-09-28T12:09:02+05:00).
+listmonk: c13bba4e2f840b3d2628eb636202a878fd91e984 (2026-09-29T11:00:25+05:30).
+고정문서_파일해시.json에 공식 GitHub 고정 URL, 파일별 SHA-256, 행 범위, 사본 위치를 기록했다. 문서·소스 35개 모두 로컬 git show의 고정 커밋 바이트와 기존 사본이 일치한다. 고정 GitHub blob/raw URL은 웹 도구에서 열리지 않아 고정 버전 내용은 로컬 git으로 검증했다. 현재 공식 사이트 및 공식 GitHub 검색 결과는 별도로 읽었다. 고정 URL을 웹에서 열었다고 주장하지 않는다.
+
+RV-020 — README 설정으로 해소되지 않은 SQL 인수 계측 문제
+대상: services/project/backup.go:256의 반복에서 :258 GetIntegrationAliases(projectID, &o.ID).
+CONTRIBUTING.md:44–61은 SQLite/MySQL/Postgres와 정상 빌드·설정을, :68–106은 Dredd API 테스트를 안내한다. :108–159의 log-level/debug-filter는 로그 수준·namespace 선택이며 실제 SQL 바인딩 값 기록을 보장하지 않는다. go.mod:3은 Go 1.26.4로, CONTRIBUTING.md:12의 Go >=1.21 설명만으로 도구 버전을 정하면 안 된다.
+db/sql/integration_alias.go:26–42에서 integrationID는 *int이며 SQL builder 인수에 그대로 들어간다. 이전 RV-020.json은 실제 호출 q=N은 관측했지만 gorp 출력이 바인딩 값 대신 포인터 주소라 d를 확정하지 못했다고 기록한다. 이것은 원 SQL 실패와 다른 계측 제한이다. build.log의 후속 컴파일 실패 s.Sql().Db.Db는 db/sql/SqlDb.go:34–35, :80과 맞지 않는다. Sql()은 *gorp.DbMap, 그 Db가 이미 *database/sql.DB다.
+해결 조치/선행조건: 새 실행을 별도 승인받는 경우 올바른 공개 accessor 깊이를 쓰는 계측을 준비하고, 실제 DB 경계의 변환된 인수·SQL·스택·지정 호출 coverage를 함께 저장해야 한다. 단순 포인터 주소 distinct나 DEBUG 옵션 변경으로 d를 대체해서는 안 된다. 정상 project/integration/alias fixture와 지원 DB를 유지해야 한다. 현재까지 이 보완 계측의 컴파일·동작을 확인하지 않았으며 기존 재시도 한도를 문서 조사로 초기화하지 않았다.
+결론: 설정 문서 확인 완료, 계측 보완은 아직 미실행. 판정은 그대로 둔다.
+
+RV-098 — workflow 종료 중 populateDetails 경로
+대상: services/tasks/TaskPool.go:957 반복, :983 tsk.populateDetails().
+고정 pro/db/sql/workflow.go:7–10은 OSS용 no-op이고 실제 구현은 pro_impl에 있다고 명시한다. :26–28, :62–64의 workflow template/run 생성도 빈 반환이다. pro/services/server/workflow_svc.go:8–22, :25–34의 생성·중지 서비스와 pro/api/projects/workflows.go의 API도 stub이다. pro/pkg/features/features.go:8–10은 빈 feature 집합을 반환한다. go.mod:39는 ./pro로 대체한다. 따라서 OSS 사본에서 정상 workflow 생성·실행을 얻지 못한 것을 SQL 음성 실행 증거로 쓰면 안 된다.
+정상 경로 문서는 존재한다. 고정 AGENTS/tools/wf-stand/README.md:3–6, :34–43은 Pro stand와 task/approval/delay workflow, local Bash repo를 설명하며 pro_impl workspace 필요를 명시한다. deployment/docker/server/Dockerfile:16–30은 Pro build에서 별도 모듈을 받아 workspace에 연결하는 경로다. 이는 구현 생성기가 아니라 별도 구현 취득·연결이다. README 예제만으로 빈 stub이 concrete implementation으로 변하지 않는다.
+선행조건: 해당 커밋과 호환되는 정당하게 제공받은 Pro 구현 또는 공급자 배포물, 그 빌드·라이선스 적합성 및 해시 확인, 정상 workflow 생성→run→stop 경로가 필요하다. TaskPool.go:947–983에 따라 같은 project/run의 unfinished task가 필요하고 이미 로컬에서 처리된 task는 제외된다. RV-098은 추가로 GetTask 성공 후 nil이 반환되어 NewTaskRunner→populateDetails에 도달하는 분기까지 입증해야 한다. 단순 workflow stop 성공이 지정 호출 도달을 보장하지 않는다. 유효 template/repository/inventory 등 실제 task 의존자료도 필요하다. 임의 workflow_run_id 삽입이나 기능 플래그 강제 활성화를 정상 생성 증거로 대체하지 않는다.
+결론: 구현/edition 선행조건을 특정했다. 현재 OSS 사본에서 정상 경로의 실행 근거를 추가 확보한 것은 아니다.
+
+RV-128 — workflow 종료 중 GetTask 경로
+대상: 같은 TaskPool.go:957 반복, :972 p.GetTask(twt.ID).
+RV-098과 같은 OSS stub/Pro 구현 제한이 적용된다. 다만 RV-128은 :972 호출 자체가 대상이므로 :981의 nil 조건 및 :983 도달을 자체 성공 조건으로 혼동하지 않는다. 같은 project/run의 unfinished task이면서 :961의 이미 처리된 task 집합에 속하지 않아야 :972에 도달한다. 캐시/로컬 task와 저장소 조회 구별은 실제 호출·SQL·스택으로 검증해야 한다.
+선행조건: 호환 Pro 구현/배포물과 정상 workflow run 생성·중지, 위 분기 coverage 및 N별 task 인수 증거. 현재 고정 OSS의 빈 workflow API 반환을 정상 업무 경로 성공으로 간주할 수 없다.
+결론: RV-098과 공통 환경 제약이지만 지정 callsite는 별도로 검증해야 한다. 판정 변경 없음.
+
+Semaphore 현재 웹 문서와 고정 소스의 차이
+공식 Workflows/editions는 Workflows를 Pro 기능으로 안내한다. 현재 license 문서는 배포 제품에서 재설치·다른 빌드 없이 키 활성화할 수 있다고 설명한다. 이를 고정 OSS 소스의 ./pro no-op 모듈에도 키만 넣으면 실제 구현이 생긴다는 뜻으로 적용하지 않는다. 고정 util/config.go:835–841, :966–973에는 subscription.key/key_file 입력이 있으나 입력 스키마의 존재와 구현 포함은 다르다. 사용 권한이 있는 공급자 빌드·오프라인 라이선스 등 지원 경로 확인이 선행되어야 하며 이번에는 활성화나 외부 라이선스 서버 연결을 하지 않았다. 현재 문서는 고정 커밋과 동일 버전이라고 보장하지 않는다.
+
+RV-103 — 정상 queue lifecycle은 확인, 지정 포화 분기 재현법은 미확보
+대상: internal/manager/manager.go:463 반복, :481 p.Stop(false).
+고정 docs/docs/content/developer-setup.md:5–17, :26–45 및 dev/README.md:17–43은 PostgreSQL, config.toml.sample, 설치/실행, Mailhog 개발 환경을 안내한다. Makefile:96–99에는 go test ./... 진입점이 있으나 고정 git tree 전체에 추적된 *_test.go가 없다. 특히 manager queue lifecycle/포화 test fixture는 확인되지 않았다. 현재 웹의 Playwright tests/는 SSR/Bun 세대의 프런트엔드 테스트 안내다. 고정 README:43·개발문서는 Vue/Yarn이고 CONTRIBUTING.md:3–4는 향후 v7 전환을 예고하므로 최신 절차를 고정 버전의 queue 검증법으로 가져오면 안 된다.
+정상 경로: cmd/init.go:594–616의 manager 설정(ScanInterval 5초, passive가 아니면 scan), cmd/main.go:262의 Run, manager.go:282–296의 scanner/worker/consumer 시작, :457 NextCampaigns→:465 newPipe→:476 queue 송신으로 이어진다. queries/campaigns.sql:174–232는 running 또는 시각이 된 scheduled campaign과 관계 자료를 읽고 counts/status도 갱신한다. 정상 messenger, 컴파일 가능한 template, list/subscriber 관계가 필요하다. 공식 campaign API 문서는 생성 및 draft/paused→running, running→paused/cancelled를 안내한다. Mailhog를 쓰는 일반 메일 전송 테스트는 정상 lifecycle의 smoke 근거일 뿐 :481 도달 보장이 아니다.
+지정 분기: nextPipes는 manager.go:190에서 용량 1000으로 고정된다. concurrency/message_rate는 :191–192의 다른 메시지 큐에 영향을 주며 nextPipes 용량 설정이 아니다. :481은 nextPipes 송신이 즉시 불가능한 default 분기다. N=1,5,20개의 일반 캠페인 생성만으로 빈 큐를 포화시켰다고 볼 수 없다. API pause/cancel은 manager.go:436의 별도 Stop 호출이며 :481 도달의 대체 증거가 아니다. 공식 문서에서 이 특정 포화 분기를 지원 설정만으로 결정적으로 유발하는 recipe는 찾지 못했다.
+인과 귀속: pipe.go:158–172의 Stop(false)는 atomic stopped 표시만 한다. newPipe:61–69가 앞서 만든 goroutine은 wg.Wait 후 cleanup하며 manager.go:482의 별도 wg.Done이 이를 해제한다. cleanup:200의 counts 쓰기와 stopped 경로 :217–220을 구분해야 한다. 자연 종료의 :224 GetCampaign SELECT는 stopped에서 이미 return한 뒤의 다른 경로다. 동시간대 SQL을 Stop(false)의 직접·하위 호출 SQL로 묶지 않는다. 이 정적 확인은 새 실행 성공이나 라벨 변경이 아니다.
+종료/보완 조건: manager.Close(:442–445)는 채널을 닫지만 scanner(:450–485)의 ticker loop를 중지시키는 별도 제어를 제공하지 않는다. cmd/main.go:311–337의 재로드 종료 맥락과 달리 단위 하네스에서 scanner를 남긴 채 Close 후 계속 실행하는 방식은 정상 종료 확인으로 충분하지 않다. 향후 승인된 검증에서는 정상 초기화와 프로세스 수명, 실제 지정 분기 coverage, 동시 cleanup 귀속을 먼저 고정해야 한다. 지원 lifecycle에서 포화 조건을 입증하지 못하면 미확정을 유지한다. 내부 채널 용량 변경·인위적인 close·직접 Stop 호출은 이번 조사에서 하지 않았으며 정상 경로 성공으로 제안하지 않는다.
+
+현재 공식 웹 근거(2026-12-10 열람; 고정 버전의 보조 자료)
+https://semaphoreui.com/docs/user-guide/workflows
+https://semaphoreui.com/docs/editions
+https://semaphoreui.com/docs/admin-guide/license
+https://github.com/semaphoreui/semaphore/blob/develop/deployment/docker/server/Dockerfile
+https://listmonk.app/docs/developer-setup/
+https://listmonk.app/docs/apis/campaigns/
+https://listmonk.app/docs/maintenance/performance/
+https://github.com/knadh/listmonk/issues/3111 (공식 저장소의 사용자 issue; 보조 자료이며 규범적 문서가 아님)
+
+실제 해결 여부: 네 건 모두 documentation_review_only. 새 실험 0, 새 성공 판정 0, 라벨/통계 변경 0. 재검증 가능성·선행조건을 문서화했으며 기존 미확정 수를 줄이지 않는다.

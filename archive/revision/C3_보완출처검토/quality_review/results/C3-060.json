@@ -1,0 +1,49 @@
+{
+  "packet_id": "C3-060",
+  "C3": "X",
+  "exclusion_kind": "closed_strategy_registry",
+  "proven_bound": 2,
+  "variable_source": "Unexported strategies slice receives only EmailVerifyStrategy and CaptchaStrategy in init.",
+  "operating_entrypoints": [
+    "internal/spam/spam.go:9,11,43"
+  ],
+  "evidence_files": [
+    {
+      "repository": "mlogclub/bbs-go",
+      "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+      "path": "internal/spam/spam.go",
+      "loop_line": 47,
+      "call_line": 48,
+      "sha256": "a40e5e25637cf831897af60821da9cd748ee550317c27a5872cdc49e1adc8e63",
+      "packet_hash_match": true
+    }
+  ],
+  "checked_alternative_paths": [
+    "Production mutation search finds two active appends. Commented third is not executable.",
+    "User/form values affect early return but cannot enlarge list."
+  ],
+  "assumptions": [
+    "Scope is this designated loop in the pinned commit; repeated invocations or nested callback work do not change its per-invocation bound."
+  ],
+  "C1_structural_observation": "Strategy implementations may perform checks; no runtime.",
+  "limitations": [
+    "Source-only; no runtime test and no final reference label.",
+    "Not an added execution sample or AI-error-rate denominator."
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "supporting_path_evidence": [
+    {
+      "repository": "mlogclub/bbs-go",
+      "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+      "path": "internal/spam/spam.go",
+      "sha256": "a40e5e25637cf831897af60821da9cd748ee550317c27a5872cdc49e1adc8e63",
+      "matching_lines": [
+        12,
+        13,
+        14
+      ]
+    }
+  ],
+  "supporting_path_artifact": "quality_review/path_traces.json"
+}

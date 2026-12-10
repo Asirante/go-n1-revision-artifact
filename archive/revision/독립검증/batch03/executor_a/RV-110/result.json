@@ -1,0 +1,216 @@
+{
+  "packet_id": "RV-110",
+  "status": "execution_complete",
+  "C1": "One real enabled-sync SELECT on every actual scheduler tick; q=N with repeated same args.",
+  "C2": "Actual read-query parameter vectors counted; same vector across query shapes counts once. See sql_attribution.json.",
+  "C3": "Unbounded temporal ticker loop, not a variable collection of rows.",
+  "C4": "Original60second timer and Start/run/Stop; I=N+1 includes stop iteration, C=N. Empty enabled-sync rows and no synchronization writes. Temporal polling/stream semantics retained.",
+  "observations": [
+    "Actual original callsite reached, exact sidecar used.",
+    "Runtime scope is fixture-specific; surrounding operations excluded.",
+    "Argument parser corrected to stop before STACK text; prior goroutine state token was not SQL argument. Rawlogs andq unchanged; d recomputed."
+  ],
+  "runs": [
+    {
+      "N": 1,
+      "repetition": 1,
+      "pass": true,
+      "target_calls": 1,
+      "loop_iterations": 2,
+      "q_target": 1,
+      "d_argument_vectors": 1,
+      "writes_in_target": 0,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 64,
+          "end": 64,
+          "count": 1,
+          "raw": "github.com/semaphoreui/semaphore/services/server/secret_storage_sync_scheduler.go:64.4,64.12 1 1"
+        }
+      ],
+      "observed_assertions": [
+        "rv_scheduler_test.go:5: OBS N=1 actual_ticks=1 elapsed_seconds=60.033 original_tick_interval_seconds=60 clean_stop=true enabled_sync_rows=0"
+      ],
+      "evidence": [
+        "n1_r1.log",
+        "n1_r1.cover"
+      ]
+    },
+    {
+      "N": 1,
+      "repetition": 2,
+      "pass": true,
+      "target_calls": 1,
+      "loop_iterations": 2,
+      "q_target": 1,
+      "d_argument_vectors": 1,
+      "writes_in_target": 0,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 64,
+          "end": 64,
+          "count": 1,
+          "raw": "github.com/semaphoreui/semaphore/services/server/secret_storage_sync_scheduler.go:64.4,64.12 1 1"
+        }
+      ],
+      "observed_assertions": [
+        "rv_scheduler_test.go:5: OBS N=1 actual_ticks=1 elapsed_seconds=60.003 original_tick_interval_seconds=60 clean_stop=true enabled_sync_rows=0"
+      ],
+      "evidence": [
+        "n1_r2.log",
+        "n1_r2.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 1,
+      "pass": true,
+      "target_calls": 5,
+      "loop_iterations": 6,
+      "q_target": 5,
+      "d_argument_vectors": 1,
+      "writes_in_target": 0,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 64,
+          "end": 64,
+          "count": 5,
+          "raw": "github.com/semaphoreui/semaphore/services/server/secret_storage_sync_scheduler.go:64.4,64.12 1 5"
+        }
+      ],
+      "observed_assertions": [
+        "rv_scheduler_test.go:5: OBS N=5 actual_ticks=5 elapsed_seconds=300.054 original_tick_interval_seconds=60 clean_stop=true enabled_sync_rows=0"
+      ],
+      "evidence": [
+        "n5_r1.log",
+        "n5_r1.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 2,
+      "pass": true,
+      "target_calls": 5,
+      "loop_iterations": 6,
+      "q_target": 5,
+      "d_argument_vectors": 1,
+      "writes_in_target": 0,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 64,
+          "end": 64,
+          "count": 5,
+          "raw": "github.com/semaphoreui/semaphore/services/server/secret_storage_sync_scheduler.go:64.4,64.12 1 5"
+        }
+      ],
+      "observed_assertions": [
+        "rv_scheduler_test.go:5: OBS N=5 actual_ticks=5 elapsed_seconds=300.060 original_tick_interval_seconds=60 clean_stop=true enabled_sync_rows=0"
+      ],
+      "evidence": [
+        "n5_r2.log",
+        "n5_r2.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 1,
+      "pass": true,
+      "target_calls": 20,
+      "loop_iterations": 21,
+      "q_target": 20,
+      "d_argument_vectors": 1,
+      "writes_in_target": 0,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 64,
+          "end": 64,
+          "count": 20,
+          "raw": "github.com/semaphoreui/semaphore/services/server/secret_storage_sync_scheduler.go:64.4,64.12 1 20"
+        }
+      ],
+      "observed_assertions": [
+        "rv_scheduler_test.go:5: OBS N=20 actual_ticks=20 elapsed_seconds=1200.060 original_tick_interval_seconds=60 clean_stop=true enabled_sync_rows=0"
+      ],
+      "evidence": [
+        "n20_r1.log",
+        "n20_r1.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 2,
+      "pass": true,
+      "target_calls": 20,
+      "loop_iterations": 21,
+      "q_target": 20,
+      "d_argument_vectors": 1,
+      "writes_in_target": 0,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 64,
+          "end": 64,
+          "count": 20,
+          "raw": "github.com/semaphoreui/semaphore/services/server/secret_storage_sync_scheduler.go:64.4,64.12 1 20"
+        }
+      ],
+      "observed_assertions": [
+        "rv_scheduler_test.go:5: OBS N=20 actual_ticks=20 elapsed_seconds=1200.049 original_tick_interval_seconds=60 clean_stop=true enabled_sync_rows=0"
+      ],
+      "evidence": [
+        "n20_r2.log",
+        "n20_r2.cover"
+      ]
+    }
+  ],
+  "proposed_label": "음성",
+  "execution_type": "actual_original_caller",
+  "limitations": [
+    "AI-assisted evidence, not human expert review or final study label.",
+    "Original60second timer and Start/run/Stop; I=N+1 includes stop iteration, C=N. Empty enabled-sync rows and no synchronization writes. Temporal polling/stream semantics retained."
+  ],
+  "source_hashes": {
+    "expected": "87a19942354a55ff39c97ec13915e0aa0bbe88e24cd81eea1acea7087409ce5f",
+    "actual": "87a19942354a55ff39c97ec13915e0aa0bbe88e24cd81eea1acea7087409ce5f",
+    "command": [
+      "git",
+      "-C",
+      "/home/researcher/projects/go-n1/repos/semaphoreui__semaphore",
+      "show",
+      "a74639670a106d6a832f778b0a0798602602c9c4:services/server/secret_storage_sync_scheduler.go"
+    ]
+  },
+  "command_log": [
+    "runs.json",
+    "../scheduler110/build_command.json"
+  ],
+  "model_identity": "unknown",
+  "created_utc": "2026-12-10T10:22:47.565962+00:00",
+  "evidence_files": [
+    "callsite.json",
+    "harness.go.txt",
+    "n1_r1.command.json",
+    "n1_r1.cover",
+    "n1_r1.log",
+    "n1_r2.command.json",
+    "n1_r2.cover",
+    "n1_r2.log",
+    "n20_r1.command.json",
+    "n20_r1.cover",
+    "n20_r1.log",
+    "n20_r2.command.json",
+    "n20_r2.cover",
+    "n20_r2.log",
+    "n5_r1.command.json",
+    "n5_r1.cover",
+    "n5_r1.log",
+    "n5_r2.command.json",
+    "n5_r2.cover",
+    "n5_r2.log",
+    "packet.json",
+    "plan.json",
+    "runs.json",
+    "source_hash.json",
+    "sql_attribution.json",
+    "target_source.go.txt"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-080",
+  "repository": "cloudreve/Cloudreve",
+  "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+  "file": "pkg/filemanager/driver/onedrive/api.go",
+  "loop_line": 157,
+  "call_line": 158,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "132: \t\tdst := strings.TrimPrefix(path, \"/\")\n133: \t\trequestURL = client.getRequestURL(\"root:/\" + dst)\n134: \t}\n135: \n136: \tres, err := client.requestWithStr(ctx, \"GET\", requestURL+\"?expand=thumbnails\", \"\", 200)\n137: \tif err != nil {\n138: \t\treturn nil, err\n139: \t}\n140: \n141: \tvar (\n142: \t\tdecodeErr error\n143: \t\tfileInfo  FileInfo\n144: \t)\n145: \tdecodeErr = json.Unmarshal([]byte(res), &fileInfo)\n146: \tif decodeErr != nil {\n147: \t\treturn nil, decodeErr\n148: \t}\n149: \n150: \treturn &fileInfo, nil\n151: \n152: }\n153: \n154: // CreateUploadSession 创建分片上传会话\n155: func (client *client) CreateUploadSession(ctx context.Context, dst string, opts ...Option) (string, error) {\n156: \toptions := newDefaultOption()\n157: \tfor _, o := range opts {\n158: \t\to.apply(options)\n159: \t}\n160: \n161: \tdst = strings.TrimPrefix(dst, \"/\")\n162: \trequestURL := client.getRequestURL(\"root:/\" + dst + \":/createUploadSession\")\n163: \tbody := map[string]map[string]interface{}{\n164: \t\t\"item\": {\n165: \t\t\t\"@microsoft.graph.conflictBehavior\": options.conflictBehavior,\n166: \t\t},\n167: \t}\n168: \tbodyBytes, _ := json.Marshal(body)\n169: \n170: \tres, err := client.requestWithStr(ctx, \"POST\", requestURL, string(bodyBytes), 200)\n171: \tif err != nil {\n172: \t\treturn \"\", err\n173: \t}\n174: \n175: \tvar (\n176: \t\tdecodeErr     error\n177: \t\tuploadSession UploadSessionResponse\n178: \t)\n179: \tdecodeErr = json.Unmarshal([]byte(res), &uploadSession)\n180: \tif decodeErr != nil {\n181: \t\treturn \"\", decodeErr\n182: \t}\n183: \n184: \treturn uploadSession.UploadURL, nil\n185: }\n186: \n187: // GetSiteIDByURL 通过 SharePoint 站点 URL 获取站点ID\n188: func (client *client) GetSiteIDByURL(ctx context.Context, siteUrl string) (string, error) {\n189: \tsiteUrlParsed, err := url.Parse(siteUrl)\n190: \tif err != nil {\n191: \t\treturn \"\", err\n192: \t}\n193: ",
+  "full_source_sha256": "977ad16056d1ba722da557ccc6c5a18d5a6d7ae325c7bbdf3b3b27b6d589a60d",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

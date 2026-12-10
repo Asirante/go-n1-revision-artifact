@@ -1,0 +1,209 @@
+{
+  "packet_id": "RV-081",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "Actual readPostgresMemoSpaceState executes a PostgreSQL EXISTS query per distinct space."
+  },
+  "C2": {
+    "value": true,
+    "basis": "Measured target bound argument vectors retained separately from surrounding SQL."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Variable input list/group source; no enforced normal B<20 established. N20 test is not a bound proof."
+  },
+  "C4": {
+    "basis": "Original attachment-authorization helper only, with valid author/active memberships and expected content checks. Full public deletion not executed; write-policy dependence retained.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "surrounding_read_queries": 2,
+        "target_reachability": "Original attachment_delete.go:96 and real memo space state reads; legitimate author plus active membership",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "surrounding_read_queries": 2,
+        "target_reachability": "Original attachment_delete.go:96 and real memo space state reads; legitimate author plus active membership",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "surrounding_read_queries": 40,
+        "target_reachability": "Original attachment_delete.go:96 and real memo space state reads; legitimate author plus active membership",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "surrounding_read_queries": 40,
+        "target_reachability": "Original attachment_delete.go:96 and real memo space state reads; legitimate author plus active membership",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "surrounding_read_queries": 10,
+        "target_reachability": "Original attachment_delete.go:96 and real memo space state reads; legitimate author plus active membership",
+        "target_read_queries": 5
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "surrounding_read_queries": 10,
+        "target_reachability": "Original attachment_delete.go:96 and real memo space state reads; legitimate author plus active membership",
+        "target_read_queries": 5
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/usememos/memos/store/db/postgres/attachment_delete.go:95.4,97.18 3 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/usememos/memos/store/db/postgres/attachment_delete.go:95.4,97.18 3 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/usememos/memos/store/db/postgres/attachment_delete.go:95.4,97.18 3 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/usememos/memos/store/db/postgres/attachment_delete.go:95.4,97.18 3 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/usememos/memos/store/db/postgres/attachment_delete.go:95.4,97.18 3 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/usememos/memos/store/db/postgres/attachment_delete.go:95.4,97.18 3 5"
+        ]
+      }
+    ],
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      }
+    ],
+    "loop_accounting": "For the selected nonrecursive/leaf/distinct-item fixture, raw designated loop body iterations I=N and designated calls C=N; original source blocks retained above. Loop header entry count is not substituted for body iterations. Async completion/other nested loops noted separately when applicable."
+  },
+  "proposed_label": "반복쓰기",
+  "not_final_study_label": true,
+  "repair_count": 0,
+  "limitations": [
+    "Original attachment-authorization helper only, with valid author/active memberships and expected content checks. Full public deletion not executed; write-policy dependence retained."
+  ],
+  "source_hashes": {
+    "target_sha256": "47062f1a8821cc9768b653611ce8348f45a3d86a96ed637e7c39f82dc0cb5101",
+    "expected": "47062f1a8821cc9768b653611ce8348f45a3d86a96ed637e7c39f82dc0cb5101",
+    "matches": true,
+    "harness_sha256": "d4476766f552dfb32a6cfbd7fc7406e7c227a0806341c700cc47b628b82fd9e2"
+  },
+  "evidence_files": [
+    "RV-081/build.log",
+    "RV-081/build_command.json",
+    "RV-081/callsite.json",
+    "RV-081/executed_harness.go",
+    "RV-081/harness_design.json",
+    "RV-081/n1_r1.command.json",
+    "RV-081/n1_r1.cover",
+    "RV-081/n1_r1.log",
+    "RV-081/n1_r2.command.json",
+    "RV-081/n1_r2.cover",
+    "RV-081/n1_r2.log",
+    "RV-081/n20_r1.command.json",
+    "RV-081/n20_r1.cover",
+    "RV-081/n20_r1.log",
+    "RV-081/n20_r2.command.json",
+    "RV-081/n20_r2.cover",
+    "RV-081/n20_r2.log",
+    "RV-081/n5_r1.command.json",
+    "RV-081/n5_r1.cover",
+    "RV-081/n5_r1.log",
+    "RV-081/n5_r2.command.json",
+    "RV-081/n5_r2.cover",
+    "RV-081/n5_r2.log",
+    "RV-081/observations.json",
+    "RV-081/orchestration.log",
+    "RV-081/packet.json",
+    "RV-081/plan.json",
+    "RV-081/preflight.log",
+    "RV-081/preflight_command.json",
+    "RV-081/target_source.go"
+  ],
+  "command_log": {
+    "build": "RV-081/build_command.json",
+    "runs": [
+      "RV-081/n1_r1.command.json",
+      "RV-081/n1_r2.command.json",
+      "RV-081/n20_r1.command.json",
+      "RV-081/n20_r2.command.json",
+      "RV-081/n5_r1.command.json",
+      "RV-081/n5_r2.command.json"
+    ]
+  },
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "denominator_retained": true,
+  "blinding_log": "blinding_log.json",
+  "review_status": "pending independent evidence audit"
+}

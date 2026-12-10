@@ -1,0 +1,542 @@
+{
+  "limits": [
+    "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+    "Same-row writes and cross-iteration independence are separate source facts.",
+    "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+    "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+  ],
+  "logs": [
+    {
+      "N": 1,
+      "attributed_reads": 7,
+      "file": "executor_b/RV-058/n1_r1.log",
+      "rep": 1,
+      "sha256": "35fc03494fb82d4b8851f476d01508d959c45c1e1b49c7586fc01c5915750658"
+    },
+    {
+      "N": 1,
+      "attributed_reads": 7,
+      "file": "executor_b/RV-058/n1_r2.log",
+      "rep": 2,
+      "sha256": "283efc28300046d225fa9d24a7e936b21fcd5f3c04b88c88f55c821d666f92e2"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 140,
+      "file": "executor_b/RV-058/n20_r1.log",
+      "rep": 1,
+      "sha256": "310cd58d6f4c1da2478c56c4f7d695fa95f7a4395f5803838f5af225ceb65670"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 140,
+      "file": "executor_b/RV-058/n20_r2.log",
+      "rep": 2,
+      "sha256": "d86fd1fa398c52037b8978508618324648a83e18b4939d2376493a6964ba8d20"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 35,
+      "file": "executor_b/RV-058/n5_r1.log",
+      "rep": 1,
+      "sha256": "8c3668bdb76f2ae691ce0679772632e8c86c7adf48445ab6638d8bc049b1058c"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 35,
+      "file": "executor_b/RV-058/n5_r2.log",
+      "rep": 2,
+      "sha256": "73f65f4610d939029d722bf13d7c45af022a0f8d34501caa03f8666cdf8fe8e1"
+    }
+  ],
+  "no_parsed_reads_logs": [],
+  "packet_id": "RV-058",
+  "qualified_template_ids": [
+    "6c6eed1121551ba9",
+    "33c11054f7e0804e",
+    "af4337d48ffd747b",
+    "a2a405c995196dfb",
+    "53e15d5ce51e34d8"
+  ],
+  "same_read_template_qualifies": true,
+  "same_row_write_review_needed": true,
+  "status": "per_template_verified",
+  "templates": [
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`name`, `entities`.`description`, `entities`.`import_ref`, `entities`.`notes`, `entities`.`quantity`, `entities`.`insured`, `entities`.`archived`, `entities`.`asset_id`, `entities`.`sync_child_entity_locations`, `entities`.`serial_number`, `entities`.`model_number`, `entities`.`manufacturer`, `entities`.`lifetime_warranty`, `entities`.`warranty_expires`, `entities`.`warranty_details`, `entities`.`purchase_date`, `entities`.`purchase_from`, `entities`.`purchase_price`, `entities`.`sold_date`, `entities`.`sold_to`, `entities`.`sold_price`, `entities`.`sold_notes`, `entities`.`entity_children`, `entities`.`entity_location_entities`, `entities`.`entity_type_entities`, `entities`.`group_entities` FROM `entities` WHERE `entities`.`import_ref` = ? AND EXISTS (SELECT `groups`.`id` FROM `groups` WHERE `entities`.`group_entities` = `groups`.`id` AND `groups`.`id` = ?) LIMIT 2",
+      "template_id": "6c6eed1121551ba9"
+    },
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 1,
+          "d5": 1,
+          "distinct_growth": false,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 1,
+          "d5": 1,
+          "distinct_growth": false,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": false,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 1,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 1,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 1,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 1,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT `groups`.`id`, `groups`.`created_at`, `groups`.`updated_at`, `groups`.`name`, `groups`.`currency` FROM `groups` WHERE `groups`.`id` IN (?)",
+      "template_id": "449ed3e96cf43b37"
+    },
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`name`, `entities`.`description`, `entities`.`import_ref`, `entities`.`notes`, `entities`.`quantity`, `entities`.`insured`, `entities`.`archived`, `entities`.`asset_id`, `entities`.`sync_child_entity_locations`, `entities`.`serial_number`, `entities`.`model_number`, `entities`.`manufacturer`, `entities`.`lifetime_warranty`, `entities`.`warranty_expires`, `entities`.`warranty_details`, `entities`.`purchase_date`, `entities`.`purchase_from`, `entities`.`purchase_price`, `entities`.`sold_date`, `entities`.`sold_to`, `entities`.`sold_price`, `entities`.`sold_notes`, `entities`.`entity_children`, `entities`.`entity_location_entities`, `entities`.`entity_type_entities`, `entities`.`group_entities` FROM `entities` WHERE `entities`.`entity_children` IN (?)",
+      "template_id": "33c11054f7e0804e"
+    },
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT `t1`.`entity_id`, `tags`.`id`, `tags`.`created_at`, `tags`.`updated_at`, `tags`.`name`, `tags`.`description`, `tags`.`color`, `tags`.`icon` FROM `tags` JOIN `tag_entities` AS `t1` ON `tags`.`id` = `t1`.`tag_id` WHERE `t1`.`entity_id` IN (?)",
+      "template_id": "af4337d48ffd747b"
+    },
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 1,
+          "d5": 1,
+          "distinct_growth": false,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 1,
+          "d5": 1,
+          "distinct_growth": false,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": false,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 1,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 1,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 1,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 1,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT `entity_types`.`id`, `entity_types`.`created_at`, `entity_types`.`updated_at`, `entity_types`.`name`, `entity_types`.`description`, `entity_types`.`is_location`, `entity_types`.`icon` FROM `entity_types` WHERE `entity_types`.`id` IN (?)",
+      "template_id": "5d8b6b70b29fba1a"
+    },
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT `entity_fields`.`id`, `entity_fields`.`created_at`, `entity_fields`.`updated_at`, `entity_fields`.`name`, `entity_fields`.`description`, `entity_fields`.`type`, `entity_fields`.`text_value`, `entity_fields`.`number_value`, `entity_fields`.`boolean_value`, `entity_fields`.`time_value`, `entity_fields`.`entity_fields` FROM `entity_fields` WHERE `entity_fields`.`entity_fields` IN (?)",
+      "template_id": "a2a405c995196dfb"
+    },
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT `attachments`.`id`, `attachments`.`created_at`, `attachments`.`updated_at`, `attachments`.`type`, `attachments`.`primary`, `attachments`.`title`, `attachments`.`path`, `attachments`.`mime_type`, `attachments`.`attachment_thumbnail`, `attachments`.`entity_attachments` FROM `attachments` WHERE `attachments`.`entity_attachments` IN (?)",
+      "template_id": "53e15d5ce51e34d8"
+    }
+  ]
+}

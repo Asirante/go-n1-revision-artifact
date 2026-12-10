@@ -1,0 +1,387 @@
+[
+  {
+    "case_id": "V001",
+    "repo": "muety/wakapi",
+    "file": "routes/api/heartbeat.go",
+    "loop_line": 54,
+    "excerpt": "37: func (h *HeartbeatApiHandler) RegisterRoutes(router chi.Router) {\n38: \trouter.Group(func(r chi.Router) {\n39: \t\tr.Use(\n40: \t\t\tmiddlewares.NewApiAuthenticateMiddleware(h.userSrvc).WithOptionalForMethods(http.MethodOptions).WithFullAccessOnly(true).Handler,\n41: \t\t\tcustomMiddleware.NewWakatimeRelayMiddleware().Handler,\n42: \t\t)\n43: \t\t// see https://github.com/muety/wakapi/issues/203\n44: \t\tr.Post(\"/heartbeat\", h.Post)\n45: \t\tr.Post(\"/heartbeats\", h.Post)\n46: \t\tr.Post(\"/users/{user}/heartbeats\", h.Post)\n47: \t\tr.Post(\"/users/{user}/heartbeats.bulk\", h.Post)\n48: \t\tr.Post(\"/v1/users/{user}/heartbeats\", h.Post)\n49: \t\tr.Post(\"/v1/users/{user}/heartbeats.bulk\", h.Post)\n50: \t\tr.Post(\"/compat/wakatime/v1/users/{user}/heartbeats\", h.Post)\n51: \t\tr.Post(\"/compat/wakatime/v1/users/{user}/heartbeats.bulk\", h.Post)\n52: \n53: \t\t// https://github.com/muety/wakapi/issues/690\n54: \t\tfor _, route := range r.Routes() {\n55: \t\t\tr.Options(route.Pattern, cors.AllowAll().HandlerFunc)\n56: \t\t}\n57: \t})\n58: }\n59: \n60: // @Summary Push a new heartbeat\n61: // @ID post-heartbeat\n62: // @Tags heartbeat\n63: // @Accept json\n64: // @Param heartbeat body models.Heartbeat true \"A single heartbeat\"\n65: // @Security ApiKeyAuth\n66: // @Success 201\n67: // @Router /heartbeat [post]\n68: func (h *HeartbeatApiHandler) Post(w http.ResponseWriter, r *http.Request) {"
+  },
+  {
+    "case_id": "V011",
+    "repo": "go-admin-team/go-admin",
+    "file": "app/admin/service/sys_api.go",
+    "loop_line": 122,
+    "excerpt": "105: \n106: \tdb := e.Orm.Model(&data).\n107: \t\tScopes(\n108: \t\t\tactions.Permission(data.TableName(), p),\n109: \t\t).Delete(&data, d.GetId())\n110: \tif err := db.Error; err != nil {\n111: \t\te.Log.Errorf(\"Service RemoveSysApi error:%s\", err)\n112: \t\treturn err\n113: \t}\n114: \tif db.RowsAffected == 0 {\n115: \t\treturn errors.New(\"无权删除该数据\")\n116: \t}\n117: \treturn nil\n118: }\n119: \n120: // CheckStorageSysApi 创建SysApi对象\n121: func (e *SysApi) CheckStorageSysApi(c *[]runtime.Router) error {\n122: \tfor _, v := range *c {\n123: \t\terr := e.Orm.Debug().Where(models.SysApi{Path: v.RelativePath, Action: v.HttpMethod}).\n124: \t\t\tAttrs(models.SysApi{Handle: v.Handler}).\n125: \t\t\tFirstOrCreate(&models.SysApi{}).Error\n126: \t\tif err != nil {\n127: \t\t\terr := fmt.Errorf(\"Service CheckStorageSysApi error: %s \\r\\n \", err.Error())\n128: \t\t\treturn err\n129: \t\t}\n130: \t}\n131: \treturn nil\n132: }"
+  },
+  {
+    "case_id": "V032",
+    "repo": "gotify/server",
+    "file": "api/user.go",
+    "loop_line": 52,
+    "excerpt": "35: }\n36: \n37: // OnUserAdded is called on user creation.\n38: func (c *UserChangeNotifier) OnUserAdded(cb func(uid uint) error) {\n39: \tc.userAddedCallbacks = append(c.userAddedCallbacks, cb)\n40: }\n41: \n42: func (c *UserChangeNotifier) fireUserDeleted(uid uint) error {\n43: \tfor _, cb := range c.userDeletedCallbacks {\n44: \t\tif err := cb(uid); err != nil {\n45: \t\t\treturn err\n46: \t\t}\n47: \t}\n48: \treturn nil\n49: }\n50: \n51: func (c *UserChangeNotifier) fireUserAdded(uid uint) error {\n52: \tfor _, cb := range c.userAddedCallbacks {\n53: \t\tif err := cb(uid); err != nil {\n54: \t\t\treturn err\n55: \t\t}\n56: \t}\n57: \treturn nil\n58: }\n59: \n60: // The UserAPI provides handlers for managing users.\n61: type UserAPI struct {\n62: \tDB                 UserDatabase\n63: \tPasswordStrength   int\n64: \tUserChangeNotifier *UserChangeNotifier\n65: \tRegistration       bool\n66: }"
+  },
+  {
+    "case_id": "V040",
+    "repo": "go-shiori/shiori",
+    "file": "internal/database/sqlite.go",
+    "loop_line": 104,
+    "excerpt": "87: \t\treturn fmt.Errorf(\"transaction failed: %w\", err)\n88: \t}\n89: \n90: \tif err := tx.Commit(); err != nil {\n91: \t\treturn err\n92: \t}\n93: \n94: \treturn nil\n95: }\n96: \n97: // withTxRetry executes the given function within a transaction with retry logic.\n98: // It will retry up to 3 times if the database is locked, with exponential backoff.\n99: // For other errors, it returns immediately.\n100: func (db *SQLiteDatabase) withTxRetry(ctx context.Context, fn func(tx *sqlx.Tx) error) error {\n101: \tmaxRetries := 3\n102: \tvar lastErr error\n103: \n104: \tfor i := 0; i < maxRetries; i++ {\n105: \t\terr := db.withTx(ctx, fn)\n106: \t\tif err == nil {\n107: \t\t\treturn nil\n108: \t\t}\n109: \n110: \t\tif strings.Contains(err.Error(), \"database is locked\") {\n111: \t\t\tlastErr = err\n112: \t\t\ttime.Sleep(time.Duration(i+1) * 100 * time.Millisecond)\n113: \t\t\tcontinue\n114: \t\t}\n115: \n116: \t\treturn fmt.Errorf(\"transaction failed after retry: %w\", err)\n117: \t}\n118: "
+  },
+  {
+    "case_id": "V043",
+    "repo": "semaphoreui/semaphore",
+    "file": "services/export/Exporter.go",
+    "loop_line": 376,
+    "excerpt": "359: \tvisiting := make(map[string]bool)\n360: \n361: \tvar visit func(name string) error\n362: \tvisit = func(name string) error {\n363: \t\tif visiting[name] {\n364: \t\t\treturn fmt.Errorf(\"cyclic dependency detected involving %s\", name)\n365: \t\t}\n366: \t\tif visited[name] {\n367: \t\t\treturn nil\n368: \t\t}\n369: \n370: \t\tvisiting[name] = true\n371: \n372: \t\tif exporter, ok := exporters[name]; ok {\n373: \n374: \t\t\torder := dependsOn(exporter)\n375: \n376: \t\t\tfor _, dep := range order {\n377: \t\t\t\tif _, exists := exporters[dep]; exists {\n378: \t\t\t\t\tif err := visit(dep); err != nil {\n379: \t\t\t\t\t\treturn err\n380: \t\t\t\t\t}\n381: \t\t\t\t}\n382: \t\t\t}\n383: \t\t}\n384: \n385: \t\tvisiting[name] = false\n386: \t\tvisited[name] = true\n387: \t\tsorted = append(sorted, name)\n388: \t\treturn nil\n389: \t}\n390: "
+  },
+  {
+    "case_id": "V049",
+    "repo": "muety/wakapi",
+    "file": "services/summary.go",
+    "loop_line": 58,
+    "excerpt": "41: \t\teventBus:            config.EventBus(),\n42: \t\trepository:          summaryRepo,\n43: \t\theartbeatService:    heartbeatService,\n44: \t\tdurationService:     durationService,\n45: \t\taliasService:        aliasService,\n46: \t\tprojectLabelService: projectLabelService,\n47: \t}\n48: \n49: \tsub1 := srv.eventBus.Subscribe(0, config.TopicProjectLabel) // published from project label service\n50: \tgo func(sub *hub.Subscription) {\n51: \t\tfor m := range sub.Receiver {\n52: \t\t\tsrv.invalidateUserCache(m.Fields[config.FieldUserId].(string))\n53: \t\t}\n54: \t}(&sub1)\n55: \n56: \tsub2 := srv.eventBus.Subscribe(0, config.EventHeartbeatCreate)\n57: \tgo func(sub *hub.Subscription) {\n58: \t\tfor m := range sub.Receiver {\n59: \t\t\theartbeat := m.Fields[config.FieldPayload].(*models.Heartbeat)\n60: \t\t\tcacheKey := fmt.Sprintf(\"latest_heartbeat_%s\", heartbeat.UserID)\n61: \n62: \t\t\tif latestHeartbeatTime, ok := srv.heartbeatCache.Get(cacheKey); !ok || heartbeat.Time.T().Before(latestHeartbeatTime.(time.Time)) {\n63: \t\t\t\tif latestSummaryTime, err := srv.GetLatestBySingleUser(heartbeat.UserID); err != nil {\n64: \t\t\t\t\tconfig.Log().Error(\"failed to retrieve latest summary time for user\", \"user\", heartbeat.UserID, \"error\", err)\n65: \t\t\t\t} else if latestSummaryTime.After(heartbeat.Time.T()) {\n66: \t\t\t\t\tslog.Info(\"got heartbeat older than the user's latest summary, clearing newer summaries\", \"user\", heartbeat.UserID, \"heartbeat_time\", heartbeat.Time.T(), \"latest_summary_time\", latestSummaryTime)\n67: \t\t\t\t\tif err := srv.DeleteByUserAfter(heartbeat.UserID, heartbeat.Time.T()); err != nil {\n68: \t\t\t\t\t\tconfig.Log().Error(\"failed to delete user summaries after receiving historical heartbeat\", \"user\", heartbeat.UserID, \"error\", err)\n69: \t\t\t\t\t}\n70: \t\t\t\t}\n71: \t\t\t}\n72: "
+  },
+  {
+    "case_id": "V050",
+    "repo": "cloudreve/Cloudreve",
+    "file": "pkg/filemanager/driver/onedrive/oauth.go",
+    "loop_line": 152,
+    "excerpt": "135: }\n136: \n137: func (c Credential) String() string {\n138: \treturn c.AccessToken\n139: }\n140: \n141: func (c Credential) RefreshedAt() *time.Time {\n142: \tif c.RefreshedAtUnix == 0 {\n143: \t\treturn nil\n144: \t}\n145: \trefreshedAt := time.Unix(c.RefreshedAtUnix, 0)\n146: \treturn &refreshedAt\n147: }\n148: \n149: // ObtainToken 通过code或refresh_token兑换token\n150: func (client *client) ObtainToken(ctx context.Context, opts ...Option) (*Credential, error) {\n151: \toptions := newDefaultOption()\n152: \tfor _, o := range opts {\n153: \t\to.apply(options)\n154: \t}\n155: \n156: \treturn obtainToken(ctx, &obtainTokenArgs{\n157: \t\tclientId:      client.policy.BucketName,\n158: \t\tredirect:      client.policy.Settings.OauthRedirect,\n159: \t\tsecret:        client.policy.SecretKey,\n160: \t\tcode:          options.code,\n161: \t\trefreshToken:  options.refreshToken,\n162: \t\tclient:        client.httpClient,\n163: \t\ttokenEndpoint: client.endpoints.oAuthEndpoints.token.String(),\n164: \t\tpolicyID:      client.policy.ID,\n165: \t})\n166: "
+  },
+  {
+    "case_id": "V061",
+    "repo": "writefreely/writefreely",
+    "file": "migrations/v7.go",
+    "loop_line": 35,
+    "excerpt": "18: )\n19: \n20: func oauthAttach(db *datastore) error {\n21: \tdialect := wf_db.DialectMySQL\n22: \tif db.driverName == driverSQLite {\n23: \t\tdialect = wf_db.DialectSQLite\n24: \t}\n25: \treturn wf_db.RunTransactionWithOptions(context.Background(), db.DB, &sql.TxOptions{}, func(ctx context.Context, tx *sql.Tx) error {\n26: \t\tbuilders := []wf_db.SQLBuilder{\n27: \t\t\tdialect.\n28: \t\t\t\tAlterTable(\"oauth_client_states\").\n29: \t\t\t\tAddColumn(dialect.\n30: \t\t\t\t\tColumn(\n31: \t\t\t\t\t\t\"attach_user_id\",\n32: \t\t\t\t\t\twf_db.ColumnTypeInteger,\n33: \t\t\t\t\t\twf_db.OptionalInt{Set: true, Value: 24}).SetNullable(true)),\n34: \t\t}\n35: \t\tfor _, builder := range builders {\n36: \t\t\tquery, err := builder.ToSQL()\n37: \t\t\tif err != nil {\n38: \t\t\t\treturn err\n39: \t\t\t}\n40: \t\t\tif _, err := tx.ExecContext(ctx, query); err != nil {\n41: \t\t\t\treturn err\n42: \t\t\t}\n43: \t\t}\n44: \t\treturn nil\n45: \t})\n46: }"
+  },
+  {
+    "case_id": "V069",
+    "repo": "cloudreve/Cloudreve",
+    "file": "pkg/queue/queue.go",
+    "loop_line": 70,
+    "excerpt": "53: \t\tregistry   TaskRegistry\n54: \n55: \t\t// Options\n56: \t\t*options\n57: \t}\n58: \n59: \tDep interface {\n60: \t\tForkWithLogger(ctx context.Context, l logging.Logger) context.Context\n61: \t}\n62: )\n63: \n64: var (\n65: \tCriticalErr = errors.New(\"non-retryable error\")\n66: )\n67: \n68: func New(l logging.Logger, taskClient inventory.TaskClient, registry TaskRegistry, dep Dep, opts ...Option) Queue {\n69: \to := newDefaultOptions()\n70: \tfor _, opt := range opts {\n71: \t\topt.apply(o)\n72: \t}\n73: \n74: \tctx, cancel := context.WithCancel(context.Background())\n75: \n76: \treturn &queue{\n77: \t\troutineGroup: newRoutineGroup(),\n78: \t\tscheduler:    NewFifoScheduler(0, l),\n79: \t\tquit:         make(chan struct{}),\n80: \t\tready:        make(chan struct{}, 1),\n81: \t\tmetric:       &metric{},\n82: \t\toptions:      o,\n83: \t\tlogger:       l,\n84: \t\tregistry:     registry,"
+  },
+  {
+    "case_id": "V091",
+    "repo": "ArtalkJS/Artalk",
+    "file": "server/handler/comments_get/lite_db.go",
+    "loop_line": 34,
+    "excerpt": "17: \t\tret = append(ret, func(db *gorm.DB) *gorm.DB {\n18: \t\t\treturn fn(&liteDbImpl{db: db}).(*liteDbImpl).db\n19: \t\t})\n20: \t}\n21: \treturn ret\n22: }\n23: \n24: type liteDbImpl struct {\n25: \tdb *gorm.DB\n26: }\n27: \n28: func (l *liteDbImpl) Where(query interface{}, args ...interface{}) liteDB {\n29: \tl.db = l.db.Where(query, args...)\n30: \treturn l\n31: }\n32: \n33: func (l *liteDbImpl) Scopes(funcs ...func(liteDB) liteDB) liteDB {\n34: \tfor _, fn := range funcs {\n35: \t\tl = fn(l).(*liteDbImpl)\n36: \t}\n37: \treturn l\n38: }"
+  },
+  {
+    "case_id": "V093",
+    "repo": "apache/answer",
+    "file": "internal/migrations/init.go",
+    "loop_line": 141,
+    "excerpt": "124: \t\tUsername:     m.userData.AdminName,\n125: \t\tPass:         string(generateFromPassword),\n126: \t\tEMail:        m.userData.AdminEmail,\n127: \t\tMailStatus:   1,\n128: \t\tNoticeStatus: 1,\n129: \t\tStatus:       1,\n130: \t\tRank:         1,\n131: \t\tDisplayName:  m.userData.AdminName,\n132: \t})\n133: }\n134: \n135: func (m *Mentor) initConfig() {\n136: \t_, m.err = m.engine.Context(m.ctx).Insert(defaultConfigTable)\n137: }\n138: \n139: func (m *Mentor) initDefaultRankPrivileges() {\n140: \tchooseOption := schema.DefaultPrivilegeOptions.Choose(schema.PrivilegeLevel2)\n141: \tfor _, privilege := range chooseOption.Privileges {\n142: \t\t_, err := m.engine.Context(m.ctx).Update(\n143: \t\t\t&entity.Config{Value: fmt.Sprintf(\"%d\", privilege.Value)},\n144: \t\t\t&entity.Config{Key: privilege.Key},\n145: \t\t)\n146: \t\tif err != nil {\n147: \t\t\tlog.Error(err)\n148: \t\t}\n149: \t}\n150: }\n151: \n152: func (m *Mentor) initRole() {\n153: \t_, m.err = m.engine.Context(m.ctx).Insert(roles)\n154: }\n155: "
+  },
+  {
+    "case_id": "V095",
+    "repo": "cloudreve/Cloudreve",
+    "file": "pkg/filemanager/driver/onedrive/api.go",
+    "loop_line": 157,
+    "excerpt": "140: \n141: \tvar (\n142: \t\tdecodeErr error\n143: \t\tfileInfo  FileInfo\n144: \t)\n145: \tdecodeErr = json.Unmarshal([]byte(res), &fileInfo)\n146: \tif decodeErr != nil {\n147: \t\treturn nil, decodeErr\n148: \t}\n149: \n150: \treturn &fileInfo, nil\n151: \n152: }\n153: \n154: // CreateUploadSession 创建分片上传会话\n155: func (client *client) CreateUploadSession(ctx context.Context, dst string, opts ...Option) (string, error) {\n156: \toptions := newDefaultOption()\n157: \tfor _, o := range opts {\n158: \t\to.apply(options)\n159: \t}\n160: \n161: \tdst = strings.TrimPrefix(dst, \"/\")\n162: \trequestURL := client.getRequestURL(\"root:/\" + dst + \":/createUploadSession\")\n163: \tbody := map[string]map[string]interface{}{\n164: \t\t\"item\": {\n165: \t\t\t\"@microsoft.graph.conflictBehavior\": options.conflictBehavior,\n166: \t\t},\n167: \t}\n168: \tbodyBytes, _ := json.Marshal(body)\n169: \n170: \tres, err := client.requestWithStr(ctx, \"POST\", requestURL, string(bodyBytes), 200)\n171: \tif err != nil {"
+  },
+  {
+    "case_id": "V096",
+    "repo": "sysadminsmedia/homebox",
+    "file": "backend/internal/core/services/service_exports.go",
+    "loop_line": 1385,
+    "excerpt": "1368: \t\tif v, ok := row[spec.pkCol]; ok && v != nil {\n1369: \t\t\told := fmt.Sprint(v)\n1370: \t\t\tnewID = uuid.NewString()\n1371: \t\t\trow[spec.pkCol] = newID\n1372: \t\t\trememberID(spec.name, old, newID)\n1373: \t\t}\n1374: \t}\n1375: \tfor _, col := range spec.groupCols {\n1376: \t\tif _, ok := row[col]; ok {\n1377: \t\t\trow[col] = gid.String()\n1378: \t\t}\n1379: \t}\n1380: \tfor _, col := range spec.userCols {\n1381: \t\tif _, ok := row[col]; ok {\n1382: \t\t\trow[col] = userID.String()\n1383: \t\t}\n1384: \t}\n1385: \tfor col, target := range spec.fkCols {\n1386: \t\tif v, ok := row[col]; ok {\n1387: \t\t\trow[col] = remapFK(target, v)\n1388: \t\t}\n1389: \t}\n1390: \t// Attachment paths are \"{group_id}/documents/{hash}\"; rewrite the source\n1391: \t// gid prefix to the destination so the row points at where we will\n1392: \t// actually upload the blob and so cascade-cleanup on group delete sweeps\n1393: \t// it correctly.\n1394: \t//\n1395: \t// The zip is attacker-controlled (an admin imports a file they\n1396: \t// uploaded). Without validation, a crafted path like\n1397: \t// \"{srcGid}/documents/../../etc/foo\" would survive rewriteBlobPath\n1398: \t// (it only swaps the gid prefix) and reach the blob writer; the\n1399: \t// fileblob backend doesn't resolve \"..\" segments. Validate the"
+  },
+  {
+    "case_id": "V097",
+    "repo": "casdoor/casdoor",
+    "file": "service/proxy.go",
+    "loop_line": 185,
+    "excerpt": "168: \t\tresponseError(w, \"CasWAF error: site not found for host: %s\", r.Host)\n169: \t\treturn\n170: \t}\n171: \n172: \thostNonWww := getHostNonWww(r.Host)\n173: \tif hostNonWww != \"\" {\n174: \t\tredirectToHost(w, r, hostNonWww)\n175: \t\treturn\n176: \t}\n177: \n178: \tif site.Domain != r.Host && site.NeedRedirect {\n179: \t\tredirectToHost(w, r, site.Domain)\n180: \t\treturn\n181: \t}\n182: \n183: \tif strings.HasPrefix(r.RequestURI, \"/.well-known/acme-challenge/\") {\n184: \t\tchallengeMap := site.GetChallengeMap()\n185: \t\tfor token, keyAuth := range challengeMap {\n186: \t\t\tif r.RequestURI == fmt.Sprintf(\"/.well-known/acme-challenge/%s\", token) {\n187: \t\t\t\tresponseOk(w, \"%s\", keyAuth)\n188: \t\t\t\treturn\n189: \t\t\t}\n190: \t\t}\n191: \n192: \t\tresponseError(w, \"CasWAF error: ACME HTTP-01 challenge failed, requestUri cannot match with challengeMap, requestUri = %s, challengeMap = %v\", r.RequestURI, challengeMap)\n193: \t\treturn\n194: \t}\n195: \n196: \tif strings.HasPrefix(r.RequestURI, \"/MP_verify_\") {\n197: \t\tchallengeMap := site.GetChallengeMap()\n198: \t\tfor path, value := range challengeMap {\n199: \t\t\tif r.RequestURI == fmt.Sprintf(\"/%s\", path) {"
+  },
+  {
+    "case_id": "V111",
+    "repo": "muety/wakapi",
+    "file": "models/filters.go",
+    "loop_line": 266,
+    "excerpt": "249: \t\t\tupdated = append(updated, e)\n250: \t\t\tupdated = append(updated, resolve(SummaryOS, e)...)\n251: \t\t}\n252: \t\tf.aliasCount[SummaryOS] = len(updated) - len(f.OS)\n253: \t\tf.OS = updated\n254: \t}\n255: \tif f.Language != nil {\n256: \t\tupdated := OrFilter(make([]string, 0, len(f.Language)))\n257: \t\tfor _, e := range f.Language {\n258: \t\t\tupdated = append(updated, e)\n259: \t\t\tupdated = append(updated, resolve(SummaryLanguage, e)...)\n260: \t\t}\n261: \t\tf.aliasCount[SummaryLanguage] = len(updated) - len(f.Language)\n262: \t\tf.Language = updated\n263: \t}\n264: \tif f.Editor != nil {\n265: \t\tupdated := OrFilter(make([]string, 0, len(f.Editor)))\n266: \t\tfor _, e := range f.Editor {\n267: \t\t\tupdated = append(updated, e)\n268: \t\t\tupdated = append(updated, resolve(SummaryEditor, e)...)\n269: \t\t}\n270: \t\tf.aliasCount[SummaryEditor] = len(updated) - len(f.Editor)\n271: \t\tf.Editor = updated\n272: \t}\n273: \tif f.Machine != nil {\n274: \t\tupdated := OrFilter(make([]string, 0, len(f.Machine)))\n275: \t\tfor _, e := range f.Machine {\n276: \t\t\tupdated = append(updated, e)\n277: \t\t\tupdated = append(updated, resolve(SummaryMachine, e)...)\n278: \t\t}\n279: \t\tf.aliasCount[SummaryMachine] = len(updated) - len(f.Machine)\n280: \t\tf.Machine = updated"
+  },
+  {
+    "case_id": "V121",
+    "repo": "AlistGo/alist",
+    "file": "internal/bootstrap/patch.go",
+    "loop_line": 67,
+    "excerpt": "50: \tprevious := LastLaunchedVersion\n51: \tif previous == \"\" {\n52: \t\tprevious = \"v0.0.0\"\n53: \t}\n54: \tmajor, minor, patchNum, err := getVersion(previous)\n55: \tif err != nil {\n56: \t\t// Development builds can predate any migration. Replay idempotent\n57: \t\t// patches rather than marking an unknown database as already upgraded.\n58: \t\tutils.Log.Warnf(\"Cannot parse last launched version %q; checking all upgrade patches\", previous)\n59: \t\tmajor, minor, patchNum = 0, 0, 0\n60: \t}\n61: \tfor _, vp := range patch.UpgradePatches {\n62: \t\tma, mi, pn, err := getVersion(vp.Version)\n63: \t\tif err != nil {\n64: \t\t\treturn fmt.Errorf(\"invalid patch version %s: %w\", vp.Version, err)\n65: \t\t}\n66: \t\tif !release || compareVersion(ma, mi, pn, major, minor, patchNum) {\n67: \t\t\tfor i, p := range vp.Patches {\n68: \t\t\t\tif err := safeCall(vp.Version, i, p); err != nil {\n69: \t\t\t\t\treturn err\n70: \t\t\t\t}\n71: \t\t\t}\n72: \t\t}\n73: \t}\n74: \tif release {\n75: \t\treturn recordLaunchedVersion()\n76: \t}\n77: \treturn nil\n78: }\n79: \n80: // Persist only the version field from the on-disk config. Runtime config may\n81: // contain environment overrides and must not be written back here."
+  },
+  {
+    "case_id": "V130",
+    "repo": "cloudreve/Cloudreve",
+    "file": "pkg/filemanager/fs/dbfs/manage.go",
+    "loop_line": 347,
+    "excerpt": "330: func (f *DBFS) Delete(ctx context.Context, path []*fs.URI, opts ...fs.Option) ([]fs.Entity, *fs.IndexDiff, error) {\n331: \to := newDbfsOption()\n332: \tfor _, opt := range opts {\n333: \t\to.apply(opt)\n334: \t}\n335: \n336: \tvar opt *types.EntityProps\n337: \tif o.UnlinkOnly {\n338: \t\topt = &types.EntityProps{\n339: \t\t\tUnlinkOnly: true,\n340: \t\t}\n341: \t}\n342: \n343: \tae := serializer.NewAggregateError()\n344: \tfileNavGroup := make(map[Navigator][]*File)\n345: \tctx = context.WithValue(ctx, inventory.LoadFileEntity{}, true)\n346: \n347: \tfor _, p := range path {\n348: \t\t// Get navigator\n349: \t\tnavigator, err := f.getNavigator(ctx, p, NavigatorCapabilityDeleteFile, NavigatorCapabilityLockFile)\n350: \t\tif err != nil {\n351: \t\t\tae.Add(p.String(), err)\n352: \t\t\tcontinue\n353: \t\t}\n354: \n355: \t\t// Get target file\n356: \t\ttarget, err := f.getFileByPath(ctx, navigator, p)\n357: \t\tif err != nil {\n358: \t\t\tae.Add(p.String(), fmt.Errorf(\"failed to get target file: %w\", err))\n359: \t\t\tcontinue\n360: \t\t}\n361: "
+  },
+  {
+    "case_id": "V133",
+    "repo": "songquanpeng/one-api",
+    "file": "controller/model.go",
+    "loop_line": 85,
+    "excerpt": "68: \t\t\tcontinue\n69: \t\t}\n70: \t\tadaptor := relay.GetAdaptor(i)\n71: \t\tchannelName := adaptor.GetChannelName()\n72: \t\tmodelNames := adaptor.GetModelList()\n73: \t\tfor _, modelName := range modelNames {\n74: \t\t\tmodels = append(models, OpenAIModels{\n75: \t\t\t\tId:         modelName,\n76: \t\t\t\tObject:     \"model\",\n77: \t\t\t\tCreated:    1626777600,\n78: \t\t\t\tOwnedBy:    channelName,\n79: \t\t\t\tPermission: permission,\n80: \t\t\t\tRoot:       modelName,\n81: \t\t\t\tParent:     nil,\n82: \t\t\t})\n83: \t\t}\n84: \t}\n85: \tfor _, channelType := range openai.CompatibleChannels {\n86: \t\tif channelType == channeltype.Azure {\n87: \t\t\tcontinue\n88: \t\t}\n89: \t\tchannelName, channelModelList := openai.GetCompatibleChannelMeta(channelType)\n90: \t\tfor _, modelName := range channelModelList {\n91: \t\t\tmodels = append(models, OpenAIModels{\n92: \t\t\t\tId:         modelName,\n93: \t\t\t\tObject:     \"model\",\n94: \t\t\t\tCreated:    1626777600,\n95: \t\t\t\tOwnedBy:    channelName,\n96: \t\t\t\tPermission: permission,\n97: \t\t\t\tRoot:       modelName,\n98: \t\t\t\tParent:     nil,\n99: \t\t\t})"
+  },
+  {
+    "case_id": "V134",
+    "repo": "apache/answer",
+    "file": "internal/service/content/vote_service.go",
+    "loop_line": 286,
+    "excerpt": "269: \tswitch op.ObjectType {\n270: \tcase constant.QuestionObjectType:\n271: \t\tif op.VoteUp {\n272: \t\t\tactions = []string{activity_type.QuestionVoteUp, activity_type.QuestionVotedUp}\n273: \t\t} else {\n274: \t\t\tactions = []string{activity_type.QuestionVoteDown, activity_type.QuestionVotedDown}\n275: \t\t}\n276: \tcase constant.AnswerObjectType:\n277: \t\tif op.VoteUp {\n278: \t\t\tactions = []string{activity_type.AnswerVoteUp, activity_type.AnswerVotedUp}\n279: \t\t} else {\n280: \t\t\tactions = []string{activity_type.AnswerVoteDown, activity_type.AnswerVotedDown}\n281: \t\t}\n282: \tcase constant.CommentObjectType:\n283: \t\tactions = []string{activity_type.CommentVoteUp}\n284: \t}\n285: \n286: \tfor _, action := range actions {\n287: \t\tt := &schema.VoteActivity{}\n288: \t\tcfg, err := vs.configService.GetConfigByKey(ctx, action)\n289: \t\tif err != nil {\n290: \t\t\tlog.Warnf(\"get config by key error: %v\", err)\n291: \t\t\tcontinue\n292: \t\t}\n293: \t\tt.ActivityType, t.Rank = cfg.ID, cfg.GetIntValue()\n294: \n295: \t\tif strings.Contains(action, \"voted\") {\n296: \t\t\tt.ActivityUserID = op.ObjectCreatorUserID\n297: \t\t\tt.TriggerUserID = op.OperatingUserID\n298: \t\t} else {\n299: \t\t\tt.ActivityUserID = op.OperatingUserID\n300: \t\t\tt.TriggerUserID = \"0\""
+  },
+  {
+    "case_id": "V137",
+    "repo": "apache/answer",
+    "file": "internal/repo/activity/vote_repo.go",
+    "loop_line": 393,
+    "excerpt": "376: \t\tif t.Cancelled == entity.ActivityCancelled {\n377: \t\t\tactivity.Rank = 0\n378: \t\t}\n379: \t\tif _, err = session.ID(activity.ID).Cols(\"cancelled\", \"cancelled_at\").\n380: \t\t\tUpdate(&entity.Activity{\n381: \t\t\t\tCancelled:   entity.ActivityCancelled,\n382: \t\t\t\tCancelledAt: time.Now(),\n383: \t\t\t}); err != nil {\n384: \t\t\tlog.Error(err)\n385: \t\t\treturn err\n386: \t\t}\n387: \t}\n388: \treturn nil\n389: }\n390: \n391: func (vr *VoteRepo) getExistActivity(ctx context.Context, op *schema.VoteOperationInfo) ([]*entity.Activity, error) {\n392: \tvar activities []*entity.Activity\n393: \tfor _, action := range op.Activities {\n394: \t\tt := &entity.Activity{}\n395: \t\texist, err := vr.data.DB.Context(ctx).\n396: \t\t\tWhere(builder.Eq{\"user_id\": action.ActivityUserID}).\n397: \t\t\tAnd(builder.Eq{\"trigger_user_id\": action.TriggerUserID}).\n398: \t\t\tAnd(builder.Eq{\"activity_type\": action.ActivityType}).\n399: \t\t\tAnd(builder.Eq{\"object_id\": op.ObjectID}).\n400: \t\t\tGet(t)\n401: \t\tif err != nil {\n402: \t\t\treturn nil, errors.InternalServer(reason.DatabaseError).WithError(err).WithStack()\n403: \t\t}\n404: \t\tif exist {\n405: \t\t\tactivities = append(activities, t)\n406: \t\t}\n407: \t}"
+  },
+  {
+    "case_id": "V139",
+    "repo": "flipped-aurora/gin-vue-admin",
+    "file": "server/utils/ast/ast_rollback.go",
+    "loop_line": 40,
+    "excerpt": "23: \t// 如果多个 仅仅删除对应块即可\n24: \t// 如果单个 那么还需要剔除import\n25: \tpath := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, \"initialize\", \"gorm_biz.go\")\n26: \tsrc, err := os.ReadFile(path)\n27: \tif err != nil {\n28: \t\tfmt.Println(err)\n29: \t}\n30: \tfileSet := token.NewFileSet()\n31: \tastFile, err := parser.ParseFile(fileSet, \"\", src, 0)\n32: \tif err != nil {\n33: \t\tfmt.Println(err)\n34: \t}\n35: \tvar n *ast.CallExpr\n36: \tvar k int = -1\n37: \tvar pkNum = 0\n38: \tast.Inspect(astFile, func(node ast.Node) bool {\n39: \t\tif node, ok := node.(*ast.CallExpr); ok {\n40: \t\t\tfor i := range node.Args {\n41: \t\t\t\tpkOK := false\n42: \t\t\t\tmodelOK := false\n43: \t\t\t\tast.Inspect(node.Args[i], func(item ast.Node) bool {\n44: \t\t\t\t\tif ii, ok := item.(*ast.Ident); ok {\n45: \t\t\t\t\t\tif ii.Name == pk {\n46: \t\t\t\t\t\t\tpkOK = true\n47: \t\t\t\t\t\t\tpkNum++\n48: \t\t\t\t\t\t}\n49: \t\t\t\t\t\tif ii.Name == model {\n50: \t\t\t\t\t\t\tmodelOK = true\n51: \t\t\t\t\t\t}\n52: \t\t\t\t\t}\n53: \t\t\t\t\tif pkOK && modelOK {\n54: \t\t\t\t\t\tn = node"
+  },
+  {
+    "case_id": "V145",
+    "repo": "knadh/listmonk",
+    "file": "cmd/init.go",
+    "loop_line": 675,
+    "excerpt": "658: \t\t\t\tcore.RefreshMatViews(true)\n659: \n660: \t\t\t\t// Send admin notification.\n661: \t\t\t\tnotifs.NotifySystem(subject, notifs.TplImport, data, nil)\n662: \t\t\t\treturn nil\n663: \t\t\t},\n664: \t\t}, db.DB, i)\n665: }\n666: \n667: // initSMTPMessenger initializes the combined and individual SMTP messengers.\n668: func initSMTPMessengers() []manager.Messenger {\n669: \tvar (\n670: \t\tservers = []email.Server{}\n671: \t\tout     = []manager.Messenger{}\n672: \t)\n673: \n674: \t// Load the config for multiple SMTP servers.\n675: \tfor _, item := range ko.Slices(\"smtp\") {\n676: \t\tif !item.Bool(\"enabled\") {\n677: \t\t\tcontinue\n678: \t\t}\n679: \n680: \t\t// Read the SMTP config.\n681: \t\tvar s email.Server\n682: \t\tif err := item.UnmarshalWithConf(\"\", &s, koanf.UnmarshalConf{Tag: \"json\"}); err != nil {\n683: \t\t\tlo.Fatalf(\"error reading SMTP config: %v\", err)\n684: \t\t}\n685: \n686: \t\tservers = append(servers, s)\n687: \t\tlo.Printf(\"initialized email (SMTP) messenger: %s@%s\", item.String(\"username\"), item.String(\"host\"))\n688: \n689: \t\t// If the server has a name, initialize it as a standalone e-mail messenger"
+  },
+  {
+    "case_id": "V147",
+    "repo": "apache/answer",
+    "file": "internal/repo/activity/vote_repo.go",
+    "loop_line": 242,
+    "excerpt": "225: \tus := make([]*entity.User, 0)\n226: \terr := session.In(\"id\", userIDs).ForUpdate().Find(&us)\n227: \tif err != nil {\n228: \t\tlog.Error(err)\n229: \t\treturn nil, err\n230: \t}\n231: \n232: \tusers := make(map[string]*entity.User, 0)\n233: \tfor _, u := range us {\n234: \t\tusers[u.ID] = u\n235: \t}\n236: \treturn users, nil\n237: }\n238: \n239: func (vr *VoteRepo) setActivityRankToZeroIfUserReachLimit(ctx context.Context, session *xorm.Session,\n240: \top *schema.VoteOperationInfo, userInfoMapping map[string]*entity.User, maxDailyRank int) (err error) {\n241: \t// check if user reach daily rank limit\n242: \tfor _, activity := range op.Activities {\n243: \t\tif userInfoMapping[activity.ActivityUserID] == nil {\n244: \t\t\tcontinue\n245: \t\t}\n246: \t\tif activity.Rank > 0 {\n247: \t\t\t// check if reach max daily rank\n248: \t\t\treach, err := vr.userRankRepo.CheckReachLimit(ctx, session, activity.ActivityUserID, maxDailyRank)\n249: \t\t\tif err != nil {\n250: \t\t\t\tlog.Error(err)\n251: \t\t\t\treturn err\n252: \t\t\t}\n253: \t\t\tif reach {\n254: \t\t\t\tactivity.Rank = 0\n255: \t\t\t\tcontinue\n256: \t\t\t}"
+  },
+  {
+    "case_id": "V149",
+    "repo": "apache/answer",
+    "file": "internal/migrations/migrations.go",
+    "loop_line": 176,
+    "excerpt": "159: \t}()\n160: \n161: \tcurrentDBVersion, err := GetCurrentDBVersion(engine)\n162: \tif err != nil {\n163: \t\treturn err\n164: \t}\n165: \texpectedVersion := ExpectedVersion()\n166: \tif len(upgradeToSpecificVersion) > 0 {\n167: \t\tfmt.Printf(\"[migrate] user set upgrade to version: %s\\n\", upgradeToSpecificVersion)\n168: \t\tfor i, m := range migrations {\n169: \t\t\tif m.Version() == upgradeToSpecificVersion {\n170: \t\t\t\tcurrentDBVersion = int64(i)\n171: \t\t\t\tbreak\n172: \t\t\t}\n173: \t\t}\n174: \t}\n175: \n176: \tfor currentDBVersion < expectedVersion {\n177: \t\tfmt.Printf(\"[migrate] current db version is %d, try to migrate version %d, latest version is %d\\n\",\n178: \t\t\tcurrentDBVersion, currentDBVersion+1, expectedVersion)\n179: \t\tmigrationFunc := migrations[currentDBVersion]\n180: \t\tfmt.Printf(\"[migrate] try to migrate Answer version %s, description: %s\\n\", migrationFunc.Version(), migrationFunc.Description())\n181: \t\tif err := migrationFunc.Migrate(context.Background(), engine); err != nil {\n182: \t\t\tfmt.Printf(\"[migrate] migrate to db version %d failed: %s\\n\", currentDBVersion+1, err.Error())\n183: \t\t\treturn err\n184: \t\t}\n185: \t\tif migrationFunc.ShouldCleanCache() {\n186: \t\t\tif err := cache.Flush(context.Background()); err != nil {\n187: \t\t\t\tfmt.Printf(\"[migrate] flush cache failed: %s\\n\", err.Error())\n188: \t\t\t}\n189: \t\t}\n190: \t\tfmt.Printf(\"[migrate] migrate to db version %d success\\n\", currentDBVersion+1)"
+  },
+  {
+    "case_id": "V150",
+    "repo": "cloudreve/Cloudreve",
+    "file": "pkg/filemanager/manager/upload.go",
+    "loop_line": 420,
+    "excerpt": "403: \tif session.SentinelTaskID > 0 {\n404: \t\t// Cancel sentinel check task\n405: \t\tm.l.Debug(\"Cancel upload sentinel check task [%d].\", session.SentinelTaskID)\n406: \t\tif err := m.dep.TaskClient().SetCompleteByID(ctx, session.SentinelTaskID); err != nil {\n407: \t\t\tm.l.Warning(\"Failed to set upload sentinel check task [%d] to complete: %s\", session.SentinelTaskID, err)\n408: \t\t}\n409: \t}\n410: \n411: \tm.onNewEntityUploaded(ctx, session, d, ownerId)\n412: \t// Remove upload session\n413: \t_ = m.kv.Delete(UploadSessionCachePrefix, session.Props.UploadSessionID)\n414: \treleaseUploadSessionLock(session.Props.UploadSessionID)\n415: \treturn file, nil\n416: }\n417: \n418: func (m *manager) Update(ctx context.Context, req *fs.UploadRequest, opts ...fs.Option) (fs.File, error) {\n419: \to := newOption()\n420: \tfor _, opt := range opts {\n421: \t\topt.Apply(o)\n422: \t}\n423: \tentityType := types.EntityTypeVersion\n424: \tif o.EntityType != nil {\n425: \t\tentityType = *o.EntityType\n426: \t}\n427: \n428: \treq.Props.EntityType = &entityType\n429: \tif o.EntityTypeNil {\n430: \t\treq.Props.EntityType = nil\n431: \t}\n432: \n433: \treq.Props.UploadSessionID = uuid.Must(uuid.NewV4()).String()\n434: \t// Sever side supported encryption algorithms"
+  },
+  {
+    "case_id": "V154",
+    "repo": "AlistGo/alist",
+    "file": "server/s3/backend.go",
+    "loop_line": 54,
+    "excerpt": "37: \tmeta *sync.Map\n38: }\n39: \n40: // newBackend creates a new SimpleBucketBackend.\n41: func newBackend() gofakes3.Backend {\n42: \treturn &s3Backend{\n43: \t\tmeta: new(sync.Map),\n44: \t}\n45: }\n46: \n47: // ListBuckets always returns the default bucket.\n48: func (b *s3Backend) ListBuckets(ctx context.Context) ([]gofakes3.BucketInfo, error) {\n49: \tbuckets, err := getAndParseBuckets()\n50: \tif err != nil {\n51: \t\treturn nil, err\n52: \t}\n53: \tvar response []gofakes3.BucketInfo\n54: \tfor _, b := range buckets {\n55: \t\tnode, _ := fs.Get(ctx, b.Path, &fs.GetArgs{})\n56: \t\tresponse = append(response, gofakes3.BucketInfo{\n57: \t\t\t// Name:         gofakes3.URLEncode(b.Name),\n58: \t\t\tName:         b.Name,\n59: \t\t\tCreationDate: gofakes3.NewContentTime(node.ModTime()),\n60: \t\t})\n61: \t}\n62: \treturn response, nil\n63: }\n64: \n65: // ListBucket lists the objects in the given bucket.\n66: func (b *s3Backend) ListBucket(ctx context.Context, bucketName string, prefix *gofakes3.Prefix, page gofakes3.ListBucketPage) (*gofakes3.ObjectList, error) {\n67: \tbucket, err := getBucketByName(bucketName)\n68: \tif err != nil {"
+  },
+  {
+    "case_id": "V157",
+    "repo": "mlogclub/bbs-go",
+    "file": "internal/handlers/api/fans_handlers.go",
+    "loop_line": 161,
+    "excerpt": "144: \tuserId := common.GetID(ctx, \"userId\")\n145: \tuserIds, cursor, hasMore := services.UserFollowService.GetFollows(userId, 0, 10)\n146: \n147: \tcurrent := common.GetCurrentUser(ctx)\n148: \tvar followedSet hashset.Set\n149: \tif current != nil {\n150: \t\tif current.Id == userId {\n151: \t\t\tfollowedSet = *hashset.New()\n152: \t\t\tfor _, id := range userIds {\n153: \t\t\t\tfollowedSet.Add(id)\n154: \t\t\t}\n155: \t\t} else {\n156: \t\t\tfollowedSet = services.UserFollowService.IsFollowedUsers(current.Id, userIds...)\n157: \t\t}\n158: \t}\n159: \n160: \tvar itemList []*resp.UserInfo\n161: \tfor _, id := range userIds {\n162: \t\titem := render.BuildUserInfoDefaultIfNull(id)\n163: \t\titem.Followed = followedSet.Contains(id)\n164: \t\titemList = append(itemList, item)\n165: \t}\n166: \tginx.WriteJSON(ctx, ginx.CursorData(itemList, strconv.FormatInt(cursor, 10), hasMore))\n167: \n168: }"
+  },
+  {
+    "case_id": "V158",
+    "repo": "AlistGo/alist",
+    "file": "drivers/alias/driver.go",
+    "loop_line": 264,
+    "excerpt": "247: \t\treturn nil, errs.ObjectNotFound\n248: \t}\n249: \tfor _, dst := range dsts {\n250: \t\tmeta, err := d.getArchiveMeta(ctx, dst, sub, args)\n251: \t\tif err == nil {\n252: \t\t\treturn meta, nil\n253: \t\t}\n254: \t}\n255: \treturn nil, errs.NotImplement\n256: }\n257: \n258: func (d *Alias) ListArchive(ctx context.Context, obj model.Obj, args model.ArchiveInnerArgs) ([]model.Obj, error) {\n259: \troot, sub := d.getRootAndPath(obj.GetPath())\n260: \tdsts, ok := d.pathMap[root]\n261: \tif !ok {\n262: \t\treturn nil, errs.ObjectNotFound\n263: \t}\n264: \tfor _, dst := range dsts {\n265: \t\tl, err := d.listArchive(ctx, dst, sub, args)\n266: \t\tif err == nil {\n267: \t\t\treturn l, nil\n268: \t\t}\n269: \t}\n270: \treturn nil, errs.NotImplement\n271: }\n272: \n273: func (d *Alias) Extract(ctx context.Context, obj model.Obj, args model.ArchiveInnerArgs) (*model.Link, error) {\n274: \t// alias的两个驱动，一个支持驱动提取，一个不支持，如何兼容？\n275: \t// 如果访问的是不支持驱动提取的驱动内的压缩文件，GetArchiveMeta就会返回errs.NotImplement，提取URL前缀就会是/ae，Extract就不会被调用\n276: \t// 如果访问的是支持驱动提取的驱动内的压缩文件，GetArchiveMeta就会返回有效值，提取URL前缀就会是/ad，Extract就会被调用\n277: \troot, sub := d.getRootAndPath(obj.GetPath())\n278: \tdsts, ok := d.pathMap[root]"
+  },
+  {
+    "case_id": "V163",
+    "repo": "flipped-aurora/gin-vue-admin",
+    "file": "server/plugin/plugin-tool/utils/check.go",
+    "loop_line": 49,
+    "excerpt": "32: \t\t\tif len(parts) > 0 {\n33: \t\t\t\tpluginName = parts[0]\n34: \t\t\t}\n35: \t\t}\n36: \t}\n37: \treturn pluginName\n38: }\n39: \n40: func RegisterApis(apis ...system.SysApi) {\n41: \tname := getPluginName()\n42: \tif name != \"\" {\n43: \t\trw.Lock()\n44: \t\tApiMap[name] = apis\n45: \t\trw.Unlock()\n46: \t}\n47: \n48: \terr := global.GVA_DB.Transaction(func(tx *gorm.DB) error {\n49: \t\tfor _, api := range apis {\n50: \t\t\terr := tx.Model(system.SysApi{}).Where(\"path = ? AND method = ? AND api_group = ? \", api.Path, api.Method, api.ApiGroup).FirstOrCreate(&api).Error\n51: \t\t\tif err != nil {\n52: \t\t\t\tzap.L().Error(\"注册API失败\", zap.Error(err), zap.String(\"api\", api.Path), zap.String(\"method\", api.Method), zap.String(\"apiGroup\", api.ApiGroup))\n53: \t\t\t\treturn err\n54: \t\t\t}\n55: \t\t}\n56: \t\treturn nil\n57: \t})\n58: \tif err != nil {\n59: \t\tzap.L().Error(\"注册API失败\", zap.Error(err))\n60: \t}\n61: }\n62: \n63: func RegisterMenus(menus ...system.SysBaseMenu) {"
+  },
+  {
+    "case_id": "V165",
+    "repo": "knadh/listmonk",
+    "file": "cmd/public.go",
+    "loop_line": 365,
+    "excerpt": "348: }\n349: \n350: // OptinPage renders the double opt-in confirmation page that subscribers\n351: // see when they click on the \"Confirm subscription\" button in double-optin\n352: // notifications.\n353: func (a *App) OptinPage(c echo.Context) error {\n354: \tvar (\n355: \t\tsubUUID    = c.Param(\"subUUID\")\n356: \t\tconfirm, _ = strconv.ParseBool(c.FormValue(\"confirm\"))\n357: \t\treq        optinReq\n358: \t)\n359: \tif err := c.Bind(&req); err != nil {\n360: \t\treturn err\n361: \t}\n362: \n363: \t// Validate list UUIDs if there are incoming UUIDs in the request.\n364: \tif len(req.ListUUIDs) > 0 {\n365: \t\tfor _, l := range req.ListUUIDs {\n366: \t\t\tif !reUUID.MatchString(l) {\n367: \t\t\t\treturn c.Render(http.StatusBadRequest, tplMessage,\n368: \t\t\t\t\tmakeMsgTpl(a.i18n.T(\"public.errorTitle\"), \"\", a.i18n.T(\"globals.messages.invalidUUID\")))\n369: \t\t\t}\n370: \t\t}\n371: \t}\n372: \n373: \t// Get the list of subscription lists where the subscriber hasn't confirmed.\n374: \tlists, err := a.core.GetSubscriberLists(0, subUUID, nil, req.ListUUIDs, models.SubscriptionStatusUnconfirmed, \"\")\n375: \tif err != nil {\n376: \t\treturn c.Render(http.StatusInternalServerError, tplMessage,\n377: \t\t\tmakeMsgTpl(a.i18n.T(\"public.errorTitle\"), \"\", a.i18n.Ts(\"public.errorFetchingLists\")))\n378: \t}\n379: "
+  },
+  {
+    "case_id": "V166",
+    "repo": "knadh/listmonk",
+    "file": "cmd/tx.go",
+    "loop_line": 226,
+    "excerpt": "209: \t\t\t\ta.i18n.Ts(\"globals.messages.invalidFields\", \"name\", \"send subscriber_emails OR subscriber_ids\"))\n210: \t\t}\n211: \tcase models.TxSubModeFallback, models.TxSubModeExternal:\n212: \t\t// `fallback` and `external` can only use subscriber_emails.\n213: \t\tif len(m.SubscriberIDs) > 0 {\n214: \t\t\treturn m, echo.NewHTTPError(http.StatusBadRequest,\n215: \t\t\t\ta.i18n.Ts(\"globals.messages.invalidFields\", \"name\", \"subscriber_ids not allowed in fallback or external mode\"))\n216: \t\t}\n217: \t\tif len(m.SubscriberEmails) == 0 {\n218: \t\t\treturn m, echo.NewHTTPError(http.StatusBadRequest,\n219: \t\t\t\ta.i18n.Ts(\"globals.messages.invalidFields\", \"name\", \"subscriber_emails\"))\n220: \t\t}\n221: \tdefault:\n222: \t\treturn m, echo.NewHTTPError(http.StatusBadRequest,\n223: \t\t\ta.i18n.Ts(\"globals.messages.invalidFields\", \"name\", \"subscriber_mode\"))\n224: \t}\n225: \n226: \tfor n, email := range m.SubscriberEmails {\n227: \t\tif email != \"\" {\n228: \t\t\tem, err := a.importer.SanitizeEmail(email)\n229: \t\t\tif err != nil {\n230: \t\t\t\treturn m, echo.NewHTTPError(http.StatusBadRequest, err.Error())\n231: \t\t\t}\n232: \t\t\tm.SubscriberEmails[n] = em\n233: \t\t}\n234: \t}\n235: \n236: \tif m.FromEmail == \"\" {\n237: \t\tm.FromEmail = a.cfg.FromEmail\n238: \t}\n239: \n240: \tif m.Messenger == \"\" {"
+  },
+  {
+    "case_id": "V167",
+    "repo": "gotify/server",
+    "file": "api/user.go",
+    "loop_line": 43,
+    "excerpt": "26: // UserChangeNotifier notifies listeners for user changes.\n27: type UserChangeNotifier struct {\n28: \tuserDeletedCallbacks []func(uid uint) error\n29: \tuserAddedCallbacks   []func(uid uint) error\n30: }\n31: \n32: // OnUserDeleted is called on user deletion.\n33: func (c *UserChangeNotifier) OnUserDeleted(cb func(uid uint) error) {\n34: \tc.userDeletedCallbacks = append(c.userDeletedCallbacks, cb)\n35: }\n36: \n37: // OnUserAdded is called on user creation.\n38: func (c *UserChangeNotifier) OnUserAdded(cb func(uid uint) error) {\n39: \tc.userAddedCallbacks = append(c.userAddedCallbacks, cb)\n40: }\n41: \n42: func (c *UserChangeNotifier) fireUserDeleted(uid uint) error {\n43: \tfor _, cb := range c.userDeletedCallbacks {\n44: \t\tif err := cb(uid); err != nil {\n45: \t\t\treturn err\n46: \t\t}\n47: \t}\n48: \treturn nil\n49: }\n50: \n51: func (c *UserChangeNotifier) fireUserAdded(uid uint) error {\n52: \tfor _, cb := range c.userAddedCallbacks {\n53: \t\tif err := cb(uid); err != nil {\n54: \t\t\treturn err\n55: \t\t}\n56: \t}\n57: \treturn nil"
+  },
+  {
+    "case_id": "V168",
+    "repo": "go-admin-team/go-admin",
+    "file": "common/health/health.go",
+    "loop_line": 132,
+    "excerpt": "115: \tdefer extraMu.RUnlock()\n116: \tout := make([]namedCheck, len(extra))\n117: \tcopy(out, extra)\n118: \treturn out\n119: }\n120: \n121: // Ready asks every dependency this process cannot serve a request without.\n122: //\n123: // The queue is deliberately absent. Nothing on AdapterQueue answers \"are you\n124: // reachable\" without publishing something, the memory backend cannot fail, and\n125: // a queue that is down degrades logging rather than stopping requests - which\n126: // is a reason to alert, not a reason to leave the load balancer pool.\n127: func Ready(ctx context.Context) []Check {\n128: \tchecks := []Check{\n129: \t\tsafely(\"database\", func() error { return pingDB(ctx) }),\n130: \t\tsafely(\"cache\", probeCache),\n131: \t}\n132: \tfor _, c := range registered() {\n133: \t\tchecks = append(checks, safely(c.name, func() error { return c.fn(ctx) }))\n134: \t}\n135: \treturn checks\n136: }\n137: \n138: // safely turns a panic into a failed check.\n139: //\n140: // Not defensive habit: the accessors hand back wrappers, not the resources.\n141: // sdk.Runtime.GetCacheAdapter builds a runtime.Cache around whatever is\n142: // configured and returns it even when nothing is - so the value is not nil, the\n143: // cache inside it is, and the first call dereferences it. A nil check cannot\n144: // see that, and the same is true of GetQueueAdapter.\n145: //\n146: // Whatever the reason, a probe is the last thing that should be able to take"
+  },
+  {
+    "case_id": "V171",
+    "repo": "knadh/listmonk",
+    "file": "cmd/upgrade.go",
+    "loop_line": 79,
+    "excerpt": "62: \t\t\tfmt.Println(\"upgrade cancelled\")\n63: \t\t\treturn\n64: \t\t}\n65: \t}\n66: \n67: \t_, toRun, err := getPendingMigrations(db)\n68: \tif err != nil {\n69: \t\tlo.Fatalf(\"error checking migrations: %v\", err)\n70: \t}\n71: \n72: \t// No migrations to run.\n73: \tif len(toRun) == 0 {\n74: \t\tlo.Printf(\"no upgrades to run. Database is up to date.\")\n75: \t\treturn\n76: \t}\n77: \n78: \t// Execute migrations in succession.\n79: \tfor _, m := range toRun {\n80: \t\tlo.Printf(\"running migration %s\", m.version)\n81: \t\tif err := m.fn(db, fs, ko, lo); err != nil {\n82: \t\t\tlo.Fatalf(\"error running migration %s: %v\", m.version, err)\n83: \t\t}\n84: \n85: \t\t// Record the migration version in the settings table. There was no\n86: \t\t// settings table until v0.7.0, so ignore the no-table errors.\n87: \t\t// For nightly builds, skip recording so migrations re-run on each boot.\n88: \t\tif record {\n89: \t\t\tif err := recordMigrationVersion(m.version, db); err != nil {\n90: \t\t\t\tif isTableNotExistErr(err) {\n91: \t\t\t\t\tcontinue\n92: \t\t\t\t}\n93: \t\t\t\tlo.Fatalf(\"error recording migration version %s: %v\", m.version, err)"
+  },
+  {
+    "case_id": "V172",
+    "repo": "sysadminsmedia/homebox",
+    "file": "backend/internal/core/services/service_entities.go",
+    "loop_line": 278,
+    "excerpt": "261: \n262: \t// Asset ID Pre-Check\n263: \thighestAID := repo.AssetID(-1)\n264: \tif svc.autoIncrementAssetID {\n265: \t\thighestAID, err = svc.repo.Entities.GetHighestAssetID(ctx, gid)\n266: \t\tif err != nil {\n267: \t\t\trecordServiceSpanError(span, err)\n268: \t\t\treturn 0, err\n269: \t\t}\n270: \t}\n271: \n272: \timportCtx, importSpan := entityServiceTracer().Start(ctx, \"service.EntityService.CsvImport.importRows\",\n273: \t\ttrace.WithAttributes(attribute.Int(\"rows.count\", len(sheet.Rows))))\n274: \tdefer importSpan.End()\n275: \n276: \tfinished := 0\n277: \n278: \tfor i := range sheet.Rows {\n279: \t\trow := sheet.Rows[i]\n280: \n281: \t\trowCtx, rowSpan := entityServiceTracer().Start(importCtx, \"service.EntityService.CsvImport.row\",\n282: \t\t\ttrace.WithAttributes(\n283: \t\t\t\tattribute.Int(\"row.index\", i),\n284: \t\t\t\tattribute.String(\"row.name\", row.Name),\n285: \t\t\t\tattribute.String(\"row.import_ref\", row.ImportRef),\n286: \t\t\t\tattribute.Int(\"row.tags.count\", len(row.TagStr)),\n287: \t\t\t\tattribute.Int(\"row.location.depth\", len(row.Location)),\n288: \t\t\t))\n289: \t\tctx := rowCtx\n290: \n291: \t\tcreateRequired := true\n292: "
+  },
+  {
+    "case_id": "V187",
+    "repo": "AlistGo/alist",
+    "file": "drivers/139/driver.go",
+    "loop_line": 719,
+    "excerpt": "702: \t\t\t\t\t\treturn err\n703: \t\t\t\t\t}\n704: \t\t\t\t\tbreak\n705: \t\t\t\t}\n706: \t\t\t}\n707: \t\t}\n708: \t\treturn nil\n709: \tcase MetaPersonal:\n710: \t\tfallthrough\n711: \tcase MetaFamily:\n712: \t\t// 处理冲突\n713: \t\t// 获取文件列表\n714: \t\tfiles, err := d.List(ctx, dstDir, model.ListArgs{})\n715: \t\tif err != nil {\n716: \t\t\treturn err\n717: \t\t}\n718: \t\t// 删除旧文件\n719: \t\tfor _, file := range files {\n720: \t\t\tif file.GetName() == stream.GetName() {\n721: \t\t\t\tlog.Debugf(\"[139] conflict: removing old: %s\", file.GetName())\n722: \t\t\t\t// 删除前重命名旧文件，避免仍旧冲突\n723: \t\t\t\terr = d.Rename(ctx, file, stream.GetName()+random.String(4))\n724: \t\t\t\tif err != nil {\n725: \t\t\t\t\treturn err\n726: \t\t\t\t}\n727: \t\t\t\terr = d.Remove(ctx, file)\n728: \t\t\t\tif err != nil {\n729: \t\t\t\t\treturn err\n730: \t\t\t\t}\n731: \t\t\t\tbreak\n732: \t\t\t}\n733: \t\t}"
+  },
+  {
+    "case_id": "V194",
+    "repo": "AlistGo/alist",
+    "file": "drivers/pikpak/util.go",
+    "loop_line": 467,
+    "excerpt": "450: // RefreshCaptchaTokenInLogin 刷新验证码token(登录时)\n451: func (d *PikPak) RefreshCaptchaTokenInLogin(action, username string) error {\n452: \tmetas := make(map[string]string)\n453: \tif ok, _ := regexp.MatchString(`\\w+([-+.]\\w+)*@\\w+([-.]\\w+)*\\.\\w+([-.]\\w+)*`, username); ok {\n454: \t\tmetas[\"email\"] = username\n455: \t} else if len(username) >= 11 && len(username) <= 18 {\n456: \t\tmetas[\"phone_number\"] = username\n457: \t} else {\n458: \t\tmetas[\"username\"] = username\n459: \t}\n460: \treturn d.refreshCaptchaToken(action, metas)\n461: }\n462: \n463: // GetCaptchaSign 获取验证码签名\n464: func (c *Common) GetCaptchaSign() (timestamp, sign string) {\n465: \ttimestamp = fmt.Sprint(time.Now().UnixMilli())\n466: \tstr := fmt.Sprint(c.ClientID, c.ClientVersion, c.PackageName, c.DeviceID, timestamp)\n467: \tfor _, algorithm := range c.Algorithms {\n468: \t\tstr = utils.GetMD5EncodeStr(str + algorithm)\n469: \t}\n470: \tsign = \"1.\" + str\n471: \treturn\n472: }\n473: \n474: // refreshCaptchaToken 刷新CaptchaToken\n475: func (d *PikPak) refreshCaptchaToken(action string, metas map[string]string) error {\n476: \tparam := CaptchaTokenRequest{\n477: \t\tAction:       action,\n478: \t\tCaptchaToken: d.GetCaptchaToken(),\n479: \t\tClientID:     d.ClientID,\n480: \t\tDeviceID:     d.GetDeviceID(),\n481: \t\tMeta:         metas,"
+  },
+  {
+    "case_id": "V200",
+    "repo": "AlistGo/alist",
+    "file": "drivers/thunder_browser/util.go",
+    "loop_line": 139,
+    "excerpt": "122: \tif ok, _ := regexp.MatchString(`\\w+([-+.]\\w+)*@\\w+([-.]\\w+)*\\.\\w+([-.]\\w+)*`, username); ok {\n123: \t\tmetas[\"email\"] = username\n124: \t} else if len(username) >= 11 && len(username) <= 18 {\n125: \t\tmetas[\"phone_number\"] = username\n126: \t} else {\n127: \t\tmetas[\"username\"] = username\n128: \t}\n129: \treturn c.refreshCaptchaToken(action, metas)\n130: }\n131: \n132: // GetCaptchaSign 获取验证码签名\n133: func (c *Common) GetCaptchaSign() (timestamp, sign string) {\n134: \tif len(c.Algorithms) == 0 {\n135: \t\treturn c.Timestamp, c.CaptchaSign\n136: \t}\n137: \ttimestamp = fmt.Sprint(time.Now().UnixMilli())\n138: \tstr := fmt.Sprint(c.ClientID, c.ClientVersion, c.PackageName, c.DeviceID, timestamp)\n139: \tfor _, algorithm := range c.Algorithms {\n140: \t\tstr = utils.GetMD5EncodeStr(str + algorithm)\n141: \t}\n142: \tsign = \"1.\" + str\n143: \treturn\n144: }\n145: \n146: // 刷新验证码token\n147: func (c *Common) refreshCaptchaToken(action string, metas map[string]string) error {\n148: \tparam := CaptchaTokenRequest{\n149: \t\tAction:       action,\n150: \t\tCaptchaToken: c.captchaToken,\n151: \t\tClientID:     c.ClientID,\n152: \t\tDeviceID:     c.DeviceID,\n153: \t\tMeta:         metas,"
+  },
+  {
+    "case_id": "V203",
+    "repo": "zhenorzz/goploy",
+    "file": "internal/server/router.go",
+    "loop_line": 195,
+    "excerpt": "178: \t\tif err == nil {\n179: \t\t\t// update jwt time\n180: \t\t\tcookie := http.Cookie{Name: config.Toml.Cookie.Name, Value: goployTokenStr, Path: \"/\", MaxAge: config.Toml.Cookie.Expire, HttpOnly: true}\n181: \t\t\thttp.SetCookie(w, &cookie)\n182: \t\t}\n183: \t}\n184: \tr.Header.Add(\"_time\", time.Now().Format(\"20060102150405\"))\n185: \tgp.Request = r\n186: \tgp.ResponseWriter = w\n187: \tgp.URLQuery = r.URL.Query()\n188: \n189: \t// save the body request data because io.ReadAll will clear the requestBody\n190: \tif r.ContentLength > 0 && hasContentType(r, \"application/json\") {\n191: \t\tgp.Body, _ = io.ReadAll(r.Body)\n192: \t}\n193: \n194: \t// common middlewares\n195: \tfor _, middleware := range *rt.middlewares {\n196: \t\terr := middleware(gp)\n197: \t\tif err != nil {\n198: \t\t\treturn gp, response.JSON{Code: response.Error, Message: err.Error()}\n199: \t\t}\n200: \t}\n201: \n202: \t// route middlewares\n203: \tfor _, middleware := range route.middlewares {\n204: \t\tif err := middleware(gp); err != nil {\n205: \t\t\treturn gp, response.JSON{Code: response.Error, Message: err.Error()}\n206: \t\t}\n207: \t}\n208: \n209: \tresp := route.callback(gp)"
+  },
+  {
+    "case_id": "V205",
+    "repo": "muety/wakapi",
+    "file": "services/alias.go",
+    "loop_line": 163,
+    "excerpt": "146: \tfor i, a := range aliases {\n147: \t\tif a.UserID == \"\" {\n148: \t\t\treturn errors.New(\"no user id specified\")\n149: \t\t}\n150: \t\taffectedUsers.Add(a.UserID)\n151: \t\tids[i] = a.ID\n152: \t}\n153: \n154: \terr := srv.repository.DeleteBatch(ids)\n155: \n156: \t// manually update cache\n157: \tif err == nil {\n158: \t\tfor _, a := range aliases {\n159: \t\t\tsrv.updateCache(a, true)\n160: \t\t}\n161: \t}\n162: \t// reload entire cache (async, though)\n163: \tfor k := range affectedUsers {\n164: \t\tgo srv.MayInitializeUser(k)\n165: \t\tsrv.eventBus.Publish(hub.Message{\n166: \t\t\tName:   config.EventAliasDelete,\n167: \t\t\tFields: map[string]interface{}{config.FieldUserId: k},\n168: \t\t})\n169: \t}\n170: \n171: \treturn err\n172: }\n173: \n174: func (srv *AliasService) updateCache(reason *models.Alias, removal bool) {\n175: \tif !removal {\n176: \t\tif aliases, ok := userAliases.Load(reason.UserID); ok {\n177: \t\t\tupdatedAliases := aliases.([]*models.Alias)"
+  },
+  {
+    "case_id": "V207",
+    "repo": "AlistGo/alist",
+    "file": "server/handles/archive.go",
+    "loop_line": 263,
+    "excerpt": "246: \tCacheFull     bool          `json:\"cache_full\" form:\"cache_full\"`\n247: \tPutIntoNewDir bool          `json:\"put_into_new_dir\" form:\"put_into_new_dir\"`\n248: }\n249: \n250: func FsArchiveDecompress(c *gin.Context) {\n251: \tvar req ArchiveDecompressReq\n252: \tif err := c.ShouldBind(&req); err != nil {\n253: \t\tcommon.ErrorResp(c, err, 400)\n254: \t\treturn\n255: \t}\n256: \tuser := c.MustGet(\"user\").(*model.User)\n257: \tsrcDir, err := user.JoinPath(req.SrcDir)\n258: \tif err != nil {\n259: \t\tcommon.ErrorResp(c, err, 403)\n260: \t\treturn\n261: \t}\n262: \tsrcPaths := make([]string, 0, len(req.Name))\n263: \tfor _, name := range req.Name {\n264: \t\tsrcPath, err := utils.JoinUnderBase(srcDir, name)\n265: \t\tif err != nil {\n266: \t\t\tcommon.ErrorResp(c, err, 400)\n267: \t\t\treturn\n268: \t\t}\n269: \t\tif !common.CheckPathLimitWithRoles(user, srcPath) {\n270: \t\t\tcommon.ErrorResp(c, errs.PermissionDenied, 403)\n271: \t\t\treturn\n272: \t\t}\n273: \t\tsrcPaths = append(srcPaths, srcPath)\n274: \t}\n275: \tdstDir, err := user.JoinPath(req.DstDir)\n276: \tif err != nil {\n277: \t\tcommon.ErrorResp(c, err, 403)"
+  },
+  {
+    "case_id": "V209",
+    "repo": "usememos/memos",
+    "file": "store/db/postgres/user_delete.go",
+    "loop_line": 246,
+    "excerpt": "229: \t\t\t\treturn err\n230: \t\t\t}\n231: \t\t}\n232: \t\tattachment.Payload = payload\n233: \t\t*attachments = append(*attachments, attachment)\n234: \t}\n235: \treturn rows.Err()\n236: }\n237: \n238: func listDeleteUserSettingKeys(ctx context.Context, tx *sql.Tx, userID int32) ([]storepb.UserSetting_Key, error) {\n239: \trows, err := tx.QueryContext(ctx, deleteUserSettingKeysQuery(), userID)\n240: \tif err != nil {\n241: \t\treturn nil, err\n242: \t}\n243: \tdefer rows.Close()\n244: \n245: \tkeys := make([]storepb.UserSetting_Key, 0)\n246: \tfor rows.Next() {\n247: \t\tvar keyString string\n248: \t\tif err := rows.Scan(&keyString); err != nil {\n249: \t\t\treturn nil, err\n250: \t\t}\n251: \t\tkey := storepb.UserSetting_Key(storepb.UserSetting_Key_value[keyString])\n252: \t\tkeys = append(keys, key)\n253: \t}\n254: \tif err := rows.Err(); err != nil {\n255: \t\treturn nil, err\n256: \t}\n257: \n258: \treturn keys, nil\n259: }\n260: "
+  },
+  {
+    "case_id": "V214",
+    "repo": "apache/answer",
+    "file": "internal/schema/plugin_user_schema.go",
+    "loop_line": 49,
+    "excerpt": "32: type UpdateUserPluginReq struct {\n33: \tPluginSlugName string `validate:\"required,gt=1,lte=100\" json:\"plugin_slug_name\"`\n34: \tUserID         string `json:\"-\"`\n35: }\n36: \n37: type GetUserPluginConfigReq struct {\n38: \tPluginSlugName string `validate:\"required,gt=1,lte=100\" form:\"plugin_slug_name\"`\n39: \tUserID         string `json:\"-\"`\n40: }\n41: \n42: type GetUserPluginConfigResp struct {\n43: \tName         string         `json:\"name\"`\n44: \tSlugName     string         `json:\"slug_name\"`\n45: \tConfigFields []*ConfigField `json:\"config_fields\"`\n46: }\n47: \n48: func (g *GetUserPluginConfigResp) SetConfigFields(ctx *gin.Context, fields []plugin.ConfigField) {\n49: \tfor _, field := range fields {\n50: \t\tconfigField := &ConfigField{\n51: \t\t\tName:        field.Name,\n52: \t\t\tType:        string(field.Type),\n53: \t\t\tTitle:       field.Title.Translate(ctx),\n54: \t\t\tDescription: field.Description.Translate(ctx),\n55: \t\t\tRequired:    field.Required,\n56: \t\t\tValue:       field.Value,\n57: \t\t\tUIOptions: ConfigFieldUIOptions{\n58: \t\t\t\tRows:           field.UIOptions.Rows,\n59: \t\t\t\tInputType:      string(field.UIOptions.InputType),\n60: \t\t\t\tVariant:        field.UIOptions.Variant,\n61: \t\t\t\tClassName:      field.UIOptions.ClassName,\n62: \t\t\t\tFieldClassName: field.UIOptions.FieldClassName,\n63: \t\t\t},"
+  },
+  {
+    "case_id": "V219",
+    "repo": "cloudreve/Cloudreve",
+    "file": "pkg/filemanager/fs/dbfs/dbfs.go",
+    "loop_line": 511,
+    "excerpt": "494: \n495: \t\t\t// cache the summary\n496: \t\t\tnewSummary.CalculatedAt = time.Now()\n497: \t\t\tf.cache.Set(fmt.Sprintf(\"%s%d\", folderSummaryCachePrefix, target.ID()), *newSummary, f.settingClient.FolderPropsCacheTTL(ctx))\n498: \t\t\ttarget.FileFolderSummary = newSummary\n499: \t\t}\n500: \t}\n501: \n502: \tif target == nil {\n503: \t\treturn nil, fmt.Errorf(\"cannot get root file with nil root\")\n504: \t}\n505: \n506: \treturn target, nil\n507: }\n508: \n509: func (f *DBFS) CheckCapability(ctx context.Context, uri *fs.URI, opts ...fs.Option) error {\n510: \to := newDbfsOption()\n511: \tfor _, opt := range opts {\n512: \t\to.apply(opt)\n513: \t}\n514: \n515: \t// Get navigator\n516: \t_, err := f.getNavigator(ctx, uri, o.requiredCapabilities...)\n517: \tif err != nil {\n518: \t\treturn err\n519: \t}\n520: \n521: \treturn nil\n522: }\n523: \n524: func (f *DBFS) Walk(ctx context.Context, path *fs.URI, depth int, walk fs.WalkFunc, opts ...fs.Option) error {\n525: \to := newDbfsOption()"
+  },
+  {
+    "case_id": "V220",
+    "repo": "apache/answer",
+    "file": "internal/service/content/question_service.go",
+    "loop_line": 1375,
+    "excerpt": "1358: \tif err != nil {\n1359: \t\treturn userQuestionlist, userAnswerlist, err\n1360: \t}\n1361: \tfor _, item := range answerlist {\n1362: \t\t_, ok := questionMaps[item.QuestionID]\n1363: \t\tif ok {\n1364: \t\t\titem.QuestionInfo = questionMaps[item.QuestionID]\n1365: \t\t}\n1366: \t}\n1367: \n1368: \tfor _, item := range questionlist {\n1369: \t\tinfo := &schema.UserQuestionInfo{}\n1370: \t\t_ = copier.Copy(info, item)\n1371: \t\tinfo.UrlTitle = htmltext.UrlTitle(info.Title)\n1372: \t\tuserQuestionlist = append(userQuestionlist, info)\n1373: \t}\n1374: \n1375: \tfor _, item := range answerlist {\n1376: \t\tinfo := &schema.UserAnswerInfo{}\n1377: \t\t_ = copier.Copy(info, item)\n1378: \t\tinfo.AnswerID = item.ID\n1379: \t\tinfo.QuestionID = item.QuestionID\n1380: \t\tinfo.QuestionInfo.UrlTitle = htmltext.UrlTitle(info.QuestionInfo.Title)\n1381: \t\tuserAnswerlist = append(userAnswerlist, info)\n1382: \t}\n1383: \n1384: \treturn userQuestionlist, userAnswerlist, nil\n1385: }\n1386: \n1387: // GetQuestionsByTitle get questions by title\n1388: func (qs *QuestionService) GetQuestionsByTitle(ctx context.Context, title, userID string, per schema.QuestionPermission) (\n1389: \tresp []*schema.QuestionBaseInfo, err error) {"
+  },
+  {
+    "case_id": "V222",
+    "repo": "tinode/chat",
+    "file": "tinode-db/gendb.go",
+    "loop_line": 175,
+    "excerpt": "158: \t\tif gt.Owner != \"\" {\n159: \t\t\towner = types.ParseUid(nameIndex[gt.Owner])\n160: \t\t\tif owner.IsZero() {\n161: \t\t\t\tlog.Fatal(\"Invalid owner\", gt.Owner, \"for topic\", gt.Name)\n162: \t\t\t}\n163: \t\t\ttopic.GiveAccess(owner, types.ModeCFull, types.ModeCFull)\n164: \t\t}\n165: \t\ttopic.CreatedAt = getCreatedTime(gt.CreatedAt)\n166: \n167: \t\tif err = store.Topics.Create(topic, owner, gt.OwnerPrivate); err != nil {\n168: \t\t\tlog.Fatal(err)\n169: \t\t}\n170: \t\tfmt.Println(\"grp;\" + gt.Name + \";\" + name)\n171: \t}\n172: \n173: \tlog.Println(\"Generating P2P subscriptions...\")\n174: \n175: \tfor i, ss := range data.P2psubs {\n176: \t\tif ss.Users[0].Name < ss.Users[1].Name {\n177: \t\t\tss.pair = ss.Users[0].Name + \":\" + ss.Users[1].Name\n178: \t\t} else {\n179: \t\t\tss.pair = ss.Users[1].Name + \":\" + ss.Users[0].Name\n180: \t\t}\n181: \n182: \t\tuid1 := types.ParseUid(nameIndex[ss.Users[0].Name])\n183: \t\tuid2 := types.ParseUid(nameIndex[ss.Users[1].Name])\n184: \t\ttopic := uid1.P2PName(uid2)\n185: \t\tcreated := getCreatedTime(ss.CreatedAt)\n186: \n187: \t\t// Assign default access mode\n188: \t\tdefaultMode := types.ModeCP2P\n189: \t\tif p2pDel {"
+  },
+  {
+    "case_id": "V225",
+    "repo": "mlogclub/bbs-go",
+    "file": "internal/spam/spam.go",
+    "loop_line": 47,
+    "excerpt": "30: func CheckArticle(user *models.User, form req.CreateArticleReq) error {\n31: \tif len(strategies) == 0 {\n32: \t\treturn nil\n33: \t}\n34: \tfor _, strategy := range strategies {\n35: \t\tif err := strategy.CheckArticle(user, form); err != nil {\n36: \t\t\tslog.Warn(\"[Article]命中策略\", slog.Any(\"strategy\", strategy.Name()), slog.Any(\"userId\", user.Id))\n37: \t\t\treturn err\n38: \t\t}\n39: \t}\n40: \treturn nil\n41: }\n42: \n43: func CheckComment(user *models.User, form req.CreateCommentReq) error {\n44: \tif len(strategies) == 0 {\n45: \t\treturn nil\n46: \t}\n47: \tfor _, strategy := range strategies {\n48: \t\tif err := strategy.CheckComment(user, form); err != nil {\n49: \t\t\tslog.Warn(\"[Comment]命中策略\", slog.Any(\"strategy\", strategy.Name()), slog.Any(\"userId\", user.Id))\n50: \t\t\treturn err\n51: \t\t}\n52: \t}\n53: \treturn nil\n54: }"
+  },
+  {
+    "case_id": "V234",
+    "repo": "writefreely/writefreely",
+    "file": "migrations/v8.go",
+    "loop_line": 34,
+    "excerpt": "17: \twf_db \"github.com/writefreely/writefreely/db\"\n18: )\n19: \n20: func oauthInvites(db *datastore) error {\n21: \tdialect := wf_db.DialectMySQL\n22: \tif db.driverName == driverSQLite {\n23: \t\tdialect = wf_db.DialectSQLite\n24: \t}\n25: \treturn wf_db.RunTransactionWithOptions(context.Background(), db.DB, &sql.TxOptions{}, func(ctx context.Context, tx *sql.Tx) error {\n26: \t\tbuilders := []wf_db.SQLBuilder{\n27: \t\t\tdialect.\n28: \t\t\t\tAlterTable(\"oauth_client_states\").\n29: \t\t\t\tAddColumn(dialect.Column(\"invite_code\", wf_db.ColumnTypeChar, wf_db.OptionalInt{\n30: \t\t\t\t\tSet:   true,\n31: \t\t\t\t\tValue: 6,\n32: \t\t\t\t}).SetNullable(true)),\n33: \t\t}\n34: \t\tfor _, builder := range builders {\n35: \t\t\tquery, err := builder.ToSQL()\n36: \t\t\tif err != nil {\n37: \t\t\t\treturn err\n38: \t\t\t}\n39: \t\t\tif _, err := tx.ExecContext(ctx, query); err != nil {\n40: \t\t\t\treturn err\n41: \t\t\t}\n42: \t\t}\n43: \t\treturn nil\n44: \t})\n45: }"
+  },
+  {
+    "case_id": "V237",
+    "repo": "apache/answer",
+    "file": "internal/migrations/v17.go",
+    "loop_line": 81,
+    "excerpt": "64: \t\tif err != nil {\n65: \t\t\treturn err\n66: \t\t}\n67: \t\tif exist {\n68: \t\t\tcontinue\n69: \t\t}\n70: \t\t_, err = x.Context(ctx).Insert(rel)\n71: \t\tif err != nil {\n72: \t\t\treturn err\n73: \t\t}\n74: \t}\n75: \n76: \tdefaultConfigTable := []*entity.Config{\n77: \t\t{ID: 128, Key: \"rank.answer.undeleted\", Value: `-1`},\n78: \t\t{ID: 129, Key: \"rank.question.undeleted\", Value: `-1`},\n79: \t\t{ID: 130, Key: \"rank.tag.undeleted\", Value: `-1`},\n80: \t}\n81: \tfor _, c := range defaultConfigTable {\n82: \t\texist, err := x.Context(ctx).Get(&entity.Config{ID: c.ID})\n83: \t\tif err != nil {\n84: \t\t\treturn fmt.Errorf(\"get config failed: %w\", err)\n85: \t\t}\n86: \t\tif exist {\n87: \t\t\tif _, err = x.Context(ctx).Update(c, &entity.Config{ID: c.ID}); err != nil {\n88: \t\t\t\tlog.Errorf(\"update %+v config failed: %s\", c, err)\n89: \t\t\t\treturn fmt.Errorf(\"update config failed: %w\", err)\n90: \t\t\t}\n91: \t\t\tcontinue\n92: \t\t}\n93: \t\tif _, err = x.Context(ctx).Insert(&entity.Config{ID: c.ID, Key: c.Key, Value: c.Value}); err != nil {\n94: \t\t\tlog.Errorf(\"insert %+v config failed: %s\", c, err)\n95: \t\t\treturn fmt.Errorf(\"add config failed: %w\", err)"
+  },
+  {
+    "case_id": "V254",
+    "repo": "flipped-aurora/gin-vue-admin",
+    "file": "server/service/system/sys_initdb_sqlite.go",
+    "loop_line": 73,
+    "excerpt": "56: \tif db, err = gorm.Open(sqlite.Open(dsn), &gorm.Config{\n57: \t\tDisableForeignKeyConstraintWhenMigrating: true,\n58: \t}); err != nil {\n59: \t\treturn ctx, err\n60: \t}\n61: \tglobal.GVA_CONFIG.AutoCode.Root, _ = filepath.Abs(\"..\")\n62: \tnext = context.WithValue(next, \"db\", db)\n63: \treturn next, err\n64: }\n65: \n66: func (h SqliteInitHandler) InitTables(ctx context.Context, inits initSlice) error {\n67: \treturn createTables(ctx, inits)\n68: }\n69: \n70: func (h SqliteInitHandler) InitData(ctx context.Context, inits initSlice) error {\n71: \tnext, cancel := context.WithCancel(ctx)\n72: \tdefer cancel()\n73: \tfor _, init := range inits {\n74: \t\tif init.DataInserted(next) {\n75: \t\t\tcolor.Info.Printf(InitDataExist, Sqlite, init.InitializerName())\n76: \t\t\tcontinue\n77: \t\t}\n78: \t\tif n, err := init.InitializeData(next); err != nil {\n79: \t\t\tcolor.Info.Printf(InitDataFailed, Sqlite, init.InitializerName(), err)\n80: \t\t\treturn err\n81: \t\t} else {\n82: \t\t\tnext = n\n83: \t\t\tcolor.Info.Printf(InitDataSuccess, Sqlite, init.InitializerName())\n84: \t\t}\n85: \t}\n86: \tcolor.Info.Printf(InitSuccess, Sqlite)\n87: \treturn nil"
+  },
+  {
+    "case_id": "V262",
+    "repo": "mlogclub/bbs-go",
+    "file": "migrations/000001_migration_script_init.go",
+    "loop_line": 87,
+    "excerpt": "70: \t\t\trole := &models.Role{\n71: \t\t\t\tModel:      models.Model{Id: r.ID},\n72: \t\t\t\tType:       r.Type,\n73: \t\t\t\tName:       r.Name,\n74: \t\t\t\tCode:       r.Code,\n75: \t\t\t\tSortNo:     r.SortNo,\n76: \t\t\t\tRemark:     r.Remark,\n77: \t\t\t\tStatus:     r.Status,\n78: \t\t\t\tCreateTime: now,\n79: \t\t\t\tUpdateTime: now,\n80: \t\t\t}\n81: \t\t\tif err := repositories.RoleRepository.Create(tx, role); err != nil {\n82: \t\t\t\treturn err\n83: \t\t\t}\n84: \t\t}\n85: \n86: \t\tcategoryIDMap := make(map[int64]int64)\n87: \t\tfor _, n := range seed.Categories {\n88: \t\t\texisting := repositories.CategoryRepository.Take(tx, \"name = ?\", n.Name)\n89: \t\t\tif existing != nil {\n90: \t\t\t\texisting.Description = n.Description\n91: \t\t\t\texisting.Logo = n.Logo\n92: \t\t\t\texisting.SortNo = n.SortNo\n93: \t\t\t\texisting.Status = n.Status\n94: \t\t\t\tif err := repositories.CategoryRepository.Update(tx, existing); err != nil {\n95: \t\t\t\t\treturn err\n96: \t\t\t\t}\n97: \t\t\t\tcategoryIDMap[n.ID] = existing.Id\n98: \t\t\t\tcontinue\n99: \t\t\t}\n100: \n101: \t\t\tcategory := &models.Category{"
+  },
+  {
+    "case_id": "V264",
+    "repo": "gotify/server",
+    "file": "auth/authentication.go",
+    "loop_line": 219,
+    "excerpt": "202: \t\t\treturn authStateSkip, err\n203: \t\t}\n204: \t\tif client == nil {\n205: \t\t\treturn authStateSkip, nil\n206: \t\t}\n207: \t\tRegisterClient(ctx, client)\n208: \n209: \t\tnow := timeNow()\n210: \t\tif client.LastUsed == nil || client.LastUsed.Add(5*time.Minute).Before(now) {\n211: \t\t\tif err := a.DB.UpdateClientTokensLastUsedAndExpiresAt([]string{client.Token}, &now); err != nil {\n212: \t\t\t\treturn authStateSkip, err\n213: \t\t\t}\n214: \t\t\tif isCookie {\n215: \t\t\t\tSetCookie(ctx.Writer, originalToken, CookieMaxAge, a.SecureCookie)\n216: \t\t\t}\n217: \t\t}\n218: \n219: \t\tfor _, check := range checks {\n220: \t\t\tif state, err := check(client); err != nil || state != authStateOk {\n221: \t\t\t\treturn state, err\n222: \t\t\t}\n223: \t\t}\n224: \n225: \t\treturn authStateOk, nil\n226: \t}\n227: }\n228: \n229: func (a *Auth) handleApplication(ctx *gin.Context) (authState, error) {\n230: \ttoken, isCookie := a.readTokenFromRequest(ctx)\n231: \toriginalToken := token\n232: \tif token == \"\" {\n233: \t\treturn authStateSkip, nil"
+  },
+  {
+    "case_id": "V268",
+    "repo": "zhenorzz/goploy",
+    "file": "internal/server/router.go",
+    "loop_line": 203,
+    "excerpt": "186: \tgp.ResponseWriter = w\n187: \tgp.URLQuery = r.URL.Query()\n188: \n189: \t// save the body request data because io.ReadAll will clear the requestBody\n190: \tif r.ContentLength > 0 && hasContentType(r, \"application/json\") {\n191: \t\tgp.Body, _ = io.ReadAll(r.Body)\n192: \t}\n193: \n194: \t// common middlewares\n195: \tfor _, middleware := range *rt.middlewares {\n196: \t\terr := middleware(gp)\n197: \t\tif err != nil {\n198: \t\t\treturn gp, response.JSON{Code: response.Error, Message: err.Error()}\n199: \t\t}\n200: \t}\n201: \n202: \t// route middlewares\n203: \tfor _, middleware := range route.middlewares {\n204: \t\tif err := middleware(gp); err != nil {\n205: \t\t\treturn gp, response.JSON{Code: response.Error, Message: err.Error()}\n206: \t\t}\n207: \t}\n208: \n209: \tresp := route.callback(gp)\n210: \n211: \tif route.logFunc != nil {\n212: \t\troute.logFunc(gp, resp)\n213: \t}\n214: \n215: \treturn gp, resp\n216: }\n217: "
+  },
+  {
+    "case_id": "V269",
+    "repo": "apache/answer",
+    "file": "internal/controller/user_controller.go",
+    "loop_line": 299,
+    "excerpt": "282: \treq.RequireEmailVerification = siteInfo.RequireEmailVerification\n283: \treq.IP = ctx.ClientIP()\n284: \tisAdmin := middleware.GetUserIsAdminModerator(ctx)\n285: \tif !isAdmin {\n286: \t\tcaptchaPass := uc.actionService.ActionRecordVerifyCaptcha(ctx, entity.CaptchaActionEmail, req.IP, req.CaptchaID, req.CaptchaCode)\n287: \t\tif !captchaPass {\n288: \t\t\terrFields := append([]*validator.FormErrorField{}, &validator.FormErrorField{\n289: \t\t\t\tErrorField: \"captcha_code\",\n290: \t\t\t\tErrorMsg:   translator.Tr(handler.GetLangByCtx(ctx), reason.CaptchaVerificationFailed),\n291: \t\t\t})\n292: \t\t\thandler.HandleResponse(ctx, errors.BadRequest(reason.CaptchaVerificationFailed), errFields)\n293: \t\t\treturn\n294: \t\t}\n295: \t}\n296: \n297: \tresp, errFields, err := uc.userService.UserRegisterByEmail(ctx, req)\n298: \tif len(errFields) > 0 {\n299: \t\tfor _, field := range errFields {\n300: \t\t\tfield.ErrorMsg = translator.\n301: \t\t\t\tTr(handler.GetLangByCtx(ctx), field.ErrorMsg)\n302: \t\t}\n303: \t\thandler.HandleResponse(ctx, err, errFields)\n304: \t} else {\n305: \t\thandler.HandleResponse(ctx, err, resp)\n306: \t}\n307: }\n308: \n309: // UserVerifyEmail godoc\n310: // @Summary UserVerifyEmail\n311: // @Description UserVerifyEmail\n312: // @Tags User\n313: // @Accept json"
+  },
+  {
+    "case_id": "V270",
+    "repo": "miniflux/v2",
+    "file": "internal/reader/processor/reading_time.go",
+    "loop_line": 80,
+    "excerpt": "63: \t\tslog.Debug(\"Skip reading time estimation for this user\", slog.Int64(\"user_id\", user.ID))\n64: \t\treturn\n65: \t}\n66: \n67: \t// Define watch time fetching scenarios\n68: \twatchTimeScenarios := [...]struct {\n69: \t\tshouldFetch func(*model.Entry) bool\n70: \t\tfetchFunc   func(string) (int, error)\n71: \t\tplatform    string\n72: \t}{\n73: \t\t{shouldFetchYouTubeWatchTimeForSingleEntry, fetchYouTubeWatchTimeForSingleEntry, \"YouTube\"},\n74: \t\t{shouldFetchNebulaWatchTime, fetchNebulaWatchTime, \"Nebula\"},\n75: \t\t{shouldFetchOdyseeWatchTime, fetchOdyseeWatchTime, \"Odysee\"},\n76: \t\t{shouldFetchBilibiliWatchTime, fetchBilibiliWatchTime, \"Bilibili\"},\n77: \t}\n78: \n79: \t// Iterate through scenarios and attempt to fetch watch time\n80: \tfor _, scenario := range watchTimeScenarios {\n81: \t\tif scenario.shouldFetch(entry) {\n82: \t\t\tif entryIsNew {\n83: \t\t\t\tif watchTime, err := scenario.fetchFunc(entry.URL); err != nil {\n84: \t\t\t\t\tslog.Warn(\"Unable to fetch watch time\",\n85: \t\t\t\t\t\tslog.String(\"platform\", scenario.platform),\n86: \t\t\t\t\t\tslog.Int64(\"user_id\", user.ID),\n87: \t\t\t\t\t\tslog.Int64(\"entry_id\", entry.ID),\n88: \t\t\t\t\t\tslog.String(\"entry_url\", entry.URL),\n89: \t\t\t\t\t\tslog.Int64(\"feed_id\", feed.ID),\n90: \t\t\t\t\t\tslog.String(\"feed_url\", feed.FeedURL),\n91: \t\t\t\t\t\tslog.Any(\"error\", err),\n92: \t\t\t\t\t)\n93: \t\t\t\t} else {\n94: \t\t\t\t\tentry.ReadingTime = watchTime"
+  }
+]

@@ -1,0 +1,108 @@
+{
+  "C3": "O",
+  "proven_bound": 100,
+  "exclusion_kind": null,
+  "bound_scope": "Visible attachment HTTP/RPC operating paths; direct Store/driver calls do not impose this API bound",
+  "variable_source": "Distinct memoIDs are derived from selected persisted attachment bindings. BatchDeleteAttachments accepts up to100 names; single deletion and update paths select one attachment.",
+  "operating_entrypoints": [
+    "BatchDeleteAttachments -> deleteAttachmentsAtomically -> Store.DeleteAttachmentsWithPolicy -> PostgreSQL DeleteAttachmentsWithPolicy -> authorizePostgresAttachmentMutation",
+    "DeleteAttachment uses a singleton; PostgreSQL UpdateAttachment uses singleton update.ID and the same authorization helper."
+  ],
+  "checked_alternative_paths": [
+    "Traced both helper callers (delete and update), normalized IDs and ValidateAttachmentMutationTargets deduplication.",
+    "The transport batch bound100 is enforced before loading selected attachments; one memo binding per attachment makes memoIDs no larger.",
+    "Store normalization validates positive/distinct IDs but adds no numeric cap."
+  ],
+  "assumptions": [
+    "Transport upper bound100 does not meet B<20. DB/request provenance remains variable."
+  ],
+  "C1_structural_observation": "The selected Scan consumes the row returned by the immediately enclosing memo SELECT; no execution/query count is inferred.",
+  "limitations": [
+    "The generic driver helper has no intrinsic cap;100 is scoped to observed API paths. Authorization/transaction ordering is not adjudicated as C4 here.",
+    "C3 supplement only: not a new execution sample, not an AI-error-rate denominator addition, and not a final N+1/reference label."
+  ],
+  "packet_id": "C3-013",
+  "repository": "usememos/memos",
+  "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+  "target": {
+    "file": "store/db/postgres/attachment_delete.go",
+    "loop_line": 80,
+    "call_line": 84,
+    "callee": "(sql.Row).Scan",
+    "expression": "tx.QueryRowContext(ctx, `SELECT creator_id, row_status, space_id, visibility, content FROM memo WHER…"
+  },
+  "evidence_files": [
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/db/postgres/attachment_delete.go",
+      "line_start": 80,
+      "line_end": 84,
+      "sha256": "47062f1a8821cc9768b653611ce8348f45a3d86a96ed637e7c39f82dc0cb5101",
+      "snapshot": "sources/C3-013/store/db/postgres/attachment_delete.go"
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "server/api/v1/attachment_service.go",
+      "line_start": 30,
+      "line_end": 38,
+      "sha256": "fca5fa7d8d8a8a9b662b2bec90799f5001bba0b88e73fe53d98f4cd317078f02",
+      "snapshot": "sources/C3-013/server/api/v1/attachment_service.go"
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "server/api/v1/attachment_service.go",
+      "line_start": 427,
+      "line_end": 502,
+      "sha256": "fca5fa7d8d8a8a9b662b2bec90799f5001bba0b88e73fe53d98f4cd317078f02",
+      "snapshot": "sources/C3-013/server/api/v1/attachment_service.go"
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "server/api/v1/attachment_service.go",
+      "line_start": 594,
+      "line_end": 607,
+      "sha256": "fca5fa7d8d8a8a9b662b2bec90799f5001bba0b88e73fe53d98f4cd317078f02",
+      "snapshot": "sources/C3-013/server/api/v1/attachment_service.go"
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/attachment_delete.go",
+      "line_start": 22,
+      "line_end": 53,
+      "sha256": "960689b678c5f095c04d1569333b01fb2cf92f366196b68d2bd1ccab8a625506",
+      "snapshot": "sources/C3-013/store/attachment_delete.go"
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/attachment_delete.go",
+      "line_start": 74,
+      "line_end": 113,
+      "sha256": "960689b678c5f095c04d1569333b01fb2cf92f366196b68d2bd1ccab8a625506",
+      "snapshot": "sources/C3-013/store/attachment_delete.go"
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/db/postgres/attachment.go",
+      "line_start": 218,
+      "line_end": 249,
+      "sha256": "10bd2207dc9ed07eae0e121218e9da69651340479dc3ae8cc675589870f0b6e6",
+      "snapshot": "sources/C3-013/store/db/postgres/attachment.go"
+    }
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "execution_performed": false,
+  "model_identity": "unknown",
+  "created_at": "2026-12-10T10:47:24.622070+00:00",
+  "search_evidence": [
+    "C3-013/search_193348754105.json",
+    "C3-013/search_194039092484.json"
+  ]
+}

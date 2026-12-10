@@ -1,0 +1,78 @@
+{
+  "packet_id": "C3-044",
+  "C3": "X",
+  "exclusion_kind": "enforced_small_bound",
+  "proven_bound": 1,
+  "bound_scope": "고정 커밋의 확인된 정상 앱 경로에서 해당 반복문 1회 진입의 목록 길이. 다른 커밋·외부 라이브러리 호출·직접 소스 변조로 일반화하지 않음.",
+  "variable_source": "UserRegisterByEmail의 errFields; 이메일 중복 또는 이름 오류 분기에서 한 원소를 append하고 즉시 반환.",
+  "operating_entrypoints": [
+    "UserController.UserRegisterByEmail → UserService.UserRegisterByEmail → errFields 번역"
+  ],
+  "checked_alternative_paths": [
+    "생성 함수 전체 반환 경로 확인: 두 append는 서로 배타적이며 각자 return; 다른 실패/성공은 errFields nil.",
+    "사용자 요청의 필드 수나 일반 validator 오류 목록을 이 루프의 errFields로 혼동하지 않음."
+  ],
+  "evidence_files": [
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/controller/user_controller.go",
+      "lines": [
+        296,
+        305
+      ],
+      "sha256": "8e5adfae5b60d90c7391b54be3ca2e065eb2fb1adc9d6ec717618f8da7af8913",
+      "local_copy": "sources\\apache__answer\\internal\\controller\\user_controller.go",
+      "supports": "패킷 지정 반복문 및 지정 호출"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/service/content/user_service.go",
+      "lines": [
+        491,
+        574
+      ],
+      "sha256": "5fc89822885436c762cd128930c2802f9866913df6febc1c0ef1817d342073ec",
+      "local_copy": "sources\\apache__answer\\internal\\service\\content\\user_service.go",
+      "supports": "유일한 producer의 모든 반환 경로"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/controller/user_controller.go",
+      "lines": [
+        297,
+        306
+      ],
+      "sha256": "8e5adfae5b60d90c7391b54be3ca2e065eb2fb1adc9d6ec717618f8da7af8913",
+      "local_copy": "sources\\apache__answer\\internal\\controller\\user_controller.go",
+      "supports": "producer 반환값 직접 소비"
+    }
+  ],
+  "assumptions": [
+    "정상 운영 코드와 패킷의 고정 커밋만 사용; 테스트/mock은 출처·상한 근거에서 제외.",
+    "C3는 반복 목록 출처/길이에 적용하고, 지정 호출의 return/break 상한은 target_call_bound에 별도 기록."
+  ],
+  "target_call_bound": 1,
+  "C1_structural_observation": null,
+  "limitations": [
+    "구조 분석만 수행했으며 앱·DB·테스트를 실행하지 않음. 실제 SQL 횟수나 최종 라벨은 판정하지 않음."
+  ],
+  "target": {
+    "file": "internal/controller/user_controller.go",
+    "loop_line": 299,
+    "call_line": 300,
+    "callee": "translator.Tr",
+    "expression": "translator. Tr(handler.GetLangByCtx(ctx), field.ErrorMsg)",
+    "column": 21
+  },
+  "search_evidence": [
+    "searches.jsonl",
+    "continuation_searches.jsonl"
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "model_identity": "unknown",
+  "review_session": "continuation_session.json"
+}

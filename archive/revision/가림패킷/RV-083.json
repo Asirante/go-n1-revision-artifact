@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-083",
+  "repository": "casdoor/casdoor",
+  "commit": "8eb7b2ec0ae4a90593d5be4bf4abeb48aa0390de",
+  "file": "object/role.go",
+  "loop_line": 218,
+  "call_line": 220,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "193: \t\tfmt.Printf(\"The syncer adds roles: [%d - %d]\\n\", start, end)\n194: \t\tif AddRoles(tmp) {\n195: \t\t\taffected = true\n196: \t\t}\n197: \t}\n198: \n199: \treturn affected\n200: }\n201: \n202: func deleteRole(role *Role) (bool, error) {\n203: \taffected, err := ormer.Engine.ID(core.PK{role.Owner, role.Name}).Delete(&Role{})\n204: \tif err != nil {\n205: \t\treturn false, err\n206: \t}\n207: \n208: \treturn affected != 0, nil\n209: }\n210: \n211: func DeleteRole(role *Role) (bool, error) {\n212: \troleId := role.GetId()\n213: \tpermissions, err := GetPermissionsByRole(roleId)\n214: \tif err != nil {\n215: \t\treturn false, err\n216: \t}\n217: \n218: \tfor _, permission := range permissions {\n219: \t\tpermission.Roles = util.DeleteVal(permission.Roles, roleId)\n220: \t\t_, err := UpdatePermission(permission.GetId(), permission)\n221: \t\tif err != nil {\n222: \t\t\treturn false, err\n223: \t\t}\n224: \t}\n225: \n226: \treturn deleteRole(role)\n227: }\n228: \n229: func (role *Role) GetId() string {\n230: \treturn fmt.Sprintf(\"%s/%s\", role.Owner, role.Name)\n231: }\n232: \n233: func getRolesByUserInternal(userId string) ([]*Role, map[string][]string, error) {\n234: \tuser, err := GetUser(userId)\n235: \tif err != nil {\n236: \t\treturn nil, nil, err\n237: \t}\n238: \tif user == nil {\n239: \t\treturn nil, nil, fmt.Errorf(\"The user: %s doesn't exist\", userId)\n240: \t}\n241: \n242: \tquery := ormer.Engine.Alias(\"r\").Where(\"r.users like ?\", fmt.Sprintf(\"%%%s%%\", userId))\n243: \tfor _, group := range user.Groups {\n244: \t\tquery = query.Or(\"r.groups like ?\", fmt.Sprintf(\"%%%s%%\", group))\n245: \t}\n246: \n247: \troles := []*Role{}\n248: \terr = query.Find(&roles)\n249: \tif err != nil {\n250: \t\treturn nil, nil, err\n251: \t}\n252: \n253: \tres := []*Role{}\n254: \t// a source is the group that granted the role, \"\" means it was assigned directly\n255: \tsources := map[string][]string{}",
+  "full_source_sha256": "214503a4972d8ba8bb30f9b694e290aaa5c1ce62e38484bf1a4eb9309a42414f",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

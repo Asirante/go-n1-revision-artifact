@@ -1,0 +1,25 @@
+{
+  "args": [
+    "git",
+    "-C",
+    "/home/researcher/projects/go-n1/repos/ArtalkJS__Artalk",
+    "grep",
+    "-n",
+    "-E",
+    "func.*liteDB|funcs\\.\\.\\.|liteDbImpl",
+    "d25beede911d59a571382c6821cb8e7a7c27850a",
+    "--",
+    "*.go",
+    ":(exclude)**/*_test.go",
+    ":(exclude)**/test/**",
+    ":(exclude)**/tests/**",
+    ":(exclude)**/testdata/**",
+    ":(exclude)**/eval/**",
+    ":(exclude)**/dyn/**",
+    ":(exclude)mocks/**",
+    ":(exclude)**/mocks/**",
+    ":(exclude)**/mock/**"
+  ],
+  "exit": 0,
+  "output": "server/handler/comments_get/base.go:42:func GetQueryScopes(dao *dao.Dao, opts QueryOptions) func(liteDB) liteDB {\nserver/handler/comments_get/base.go:43:\treturn func(q liteDB) liteDB {\nserver/handler/comments_get/base.go:53:\t\tq.Scopes(map[Scope]func(liteDB) liteDB{\nserver/handler/comments_get/lite_db.go:11:\tScopes(funcs ...func(liteDB) liteDB) liteDB\nserver/handler/comments_get/lite_db.go:14:func ConvertGormScopes(funcs ...func(liteDB) liteDB) []func(*gorm.DB) *gorm.DB {\nserver/handler/comments_get/lite_db.go:18:\t\t\treturn fn(&liteDbImpl{db: db}).(*liteDbImpl).db\nserver/handler/comments_get/lite_db.go:24:type liteDbImpl struct {\nserver/handler/comments_get/lite_db.go:28:func (l *liteDbImpl) Where(query interface{}, args ...interface{}) liteDB {\nserver/handler/comments_get/lite_db.go:33:func (l *liteDbImpl) Scopes(funcs ...func(liteDB) liteDB) liteDB {\nserver/handler/comments_get/lite_db.go:35:\t\tl = fn(l).(*liteDbImpl)\nserver/handler/comments_get/scope_page.go:24:func PageScopeQuery(payload PageScopePayload, opts PageScopeOpts) func(liteDB) liteDB {\nserver/handler/comments_get/scope_page.go:25:\treturn func(d liteDB) liteDB {\nserver/handler/comments_get/scope_page.go:44:func CommentsWithinSite(siteName string) func(liteDB) liteDB {\nserver/handler/comments_get/scope_page.go:45:\treturn func(d liteDB) liteDB {\nserver/handler/comments_get/scope_page.go:50:func CommentsWithinPage(pageKey string) func(liteDB) liteDB {\nserver/handler/comments_get/scope_page.go:51:\treturn func(d liteDB) liteDB {\nserver/handler/comments_get/scope_page.go:56:func CommentsWithinSomeUsers(allAdminIDs []uint) func(liteDB) liteDB {\nserver/handler/comments_get/scope_page.go:57:\treturn func(d liteDB) liteDB {\nserver/handler/comments_get/scope_site.go:21:func SiteScopeQuery(payload SitePayload, user entity.User) func(liteDB) liteDB {\nserver/handler/comments_get/scope_site.go:22:\treturn func(q liteDB) liteDB {\nserver/handler/comments_get/scope_site.go:33:\t\tscopes := map[SiteScopeType]func(liteDB) liteDB{\nserver/handler/comments_get/scope_site.go:34:\t\t\tSiteAll: func(d liteDB) liteDB {\nserver/handler/comments_get/scope_site.go:37:\t\t\tSitePending: func(d liteDB) liteDB {\nserver/handler/comments_get/scope_user.go:27:func UserScopeQuery(payload UserScopePayload, opts UserScopeOpts) func(liteDB) liteDB {\nserver/handler/comments_get/scope_user.go:28:\treturn func(q liteDB) liteDB {\nserver/handler/comments_get/scope_user.go:37:\t\tscopes := map[UserScopeType]func(liteDB) liteDB{\nserver/handler/comments_get/scope_user.go:38:\t\t\tUserAll: func(d liteDB) liteDB {\nserver/handler/comments_get/scope_user.go:41:\t\t\tUserMentions: func(d liteDB) liteDB {\nserver/handler/comments_get/scope_user.go:44:\t\t\tUserMine: func(d liteDB) liteDB {\nserver/handler/comments_get/scope_user.go:47:\t\t\tUserPending: func(d liteDB) liteDB {\nserver/handler/comments_get/scoper.go:12:func CommonScope(user entity.User) func(liteDB) liteDB {\nserver/handler/comments_get/scoper.go:13:\treturn func(d liteDB) liteDB {\nserver/handler/comments_get/scoper.go:30:func NoPending(allowUserID ...uint) func(db liteDB) liteDB {\nserver/handler/comments_get/scoper.go:31:\treturn func(db liteDB) liteDB {\nserver/handler/comments_get/scoper.go:42:func SearchScope(dao *dao.Dao, keywords string) func(d liteDB) liteDB {\nserver/handler/comments_get/scoper.go:48:\treturn func(d liteDB) liteDB {\n"
+}

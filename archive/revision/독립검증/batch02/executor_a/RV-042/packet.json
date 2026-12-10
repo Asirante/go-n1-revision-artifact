@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-042",
+  "repository": "semaphoreui/semaphore",
+  "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+  "file": "db/sql/secret_sync.go",
+  "loop_line": 19,
+  "call_line": 20,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "1: package sql\n2: \n3: import (\n4: \t\"time\"\n5: \n6: \t\"github.com/semaphoreui/semaphore/db\"\n7: )\n8: \n9: func (d *SqlDb) GetSyncEnabledSecretSyncs() (syncs []db.SecretSync, err error) {\n10: \tsyncs = make([]db.SecretSync, 0)\n11: \t_, err = d.selectAll(\n12: \t\t&syncs,\n13: \t\t\"select * from project__secret_sync where sync_enabled=? and sync_interval>0\",\n14: \t\ttrue,\n15: \t)\n16: \tif err != nil {\n17: \t\treturn\n18: \t}\n19: \tfor i := range syncs {\n20: \t\tsyncs[i].Paths, err = d.getSecretSyncPaths(syncs[i].ID)\n21: \t\tif err != nil {\n22: \t\t\treturn\n23: \t\t}\n24: \t}\n25: \treturn\n26: }\n27: \n28: func (d *SqlDb) MarkSecretSyncSynced(syncID int, success bool, at time.Time) error {\n29: \tvar query string\n30: \tif success {\n31: \t\tquery = \"update project__secret_sync set last_synced_at=? where id=?\"\n32: \t} else {\n33: \t\tquery = \"update project__secret_sync set last_sync_failed_at=? where id=?\"\n34: \t}\n35: \t_, err := d.exec(query, at, syncID)\n36: \treturn err\n37: }\n38: \n39: func (d *SqlDb) GetStorageSecretSync(storageID int) (sync db.SecretSync, err error) {\n40: \treturn d.getSecretSyncByOwner(storageID, nil)\n41: }\n42: \n43: func (d *SqlDb) GetEnvironmentSecretSync(environmentID int) (sync db.SecretSync, err error) {\n44: \treturn d.getSecretSyncByOwner(0, &environmentID)\n45: }\n46: \n47: func (d *SqlDb) getSecretSyncByOwner(storageID int, environmentID *int) (sync db.SecretSync, err error) {\n48: \tvar query string\n49: \tvar args []any\n50: \tif environmentID == nil {\n51: \t\tquery = \"select * from project__secret_sync where storage_id=? and environment_id is null\"\n52: \t\targs = []any{storageID}\n53: \t} else {\n54: \t\tquery = \"select * from project__secret_sync where environment_id=?\"\n55: \t\targs = []any{*environmentID}",
+  "full_source_sha256": "b40467a210131389804b584d0dba680eeac55461de3576831fc7780ea8f9f120",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

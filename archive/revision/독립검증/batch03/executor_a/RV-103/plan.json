@@ -1,0 +1,22 @@
+{
+  "packet_id": "RV-103",
+  "created_utc": "2026-12-10T10:14:16.612033+00:00",
+  "call_identity": {
+    "packet_id": "RV-103",
+    "file": "internal/manager/manager.go",
+    "loop_line": 463,
+    "call_line": 481,
+    "column": 5,
+    "callee": "(manager.pipe).Stop",
+    "expression": "p.Stop(false)",
+    "call_kind": "static",
+    "purpose": "syntax identity only; no prior judgment or detector result"
+  },
+  "fixture": "Supplementary direct original pipe.Stop(false) on N real pipe instances; assert stopped flag true and error flag false. No DB substituted, no fake scanner.",
+  "original_site_blocker": "Original scanner requires real campaign producer, messenger/template setup and queue-full branch in fixed capacity1000 nextPipes. Normal Manager.Run concurrently consumes queue; a controlled valid saturation and clean scanner shutdown fixture was not established. scanCampaigns owns an uncancellable ticker loop; Manager.Close closes queues but does not cancel this scanner. This helper-only test cannot validate original481.",
+  "status_ceiling": "structure_only; original site unresolved regardless helper outcome",
+  "instrumentation": "Original Stop code and helper coverage; original481 coverage remains0. No runtime query inference about scanner cleanup goroutine.",
+  "runs": "N1,5,20 twice independent processes",
+  "retry_policy": "one justified repair max",
+  "model_identity": "unknown"
+}

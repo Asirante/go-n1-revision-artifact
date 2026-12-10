@@ -1,0 +1,24 @@
+QUERY .Scopes(
+d25beede911d59a571382c6821cb8e7a7c27850a:internal/artransfer/exporter.go:18:	db.Scopes(func(db *gorm.DB) *gorm.DB {
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/comments_get/base.go:45:		q.Scopes(CommonScope(opts.User))
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/comments_get/base.go:49:			q.Scopes(SearchScope(dao, opts.Search))
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/comments_get/base.go:53:		q.Scopes(map[Scope]func(liteDB) liteDB{
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/comments_get/expose.go:32:				d.Scopes(OnlyRoot()) // Nested mode get only the root comments
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/comments_get/expose.go:53:		dao.DB().Model(&entity.Comment{}).Scopes(scopes...).Count(&count) // Note: Count will omit preloads
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/comments_get/expose.go:54:		dao.DB().Model(&entity.Comment{}).Scopes(scopes...).Scopes(OnlyRoot()).Count(&rootsCount)
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/comments_get/scope_page.go:31:		d.Scopes(
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/comments_get/scope_page.go:37:			d.Scopes(CommentsWithinSomeUsers(opts.AdminUserIDs))
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/comments_get/scope_site.go:43:			q.Scopes(scope)
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/comments_get/scope_user.go:53:			q.Scopes(scope)
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/comments_get/scoper.go:16:			d.Scopes(NoPending(user.ID))
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/page_list.go:53:			q = q.Scopes(func(d *gorm.DB) *gorm.DB {
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/page_list.go:68:		q = q.Scopes(Paginate(p.Offset, p.Limit))
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/stat.go:80:			app.Dao().DB().Scopes(QueryComments).
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/stat.go:94:			app.Dao().DB().Scopes(QueryPages).
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/stat.go:108:			app.Dao().DB().Scopes(QueryPages).
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/stat.go:173:				app.Dao().DB().Scopes(QueryComments).Where("page_key = ?", k).Count(&count)
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/stat.go:187:			app.Dao().DB().Scopes(QueryComments).Count(&count)
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/stat.go:198:			app.Dao().DB().Scopes(QueryComments, QueryOrderRand).
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/stat.go:211:			app.Dao().DB().Scopes(QueryPages, QueryOrderRand).
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/user_list.go:55:			q = q.Scopes(func(d *gorm.DB) *gorm.DB {
+d25beede911d59a571382c6821cb8e7a7c27850a:server/handler/user_list.go:66:		q = q.Scopes(Paginate(p.Offset, p.Limit))

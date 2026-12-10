@@ -1,0 +1,17 @@
+{
+  "packet": {
+    "packet_id": "RV-006",
+    "repository": "writefreely/writefreely",
+    "commit": "5d1bc057e86aafb6888bf301376b46ea5e0620e7",
+    "file": "admin.go",
+    "loop_line": 287,
+    "call_line": 293,
+    "module_dir": ".",
+    "build_tags": "",
+    "code_excerpt": "262: \t\tlog.Error(\"Could not get user: %v\", err)\n263: \t\treturn impart.HTTPError{http.StatusInternalServerError, err.Error()}\n264: \t}\n265: \n266: \tflashes, _ := getSessionFlashes(app, w, r, nil)\n267: \tfor _, flash := range flashes {\n268: \t\tif strings.HasPrefix(flash, \"SUCCESS: \") {\n269: \t\t\tp.NewPassword = strings.TrimPrefix(flash, \"SUCCESS: \")\n270: \t\t\tp.ClearEmail = p.User.EmailClear(app.keys)\n271: \t\t}\n272: \t}\n273: \tp.UserPage = NewUserPage(app, r, u, p.User.Username, nil)\n274: \tp.TotalPosts = app.db.GetUserPostsCount(p.User.ID)\n275: \tlp, err := app.db.GetUserLastPostTime(p.User.ID)\n276: \tif err != nil {\n277: \t\treturn impart.HTTPError{http.StatusInternalServerError, fmt.Sprintf(\"Could not get user's last post time: %v\", err)}\n278: \t}\n279: \tif lp != nil {\n280: \t\tp.LastPost = lp.Format(\"January 2, 2006, 3:04 PM\")\n281: \t}\n282: \n283: \tcolls, err := app.db.GetCollections(p.User, app.cfg.App.Host)\n284: \tif err != nil {\n285: \t\treturn impart.HTTPError{http.StatusInternalServerError, fmt.Sprintf(\"Could not get user's collections: %v\", err)}\n286: \t}\n287: \tfor _, c := range *colls {\n288: \t\tic := inspectedCollection{\n289: \t\t\tCollectionObj: CollectionObj{Collection: c},\n290: \t\t}\n291: \n292: \t\tif app.cfg.App.Federation {\n293: \t\t\tfolls, err := app.db.GetAPFollowers(&c)\n294: \t\t\tif err == nil {\n295: \t\t\t\t// TODO: handle error here (at least log it)\n296: \t\t\t\tic.Followers = len(*folls)\n297: \t\t\t}\n298: \t\t}\n299: \n300: \t\tapp.db.GetPostsCount(&ic.CollectionObj, true)\n301: \n302: \t\tlp, err := app.db.GetCollectionLastPostTime(c.ID)\n303: \t\tif err != nil {\n304: \t\t\tlog.Error(\"Didn't get last post time for collection %d: %v\", c.ID, err)\n305: \t\t}\n306: \t\tif lp != nil {\n307: \t\t\tic.LastPost = lp.Format(\"January 2, 2006, 3:04 PM\")\n308: \t\t}\n309: \n310: \t\tp.Colls = append(p.Colls, ic)\n311: \t}\n312: \n313: \tshowUserPage(w, \"view-user\", p)\n314: \treturn nil\n315: }\n316: \n317: func handleAdminDeleteUser(app *App, u *User, w http.ResponseWriter, r *http.Request) error {\n318: \tif !u.IsAdmin() {\n319: \t\treturn impart.HTTPError{http.StatusForbidden, \"Administrator privileges required for this action\"}\n320: \t}\n321: \n322: \tvars := mux.Vars(r)\n323: \tusername := vars[\"username\"]\n324: \tconfirmUsername := r.PostFormValue(\"confirm-username\")\n325: \n326: \tif confirmUsername != username {\n327: \t\treturn impart.HTTPError{http.StatusBadRequest, \"Username was not confirmed\"}\n328: \t}",
+    "full_source_sha256": "d37b046d013172c55a381a6e71406f081545679902876d4d95d84de751ad1d61",
+    "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+  },
+  "actual_sha256": "d37b046d013172c55a381a6e71406f081545679902876d4d95d84de751ad1d61",
+  "agents": []
+}

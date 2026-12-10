@@ -1,0 +1,814 @@
+{
+  "packet_id": "RV-088",
+  "recorded_at": "2026-12-10T13:29:22.107602+00:00",
+  "status": "execution_complete",
+  "review_type": "post_result_document_assisted_followup",
+  "blinded": false,
+  "human_expert_review": false,
+  "exact_model_identity": "unknown",
+  "core_commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+  "proposed_label": "음성",
+  "conditional_source_structural_label": "음성",
+  "final_reference_label": null,
+  "strict_protocol_success": true,
+  "new_target_execution_count": 6,
+  "target_success_count": 6,
+  "target_failure_count": 0,
+  "historical_initialization_success_count": 6,
+  "historical_initialization_failure_count": 1,
+  "target_N1_started": true,
+  "historical_initialization_N1_repeat2_started": true,
+  "historical_build_success_count": 3,
+  "historical_build_failure_count": 0,
+  "target_build_success_count": 1,
+  "target_build_failure_count": 0,
+  "repair_count": 1,
+  "failed_stage": "N1 historical Mentor.InitDB fixture preparation, before pinned target Migrate",
+  "failure": "90초 제한 중 SQLite fsync 스택. initDefaultBadges INSERT 단계에서 종료되었으며 정상 historical DB 완료로 인정하지 않는다.",
+  "stopping_reason": "N1은 최초 historical InitDB의 Windows mount fsync timeout 뒤 허용된 단순 수정1회로 Linux-native 임시DB에서 같은 정상초기화를 완료했다. 같은90초 제한·같은 바이너리·스키마를 유지하고 완료DB를 해시동일 복사하여 원 target 두 번을 성공했다. 전체 필수6회 완료 후 추가 실행 없음.",
+  "findings": [
+    "실제 역사 커밋의 원 Mentor.InitDB가 버전16/31/35의 정상DB를 생성했다. 각 새 프로세스에서 원 고정 Migrate가 20/5/1개 migration을 완료하여 버전36이 됐다.",
+    "원 migrations.go180 Description coverage가 N=1/5/20 각2회 정확히N이다. helper 직접호출·강제from·DB버전/설정키변경·callback교체는 없다.",
+    "등록36개는 모두 NewMigration이 반환한 구체 *migration이며 Description은 description 문자열 필드 반환만 한다. 실제 원 경로 도달과 닫힌 구현을 함께 근거로 C1 없음의 음성을 제안한다.",
+    "Migrate callback181의 읽기·쓰기·DDL은 모두 보존했다. migration전체가 무SQL이라고 주장하지 않으며 지정Description으로 귀속하지 않는다."
+  ],
+  "instrumentation": "새 copy088의 data.NewDB 반환 직전에 관측 hook 연결 1줄을 추가했다. 반환값·인수·SQL·분기와 원 migrations.go는 그대로이며 observer/하네스 추가 파일은 별도 보존했다. 과거 초기화 소스는 수정하지 않았다.",
+  "sql_attribution": "all SELECT/non-SELECT 계수는 fixture version 사전/사후 확인과 migration 내부 DB 읽기·쓰기·DDL을 포함한다. Description의 새 DB 읽기 수가 아니다. Description SQL=0은 실제 로그 스택과 완전한 구체 구현을 함께 근거로 한다.",
+  "historical_baselines": [
+    {
+      "N": 20,
+      "reference": "v1.1.2",
+      "commit": "fda510c5c4cbc13bc49889e2645b6c2ff1bbf9b6",
+      "normal_expected_version": 16
+    },
+    {
+      "N": 5,
+      "reference": "ce5aadf30dba2d7a9d01362a4e39af07c51030a2^",
+      "commit": "dc7f75212845dc851e95fe6cb7f2e19b9faf8550",
+      "normal_expected_version": 31
+    },
+    {
+      "N": 1,
+      "reference": "98329f3b05949246bddaa83dd5651f590e7afae7^",
+      "commit": "ecef4f11dce25b7785cfad41baccc12da030cbb5",
+      "normal_expected_version": 35
+    }
+  ],
+  "integrity": [
+    {
+      "copy": "copy088",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "pinned_file_count": 1154,
+      "changed": [
+        {
+          "path": "internal/base/data/data.go",
+          "original_sha256": "2a60916437d6dffbb10a173b714d94488fb86c15c4214e8f2c2d5efa987cb640",
+          "current_sha256": "5094ea64454414a3f303459b87084080de341c0d89259ecd227e992185b9b4a5"
+        }
+      ]
+    },
+    {
+      "copy": "historical_copies/N20",
+      "commit": "fda510c5c4cbc13bc49889e2645b6c2ff1bbf9b6",
+      "pinned_file_count": 818,
+      "changed": []
+    },
+    {
+      "copy": "historical_copies/N5",
+      "commit": "dc7f75212845dc851e95fe6cb7f2e19b9faf8550",
+      "pinned_file_count": 1084,
+      "changed": []
+    },
+    {
+      "copy": "historical_copies/N1",
+      "commit": "ecef4f11dce25b7785cfad41baccc12da030cbb5",
+      "pinned_file_count": 1131,
+      "changed": []
+    }
+  ],
+  "evidence": [
+    {
+      "path": "문서보완검증_20261210/answer/copy088/internal/migrations/migrations.go",
+      "sha256": "23eca8e9ac115cb6972ceae47b8055cb84d00d37a7550a877db1cca19ac9cfe6",
+      "line_start": 32,
+      "line_end": 71
+    },
+    {
+      "path": "문서보완검증_20261210/answer/copy088/internal/migrations/migrations.go",
+      "sha256": "23eca8e9ac115cb6972ceae47b8055cb84d00d37a7550a877db1cca19ac9cfe6",
+      "line_start": 76,
+      "line_end": 114
+    },
+    {
+      "path": "문서보완검증_20261210/answer/copy088/internal/migrations/migrations.go",
+      "sha256": "23eca8e9ac115cb6972ceae47b8055cb84d00d37a7550a877db1cca19ac9cfe6",
+      "line_start": 145,
+      "line_end": 201
+    },
+    {
+      "path": "문서보완검증_20261210/answer/historical_copies/N20/internal/migrations/init.go",
+      "sha256": "46b9264ddb58641fe03dac8826d4f89ad913a11cf89ec4437349cf2d55191ad0",
+      "line_start": 40,
+      "line_end": 59
+    },
+    {
+      "path": "문서보완검증_20261210/answer/historical_copies/N20/internal/migrations/init.go",
+      "sha256": "46b9264ddb58641fe03dac8826d4f89ad913a11cf89ec4437349cf2d55191ad0",
+      "line_start": 136,
+      "line_end": 150
+    },
+    {
+      "path": "문서보완검증_20261210/answer/historical_copies/N20/internal/migrations/init.go",
+      "sha256": "46b9264ddb58641fe03dac8826d4f89ad913a11cf89ec4437349cf2d55191ad0",
+      "line_start": 198,
+      "line_end": 221
+    }
+  ],
+  "runs": [
+    {
+      "name": "N1_repeat1_repair1",
+      "after_version": 36,
+      "before_version": 35,
+      "description_sql_count": 0,
+      "expected_target_count": 1,
+      "forced_from_version": "",
+      "normal_historical_initialization": true,
+      "observed_all_selects": 13,
+      "observed_non_select_statements": 1,
+      "version_or_site_key_rewriting": false,
+      "target_coverage": {
+        "block": "github.com/apache/answer/internal/migrations/migrations.go:177.3,181.77 4 1",
+        "count": 1
+      },
+      "historical_fixture": {
+        "sha256": "deb5c8a37ad43b6b1df1f82dac810089ee3775e651ac40ebe50441a6ebb9737b",
+        "native_source_path": "/tmp/msdiq-answer-rv088-n1-HSgc2MH6/repeat1.sqlite",
+        "byte_for_byte_copy": true,
+        "version": [
+          [
+            1,
+            35
+          ]
+        ],
+        "site_info_types": [
+          [
+            "interface_settings"
+          ],
+          [
+            "users_settings"
+          ],
+          [
+            "general"
+          ],
+          [
+            "login"
+          ],
+          [
+            "theme"
+          ],
+          [
+            "seo"
+          ],
+          [
+            "users"
+          ],
+          [
+            "privileges"
+          ],
+          [
+            "advanced"
+          ],
+          [
+            "questions"
+          ],
+          [
+            "tags"
+          ],
+          [
+            "security"
+          ],
+          [
+            "ai"
+          ],
+          [
+            "mcp"
+          ]
+        ]
+      },
+      "sql_count_including_setup_and_postcheck": 14,
+      "evidence": [
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat1_repair1/cache.json",
+          "sha256": "a422ba1505ed4d78c929732f76d5bf99d27e939cf8753ff664419d49d2738c8e"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat1_repair1/coverage.out",
+          "sha256": "998013dfcb9a884b685a2794f60f71ef27187e0e65ea13a8705ebd1cb7845563"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat1_repair1/fixture.sqlite",
+          "sha256": "eae7337fe1258342955bf97e78a7d24de727d371534e108adabfed3882a9d46d"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat1_repair1/historical_fixture.json",
+          "sha256": "a9d07bcf3c1d96e6573df5de1d52ab43a99b69a1fde9ae28d88e5dc7b166846f"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat1_repair1/historical_fixture.sqlite",
+          "sha256": "deb5c8a37ad43b6b1df1f82dac810089ee3775e651ac40ebe50441a6ebb9737b"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat1_repair1/historical_init.command.json",
+          "sha256": "7d522d4594d6da9b10c7cedf1d30b953ae6a86fcb29ab9a8810170c10bd2a012"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat1_repair1/historical_init.log",
+          "sha256": "55443655f72bffdb3a03bd3f21a538053837f44c8d50f8032b098e972eb10b7e"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat1_repair1/migration.command.json",
+          "sha256": "d19d71bfca0d2b882f4e8ce800f5e4a56c6d50374c962a08d19743a8f914dfab"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat1_repair1/migration.log",
+          "sha256": "e08869e7d1093a98beadc5defcb547dcb09aa8c017cc904045bccc78a682fdcf"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat1_repair1/observation.json",
+          "sha256": "6936394b69b62277d4b0f04e4cb8921c6f720becd921e9794c8041688c05207b"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat1_repair1/sql.json",
+          "sha256": "377b0827a9cbcf66d5491c298e01825e7791a9e4a5022bd392ab581d97a15cdd"
+        }
+      ]
+    },
+    {
+      "name": "N1_repeat2_repair1",
+      "after_version": 36,
+      "before_version": 35,
+      "description_sql_count": 0,
+      "expected_target_count": 1,
+      "forced_from_version": "",
+      "normal_historical_initialization": true,
+      "observed_all_selects": 13,
+      "observed_non_select_statements": 1,
+      "version_or_site_key_rewriting": false,
+      "target_coverage": {
+        "block": "github.com/apache/answer/internal/migrations/migrations.go:177.3,181.77 4 1",
+        "count": 1
+      },
+      "historical_fixture": {
+        "sha256": "ea11ca5a518520ad77b27b8c67aeff0778a4fa01786a159f3cc75cc650c26798",
+        "native_source_path": "/tmp/msdiq-answer-rv088-n1-HSgc2MH6/repeat2.sqlite",
+        "byte_for_byte_copy": true,
+        "version": [
+          [
+            1,
+            35
+          ]
+        ],
+        "site_info_types": [
+          [
+            "interface_settings"
+          ],
+          [
+            "users_settings"
+          ],
+          [
+            "general"
+          ],
+          [
+            "login"
+          ],
+          [
+            "theme"
+          ],
+          [
+            "seo"
+          ],
+          [
+            "users"
+          ],
+          [
+            "privileges"
+          ],
+          [
+            "advanced"
+          ],
+          [
+            "questions"
+          ],
+          [
+            "tags"
+          ],
+          [
+            "security"
+          ],
+          [
+            "ai"
+          ],
+          [
+            "mcp"
+          ]
+        ]
+      },
+      "sql_count_including_setup_and_postcheck": 14,
+      "evidence": [
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat2_repair1/cache.json",
+          "sha256": "a422ba1505ed4d78c929732f76d5bf99d27e939cf8753ff664419d49d2738c8e"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat2_repair1/coverage.out",
+          "sha256": "998013dfcb9a884b685a2794f60f71ef27187e0e65ea13a8705ebd1cb7845563"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat2_repair1/fixture.sqlite",
+          "sha256": "68d265909b8bc6d586381e8d8aefe678a33760e87ed866c5f3d49b9dc194841a"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat2_repair1/historical_fixture.json",
+          "sha256": "b3e512d20a1ffbf4588a26da75710a4e0831a06ab9b8729a0777d34f78f4f3f6"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat2_repair1/historical_fixture.sqlite",
+          "sha256": "ea11ca5a518520ad77b27b8c67aeff0778a4fa01786a159f3cc75cc650c26798"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat2_repair1/historical_init.command.json",
+          "sha256": "c22f6c7d419ce74656d4568481ab2bbd483ff5530af7d8f1c1105f9260322576"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat2_repair1/historical_init.log",
+          "sha256": "0123b9e103a7b55d4f62b6442791c48ec2f812cbd4023d33715c87dd6b02020c"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat2_repair1/migration.command.json",
+          "sha256": "1298ec5b02b627301726a40a63cd7a8cb120b3a1c5a82da9f2411b71a981ff0c"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat2_repair1/migration.log",
+          "sha256": "f07f164fa0d9fb3e208f32dad5dae9dab740bad72337f1d3689b027346f1f96b"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat2_repair1/observation.json",
+          "sha256": "6936394b69b62277d4b0f04e4cb8921c6f720becd921e9794c8041688c05207b"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N1_repeat2_repair1/sql.json",
+          "sha256": "46dd36e29a0efd3e6ff18399ec136ac88f2b9d3844941c7e4f036430b4e8c3c7"
+        }
+      ]
+    },
+    {
+      "name": "N20_repeat1",
+      "after_version": 36,
+      "before_version": 16,
+      "description_sql_count": 0,
+      "expected_target_count": 20,
+      "forced_from_version": "",
+      "normal_historical_initialization": true,
+      "observed_all_selects": 96,
+      "observed_non_select_statements": 107,
+      "version_or_site_key_rewriting": false,
+      "target_coverage": {
+        "block": "github.com/apache/answer/internal/migrations/migrations.go:177.3,181.77 4 20",
+        "count": 20
+      },
+      "historical_fixture": {
+        "sha256": "c37be694684bfd973f2617052be76c9714fe5faec656c1c7c25007fe236b866c",
+        "version": [
+          [
+            1,
+            16
+          ]
+        ],
+        "site_info_types": [
+          [
+            "interface"
+          ],
+          [
+            "general"
+          ],
+          [
+            "login"
+          ],
+          [
+            "theme"
+          ],
+          [
+            "seo"
+          ],
+          [
+            "users"
+          ],
+          [
+            "privileges"
+          ]
+        ]
+      },
+      "sql_count_including_setup_and_postcheck": 203,
+      "evidence": [
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat1/cache.json",
+          "sha256": "a422ba1505ed4d78c929732f76d5bf99d27e939cf8753ff664419d49d2738c8e"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat1/coverage.out",
+          "sha256": "d87c57be5225c2b7958c49e97d20be3c9dc492440d32ca5b4b092be930c87533"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat1/fixture.sqlite",
+          "sha256": "5f34d0c6e89ec63c1b77eb45b173204b099bfa2dd5571b985daad27a2845e64e"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat1/historical_fixture.json",
+          "sha256": "cb931ce334091b915c0d1dbb2e0c06b2dda85951448526fa42659b77fbc51038"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat1/historical_fixture.sqlite",
+          "sha256": "c37be694684bfd973f2617052be76c9714fe5faec656c1c7c25007fe236b866c"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat1/historical_init.command.json",
+          "sha256": "6ad76a000ee9e1fb95fd0c37e5b761b40d937c9b0df3c5385c37bda641e2018a"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat1/historical_init.log",
+          "sha256": "13ce107c12e7a8e1133882b5af4a4fb23a7fec6986a670a23acc6db739950533"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat1/migration.command.json",
+          "sha256": "2f72f29c5bce1211b7ad345843e95f599fcc5b3fb332718bda55510865bb5176"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat1/migration.log",
+          "sha256": "6d0aaa559016182526dcb969c74b6ad7f37c5bcc963c8f7b45c5605e76fcc98c"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat1/observation.json",
+          "sha256": "5781782c1ba5cf42c7f8b4a8cdfba54001ed270eeedd432c5e3b5b74d8f624ca"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat1/sql.json",
+          "sha256": "8c6d0c5b0dcf6cf5b9eb5129e55fa8ac7db53851e40e8f73d1264472f299fe22"
+        }
+      ]
+    },
+    {
+      "name": "N20_repeat2",
+      "after_version": 36,
+      "before_version": 16,
+      "description_sql_count": 0,
+      "expected_target_count": 20,
+      "forced_from_version": "",
+      "normal_historical_initialization": true,
+      "observed_all_selects": 96,
+      "observed_non_select_statements": 107,
+      "version_or_site_key_rewriting": false,
+      "target_coverage": {
+        "block": "github.com/apache/answer/internal/migrations/migrations.go:177.3,181.77 4 20",
+        "count": 20
+      },
+      "historical_fixture": {
+        "sha256": "a5e0bc26e80537ab299ac2291eef40015c381ba33a6049aad9ce7d2b8f51c618",
+        "version": [
+          [
+            1,
+            16
+          ]
+        ],
+        "site_info_types": [
+          [
+            "interface"
+          ],
+          [
+            "general"
+          ],
+          [
+            "login"
+          ],
+          [
+            "theme"
+          ],
+          [
+            "seo"
+          ],
+          [
+            "users"
+          ],
+          [
+            "privileges"
+          ]
+        ]
+      },
+      "sql_count_including_setup_and_postcheck": 203,
+      "evidence": [
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat2/cache.json",
+          "sha256": "a422ba1505ed4d78c929732f76d5bf99d27e939cf8753ff664419d49d2738c8e"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat2/coverage.out",
+          "sha256": "d87c57be5225c2b7958c49e97d20be3c9dc492440d32ca5b4b092be930c87533"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat2/fixture.sqlite",
+          "sha256": "c5e38b899de90038e0033c6aa22fe9d8dc01beb82390247d00b7fdc3abb5d0f9"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat2/historical_fixture.json",
+          "sha256": "f4d0c2dd7a6abd422cbec1b6f5a5e70cff210bda01f8bcdd08204f9e9f67340f"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat2/historical_fixture.sqlite",
+          "sha256": "a5e0bc26e80537ab299ac2291eef40015c381ba33a6049aad9ce7d2b8f51c618"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat2/historical_init.command.json",
+          "sha256": "a2a6ad3fbb8bbeb6f443a19e9c580f88ca69fa01785e04f5b7595dbbd1c8da9e"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat2/historical_init.log",
+          "sha256": "66608efd9b739ad22887c38c68a86434d797ca8a58b52b88db522b708d2b5fb7"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat2/migration.command.json",
+          "sha256": "7c5d54d162d3cab69d96b1c19adb4fa924d158769ba3da0f100bed70dce21600"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat2/migration.log",
+          "sha256": "32ff947d2f7c8697eb3d067b5eec8632f44bc09afdc883e7399f69901a7e3a32"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat2/observation.json",
+          "sha256": "5781782c1ba5cf42c7f8b4a8cdfba54001ed270eeedd432c5e3b5b74d8f624ca"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N20_repeat2/sql.json",
+          "sha256": "6cd5d26750b06a9a2081558704a38c56093a66f932acee1a3bd4f26b98ba17cb"
+        }
+      ]
+    },
+    {
+      "name": "N5_repeat1",
+      "after_version": 36,
+      "before_version": 31,
+      "description_sql_count": 0,
+      "expected_target_count": 5,
+      "forced_from_version": "",
+      "normal_historical_initialization": true,
+      "observed_all_selects": 25,
+      "observed_non_select_statements": 13,
+      "version_or_site_key_rewriting": false,
+      "target_coverage": {
+        "block": "github.com/apache/answer/internal/migrations/migrations.go:177.3,181.77 4 5",
+        "count": 5
+      },
+      "historical_fixture": {
+        "sha256": "4bd0f426da89383edd7854bdad51bc78ed1b53f1204c4c3c0ed17a7d76594918",
+        "version": [
+          [
+            1,
+            31
+          ]
+        ],
+        "site_info_types": [
+          [
+            "interface_settings"
+          ],
+          [
+            "users_settings"
+          ],
+          [
+            "general"
+          ],
+          [
+            "login"
+          ],
+          [
+            "theme"
+          ],
+          [
+            "seo"
+          ],
+          [
+            "users"
+          ],
+          [
+            "privileges"
+          ],
+          [
+            "advanced"
+          ],
+          [
+            "questions"
+          ],
+          [
+            "tags"
+          ],
+          [
+            "security"
+          ]
+        ]
+      },
+      "sql_count_including_setup_and_postcheck": 38,
+      "evidence": [
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat1/cache.json",
+          "sha256": "a422ba1505ed4d78c929732f76d5bf99d27e939cf8753ff664419d49d2738c8e"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat1/coverage.out",
+          "sha256": "2871e8d7f004828fccbea4ed36cbcc00baa0934a7c2d66a34f7b66ac62cc33cb"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat1/fixture.sqlite",
+          "sha256": "e86dd84577950303d36fb84c32382f6e2ffa5db236569d9aecb82eade9d3f091"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat1/historical_fixture.json",
+          "sha256": "8e1416ec53f05c55de7db9ac3916507f4fb92b152552b14681b83295d7e8c7e7"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat1/historical_fixture.sqlite",
+          "sha256": "4bd0f426da89383edd7854bdad51bc78ed1b53f1204c4c3c0ed17a7d76594918"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat1/historical_init.command.json",
+          "sha256": "b6997bbce02ede17179e59689236226bf267d537d7c0c61bf8bd142df5c08a42"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat1/historical_init.log",
+          "sha256": "92934101ad92c74e9e225f8336f4746b569e63f67bf45a502e170c76f15c2c2f"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat1/migration.command.json",
+          "sha256": "87b58fc56cbc3ad4eb6d0b088701f264e1705cb2cc52f37fe18b529822c29e3d"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat1/migration.log",
+          "sha256": "4685b851c1674feba188ac3e2daae15d2e2971b32f6e23c5128995d07dc7a74c"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat1/observation.json",
+          "sha256": "1f86a6b5edf5d7c5cc79d0d22ae4dd3f3bd7ebd2328aca58632667ce2e55e26c"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat1/sql.json",
+          "sha256": "85431b89a7726f026c43643035354ec4642ad4fcc6626b65b04c3e808a7685ee"
+        }
+      ]
+    },
+    {
+      "name": "N5_repeat2",
+      "after_version": 36,
+      "before_version": 31,
+      "description_sql_count": 0,
+      "expected_target_count": 5,
+      "forced_from_version": "",
+      "normal_historical_initialization": true,
+      "observed_all_selects": 25,
+      "observed_non_select_statements": 13,
+      "version_or_site_key_rewriting": false,
+      "target_coverage": {
+        "block": "github.com/apache/answer/internal/migrations/migrations.go:177.3,181.77 4 5",
+        "count": 5
+      },
+      "historical_fixture": {
+        "sha256": "804b1af4d17aa035a546c40cb6022e85fb4f10a69b02ca47424bc2fbb475ba03",
+        "version": [
+          [
+            1,
+            31
+          ]
+        ],
+        "site_info_types": [
+          [
+            "interface_settings"
+          ],
+          [
+            "users_settings"
+          ],
+          [
+            "general"
+          ],
+          [
+            "login"
+          ],
+          [
+            "theme"
+          ],
+          [
+            "seo"
+          ],
+          [
+            "users"
+          ],
+          [
+            "privileges"
+          ],
+          [
+            "advanced"
+          ],
+          [
+            "questions"
+          ],
+          [
+            "tags"
+          ],
+          [
+            "security"
+          ]
+        ]
+      },
+      "sql_count_including_setup_and_postcheck": 38,
+      "evidence": [
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat2/cache.json",
+          "sha256": "a422ba1505ed4d78c929732f76d5bf99d27e939cf8753ff664419d49d2738c8e"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat2/coverage.out",
+          "sha256": "2871e8d7f004828fccbea4ed36cbcc00baa0934a7c2d66a34f7b66ac62cc33cb"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat2/fixture.sqlite",
+          "sha256": "08b3494e80d8943dbfb7cf813d50fb43b817b660929f626bfc78d66b1f326088"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat2/historical_fixture.json",
+          "sha256": "49e7b4610844143f1fb1ef58afcc62f10e26fbc92a87fbe8bd7cd791876b2a8c"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat2/historical_fixture.sqlite",
+          "sha256": "804b1af4d17aa035a546c40cb6022e85fb4f10a69b02ca47424bc2fbb475ba03"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat2/historical_init.command.json",
+          "sha256": "3fea12dec3065cf5950bdf955fb8b4a7c5ee8571d1fde8536cfea8fd4ffb3015"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat2/historical_init.log",
+          "sha256": "0b83350f4ad77efd85ea9fca4eae64550551cf34272194e3f139ebc1d4b01ccb"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat2/migration.command.json",
+          "sha256": "5f9dbd25de445f7ccffe09de18a4e136f2702534a0d90a09fd799f7c46402997"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat2/migration.log",
+          "sha256": "8e7fed491adcb0893a3cfea800f790486dea0d75096168d6588fdf5ef50d9c3d"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat2/observation.json",
+          "sha256": "1f86a6b5edf5d7c5cc79d0d22ae4dd3f3bd7ebd2328aca58632667ce2e55e26c"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs088/N5_repeat2/sql.json",
+          "sha256": "552822fba14b25e62e8fedd09d6d78ab0acef114572c41ab1fc1d70762660b3c"
+        }
+      ]
+    }
+  ],
+  "failed_attempt_evidence": [
+    {
+      "path": "문서보완검증_20261210/answer/runs088/N1_repeat1/fixture.sqlite",
+      "sha256": "39db643bb863e5c3e7b3d98c548482626a413e5f78f6b23f0ba48812bab65e63"
+    },
+    {
+      "path": "문서보완검증_20261210/answer/runs088/N1_repeat1/fixture.sqlite-journal",
+      "sha256": "e03fb0a010e26bbd628ec357410940bd616715a4e42741903e36ddc4db1c0871"
+    },
+    {
+      "path": "문서보완검증_20261210/answer/runs088/N1_repeat1/historical_init.command.json",
+      "sha256": "22b1c9c45f0d745b46b74c35c368f8940de8ba4dcc06d911a9498798caba16a8"
+    },
+    {
+      "path": "문서보완검증_20261210/answer/runs088/N1_repeat1/historical_init.log",
+      "sha256": "bf8c19a1361adc6349bb438c5cd7c636e2f8c8eb43477eb00a8282d43fe5facf"
+    }
+  ],
+  "limitations": [
+    "실행은 로컬 SQLite, Go1.27.1에 한정한다. 역사 코드별 자체 go.mod/go.sum 버전과 바이너리 모듈 메타데이터를 보존했다.",
+    "Go 컴파일용 UI placeholder는 서비스되지 않았고 원 소스 파일에 포함되지 않는다.",
+    "N1 InitDB 실패를 원 대상 실행 실패로 세지 않으며 N1의 부분 DB를 성공 fixture로 재사용하지 않는다.",
+    "historical InitDB는 성공6회·실패1회, 원 target은 성공6회·실패0회다. 양자를 새 원대상 실험13회로 합산하지 않는다."
+  ],
+  "next_action": "관리자 독립 품질검토 후 수용 여부 판단. 기존 라벨·통계·원고는 이 작업에서 변경하지 않음.",
+  "repair": {
+    "recorded_at": "2026-12-10T13:28:35.814286+00:00",
+    "simple_repair_number": 1,
+    "applies_to": "RV088 N1 historical initialization only",
+    "initial_failure_log": "runs088/N1_repeat1/historical_init.log",
+    "initial_exit_code": 2,
+    "initial_timeout_seconds": 90,
+    "cause_observed": "SQLite Xfsync / fsync on /mnt/d during original historical Mentor.initDefaultBadges INSERT; no target Migrate was started",
+    "change": "Only initial SQLite database location moves from Windows mount to Linux-native temporary directory. Same historical binary, same InitDB inputs, same 90s timeout, same schema/data code. Fully closed resulting DB copied byte-for-byte to new run directory before original pinned target execution.",
+    "native_directory": "/tmp/msdiq-answer-rv088-n1-HSgc2MH6",
+    "preserve_failed_directory": "runs088/N1_repeat1",
+    "further_repairs_allowed": false,
+    "existing_N20_N5_reexecuted": false
+  }
+}

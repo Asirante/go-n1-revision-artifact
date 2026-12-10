@@ -1,0 +1,35 @@
+{
+  "packet_id": "RV-046",
+  "saved_before_followup_build_or_execution": true,
+  "created_utc": "2026-12-10T12:06:58.390866+00:00",
+  "followup_not_blind": true,
+  "human_expert_review": false,
+  "prior_result": "독립검증/batch02/executor_a/RV-046/result.json",
+  "prior_result_sha256": "4ff9d5656ad58844076ae644adeaa7f4d4fb671602ef558e231433c924676611",
+  "prior_result_changes_forbidden": true,
+  "pinned_commit": "3d84c421a225e78eb9d71a533c5601a0b76aceb9",
+  "target_source_sha256": "d250987604786f3d032ae1bf1b6975f534f774dcd1a7b897e0a962d22a0e1dc1",
+  "sizes": [
+    1,
+    5,
+    20
+  ],
+  "independent_process_repetitions": 2,
+  "retry_budget_this_followup": "initial attempt plus at most one justified environment/harness repair; preserve every failed attempt",
+  "normal_source_or_module_modification_forbidden": true,
+  "network_forbidden": true,
+  "environment": {
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOTOOLCHAIN": "local"
+  },
+  "classification_before_execution": null,
+  "C4_review": [
+    "CSV import reads/writes and repeated refs"
+  ],
+  "scope_limit": "AI-assisted followup after old results viewed; no blinded or human-independent claim; no final labels/statistics changed",
+  "entrypoint": "Original EntityService.CsvImport",
+  "fixture": "Real generated Ent schema in new per-process SQLite in-memory DB, group plus valid location path; N distinct names, positive quantity. RV011 has distinct nonempty import_ref; RV046 has nonempty distinct tags. Real repository/eventbus; assert imported count N and actual persisted objects. No production source modification.",
+  "instrumentation": "Keep concrete *entsql.Driver via entsql.OpenDB with database/sql connection. Wrap actual modernc SQLite driver below database/sql; delegate context query/exec, transactions and prepared operations. Active window excludes setup/teardown; capture SQL+bound args+stack. Coverage includes exact caller and target. Ent.Debug excluded because it substitutes dialect.DebugDriver and breaks generated Client.Sql concrete assertion.",
+  "original_failure_addressed": "Replace prior Ent-interface wrapper with real SQL-driver delegation; supply HB.location; original failures remain untouched."
+}

@@ -1,0 +1,129 @@
+{
+  "C3": "X",
+  "proven_bound": 1,
+  "exclusion_kind": "operating_source_cardinality",
+  "bound_scope": "Distinct affected users in one visible production DeleteMulti operation",
+  "variable_source": "DeleteMulti builds a set of aliases.UserID. Its operating caller obtains aliases through GetByUserAndKeyAndType -> getFiltered over the cache indexed by the authenticated user ID. InitializeUser populates that cache from repository.GetByUser with an explicit user filter; updateCache stores each alias under its own UserID.",
+  "operating_entrypoints": [
+    "SettingsHandler.actionDeleteAlias -> AliasService.GetByUserAndKeyAndType -> getFiltered(userID) -> userAliases[userID] -> DeleteMulti -> affectedUsers loop",
+    "Cache miss initialization: MayInitializeUser -> InitializeUser -> repository.GetByUser(userID); cache additions use reason.UserID as the key."
+  ],
+  "checked_alternative_paths": [
+    "Pinned production DeleteMulti search found this settings caller and service/interface declarations; no multi-user operational batch caller was found.",
+    "The alias count can grow, but all selected rows have the same UserID; distinct affectedUsers is <=1.",
+    "Delete(single alias) is a separate method and not relied on as the batch bound.",
+    "The repository GetByUserAndKeyAndType method exists but is not called by the service path; it is not used as the direct linkage proof. All production userAliases writes are InitializeUser and updateCache in this file.",
+    "Other found cache consumers (settings view, project-list expansion, summary reverse resolver) read alias fields and do not reassign UserID in the inspected paths."
+  ],
+  "assumptions": [
+    "Normal persisted/cache alias ownership is preserved; returned alias pointers are not externally mutated to a different UserID."
+  ],
+  "C1_structural_observation": "MayInitializeUser initializes/reads real cache state; no source-only claim that it always queries or never queries.",
+  "limitations": [
+    "DeleteMulti is an exported service method accepting arbitrary alias slices; direct external mixed-user calls are not bounded by1.",
+    "C3 supplement only: not a new execution sample, not an AI-error-rate denominator addition, and not a final N+1/reference label."
+  ],
+  "packet_id": "C3-022",
+  "repository": "muety/wakapi",
+  "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+  "target": {
+    "file": "services/alias.go",
+    "loop_line": 163,
+    "call_line": 164,
+    "callee": "(services.AliasService).MayInitializeUser",
+    "expression": "srv.MayInitializeUser(k)"
+  },
+  "evidence_files": [
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "services/alias.go",
+      "line_start": 163,
+      "line_end": 164,
+      "sha256": "257731aba091b5b664d1a01804b7be0283edf502c3c4f264956ce6182f95918f",
+      "snapshot": "sources/C3-022/services/alias.go"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/settings.go",
+      "line_start": 505,
+      "line_end": 523,
+      "sha256": "76f5c6e5c2d440771feed93749e59af406ecb9e025b331f31b5dcc8ebe609ad3",
+      "snapshot": "sources/C3-022/routes/settings.go"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "services/alias.go",
+      "line_start": 30,
+      "line_end": 75,
+      "sha256": "257731aba091b5b664d1a01804b7be0283edf502c3c4f264956ce6182f95918f",
+      "snapshot": "sources/C3-022/services/alias.go"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "services/alias.go",
+      "line_start": 142,
+      "line_end": 168,
+      "sha256": "257731aba091b5b664d1a01804b7be0283edf502c3c4f264956ce6182f95918f",
+      "snapshot": "sources/C3-022/services/alias.go"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "services/alias.go",
+      "line_start": 174,
+      "line_end": 209,
+      "sha256": "257731aba091b5b664d1a01804b7be0283edf502c3c4f264956ce6182f95918f",
+      "snapshot": "sources/C3-022/services/alias.go"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "repositories/alias.go",
+      "line_start": 25,
+      "line_end": 36,
+      "sha256": "7219417331f8a79cba9238d58bf429adecae4576fafdd9d5a840691392bff3cb",
+      "snapshot": "sources/C3-022/repositories/alias.go"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/settings.go",
+      "line_start": 1078,
+      "line_end": 1114,
+      "sha256": "76f5c6e5c2d440771feed93749e59af406ecb9e025b331f31b5dcc8ebe609ad3",
+      "snapshot": "sources/C3-022/routes/settings.go"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/utils/project_utils.go",
+      "line_start": 15,
+      "line_end": 39,
+      "sha256": "479ec56ad3d275aae205aaba9ffe700caa5ed4a4bd76528d588edac866cc748f",
+      "snapshot": "sources/C3-022/routes/utils/project_utils.go"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "services/summary.go",
+      "line_start": 568,
+      "line_end": 610,
+      "sha256": "979c7c34096bbf6784e1503b4960c584e6e07a62c7b6af5595cd0f3d6f14030d",
+      "snapshot": "sources/C3-022/services/summary.go"
+    }
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "execution_performed": false,
+  "model_identity": "unknown",
+  "created_at": "2026-12-10T10:47:24.625578+00:00",
+  "search_evidence": [
+    "C3-022/search_193252499054.json",
+    "C3-022/search_193510990681.json",
+    "C3-022/search_194550042233.json"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-069",
+  "repository": "flipped-aurora/gin-vue-admin",
+  "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+  "module_dir": "server",
+  "build_tags": "",
+  "file": "server/service/system/sys_dictionary_detail.go",
+  "loop_line": 254,
+  "call_line": 262,
+  "column": 9,
+  "kind": "static",
+  "callee": "(system.DictionaryDetailService).loadChildren",
+  "expression": "dictionaryDetailService.loadChildren(&children[i])",
+  "source_sha256": "bd1323081d9832a47bad2de92c0fa9b9c550fca8e2761cc13a6eb82d3715b59d",
+  "code_excerpt": "239: \t\t\treturn nil, err\n240: \t\t}\n241: \t}\n242: \n243: \treturn sysDictionaryDetails, nil\n244: }\n245: \n246: // loadChildren 递归加载子项\n247: func (dictionaryDetailService *DictionaryDetailService) loadChildren(detail *system.SysDictionaryDetail) error {\n248: \tvar children []system.SysDictionaryDetail\n249: \terr := global.GVA_DB.Where(\"parent_id = ?\", detail.ID).Order(\"sort\").Find(&children).Error\n250: \tif err != nil {\n251: \t\treturn err\n252: \t}\n253: \n254: \tfor i := range children {\n255: \t\t// 设置disabled属性：当status为false时，disabled为true\n256: \t\tif children[i].Status != nil {\n257: \t\t\tchildren[i].Disabled = !*children[i].Status\n258: \t\t} else {\n259: \t\t\tchildren[i].Disabled = false // 默认不禁用\n260: \t\t}\n261: \t\t\n262: \t\terr = dictionaryDetailService.loadChildren(&children[i])\n263: \t\tif err != nil {\n264: \t\t\treturn err\n265: \t\t}\n266: \t}\n267: \n268: \tdetail.Children = children\n269: \treturn nil\n270: }\n271: \n272: // GetDictionaryDetailsByParent 根据父级ID获取字典详情\n273: func (dictionaryDetailService *DictionaryDetailService) GetDictionaryDetailsByParent(req request.GetDictionaryDetailsByParentRequest) (list []system.SysDictionaryDetail, err error) {\n274: \tdb := global.GVA_DB.Model(&system.SysDictionaryDetail{}).Where(\"sys_dictionary_id = ?\", req.SysDictionaryID)\n275: \n276: \tif req.ParentID != nil {\n277: \t\tdb = db.Where(\"parent_id = ?\", *req.ParentID)\n278: \t} else {\n279: \t\tdb = db.Where(\"parent_id IS NULL\")\n280: \t}\n281: \n282: \terr = db.Order(\"sort\").Find(&list).Error\n283: \tif err != nil {\n284: \t\treturn list, err\n285: \t}\n286: \n287: \t// 设置disabled属性\n288: \tfor i := range list {\n289: \t\tif list[i].Status != nil {"
+}

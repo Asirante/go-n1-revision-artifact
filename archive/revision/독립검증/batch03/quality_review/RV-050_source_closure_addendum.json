@@ -1,0 +1,46 @@
+{
+  "packet_id": "RV-050",
+  "review_type": "source_only_closure_addendum",
+  "executor_result_unchanged": true,
+  "new_runtime": false,
+  "conclusion": "Observed zero-read execution remains narrowly accepted. Source closes the ordinary entity-inventory lookup and matching-policy lookup routes at this callsite, under valid payload/default slave dependency assumptions. This is not an unconditional negative covering every injected dependency or storage constructor configuration.",
+  "entity_and_policy_facts": [
+    "archive.go615-627 always builds fs.NewEntity(e.Entity) and passes WithEntity plus WithPolicy(CastStoragePolicyOnSlave(policy)) when the policy map contains the entity policy key. A missing map key is skipped before624. An absent entity model is dereferenced already at583/616; nil models do not establish a supported lookup-fallback route.",
+    "The normal master-side payload producer archive.go213-240 inserts actual entityModel and policy returned by StoragePolicyClient.GetPolicyByID, indexed by e.PolicyID(). This supplies a matching policy.ID in ordinary valid state. The code does not independently validate malformed deserialized map values/ID mismatches in the slave task.",
+    "fs.NewEntity returns a concrete wrapper; GetEntitySource326 takes provided Entity and does not execute fs.GetEntity329. getEntityPolicyDriver101 uses provided policy only when ID matches entity.PolicyID; ID0 uses a local synthetic policy99. Otherwise it contains a fallback GetPolicyByID104.",
+    "NewFileManager(dep,nil) selects newStatelessFileManager; manager.go175-185 leaves fs and policyClient unset. Therefore missing/mismatched options in this particular stateless construction do not demonstrate a supported SQL fallback: they can fail through unavailable dependencies. They must not be manufactured as ordinary workload evidence.",
+    "CastStoragePolicyOnSlave preserves nonnil valid policy identity. A remote policy for this slave becomes local; a local master policy becomes remote with a context-derived Node edge; other remote nodes retain supplied node metadata. It does not fetch policy or node rows."
+  ],
+  "remaining_indirect_paths": [
+    "GetEntitySource339 invokes GetStorageDriver, whose switch selects local, remote, OSS/COS/S3/KS3/OBS/Qiniu/Upyun/OneDrive constructors. Local construction was executed. Remote constructor uses supplied Node edge, reports an error when absent, and reads setting-provider values; OneDrive construction creates a client and credential-manager reference. These are not calls to the file inventory lookup.",
+    "GetEntitySource344-345 also obtains RequestClient, MimeDetector and EncryptorFactory. Lazy MimeDetector reads MimeMapping; lazy MasterEncryptKeyVault reads vault configuration. These are genuine setting-provider reads, so supplied entity/policy alone is not sufficient to assert zero SQL for arbitrary dependency modes.",
+    "Default dependency SettingProvider in slave mode is EnvOverride -> static ConfigOverwrite -> static inventory.DefaultSettings (dependency.go481-491; setting/adapters.go44-62), not a DB store. Master mode uses KV -> DbSettingStore (dependency.go470-480); externally supplied provider is returned directly466-467. Master/injected-provider executions were not validated by the zero-query slave fixture.",
+    "NewEntitySource200-233 itself stores dependencies and applies concrete context/thumb options; it does not open/read the entity. Later es.Apply650, io.Copy651, and es.Close652 are outside designated GetEntitySource624 dynamic extent. Remote I/O or credential refresh during those later reads must not be charged to624 without a separate causal boundary.",
+    "Normal producer dispatches SlaveCreateArchiveTask via node.CreateTask (archive.go256); service/node/task.go26-48 constructs the slave task and queues it. Complete closure across all constructor/plugin/provider configurations has not been demonstrated."
+  ],
+  "unverified": [
+    "Other supported cloud-storage driver constructors and every dependency option/configuration were not executed; no blanket query-free claim for those paths.",
+    "An exhaustive proof excluding SQL inside all external SDK/custom provider implementations is not supplied.",
+    "Malformed payload handling, dependency injection and invocation outside ordinary slave-mode deployment were not tested and do not support final negative adjudication.",
+    "No inference of evidence for held manager/DBFS packets054/076/086/113/117."
+  ],
+  "source_references": [
+    "pkg/filemanager/workflows/archive.go:206,213,235,256,565,615,624",
+    "pkg/filemanager/fs/fs.go:748",
+    "pkg/filemanager/manager/entity.go:315",
+    "pkg/filemanager/manager/manager.go:154,175",
+    "pkg/filemanager/manager/fs.go:31,65,92",
+    "pkg/filemanager/manager/entitysource/entitysource.go:200",
+    "application/dependency/dependency.go:223,232,240,465,563,853",
+    "pkg/setting/adapters.go:44,54",
+    "pkg/filemanager/driver/remote/client.go:59",
+    "pkg/filemanager/driver/onedrive/onedrive.go:55",
+    "pkg/filemanager/driver/onedrive/client.go:67",
+    "pkg/filemanager/encrypt/masterkey.go:22",
+    "pkg/filemanager/fs/mime/mime.go:21",
+    "service/node/task.go:26"
+  ],
+  "source_integrity": "Pinned Cloudreve original production bytes independently matched in copy_integrity.json; exact target in independent_source_identity.json.",
+  "model_snapshot": "unknown",
+  "final_reference_label": null
+}

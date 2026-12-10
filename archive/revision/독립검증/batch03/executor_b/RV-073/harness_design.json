@@ -1,0 +1,14 @@
+{
+  "timing": "before first harness build/runtime",
+  "entry": "original AuthMergeApply registers Fiber route, exercised through Web.Test with original LoginGetUserToken and LoginGuard",
+  "fixture": "real DAO.NewDao production schema; target plus N other users with same email and distinct names, no comments or auth identities; valid normal empty-history users",
+  "attribution": "GORM actual SQL callbacks with DelUser and auth_data_merge_apply.go:144 frame; preceding merge transaction operations separated",
+  "side_effects": "original UPDATE migration commands and user DELETE preserved, target post-deletion reads retained",
+  "configuration": "App.NewApp plus public SetDao used by original bootstrap, matching original config key/TTL, unrelated services uninitialized because route uses only DAO/config; no external mail",
+  "sizes": [
+    1,
+    5,
+    20
+  ],
+  "repetitions": 2
+}

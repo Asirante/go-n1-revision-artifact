@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-022",
+  "repository": "muety/wakapi",
+  "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "services/alias.go",
+  "loop_line": 163,
+  "call_line": 164,
+  "column": 6,
+  "kind": "static",
+  "callee": "(services.AliasService).MayInitializeUser",
+  "expression": "srv.MayInitializeUser(k)",
+  "source_sha256": "257731aba091b5b664d1a01804b7be0283edf502c3c4f264956ce6182f95918f",
+  "code_excerpt": "148: \t\t\treturn errors.New(\"no user id specified\")\n149: \t\t}\n150: \t\taffectedUsers.Add(a.UserID)\n151: \t\tids[i] = a.ID\n152: \t}\n153: \n154: \terr := srv.repository.DeleteBatch(ids)\n155: \n156: \t// manually update cache\n157: \tif err == nil {\n158: \t\tfor _, a := range aliases {\n159: \t\t\tsrv.updateCache(a, true)\n160: \t\t}\n161: \t}\n162: \t// reload entire cache (async, though)\n163: \tfor k := range affectedUsers {\n164: \t\tgo srv.MayInitializeUser(k)\n165: \t\tsrv.eventBus.Publish(hub.Message{\n166: \t\t\tName:   config.EventAliasDelete,\n167: \t\t\tFields: map[string]interface{}{config.FieldUserId: k},\n168: \t\t})\n169: \t}\n170: \n171: \treturn err\n172: }\n173: \n174: func (srv *AliasService) updateCache(reason *models.Alias, removal bool) {\n175: \tif !removal {\n176: \t\tif aliases, ok := userAliases.Load(reason.UserID); ok {\n177: \t\t\tupdatedAliases := aliases.([]*models.Alias)\n178: \t\t\tupdatedAliases = append(updatedAliases, reason)\n179: \t\t\tuserAliases.Store(reason.UserID, updatedAliases)\n180: \t\t}\n181: \t} else {\n182: \t\tif aliases, ok := userAliases.Load(reason.UserID); ok {\n183: \t\t\tupdatedAliases := make([]*models.Alias, 0, len(aliases.([]*models.Alias))) // if we only had generics...\n184: \t\t\tfor _, a := range aliases.([]*models.Alias) {\n185: \t\t\t\tif a.ID != reason.ID {\n186: \t\t\t\t\tupdatedAliases = append(updatedAliases, a)\n187: \t\t\t\t}\n188: \t\t\t}\n189: \t\t\tuserAliases.Store(reason.UserID, updatedAliases)\n190: \t\t}\n191: \t}\n192: }\n193: \n194: func (srv *AliasService) getFiltered(userId string, check func(alias *models.Alias) bool) ([]*models.Alias, error) {\n195: \tif !srv.IsInitialized(userId) {\n196: \t\tsrv.MayInitializeUser(userId)\n197: \t}\n198: \tif aliases, ok := userAliases.Load(userId); ok {"
+}

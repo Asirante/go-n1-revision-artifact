@@ -1,0 +1,665 @@
+{
+  "review_type": "post_result_independent_quality_review",
+  "blinded": false,
+  "human_expert_review": false,
+  "model_identity": "unknown",
+  "new_application_runs": 0,
+  "source_integrity": {
+    "files_compared_to_pinned_commit": 140,
+    "differences": [],
+    "report_sha256": "77b9a3c6246f0e29835aa8c3a04f2789ed766ce5aaf6e24bcb07c9aba0b5f255"
+  },
+  "runs": [
+    {
+      "N": 1,
+      "repetition": 1,
+      "log": "goploy\\TestRV041044\\n1_r1.log",
+      "log_sha256": "e686dd58dce244cdd02706506d3bd8d54e5d289430a841a49154d25ee89c24c5",
+      "coverage_sha256": "6370faaa8dabda7ae42779da18a3488612e2cddfd72ff03e9c8906959638ead1",
+      "targets": {
+        "RV-041": {
+          "q": 1,
+          "distinct_args": 1,
+          "argument_vectors": [
+            "[1]"
+          ],
+          "SQL_templates": [
+            "SELECT \n\t\t\tproject_server.id, \n\t\t\tproject_id, \n\t\t\tserver_id, \n\t\t\tserver.name, \n\t\t\tserver.os, \n\t\t\tserver.ip, \n\t\t\tserver.port, \n\t\t\tserver.owner, \n\t\t\tserver.password, \n\t\t\tserver.path, \n\t\t\tserver.jump_ip, \n\t\t\tserver.jump_port, \n\t\t\tserver.jump_owner, \n\t\t\tserver.jump_password, \n\t\t\tserver.jump_path, \n\t\t\tserver.description,\n\t\t\tproject_server.insert_time, \n\t\t\tproject_server.update_time FROM `project_server` LEFT JOIN `server` ON project_server.server_id = server.id WHERE project_id = ?"
+          ],
+          "log_header_lines": [
+            117
+          ],
+          "coverage": [
+            "github.com/zhenorzz/goploy/cmd/server/task/deploy/deploy.go:122.3,123.1 2 1"
+          ]
+        },
+        "RV-044": {
+          "q": 1,
+          "distinct_args": 1,
+          "argument_vectors": [
+            "[1]"
+          ],
+          "SQL_templates": [
+            "SELECT \n\t\t\tid, \n\t\t\tnamespace_id, \n\t\t\tname, \n\t\t\trepo_type, \n\t\t\turl, \n\t\t\tlabel, \n\t\t\tpath, \n\t\t\tenvironment, \n\t\t\tbranch, \n\t\t\tsymlink_path, \n\t\t\tsymlink_backup_number, \n\t\t\treview, \n\t\t\treview_url,\n\t\t\tscript, \n\t\t\ttransfer_type, \n\t\t\ttransfer_option, \n\t\t\tdeploy_server_mode, \n\t\t\tauto_deploy, \n\t\t\tdeploy_state, \n\t\t\tnotify_type, \n\t\t\tnotify_target, \n\t\t\tproject.\n\t\t\tlast_publish_token, \n\t\t\tinsert_time, \n\t\t\tupdate_time FROM `project` WHERE id = ?"
+          ],
+          "log_header_lines": [
+            39
+          ],
+          "coverage": [
+            "github.com/zhenorzz/goploy/cmd/server/task/deploy/deploy.go:110.3,111.1 2 1"
+          ]
+        }
+      },
+      "publish_project_ids": [
+        1
+      ],
+      "write_templates": [
+        "INSERT INTO `publish_trace` (token,project_id,project_name,detail,state,publisher_id,publisher_name,type,ext,insert_time) VALUES (?,?,?,?,?,?,?,?,?,?)",
+        "UPDATE `project_task` SET is_run = ? WHERE id = ?",
+        "UPDATE `project` SET deploy_state = ?, last_publish_token = ?, publisher_id = ?, publisher_name = ? WHERE id = ?"
+      ],
+      "all_event_count": 7,
+      "queued_and_marked_N": true,
+      "log_PASS": true
+    },
+    {
+      "N": 1,
+      "repetition": 2,
+      "log": "goploy\\TestRV041044\\n1_r2.log",
+      "log_sha256": "78f804373954e31fe4eba6bafa5c94c2a922bd9457b288db7896b6063821a5fa",
+      "coverage_sha256": "6370faaa8dabda7ae42779da18a3488612e2cddfd72ff03e9c8906959638ead1",
+      "targets": {
+        "RV-041": {
+          "q": 1,
+          "distinct_args": 1,
+          "argument_vectors": [
+            "[1]"
+          ],
+          "SQL_templates": [
+            "SELECT \n\t\t\tproject_server.id, \n\t\t\tproject_id, \n\t\t\tserver_id, \n\t\t\tserver.name, \n\t\t\tserver.os, \n\t\t\tserver.ip, \n\t\t\tserver.port, \n\t\t\tserver.owner, \n\t\t\tserver.password, \n\t\t\tserver.path, \n\t\t\tserver.jump_ip, \n\t\t\tserver.jump_port, \n\t\t\tserver.jump_owner, \n\t\t\tserver.jump_password, \n\t\t\tserver.jump_path, \n\t\t\tserver.description,\n\t\t\tproject_server.insert_time, \n\t\t\tproject_server.update_time FROM `project_server` LEFT JOIN `server` ON project_server.server_id = server.id WHERE project_id = ?"
+          ],
+          "log_header_lines": [
+            117
+          ],
+          "coverage": [
+            "github.com/zhenorzz/goploy/cmd/server/task/deploy/deploy.go:122.3,123.1 2 1"
+          ]
+        },
+        "RV-044": {
+          "q": 1,
+          "distinct_args": 1,
+          "argument_vectors": [
+            "[1]"
+          ],
+          "SQL_templates": [
+            "SELECT \n\t\t\tid, \n\t\t\tnamespace_id, \n\t\t\tname, \n\t\t\trepo_type, \n\t\t\turl, \n\t\t\tlabel, \n\t\t\tpath, \n\t\t\tenvironment, \n\t\t\tbranch, \n\t\t\tsymlink_path, \n\t\t\tsymlink_backup_number, \n\t\t\treview, \n\t\t\treview_url,\n\t\t\tscript, \n\t\t\ttransfer_type, \n\t\t\ttransfer_option, \n\t\t\tdeploy_server_mode, \n\t\t\tauto_deploy, \n\t\t\tdeploy_state, \n\t\t\tnotify_type, \n\t\t\tnotify_target, \n\t\t\tproject.\n\t\t\tlast_publish_token, \n\t\t\tinsert_time, \n\t\t\tupdate_time FROM `project` WHERE id = ?"
+          ],
+          "log_header_lines": [
+            39
+          ],
+          "coverage": [
+            "github.com/zhenorzz/goploy/cmd/server/task/deploy/deploy.go:110.3,111.1 2 1"
+          ]
+        }
+      },
+      "publish_project_ids": [
+        1
+      ],
+      "write_templates": [
+        "INSERT INTO `publish_trace` (token,project_id,project_name,detail,state,publisher_id,publisher_name,type,ext,insert_time) VALUES (?,?,?,?,?,?,?,?,?,?)",
+        "UPDATE `project_task` SET is_run = ? WHERE id = ?",
+        "UPDATE `project` SET deploy_state = ?, last_publish_token = ?, publisher_id = ?, publisher_name = ? WHERE id = ?"
+      ],
+      "all_event_count": 7,
+      "queued_and_marked_N": true,
+      "log_PASS": true
+    },
+    {
+      "N": 5,
+      "repetition": 1,
+      "log": "goploy\\TestRV041044\\n5_r1.log",
+      "log_sha256": "67ac5f9debb822c90c8909a43f3e8d51e381ab946ec67495b9c66ba2d544f685",
+      "coverage_sha256": "eb7e1e466555ded9ede237f6ce364c61234f69efb8d2b878d6253c9688f4d1f2",
+      "targets": {
+        "RV-041": {
+          "q": 5,
+          "distinct_args": 5,
+          "argument_vectors": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]"
+          ],
+          "SQL_templates": [
+            "SELECT \n\t\t\tproject_server.id, \n\t\t\tproject_id, \n\t\t\tserver_id, \n\t\t\tserver.name, \n\t\t\tserver.os, \n\t\t\tserver.ip, \n\t\t\tserver.port, \n\t\t\tserver.owner, \n\t\t\tserver.password, \n\t\t\tserver.path, \n\t\t\tserver.jump_ip, \n\t\t\tserver.jump_port, \n\t\t\tserver.jump_owner, \n\t\t\tserver.jump_password, \n\t\t\tserver.jump_path, \n\t\t\tserver.description,\n\t\t\tproject_server.insert_time, \n\t\t\tproject_server.update_time FROM `project_server` LEFT JOIN `server` ON project_server.server_id = server.id WHERE project_id = ?"
+          ],
+          "log_header_lines": [
+            117,
+            349,
+            581,
+            813,
+            1045
+          ],
+          "coverage": [
+            "github.com/zhenorzz/goploy/cmd/server/task/deploy/deploy.go:122.3,123.1 2 5"
+          ]
+        },
+        "RV-044": {
+          "q": 5,
+          "distinct_args": 5,
+          "argument_vectors": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]"
+          ],
+          "SQL_templates": [
+            "SELECT \n\t\t\tid, \n\t\t\tnamespace_id, \n\t\t\tname, \n\t\t\trepo_type, \n\t\t\turl, \n\t\t\tlabel, \n\t\t\tpath, \n\t\t\tenvironment, \n\t\t\tbranch, \n\t\t\tsymlink_path, \n\t\t\tsymlink_backup_number, \n\t\t\treview, \n\t\t\treview_url,\n\t\t\tscript, \n\t\t\ttransfer_type, \n\t\t\ttransfer_option, \n\t\t\tdeploy_server_mode, \n\t\t\tauto_deploy, \n\t\t\tdeploy_state, \n\t\t\tnotify_type, \n\t\t\tnotify_target, \n\t\t\tproject.\n\t\t\tlast_publish_token, \n\t\t\tinsert_time, \n\t\t\tupdate_time FROM `project` WHERE id = ?"
+          ],
+          "log_header_lines": [
+            39,
+            271,
+            503,
+            735,
+            967
+          ],
+          "coverage": [
+            "github.com/zhenorzz/goploy/cmd/server/task/deploy/deploy.go:110.3,111.1 2 5"
+          ]
+        }
+      },
+      "publish_project_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "write_templates": [
+        "INSERT INTO `publish_trace` (token,project_id,project_name,detail,state,publisher_id,publisher_name,type,ext,insert_time) VALUES (?,?,?,?,?,?,?,?,?,?)",
+        "UPDATE `project_task` SET is_run = ? WHERE id = ?",
+        "UPDATE `project` SET deploy_state = ?, last_publish_token = ?, publisher_id = ?, publisher_name = ? WHERE id = ?"
+      ],
+      "all_event_count": 31,
+      "queued_and_marked_N": true,
+      "log_PASS": true
+    },
+    {
+      "N": 5,
+      "repetition": 2,
+      "log": "goploy\\TestRV041044\\n5_r2.log",
+      "log_sha256": "4a911f71c46cb27dd495eadad04dd553c8ec111ecb418daef2b3012bcf70d8bd",
+      "coverage_sha256": "eb7e1e466555ded9ede237f6ce364c61234f69efb8d2b878d6253c9688f4d1f2",
+      "targets": {
+        "RV-041": {
+          "q": 5,
+          "distinct_args": 5,
+          "argument_vectors": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]"
+          ],
+          "SQL_templates": [
+            "SELECT \n\t\t\tproject_server.id, \n\t\t\tproject_id, \n\t\t\tserver_id, \n\t\t\tserver.name, \n\t\t\tserver.os, \n\t\t\tserver.ip, \n\t\t\tserver.port, \n\t\t\tserver.owner, \n\t\t\tserver.password, \n\t\t\tserver.path, \n\t\t\tserver.jump_ip, \n\t\t\tserver.jump_port, \n\t\t\tserver.jump_owner, \n\t\t\tserver.jump_password, \n\t\t\tserver.jump_path, \n\t\t\tserver.description,\n\t\t\tproject_server.insert_time, \n\t\t\tproject_server.update_time FROM `project_server` LEFT JOIN `server` ON project_server.server_id = server.id WHERE project_id = ?"
+          ],
+          "log_header_lines": [
+            117,
+            349,
+            581,
+            813,
+            1045
+          ],
+          "coverage": [
+            "github.com/zhenorzz/goploy/cmd/server/task/deploy/deploy.go:122.3,123.1 2 5"
+          ]
+        },
+        "RV-044": {
+          "q": 5,
+          "distinct_args": 5,
+          "argument_vectors": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]"
+          ],
+          "SQL_templates": [
+            "SELECT \n\t\t\tid, \n\t\t\tnamespace_id, \n\t\t\tname, \n\t\t\trepo_type, \n\t\t\turl, \n\t\t\tlabel, \n\t\t\tpath, \n\t\t\tenvironment, \n\t\t\tbranch, \n\t\t\tsymlink_path, \n\t\t\tsymlink_backup_number, \n\t\t\treview, \n\t\t\treview_url,\n\t\t\tscript, \n\t\t\ttransfer_type, \n\t\t\ttransfer_option, \n\t\t\tdeploy_server_mode, \n\t\t\tauto_deploy, \n\t\t\tdeploy_state, \n\t\t\tnotify_type, \n\t\t\tnotify_target, \n\t\t\tproject.\n\t\t\tlast_publish_token, \n\t\t\tinsert_time, \n\t\t\tupdate_time FROM `project` WHERE id = ?"
+          ],
+          "log_header_lines": [
+            39,
+            271,
+            503,
+            735,
+            967
+          ],
+          "coverage": [
+            "github.com/zhenorzz/goploy/cmd/server/task/deploy/deploy.go:110.3,111.1 2 5"
+          ]
+        }
+      },
+      "publish_project_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "write_templates": [
+        "INSERT INTO `publish_trace` (token,project_id,project_name,detail,state,publisher_id,publisher_name,type,ext,insert_time) VALUES (?,?,?,?,?,?,?,?,?,?)",
+        "UPDATE `project_task` SET is_run = ? WHERE id = ?",
+        "UPDATE `project` SET deploy_state = ?, last_publish_token = ?, publisher_id = ?, publisher_name = ? WHERE id = ?"
+      ],
+      "all_event_count": 31,
+      "queued_and_marked_N": true,
+      "log_PASS": true
+    },
+    {
+      "N": 20,
+      "repetition": 1,
+      "log": "goploy\\TestRV041044\\n20_r1.log",
+      "log_sha256": "713bb82d8144c2012707aa526ae9c2b30664fc18637f23bbcc744b3b61943758",
+      "coverage_sha256": "c3e61764de9cc02e99035712eb9a25766077ec9768ca678aa866e818e93c8993",
+      "targets": {
+        "RV-041": {
+          "q": 20,
+          "distinct_args": 20,
+          "argument_vectors": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]",
+            "[6]",
+            "[7]",
+            "[8]",
+            "[9]",
+            "[10]",
+            "[11]",
+            "[12]",
+            "[13]",
+            "[14]",
+            "[15]",
+            "[16]",
+            "[17]",
+            "[18]",
+            "[19]",
+            "[20]"
+          ],
+          "SQL_templates": [
+            "SELECT \n\t\t\tproject_server.id, \n\t\t\tproject_id, \n\t\t\tserver_id, \n\t\t\tserver.name, \n\t\t\tserver.os, \n\t\t\tserver.ip, \n\t\t\tserver.port, \n\t\t\tserver.owner, \n\t\t\tserver.password, \n\t\t\tserver.path, \n\t\t\tserver.jump_ip, \n\t\t\tserver.jump_port, \n\t\t\tserver.jump_owner, \n\t\t\tserver.jump_password, \n\t\t\tserver.jump_path, \n\t\t\tserver.description,\n\t\t\tproject_server.insert_time, \n\t\t\tproject_server.update_time FROM `project_server` LEFT JOIN `server` ON project_server.server_id = server.id WHERE project_id = ?"
+          ],
+          "log_header_lines": [
+            117,
+            349,
+            581,
+            813,
+            1045,
+            1277,
+            1509,
+            1741,
+            1973,
+            2205,
+            2437,
+            2669,
+            2901,
+            3133,
+            3365,
+            3597,
+            3829,
+            4061,
+            4293,
+            4525
+          ],
+          "coverage": [
+            "github.com/zhenorzz/goploy/cmd/server/task/deploy/deploy.go:122.3,123.1 2 20"
+          ]
+        },
+        "RV-044": {
+          "q": 20,
+          "distinct_args": 20,
+          "argument_vectors": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]",
+            "[6]",
+            "[7]",
+            "[8]",
+            "[9]",
+            "[10]",
+            "[11]",
+            "[12]",
+            "[13]",
+            "[14]",
+            "[15]",
+            "[16]",
+            "[17]",
+            "[18]",
+            "[19]",
+            "[20]"
+          ],
+          "SQL_templates": [
+            "SELECT \n\t\t\tid, \n\t\t\tnamespace_id, \n\t\t\tname, \n\t\t\trepo_type, \n\t\t\turl, \n\t\t\tlabel, \n\t\t\tpath, \n\t\t\tenvironment, \n\t\t\tbranch, \n\t\t\tsymlink_path, \n\t\t\tsymlink_backup_number, \n\t\t\treview, \n\t\t\treview_url,\n\t\t\tscript, \n\t\t\ttransfer_type, \n\t\t\ttransfer_option, \n\t\t\tdeploy_server_mode, \n\t\t\tauto_deploy, \n\t\t\tdeploy_state, \n\t\t\tnotify_type, \n\t\t\tnotify_target, \n\t\t\tproject.\n\t\t\tlast_publish_token, \n\t\t\tinsert_time, \n\t\t\tupdate_time FROM `project` WHERE id = ?"
+          ],
+          "log_header_lines": [
+            39,
+            271,
+            503,
+            735,
+            967,
+            1199,
+            1431,
+            1663,
+            1895,
+            2127,
+            2359,
+            2591,
+            2823,
+            3055,
+            3287,
+            3519,
+            3751,
+            3983,
+            4215,
+            4447
+          ],
+          "coverage": [
+            "github.com/zhenorzz/goploy/cmd/server/task/deploy/deploy.go:110.3,111.1 2 20"
+          ]
+        }
+      },
+      "publish_project_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "write_templates": [
+        "INSERT INTO `publish_trace` (token,project_id,project_name,detail,state,publisher_id,publisher_name,type,ext,insert_time) VALUES (?,?,?,?,?,?,?,?,?,?)",
+        "UPDATE `project_task` SET is_run = ? WHERE id = ?",
+        "UPDATE `project` SET deploy_state = ?, last_publish_token = ?, publisher_id = ?, publisher_name = ? WHERE id = ?"
+      ],
+      "all_event_count": 121,
+      "queued_and_marked_N": true,
+      "log_PASS": true
+    },
+    {
+      "N": 20,
+      "repetition": 2,
+      "log": "goploy\\TestRV041044\\n20_r2.log",
+      "log_sha256": "9683eeb684242c2efbc8689e39b3dc4bb99df2bd1c7686d06f7a59115bf51452",
+      "coverage_sha256": "c3e61764de9cc02e99035712eb9a25766077ec9768ca678aa866e818e93c8993",
+      "targets": {
+        "RV-041": {
+          "q": 20,
+          "distinct_args": 20,
+          "argument_vectors": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]",
+            "[6]",
+            "[7]",
+            "[8]",
+            "[9]",
+            "[10]",
+            "[11]",
+            "[12]",
+            "[13]",
+            "[14]",
+            "[15]",
+            "[16]",
+            "[17]",
+            "[18]",
+            "[19]",
+            "[20]"
+          ],
+          "SQL_templates": [
+            "SELECT \n\t\t\tproject_server.id, \n\t\t\tproject_id, \n\t\t\tserver_id, \n\t\t\tserver.name, \n\t\t\tserver.os, \n\t\t\tserver.ip, \n\t\t\tserver.port, \n\t\t\tserver.owner, \n\t\t\tserver.password, \n\t\t\tserver.path, \n\t\t\tserver.jump_ip, \n\t\t\tserver.jump_port, \n\t\t\tserver.jump_owner, \n\t\t\tserver.jump_password, \n\t\t\tserver.jump_path, \n\t\t\tserver.description,\n\t\t\tproject_server.insert_time, \n\t\t\tproject_server.update_time FROM `project_server` LEFT JOIN `server` ON project_server.server_id = server.id WHERE project_id = ?"
+          ],
+          "log_header_lines": [
+            117,
+            349,
+            581,
+            813,
+            1045,
+            1277,
+            1509,
+            1741,
+            1973,
+            2205,
+            2437,
+            2669,
+            2901,
+            3133,
+            3365,
+            3597,
+            3829,
+            4061,
+            4293,
+            4525
+          ],
+          "coverage": [
+            "github.com/zhenorzz/goploy/cmd/server/task/deploy/deploy.go:122.3,123.1 2 20"
+          ]
+        },
+        "RV-044": {
+          "q": 20,
+          "distinct_args": 20,
+          "argument_vectors": [
+            "[1]",
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]",
+            "[6]",
+            "[7]",
+            "[8]",
+            "[9]",
+            "[10]",
+            "[11]",
+            "[12]",
+            "[13]",
+            "[14]",
+            "[15]",
+            "[16]",
+            "[17]",
+            "[18]",
+            "[19]",
+            "[20]"
+          ],
+          "SQL_templates": [
+            "SELECT \n\t\t\tid, \n\t\t\tnamespace_id, \n\t\t\tname, \n\t\t\trepo_type, \n\t\t\turl, \n\t\t\tlabel, \n\t\t\tpath, \n\t\t\tenvironment, \n\t\t\tbranch, \n\t\t\tsymlink_path, \n\t\t\tsymlink_backup_number, \n\t\t\treview, \n\t\t\treview_url,\n\t\t\tscript, \n\t\t\ttransfer_type, \n\t\t\ttransfer_option, \n\t\t\tdeploy_server_mode, \n\t\t\tauto_deploy, \n\t\t\tdeploy_state, \n\t\t\tnotify_type, \n\t\t\tnotify_target, \n\t\t\tproject.\n\t\t\tlast_publish_token, \n\t\t\tinsert_time, \n\t\t\tupdate_time FROM `project` WHERE id = ?"
+          ],
+          "log_header_lines": [
+            39,
+            271,
+            503,
+            735,
+            967,
+            1199,
+            1431,
+            1663,
+            1895,
+            2127,
+            2359,
+            2591,
+            2823,
+            3055,
+            3287,
+            3519,
+            3751,
+            3983,
+            4215,
+            4447
+          ],
+          "coverage": [
+            "github.com/zhenorzz/goploy/cmd/server/task/deploy/deploy.go:110.3,111.1 2 20"
+          ]
+        }
+      },
+      "publish_project_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "write_templates": [
+        "INSERT INTO `publish_trace` (token,project_id,project_name,detail,state,publisher_id,publisher_name,type,ext,insert_time) VALUES (?,?,?,?,?,?,?,?,?,?)",
+        "UPDATE `project_task` SET is_run = ? WHERE id = ?",
+        "UPDATE `project` SET deploy_state = ?, last_publish_token = ?, publisher_id = ?, publisher_name = ? WHERE id = ?"
+      ],
+      "all_event_count": 121,
+      "queued_and_marked_N": true,
+      "log_PASS": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "cmd/server/task/deploy/deploy.go",
+      "pinned_sha256": "dc341b92c10bf0b109bd039faf6391f4920333a4993df5111e9fb7dab8f0de38",
+      "copy_sha256": "dc341b92c10bf0b109bd039faf6391f4920333a4993df5111e9fb7dab8f0de38",
+      "matches": true,
+      "lines": [
+        [
+          103,
+          153
+        ],
+        [
+          155,
+          189
+        ]
+      ]
+    },
+    {
+      "path": "internal/model/project.go",
+      "pinned_sha256": "1d738258c5f133b525af485488a50427daee19b14e28a87c0b8abec705609add",
+      "copy_sha256": "1d738258c5f133b525af485488a50427daee19b14e28a87c0b8abec705609add",
+      "matches": true,
+      "lines": [
+        [
+          221,
+          233
+        ],
+        [
+          483,
+          550
+        ]
+      ]
+    },
+    {
+      "path": "internal/model/project_server.go",
+      "pinned_sha256": "0294d6f4ce5945d6474d523b467ae413ee2fa52e176f74e205f1ca2eff048d2a",
+      "copy_sha256": "0294d6f4ce5945d6474d523b467ae413ee2fa52e176f74e205f1ca2eff048d2a",
+      "matches": true,
+      "lines": [
+        [
+          31,
+          88
+        ]
+      ]
+    },
+    {
+      "path": "internal/model/project_task.go",
+      "pinned_sha256": "781d658ffdd13cb4d6f0c2ed72b723b3accf7ff254bfdb25fd9da0a01def3c16",
+      "copy_sha256": "781d658ffdd13cb4d6f0c2ed72b723b3accf7ff254bfdb25fd9da0a01def3c16",
+      "matches": true,
+      "lines": [
+        [
+          108,
+          135
+        ]
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "packet_id": "RV-041",
+      "accepted": true,
+      "proposed_label": "양성",
+      "C1": "실제 SELECT가 ProjectServer.GetBindServerListByProjectID 및 원122줄에 함께 귀속",
+      "C2": "실제 int project_id 1..N; 두 반복 모두 q=d=1,5,20",
+      "C3": "DB project_task materialized list; 조회에 Limit 없음; N20은 상한으로 취급하지 않음",
+      "C4": "서버 연결 SELECT는 project_server와 server를 읽는다. 같은 반복의 writes는 project_task, project, publish_trace이며 읽은 연결/서버 행을 갱신하지 않는다. 루프는 채널 소비·pagination이 아닌 materialized task 목록이다. 해당 읽기에 강제되는 최신상태 재조회 또는 이전 결과 의존 근거가 없어 일반 읽기로 수용. 전체 배포의 batch 의미보존 보장은 아님."
+    },
+    {
+      "packet_id": "RV-044",
+      "accepted": true,
+      "proposed_label": "반복 쓰기",
+      "C1": "원110줄 Project.GetData SELECT 확인",
+      "C2": "실제 project.id 1..N, 두 반복 q=d=1,5,20",
+      "C3": "041과 동일 목록 출처",
+      "C4": "소스가 조회한 project에 PublisherID/Name, DeployState, LastPublishToken을 설정 후 같은 project.ID로 Publish UPDATE한다. 로그의 SELECT 인자 ID와 UPDATE 마지막 id를 전부 대응 확인. 같은 행 읽기-수정-쓰기 운영 기준에 부합하며 binding행을 읽는041과 구분한다. DB와 반환값을 소비하는 정상 경로의 재분류이지 원 AI 오류의 자동 확정이 아니다."
+    }
+  ],
+  "fixture_review": {
+    "real_driver": "go-sql-driver/mysql wrapped at prepared Query/Exec",
+    "original_cronTask_called": true,
+    "seeded_admin_asserted": true,
+    "schema_matches_pinned": true,
+    "queries_logged_before_driver_return": true,
+    "successful_postconditions": "queued=N and marked_run=N after actual cronTask; FAIL/skip path could not satisfy these for all seeded rows",
+    "worker_started": false,
+    "external_deployment_performed": false,
+    "harness_sha256": "42d15673ad9701f7cbe8232dcc6f5681cd106494fca586f58cb9e48c3cc8d751",
+    "binary_sha256_at_review": "e170e87ea0dd67d758ebed5016aef6cd69e8b578d26bc1f185762d9eb39f4ad2"
+  },
+  "limitations": [
+    "비가림 AI 후속 검토이며 사람 전문가 검증 아님.",
+    "격리 로컬 DB·정상 synthetic fixture의 실제 cronTask+enqueue 범위; SSH/git 배포 worker는 실행하지 않았음.",
+    "SQL 기록이 driver 반환 이전이지만 target 오류시 continue 및 queue/marked N 검사와 PASS를 함께 확인하여 정상완료를 판정했다. 일반 운영에서 모든 경로의 성공 또는 batch equivalence를 주장하지 않는다.",
+    "검토 시점 소스/바이너리 해시는 실행 순간의 독립 attestation을 대체하지 않는다.",
+    "RV-063 및 semaphore RV-020은 승인 범위에 포함하지 않으며 미확정 유지. 기존 source-only6건은 실행성공·감사미확정 제외로 승격하지 않음."
+  ],
+  "result_inputs": [
+    {
+      "packet_id": "RV-041",
+      "file": "goploy/RV-041.json",
+      "sha256": "f949309e5ffacc3c54ae25ba11643ccd37ef54f4319dee9c868b189fcc483d60"
+    },
+    {
+      "packet_id": "RV-044",
+      "file": "goploy/RV-044.json",
+      "sha256": "22eae497c41760e835735fe61d80d1bcc0fb0257abed161397efef9de4ea6dc2"
+    }
+  ]
+}

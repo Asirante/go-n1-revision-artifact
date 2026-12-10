@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-054",
+  "repository": "knadh/listmonk",
+  "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "cmd/upgrade.go",
+  "loop_line": 79,
+  "call_line": 81,
+  "column": 13,
+  "kind": "dynamic",
+  "callee": "(함수 값)",
+  "expression": "m.fn(db, fs, ko, lo)",
+  "source_sha256": "78592d1c38087b2ae59a3278f84fa5b2e1d04005ae4b345d01c99eb2bde52d7d",
+  "code_excerpt": "64: \t\t}\n65: \t}\n66: \n67: \t_, toRun, err := getPendingMigrations(db)\n68: \tif err != nil {\n69: \t\tlo.Fatalf(\"error checking migrations: %v\", err)\n70: \t}\n71: \n72: \t// No migrations to run.\n73: \tif len(toRun) == 0 {\n74: \t\tlo.Printf(\"no upgrades to run. Database is up to date.\")\n75: \t\treturn\n76: \t}\n77: \n78: \t// Execute migrations in succession.\n79: \tfor _, m := range toRun {\n80: \t\tlo.Printf(\"running migration %s\", m.version)\n81: \t\tif err := m.fn(db, fs, ko, lo); err != nil {\n82: \t\t\tlo.Fatalf(\"error running migration %s: %v\", m.version, err)\n83: \t\t}\n84: \n85: \t\t// Record the migration version in the settings table. There was no\n86: \t\t// settings table until v0.7.0, so ignore the no-table errors.\n87: \t\t// For nightly builds, skip recording so migrations re-run on each boot.\n88: \t\tif record {\n89: \t\t\tif err := recordMigrationVersion(m.version, db); err != nil {\n90: \t\t\t\tif isTableNotExistErr(err) {\n91: \t\t\t\t\tcontinue\n92: \t\t\t\t}\n93: \t\t\t\tlo.Fatalf(\"error recording migration version %s: %v\", m.version, err)\n94: \t\t\t}\n95: \t\t}\n96: \t}\n97: \n98: \tlo.Printf(\"upgrade complete\")\n99: }\n100: \n101: // checkUpgrade checks if the current database schema matches the expected\n102: // binary version.\n103: func checkUpgrade(db *sqlx.DB) {\n104: \tlastVer, toRun, err := getPendingMigrations(db)\n105: \tif err != nil {\n106: \t\tlo.Fatalf(\"error checking migrations: %v\", err)\n107: \t}\n108: \n109: \t// No migrations to run.\n110: \tif len(toRun) == 0 {\n111: \t\treturn\n112: \t}\n113: \n114: \tvar vers []string"
+}

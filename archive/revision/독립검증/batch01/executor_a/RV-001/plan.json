@@ -1,0 +1,29 @@
+{
+  "packet_id": "RV-001",
+  "phase": "pre-execution",
+  "created_utc": "2026-12-10T08:29:05.055973+00:00",
+  "call_identity": "services/export/Schedule.go:25",
+  "input_plan": "Inspect pinned implementation and normal input origin, then construct N=1,5,20 inputs only where operationally permitted. Execute each twice in independent processes.",
+  "branch_plan": "Reach the specified callee at its original call site; distinguish other calls on same line if applicable. Record fixed-source bounds or branch failures explicitly.",
+  "instrumentation": "Add tests and runtime tracing only to archived workspace copies. Record target reach, iteration count, SQL with arguments and call stack; exclude setup/cleanup from observation window. Real database driver where SQL is reachable.",
+  "observations": [
+    "I(N)",
+    "target C(N)",
+    "SQL q(N)",
+    "distinct arguments d(N)",
+    "branch reach",
+    "errors",
+    "cross-iteration state dependency"
+  ],
+  "retry_policy": "At most one justified environment/harness repair after an execution failure.",
+  "model_identity": "unknown",
+  "exposure": "No prohibited old result or label seen. Initial protocol read had encoding corruption; reread UTF-8.",
+  "concrete_plan": {
+    "caller": "ScheduleExporter.load",
+    "callee": "getSchedules(vals)",
+    "fixture": "N persisted projects via CreateProject; ProjectExporter contains these exact DB projects. Zero schedules per project is a valid export input. Actual SqlDb store and exporter chain.",
+    "branch": "Successful GetProjectSchedules at line21 reaches getSchedules at25 each iteration.",
+    "attribution": "gorp trace SQL+args+runtime stack; go count coverage Schedule.go blocks proves line25 and pure helper entry. SQL at line21 is separate and excluded from target SQL."
+  },
+  "refined_before_execution_utc": "2026-12-10T08:33:10.928036+00:00"
+}

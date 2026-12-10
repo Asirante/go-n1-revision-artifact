@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-033",
+  "repository": "muety/wakapi",
+  "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "routes/api/heartbeat.go",
+  "loop_line": 54,
+  "call_line": 55,
+  "column": 4,
+  "kind": "iface",
+  "callee": "(v5.Router).Options",
+  "expression": "r.Options(route.Pattern, cors.AllowAll().HandlerFunc)",
+  "source_sha256": "af4455e88c573609c8990704311efb4ca4e5f573c034a0565eee939b8c899244",
+  "code_excerpt": "39: \t\tr.Use(\n40: \t\t\tmiddlewares.NewApiAuthenticateMiddleware(h.userSrvc).WithOptionalForMethods(http.MethodOptions).WithFullAccessOnly(true).Handler,\n41: \t\t\tcustomMiddleware.NewWakatimeRelayMiddleware().Handler,\n42: \t\t)\n43: \t\t// see https://github.com/muety/wakapi/issues/203\n44: \t\tr.Post(\"/heartbeat\", h.Post)\n45: \t\tr.Post(\"/heartbeats\", h.Post)\n46: \t\tr.Post(\"/users/{user}/heartbeats\", h.Post)\n47: \t\tr.Post(\"/users/{user}/heartbeats.bulk\", h.Post)\n48: \t\tr.Post(\"/v1/users/{user}/heartbeats\", h.Post)\n49: \t\tr.Post(\"/v1/users/{user}/heartbeats.bulk\", h.Post)\n50: \t\tr.Post(\"/compat/wakatime/v1/users/{user}/heartbeats\", h.Post)\n51: \t\tr.Post(\"/compat/wakatime/v1/users/{user}/heartbeats.bulk\", h.Post)\n52: \n53: \t\t// https://github.com/muety/wakapi/issues/690\n54: \t\tfor _, route := range r.Routes() {\n55: \t\t\tr.Options(route.Pattern, cors.AllowAll().HandlerFunc)\n56: \t\t}\n57: \t})\n58: }\n59: \n60: // @Summary Push a new heartbeat\n61: // @ID post-heartbeat\n62: // @Tags heartbeat\n63: // @Accept json\n64: // @Param heartbeat body models.Heartbeat true \"A single heartbeat\"\n65: // @Security ApiKeyAuth\n66: // @Success 201\n67: // @Router /heartbeat [post]\n68: func (h *HeartbeatApiHandler) Post(w http.ResponseWriter, r *http.Request) {\n69: \tuser, err := routeutils.CheckEffectiveUser(w, r, h.userSrvc, \"current\")\n70: \tif err != nil {\n71: \t\treturn // response was already sent by util function\n72: \t}\n73: \n74: \tvar heartbeats []*models.Heartbeat\n75: \theartbeats, err = routeutils.ParseHeartbeats(r)\n76: \tif err != nil {\n77: \t\tconf.Log().Request(r).Error(\"error occurred\", \"error\", err.Error())\n78: \t\tw.WriteHeader(http.StatusBadRequest)\n79: \t\tw.Write([]byte(err.Error()))\n80: \t\treturn\n81: \t}\n82: \n83: \tuserAgentHeader := r.Header.Get(\"User-Agent\")\n84: \tparsedHeader, _ := utils.ParseUserAgent(userAgentHeader)\n85: \tmachineNameHeader := r.Header.Get(\"X-Machine-Name\")\n86: \n87: \tcreationResults := make(v1.HeartbeatCreationResults, len(heartbeats))\n88: \tvalidHeartbeats := make([]*models.Heartbeat, 0, len(heartbeats))\n89: "
+}

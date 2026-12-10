@@ -1,0 +1,26 @@
+{
+  "different_row_facts": "Parent role deletion occurs after the permission loop; role row is different from permission and policy-rule rows.",
+  "packet_id": "RV-083",
+  "read_templates": [
+    {
+      "branches": "Absent old permission returns without update. Observed referencing permissions exist and role removal updates each.",
+      "same_iteration_write": "getPermission retrieves oldPermission, then UpdatePermission writes SAME permission at179 after role removed.",
+      "table_key": "permission, owner AND name"
+    },
+    {
+      "branches": "Fixture seeds permission records directly, so actual policy-rule reads may initially be empty. A source possibility of policy mutation is not an assertion that every empty read returned a row subsequently changed. Exact logs must distinguish actual writes.",
+      "same_iteration_write": "Target policy validation/refresh reads this permission's policy-key subset; updatePermissionsPolicies can remove/add policy rows for SAME permission identity according to role/policy diff.",
+      "table_key": "permission_rule, ptype=p AND v5=permission identity"
+    },
+    {
+      "branches": "Repeated table metadata reads have low distinctness and must not be combined with permission reads to meet per-template d thresholds.",
+      "same_iteration_write": "These are adapter schema-discovery reads, not the permission row. Adapter construction can initialize its policy table; they are not varying business-row lookups by permission key.",
+      "table_key": "INFORMATION_SCHEMA TABLES/COLUMNS/STATISTICS by database/table"
+    }
+  ],
+  "source_refs": [
+    "batch03 casdoor object/role.go:211-226",
+    "object/permission.go:114-201",
+    "object/permission_enforcer.go:30-100,531-608"
+  ]
+}

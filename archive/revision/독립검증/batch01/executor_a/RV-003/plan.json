@@ -1,0 +1,29 @@
+{
+  "packet_id": "RV-003",
+  "phase": "pre-execution",
+  "created_utc": "2026-12-10T08:29:05.118130+00:00",
+  "call_identity": "pkg/filemanager/workflows/archive.go:625",
+  "input_plan": "Inspect pinned implementation and normal input origin, then construct N=1,5,20 inputs only where operationally permitted. Execute each twice in independent processes.",
+  "branch_plan": "Reach the specified callee at its original call site; distinguish other calls on same line if applicable. Record fixed-source bounds or branch failures explicitly.",
+  "instrumentation": "Add tests and runtime tracing only to archived workspace copies. Record target reach, iteration count, SQL with arguments and call stack; exclude setup/cleanup from observation window. Real database driver where SQL is reachable.",
+  "observations": [
+    "I(N)",
+    "target C(N)",
+    "SQL q(N)",
+    "distinct arguments d(N)",
+    "branch reach",
+    "errors",
+    "cross-iteration state dependency"
+  ],
+  "retry_policy": "At most one justified environment/harness repair after an execution failure.",
+  "model_identity": "unknown",
+  "exposure": "No prohibited old result or label seen. Initial protocol read had encoding corruption; reread UTF-8.",
+  "concrete_plan": {
+    "caller": "SlaveCreateArchiveTask.Do (target); direct fs helper supplement only",
+    "callee": "fs.WithEntity(entity)",
+    "fixture": "Supplement: N real ent.Entity models wrapped by actual fs.NewEntity and passed to actual fs.WithEntity; apply returned option and check identity. Six independent processes. This is NOT execution of target workflow loop.",
+    "branch": "Workflow site needs serialized task, dependency context, storage policies, temp workspace and entity sources. Direct helper supplement avoids pretending workflow reach.",
+    "instrumentation": "Count coverage on fs.go helper and closure only. Original workflow-site coverage unavailable in this supplement. Record structure_only even if helper runs succeed."
+  },
+  "refined_before_execution_utc": "2026-12-10T08:34:54.236346+00:00"
+}

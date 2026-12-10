@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-003",
+  "repository": "miniflux/v2",
+  "commit": "4e6d7f93b2e9c036bd7a0b5299d0bd70f36718b4",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "internal/reader/processor/reading_time.go",
+  "loop_line": 80,
+  "call_line": 83,
+  "column": 26,
+  "kind": "dynamic",
+  "callee": "(함수 값)",
+  "expression": "scenario.fetchFunc(entry.URL)",
+  "source_sha256": "3f75003ea97924d78e9382f93d99fd596e2b877858d1c20dd35506a5c96cc8fb",
+  "code_excerpt": "65: \t}\n66: \n67: \t// Define watch time fetching scenarios\n68: \twatchTimeScenarios := [...]struct {\n69: \t\tshouldFetch func(*model.Entry) bool\n70: \t\tfetchFunc   func(string) (int, error)\n71: \t\tplatform    string\n72: \t}{\n73: \t\t{shouldFetchYouTubeWatchTimeForSingleEntry, fetchYouTubeWatchTimeForSingleEntry, \"YouTube\"},\n74: \t\t{shouldFetchNebulaWatchTime, fetchNebulaWatchTime, \"Nebula\"},\n75: \t\t{shouldFetchOdyseeWatchTime, fetchOdyseeWatchTime, \"Odysee\"},\n76: \t\t{shouldFetchBilibiliWatchTime, fetchBilibiliWatchTime, \"Bilibili\"},\n77: \t}\n78: \n79: \t// Iterate through scenarios and attempt to fetch watch time\n80: \tfor _, scenario := range watchTimeScenarios {\n81: \t\tif scenario.shouldFetch(entry) {\n82: \t\t\tif entryIsNew {\n83: \t\t\t\tif watchTime, err := scenario.fetchFunc(entry.URL); err != nil {\n84: \t\t\t\t\tslog.Warn(\"Unable to fetch watch time\",\n85: \t\t\t\t\t\tslog.String(\"platform\", scenario.platform),\n86: \t\t\t\t\t\tslog.Int64(\"user_id\", user.ID),\n87: \t\t\t\t\t\tslog.Int64(\"entry_id\", entry.ID),\n88: \t\t\t\t\t\tslog.String(\"entry_url\", entry.URL),\n89: \t\t\t\t\t\tslog.Int64(\"feed_id\", feed.ID),\n90: \t\t\t\t\t\tslog.String(\"feed_url\", feed.FeedURL),\n91: \t\t\t\t\t\tslog.Any(\"error\", err),\n92: \t\t\t\t\t)\n93: \t\t\t\t} else {\n94: \t\t\t\t\tentry.ReadingTime = watchTime\n95: \t\t\t\t}\n96: \t\t\t} else {\n97: \t\t\t\tentry.ReadingTime = store.GetReadTime(feed.ID, entry.Hash)\n98: \t\t\t}\n99: \t\t\tbreak\n100: \t\t}\n101: \t}\n102: \n103: \t// Fallback to text-based reading time estimation\n104: \tif entry.ReadingTime == 0 && entry.Content != \"\" {\n105: \t\tentry.ReadingTime = readingtime.EstimateReadingTime(entry.Content, user.DefaultReadingSpeed, user.CJKReadingSpeed)\n106: \t}\n107: }"
+}

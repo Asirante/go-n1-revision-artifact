@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-061",
+  "repository": "go-admin-team/go-admin",
+  "commit": "e6b9fea4241480fb8da3c72b05adebff9d68e0f1",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "common/health/health.go",
+  "loop_line": 132,
+  "call_line": 133,
+  "column": 27,
+  "kind": "static",
+  "callee": "health.safely",
+  "expression": "safely(c.name, func() error { return c.fn(ctx) })",
+  "source_sha256": "0d040d777e41f8075202bfefae8463a5e5f88016c9282dddfc4e8b774f427416",
+  "code_excerpt": "117: \tcopy(out, extra)\n118: \treturn out\n119: }\n120: \n121: // Ready asks every dependency this process cannot serve a request without.\n122: //\n123: // The queue is deliberately absent. Nothing on AdapterQueue answers \"are you\n124: // reachable\" without publishing something, the memory backend cannot fail, and\n125: // a queue that is down degrades logging rather than stopping requests - which\n126: // is a reason to alert, not a reason to leave the load balancer pool.\n127: func Ready(ctx context.Context) []Check {\n128: \tchecks := []Check{\n129: \t\tsafely(\"database\", func() error { return pingDB(ctx) }),\n130: \t\tsafely(\"cache\", probeCache),\n131: \t}\n132: \tfor _, c := range registered() {\n133: \t\tchecks = append(checks, safely(c.name, func() error { return c.fn(ctx) }))\n134: \t}\n135: \treturn checks\n136: }\n137: \n138: // safely turns a panic into a failed check.\n139: //\n140: // Not defensive habit: the accessors hand back wrappers, not the resources.\n141: // sdk.Runtime.GetCacheAdapter builds a runtime.Cache around whatever is\n142: // configured and returns it even when nothing is - so the value is not nil, the\n143: // cache inside it is, and the first call dereferences it. A nil check cannot\n144: // see that, and the same is true of GetQueueAdapter.\n145: //\n146: // Whatever the reason, a probe is the last thing that should be able to take\n147: // the process down: the caller is asking whether this instance is well, and\n148: // killing it to answer is the wrong reply.\n149: func safely(name string, fn func() error) (c Check) {\n150: \tc = Check{Name: name}\n151: \tdefer func() {\n152: \t\tif r := recover(); r != nil {\n153: \t\t\tc.OK, c.Err = false, fmt.Sprintf(\"the check panicked: %v\", r)\n154: \t\t}\n155: \t}()\n156: \tif err := fn(); err != nil {\n157: \t\tc.Err = err.Error()\n158: \t\treturn c\n159: \t}\n160: \tc.OK = true\n161: \treturn c\n162: }\n163: \n164: // Healthy reports whether every check passed.\n165: func Healthy(checks []Check) bool {\n166: \tfor _, c := range checks {\n167: \t\tif !c.OK {"
+}

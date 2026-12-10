@@ -1,0 +1,2 @@
+import pathlib
+p=pathlib.Path(__file__).resolve().parent/'run_harness.py';s=p.read_text(encoding='utf-8-sig').replace('for n in (1,5,20):','for n in ((8,10,15) if packet=="RV-017" else (1,5,20)):').replace("env['BLIND_N']=str(n);cmd=","env['BLIND_N']=str(n);env['BLIND_PLATFORM']={8:'android',10:'pc',15:'web'}.get(n,'');cmd=").replace("'-test.v','-test.coverprofile='","'-test.v','-test.timeout=90s','-test.coverprofile='");p.write_text(s)

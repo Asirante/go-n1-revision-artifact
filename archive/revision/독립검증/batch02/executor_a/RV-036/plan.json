@@ -1,0 +1,22 @@
+{
+  "packet_id": "RV-036",
+  "created_utc": "2026-12-10T08:49:32.947420+00:00",
+  "call_identity": {
+    "packet_id": "RV-036",
+    "file": "store/db/mysql/attachment_delete.go",
+    "loop_line": 67,
+    "call_line": 88,
+    "column": 40,
+    "callee": "mysql.mysqlSpaceMemberActive",
+    "expression": "mysqlSpaceMemberActive(ctx, tx, *snapshot.SpaceID, actorUserID)",
+    "call_kind": "static",
+    "purpose": "syntax identity only; no prior judgment or detector result"
+  },
+  "runs": "N1,5,20 twice independent processes",
+  "fixture": "Fresh per-process isolated MySQL DB with original LATEST.sql schema. Actual store facade and MySQL driver; active USER actor1. Add-only instrumentation exposes existing mysql.DB over trace-wrapped real sql.DB, no original source edits.",
+  "branch": "N distinct actor-owned attachments bound one per memo, one existing Space per memo, actor ACTIVE USER member of each. Exact expected content map. Real Store.DeleteAttachmentsWithPolicy reaches transactional authorization loop, then deletes N rows.",
+  "attribution": "Isolate target mysql.mysqlSpaceMemberActive via query text, argument vectors and runtime stacks. Cover exact attachment_delete.go88. Other authorization queries and DELETEs retained but excluded from target read count.",
+  "operational_constraints": "No fabricated query mocks; actual schema, rows, driver and app methods. All setup/cleanup outside measurement. For authorization, retain current-state reads inside deletion transaction; no semantics-preserving batching claim.",
+  "retry_policy": "one justified environment/harness repair maximum",
+  "model_identity": "unknown"
+}

@@ -1,0 +1,29 @@
+{
+  "decision": "accepted_evidence",
+  "evidence_type": "actual_bounded_initialization_execution",
+  "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+  "justification": "Unmodified controller.init executes the literal 17-channel list, skips Azure and reaches exact line89 block16 times in each of two independent processes. GetCompatibleChannelMeta is a closed switch over in-memory model lists. N20 was not fabricated by mutating the fixed list.",
+  "limitations": [
+    "This is fixed-source initialization, not N1/5/20 scaling. No separate DB-server trace was collected; zero target SQL is supported by closed callee source plus actual reach."
+  ],
+  "observations": {
+    "independent_processes": 2,
+    "literal_source_size": 17,
+    "target_calls_per_process": 16,
+    "target_read_SQL_by_closed_source": 0
+  },
+  "packet_id": "RV-004",
+  "protocol_compliance": "Source-defined fixed-list exception; actual bounded initialization reached, no synthetic N1/5/20 experiment.",
+  "references": [
+    "executor_a/RV-004/plan.json",
+    "executor_a/RV-004/harness.go.txt",
+    "executor_a/RV-004/n17_r1.cover",
+    "executor_a/RV-004/n17_r2.cover",
+    "quality_review/independent_callee_extracts.json",
+    "quality_review/independent_observations.json",
+    "quality_review/copy_integrity.json",
+    "executor_a/RV-004/result.json"
+  ],
+  "required_next_steps": [],
+  "verification_basis": "actual_bounded_initialization_execution"
+}

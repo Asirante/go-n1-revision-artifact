@@ -1,0 +1,117 @@
+{
+  "scope": "후속 결과 품질게이트: 새 실행7건 및 기존 실행 근거 재연결2건. 기존 source-only 결과 자체는 변경하지 않음. 재연결은 새 독립 실험으로 세지 않음.",
+  "entries": [
+    {
+      "packet_id": "RV-041",
+      "accepted": true,
+      "result_file": "goploy/RV-041.json",
+      "result_sha256": "f949309e5ffacc3c54ae25ba11643ccd37ef54f4319dee9c868b189fcc483d60",
+      "reason": "서버 연결 SELECT는 project_server와 server를 읽는다. 같은 반복의 writes는 project_task, project, publish_trace이며 읽은 연결/서버 행을 갱신하지 않는다. 루프는 채널 소비·pagination이 아닌 materialized task 목록이다. 해당 읽기에 강제되는 최신상태 재조회 또는 이전 결과 의존 근거가 없어 일반 읽기로 수용. 전체 배포의 batch 의미보존 보장은 아님.",
+      "recommended_label": "양성",
+      "quality_report": "goploy.json",
+      "blinded": false,
+      "human_expert_review": false
+    },
+    {
+      "packet_id": "RV-044",
+      "accepted": true,
+      "result_file": "goploy/RV-044.json",
+      "result_sha256": "22eae497c41760e835735fe61d80d1bcc0fb0257abed161397efef9de4ea6dc2",
+      "reason": "소스가 조회한 project에 PublisherID/Name, DeployState, LastPublishToken을 설정 후 같은 project.ID로 Publish UPDATE한다. 로그의 SELECT 인자 ID와 UPDATE 마지막 id를 전부 대응 확인. 같은 행 읽기-수정-쓰기 운영 기준에 부합하며 binding행을 읽는041과 구분한다. DB와 반환값을 소비하는 정상 경로의 재분류이지 원 AI 오류의 자동 확정이 아니다.",
+      "recommended_label": "반복 쓰기",
+      "quality_report": "goploy.json",
+      "blinded": false,
+      "human_expert_review": false
+    },
+    {
+      "packet_id": "RV-011",
+      "accepted": true,
+      "result_file": "homebox/RV-011/result.json",
+      "result_sha256": "82be68d01b960cd621dbd586af527fa57f5d6c1aa7305542e41ade5687d15740",
+      "reason": "CheckRef의 SELECT는 원294와 구체 repository stack에 함께 귀속되고 실제 groupUUID/import_ref 값이 N개 구별된다. 두 반복 q=d=1,5,20. 동일 group/ref를 가진 entity INSERT 및 그 id의 UPDATE를 로그에서 대응 확인했다. 소스도 CheckRef 후 createRequired 분기와 같은 ref Create/GetByRef 및 UpdateByGroup을 연결한다. 동일 키 존재 확인 후 생성하는 조회를 반복 쓰기로 보는 공통 운영 기준에 부합한다.",
+      "recommended_label": "반복 쓰기",
+      "quality_report": "homebox.json",
+      "blinded": false,
+      "human_expert_review": false
+    },
+    {
+      "packet_id": "RV-046",
+      "accepted": true,
+      "result_file": "homebox/RV-046/result.json",
+      "result_sha256": "4108f239ae14dcff550e09f135a2759f3c1db9189e62fe979a35e5731804f49d",
+      "reason": "정확한 지정 entityServiceTracer()는 tags branch315에서 N회 도달했고 전체 import는 완료했다. 모든 기록 SQL에서 해당 accessor stack은 없고 주변 태그·entity SQL은 분리했다. 고정 본문은 otel.Tracer(service)에 위임하며 의존성 기본 provider의 캐시/생성 경로를 확인했다.",
+      "recommended_label": "음성",
+      "quality_report": "homebox.json",
+      "blinded": false,
+      "human_expert_review": false
+    },
+    {
+      "packet_id": "RV-066",
+      "accepted": true,
+      "result_file": "listmonk/RV-066/result.json",
+      "result_sha256": "03bf8a7607dce6008d1956aafe8e7871a8804fe7b6e2c2948cc7b8c0c96e59e0",
+      "reason": "실제 저장 사용자와 제한된 list 권한 경로에서 원623 checkCampaignPerm과 core.CampaignHasLists SQL이 함께 귀속된다. 실제 인자 campaign ID1..N 및 고정 허용list {1}, I=q=d=N을 두 번씩 확인. 지정 permission path에 쓰기·cursor·페이지·최신상태 재조회 의존은 없다. 별도 analytics CTE는648줄이어서 목표에서 제외했다.",
+      "recommended_label": "양성",
+      "quality_report": "listmonk.json",
+      "blinded": false,
+      "human_expert_review": false
+    },
+    {
+      "packet_id": "RV-109",
+      "accepted": true,
+      "result_file": "listmonk/RV-109/result.json",
+      "result_sha256": "1499e8620388c34a65293f35b30da85a05abba86ce9a3a14f25b2561960e274a",
+      "reason": "실제 원 호출 및 C4 keyset pagination/stream 제외 근거 수용. 일반 I=N/kN 조건은 불충족(strict_protocol_success=false)이며 관리자 사후 terminal empty 예외 수용에 한정한다. 출판 공개 및 RV109 제외 protocol-strict 민감도 분석 필요.",
+      "recommended_label": "음성",
+      "quality_report": "listmonk.json",
+      "blinded": false,
+      "human_expert_review": false,
+      "source_structural_accepted": true,
+      "strict_protocol_success": false,
+      "pending_terminal_exception_approval": false,
+      "administrative_exception_file": "quality_review/RV-109_관리자_예외판단.json",
+      "administrative_exception_sha256": "f2cf8b14acee47785493aa99e40aaeb438788ba86e8b5d4882e945d1ea59d1bc"
+    },
+    {
+      "packet_id": "RV-018",
+      "accepted": true,
+      "result_file": "quality_review/reuse_RV-018.json",
+      "result_sha256": "a84546f0479246bcce5f3f7376472097a93933b7f2b0a356b868080787cd29a2",
+      "reason": "원 GetObjectTimeline을 실행한 RV028의 여섯 로그에서 원141 블록이 N회 도달했다. 실제 정상 config93 edited 분기로 N개 revision comment를 반환했다. formatActivity433-449의 완전한 정적 본문은 문자열 비교/상수 반환만 수행한다. RV028의 revision SQL 계수를 RV018에 전용하지 않고, 원 호출 도달과 C1 소스 폐쇄성을 결합한다.",
+      "recommended_label": "음성",
+      "status": "existing_execution_evidence_reused",
+      "independent_new_experiment_count": 0,
+      "same_fixed_source": true,
+      "actual_target_coverage_verified": true,
+      "provenance_source_packet": "RV-028",
+      "blinded": false,
+      "human_expert_review": false
+    },
+    {
+      "packet_id": "RV-003",
+      "accepted": true,
+      "result_file": "quality_review/reuse_RV-003.json",
+      "result_sha256": "c6ce307ccac4aaf6b66add488ac104a21f4380a6bb1533e16a5f8364d3b9f040",
+      "reason": "RV050은 helper만이 아니라 실제 SlaveCreateArchiveTask.Do를 완료하고 ZIP N개 엔트리를 검증했다. 원625를 포함하는623-628의 straight-line 블록이 N회 도달했다. WithEntity의 정적 구현은 closure 생성이며 Apply도 메모리 필드 대입뿐이다. 지정 호출에 한한 C1 음성 근거와 실제 도달의 결합을 수용한다.",
+      "recommended_label": "음성",
+      "status": "existing_execution_evidence_reused",
+      "independent_new_experiment_count": 0,
+      "same_fixed_source": true,
+      "actual_target_coverage_verified": true,
+      "provenance_source_packet": "RV-050",
+      "blinded": false,
+      "human_expert_review": false
+    },
+    {
+      "packet_id": "RV-127",
+      "accepted": true,
+      "result_file": "memos/RV-127.json",
+      "result_sha256": "5f48d1f23a106c9ae244bb70d55dabd85132d1bee3f9cc3a7d5410729a08fefe",
+      "reason": "사전 존재하고 archive에 포함되지 않은 서로 다른 부모의 조회 경로에 한정한다. 부모 조회는 자식 생성 전에 이루어지며, 모든 기록 write는 다른 UID의 새 memo INSERT와 새 child->existing parent COMMENT 관계 INSERT뿐이다. 부모 memo 행에 UPDATE/DELETE가 없다. 조회한 부모의 식별자를 새 관계에 쓰는 동작은 동일 부모 행의 읽기-수정-쓰기가 아니다. materialized archive 반복으로 stream/pagination이 아니며 해당 경로의 부모 상태는 앞선 자식 생성 결과에 의존하지 않는다. 따라서 혼합 쓰기 안의 별개 행 읽기에 대한 일반 C4 읽기 기준을 수용한다.",
+      "recommended_label": "양성",
+      "quality_report": "memos.json",
+      "blinded": false,
+      "human_expert_review": false
+    }
+  ]
+}

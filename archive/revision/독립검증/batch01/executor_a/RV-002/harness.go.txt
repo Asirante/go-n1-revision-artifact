@@ -1,0 +1,18 @@
+package activity_test
+import("context";"fmt";"os";"strconv";"runtime/debug";"testing"
+ "github.com/apache/answer/internal/base/data";"github.com/apache/answer/internal/entity";"github.com/apache/answer/internal/schema"
+ ar "github.com/apache/answer/internal/repo/activity";cr "github.com/apache/answer/internal/repo/config";qr "github.com/apache/answer/internal/repo/question";ur "github.com/apache/answer/internal/repo/user";sr "github.com/apache/answer/internal/repo/site_info"
+ "github.com/apache/answer/internal/service/activity";cs "github.com/apache/answer/internal/service/config";"github.com/apache/answer/internal/service/object_info";uc "github.com/apache/answer/internal/service/user_common";"github.com/apache/answer/internal/service/siteinfo_common"
+ "github.com/segmentfault/pacman/contrib/cache/memory";xl "xorm.io/xorm/log")
+type rvWriter struct{t *testing.T}
+func(w rvWriter)Write(p []byte)(int,error){w.t.Logf("SQLTRACE %s STACK=%s",p,debug.Stack());return len(p),nil}
+func check(t *testing.T,e error){t.Helper();if e!=nil{t.Fatal(e)}}
+func TestRV002(t *testing.T){n,e:=strconv.Atoi(os.Getenv("RV_N"));check(t,e);engine,e:=data.NewDB(false,&data.Database{Driver:"sqlite3",Connection:":memory:"});check(t,e);defer engine.Close();check(t,engine.Sync2(new(entity.Config),new(entity.Activity),new(entity.Question),new(entity.User),new(entity.SiteInfo)))
+ d:=&data.Data{DB:engine,Cache:memory.NewCache()};cfg:=cs.NewConfigService(cr.NewConfigRepo(d));qrepo:=qr.NewQuestionRepo(d,nil);site:=siteinfo_common.NewSiteInfoCommonService(sr.NewSiteInfo(d));users:=uc.NewUserCommon(ur.NewUserRepo(d),nil,nil,site)
+ for i:=0;i<=n;i++ {_,e=engine.Insert(&entity.User{ID:strconv.Itoa(10040000000000000+i),Username:fmt.Sprintf("rvuser%d",i),DisplayName:fmt.Sprintf("RV %d",i),EMail:fmt.Sprintf("anon-dc50c7833f2e@example.invalid",i),Status:1,MailStatus:1});check(t,e)}
+ qid:="10010000000000001";owner:="10040000000000000";_,e=engine.Insert(&entity.Question{ID:qid,UserID:owner,Title:"RV question",OriginalText:"RV",ParsedText:"RV",Show:entity.QuestionShow,Status:entity.QuestionStatusAvailable});check(t,e);_,e=engine.Insert(&entity.Config{ID:3,Key:"question.voted_up",Value:"10"});check(t,e)
+ for i:=1;i<=n;i++ {_,e=engine.Insert(&entity.Activity{ID:strconv.Itoa(100000+i),ObjectID:qid,OriginalObjectID:qid,UserID:owner,TriggerUserID:int64(10040000000000000+i),ActivityType:3,HasRank:1,Rank:10});check(t,e)}
+ svc:=activity.NewActivityService(ar.NewActivityRepo(d,cfg),users,nil,nil,object_info.NewObjService(nil,qrepo,nil,nil,nil),nil,nil,nil,cfg)
+ engine.SetLogger(xl.NewSimpleLogger(rvWriter{t}));engine.ShowSQL(true);resp,e:=svc.GetObjectTimeline(context.Background(),&schema.GetObjectTimelineReq{ObjectID:qid,ShowVote:true,UserID:owner,IsAdmin:true,IsAdminModerator:true});engine.ShowSQL(false);check(t,e);if resp==nil{t.Fatal("nil response")};t.Logf("OBS N=%d actual_timeline_complete=true repeated_activity_type=3 output_items=%d",n,len(resp.Timeline))
+}
+

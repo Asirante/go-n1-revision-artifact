@@ -1,0 +1,92 @@
+{
+  "packet_id": "C3-059",
+  "C3": "uncertain",
+  "exclusion_kind": "unresolved_plugin_producer",
+  "proven_bound": null,
+  "bound_scope": "고정 커밋의 확인된 정상 앱 경로에서 해당 반복문 1회 진입의 목록 길이. 다른 커밋·외부 라이브러리 호출·직접 소스 변조로 일반화하지 않음.",
+  "variable_source": "GetUserPluginConfig가 선택한 plugin.UserConfig.UserConfigFields() 결과.",
+  "operating_entrypoints": [
+    "UserPluginController.GetUserPluginConfig → plugin.CallUserConfig → fn.UserConfigFields → GetUserPluginConfigResp.SetConfigFields"
+  ],
+  "checked_alternative_paths": [
+    "UserConfigFields 전체 운영 검색 결과 인터페이스와 호출 연결은 확인되지만 concrete 구현/목록 생성은 저장소 안에서 확인되지 않음.",
+    "사용자 저장 configValue는 생성 후 Value만 덮어쓰므로 곧바로 fields 길이 출처로 취급하지 않는다.",
+    "Translator.Translate는 사용자 지정 Fn을 호출할 수 있어 모든 구현을 순수 번역이라고 단정하지 않는다."
+  ],
+  "evidence_files": [
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/schema/plugin_user_schema.go",
+      "lines": [
+        46,
+        59
+      ],
+      "sha256": "9ad9e142522348a970421b6be6874ce7d6542b6e80a7a368b5ec8487d1702529",
+      "local_copy": "sources\\apache__answer\\internal\\schema\\plugin_user_schema.go",
+      "supports": "패킷 지정 반복문 및 지정 호출"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/controller/user_plugin_controller.go",
+      "lines": [
+        80,
+        113
+      ],
+      "sha256": "528a78ab8eb6d349cf23d26701e46704d4f813b0f04738c85a86a5d043482d69",
+      "local_copy": "sources\\apache__answer\\internal\\controller\\user_plugin_controller.go",
+      "supports": "플러그인 목록 producer와 저장 값의 후속 적용"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "plugin/user_config.go",
+      "lines": [
+        22,
+        37
+      ],
+      "sha256": "8e111fe338c16513a3bfc63cb1bd49b6ac45c6b15c247cd8181f9660108d4838",
+      "local_copy": "sources\\apache__answer\\plugin\\user_config.go",
+      "supports": "목록 생성 인터페이스"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "plugin/plugin.go",
+      "lines": [
+        231,
+        254
+      ],
+      "sha256": "c267391389473b9a3cf672213bcae7599c7a54ba2ca784ebfab5156545bad0f1",
+      "local_copy": "sources\\apache__answer\\plugin\\plugin.go",
+      "supports": "Translator의 함수 위임"
+    }
+  ],
+  "assumptions": [
+    "정상 운영 코드와 패킷의 고정 커밋만 사용; 테스트/mock은 출처·상한 근거에서 제외.",
+    "C3는 반복 목록 출처/길이에 적용하고, 지정 호출의 return/break 상한은 target_call_bound에 별도 기록."
+  ],
+  "target_call_bound": null,
+  "C1_structural_observation": null,
+  "limitations": [
+    "구조 분석만 수행했으며 앱·DB·테스트를 실행하지 않음. 실제 SQL 횟수나 최종 라벨은 판정하지 않음.",
+    "실제 등록 플러그인의 고정/가변 field 생성 구현이 필요하다. 설정이라는 이름만으로 닫힌 목록 또는 B<20을 가정하지 않음."
+  ],
+  "target": {
+    "file": "internal/schema/plugin_user_schema.go",
+    "loop_line": 49,
+    "call_line": 54,
+    "callee": "(plugin.Translator).Translate",
+    "expression": "field.Description.Translate(ctx)",
+    "column": 17
+  },
+  "search_evidence": [
+    "searches.jsonl",
+    "continuation_searches.jsonl"
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "model_identity": "unknown",
+  "review_session": "continuation_session.json"
+}

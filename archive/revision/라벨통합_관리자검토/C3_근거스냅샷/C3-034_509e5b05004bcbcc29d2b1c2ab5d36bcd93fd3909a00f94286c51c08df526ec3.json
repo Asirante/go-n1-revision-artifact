@@ -1,0 +1,78 @@
+{
+  "C3": "X",
+  "proven_bound": 2,
+  "exclusion_kind": "closed_schema_metadata",
+  "bound_scope": "Per remapImportRow selected fkCols loop; not number of archive rows",
+  "variable_source": "spec comes from the private exportTables schema list. Each fkCols map has zero or one entry except tag_entities with exactly two; no production mutation path was found.",
+  "operating_entrypoints": [
+    "ExportService.replayImportRows -> range exportTables -> range imported rows -> remapImportRow(row,spec,...,remapFK,...)"
+  ],
+  "checked_alternative_paths": [
+    "Searched exportTables/fkCols/remapImportRow declarations, consumers and assignments across production code.",
+    "Archive values vary but do not create new spec.fkCols entries.",
+    "Deferred remapFK1343 is a different loop/call."
+  ],
+  "assumptions": [],
+  "C1_structural_observation": "The concrete remapFK closure1278-1292 checks nil, converts a JSON-decoded scalar to text and looks up idMap; it does not execute SQL. Surrounding import SQL is separate.",
+  "limitations": [
+    "An import may process arbitrarily many rows. Bound2 applies only to the nearest FK-column loop for one row.",
+    "C3 supplement only: not a new execution sample, not an AI-error-rate denominator addition, and not a final N+1/reference label."
+  ],
+  "packet_id": "C3-034",
+  "repository": "sysadminsmedia/homebox",
+  "commit": "3d84c421a225e78eb9d71a533c5601a0b76aceb9",
+  "target": {
+    "file": "backend/internal/core/services/service_exports.go",
+    "loop_line": 1385,
+    "call_line": 1387,
+    "callee": "(함수 값)",
+    "expression": "remapFK(target, v)"
+  },
+  "evidence_files": [
+    {
+      "repository": "sysadminsmedia/homebox",
+      "commit": "3d84c421a225e78eb9d71a533c5601a0b76aceb9",
+      "path": "backend/internal/core/services/service_exports.go",
+      "line_start": 1385,
+      "line_end": 1387,
+      "sha256": "af4122986e6f4e76722cf9d51e0ba5865298602c610bdb3aacf883fefd8d2a63",
+      "snapshot": "sources/C3-034/backend/internal/core/services/service_exports.go"
+    },
+    {
+      "repository": "sysadminsmedia/homebox",
+      "commit": "3d84c421a225e78eb9d71a533c5601a0b76aceb9",
+      "path": "backend/internal/core/services/service_exports.go",
+      "line_start": 110,
+      "line_end": 185,
+      "sha256": "af4122986e6f4e76722cf9d51e0ba5865298602c610bdb3aacf883fefd8d2a63",
+      "snapshot": "sources/C3-034/backend/internal/core/services/service_exports.go"
+    },
+    {
+      "repository": "sysadminsmedia/homebox",
+      "commit": "3d84c421a225e78eb9d71a533c5601a0b76aceb9",
+      "path": "backend/internal/core/services/service_exports.go",
+      "line_start": 1275,
+      "line_end": 1337,
+      "sha256": "af4122986e6f4e76722cf9d51e0ba5865298602c610bdb3aacf883fefd8d2a63",
+      "snapshot": "sources/C3-034/backend/internal/core/services/service_exports.go"
+    },
+    {
+      "repository": "sysadminsmedia/homebox",
+      "commit": "3d84c421a225e78eb9d71a533c5601a0b76aceb9",
+      "path": "backend/internal/core/services/service_exports.go",
+      "line_start": 1359,
+      "line_end": 1389,
+      "sha256": "af4122986e6f4e76722cf9d51e0ba5865298602c610bdb3aacf883fefd8d2a63",
+      "snapshot": "sources/C3-034/backend/internal/core/services/service_exports.go"
+    }
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "execution_performed": false,
+  "model_identity": "unknown",
+  "created_at": "2026-12-10T10:47:24.630591+00:00",
+  "search_evidence": [
+    "C3-034/search_193253795387.json",
+    "C3-034/search_193316218085.json"
+  ]
+}

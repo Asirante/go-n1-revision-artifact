@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-072",
+  "repository": "apache/answer",
+  "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "internal/service/comment/comment_service.go",
+  "loop_line": 429,
+  "call_line": 430,
+  "column": 23,
+  "kind": "static",
+  "callee": "(comment.CommentService).convertCommentEntity2Resp",
+  "expression": "cs.convertCommentEntity2Resp(ctx, req, comment)",
+  "source_sha256": "01d43c8dbabdd6bd2aebadd70f8375981703e273a40711166f16bf113e1ef9eb",
+  "code_excerpt": "414: \t\treturn nil, err\n415: \t}\n416: \tif err := objInfo.CheckVisibility(req.UserID, req.IsAdminModerator); err != nil {\n417: \t\treturn nil, err\n418: \t}\n419: \tdto := &CommentQuery{\n420: \t\tPageCond:  pager.PageCond{Page: req.Page, PageSize: req.PageSize},\n421: \t\tObjectID:  req.ObjectID,\n422: \t\tQueryCond: req.QueryCond,\n423: \t}\n424: \tcommentList, total, err := cs.commentRepo.GetCommentPage(ctx, dto)\n425: \tif err != nil {\n426: \t\treturn nil, err\n427: \t}\n428: \tresp := make([]*schema.GetCommentResp, 0)\n429: \tfor _, comment := range commentList {\n430: \t\tcommentResp, err := cs.convertCommentEntity2Resp(ctx, req, comment)\n431: \t\tif err != nil {\n432: \t\t\treturn nil, err\n433: \t\t}\n434: \t\tresp = append(resp, commentResp)\n435: \t}\n436: \n437: \t// if user request the specific comment, add it if not exist.\n438: \tif len(req.CommentID) > 0 {\n439: \t\tcommentExist := false\n440: \t\tfor _, t := range resp {\n441: \t\t\tif t.CommentID == req.CommentID {\n442: \t\t\t\tcommentExist = true\n443: \t\t\t\tbreak\n444: \t\t\t}\n445: \t\t}\n446: \t\tif !commentExist {\n447: \t\t\tcomment, exist, err := cs.commentCommonRepo.GetComment(ctx, req.CommentID)\n448: \t\t\tif err != nil {\n449: \t\t\t\treturn nil, err\n450: \t\t\t}\n451: \t\t\tif exist && comment.ObjectID == req.ObjectID {\n452: \t\t\t\tcommentResp, err := cs.convertCommentEntity2Resp(ctx, req, comment)\n453: \t\t\t\tif err != nil {\n454: \t\t\t\t\treturn nil, err\n455: \t\t\t\t}\n456: \t\t\t\tresp = append(resp, commentResp)\n457: \t\t\t}\n458: \t\t}\n459: \t}\n460: \treturn pager.NewPageModel(total, resp), nil\n461: }\n462: \n463: func (cs *CommentService) convertCommentEntity2Resp(ctx context.Context, req *schema.GetCommentWithPageReq,\n464: \tcomment *entity.Comment) (commentResp *schema.GetCommentResp, err error) {"
+}

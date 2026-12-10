@@ -1,0 +1,49 @@
+{
+  "decision": "accepted_evidence",
+  "evidence_type": "actual_authenticated_handler_execution",
+  "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+  "justification": "After one preserved idcodec initialization repair, real TopicList with a named active owner-role fixture and actual SQLite/GORM runs six times. Each topic has a valid distinct vote and two options. Exact target line92 coverage is N; stacks attribute only BuildVote reads: user vote-record lookup plus option lookup. Actual limit=N respects paging input.",
+  "limitations": [
+    "Handler gets current-user context directly; authorization middleware is outside observed execution.",
+    "Missing existing vote-record is normal application absence, not a failed query; this exercises authenticated nonvoter branch.",
+    "No universal pagination bound is inferred from N20 execution."
+  ],
+  "observations": {
+    "N": [
+      1,
+      5,
+      20
+    ],
+    "distinct_argument_vectors": [
+      2,
+      10,
+      40
+    ],
+    "repetitions": 2,
+    "target_calls": [
+      1,
+      5,
+      20
+    ],
+    "target_reads": [
+      2,
+      10,
+      40
+    ]
+  },
+  "packet_id": "RV-010",
+  "protocol_compliance": "Evidence accepted only within stated branch and limitations; final study classification remains separate.",
+  "references": [
+    "executor_b/RV-010/plan.json",
+    "executor_b/RV-010/repair.json",
+    "executor_b/RV-010/attempt1/n1_r1.log",
+    "executor_b/copies/mlogclub__bbs-go/internal/handlers/admin/blind_rv010_test.go",
+    "executor_b/RV-010/n20_r2.log",
+    "executor_b/RV-010/n20_r2.cover",
+    "quality_review/independent_observations.json",
+    "quality_review/copy_integrity.json",
+    "executor_b/RV-010/result.json"
+  ],
+  "required_next_steps": [],
+  "verification_basis": "actual_authenticated_handler_execution"
+}

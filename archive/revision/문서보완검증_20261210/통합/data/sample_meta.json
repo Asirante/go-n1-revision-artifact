@@ -1,0 +1,63 @@
+{
+  "seed_A": 20261001,
+  "seed_B": 20261003,
+  "tool": "analyzer-v0.2",
+  "dev_set": "feasibility/reviewed_v3.csv",
+  "A": {
+    "likely": 40,
+    "excluded": 20,
+    "strata_sizes": {
+      "likely": {
+        "AlistGo/alist": 5,
+        "flipped-aurora/gin-vue-admin": 12,
+        "gotify/server": 2,
+        "go-admin-team/go-admin": 6,
+        "muety/wakapi": 10,
+        "mlogclub/bbs-go": 15,
+        "ArtalkJS/Artalk": 8,
+        "usememos/memos": 24,
+        "knadh/listmonk": 3,
+        "writefreely/writefreely": 12,
+        "cloudreve/Cloudreve": 24,
+        "apache/answer": 78,
+        "casdoor/casdoor": 92,
+        "semaphoreui/semaphore": 38,
+        "sysadminsmedia/homebox": 10,
+        "zhenorzz/goploy": 3
+      },
+      "excluded": {
+        "AlistGo/alist": 5,
+        "songquanpeng/one-api": 5,
+        "flipped-aurora/gin-vue-admin": 10,
+        "gotify/server": 2,
+        "go-admin-team/go-admin": 7,
+        "muety/wakapi": 3,
+        "mlogclub/bbs-go": 19,
+        "ArtalkJS/Artalk": 3,
+        "usememos/memos": 14,
+        "knadh/listmonk": 1,
+        "tinode/chat": 7,
+        "go-shiori/shiori": 2,
+        "miniflux/v2": 9,
+        "writefreely/writefreely": 1,
+        "cloudreve/Cloudreve": 22,
+        "apache/answer": 42,
+        "casdoor/casdoor": 25,
+        "semaphoreui/semaphore": 6,
+        "sysadminsmedia/homebox": 13,
+        "zhenorzz/goploy": 3
+      }
+    },
+    "method": "개발 세트와 매칭되지 않는 읽기 탐지를 likely/제외로 나누고, 저장소 순서를 섞어 한 바퀴에 저장소마다 하나씩(저장소 안 무작위) 뽑음",
+    "note": "1차(sample_b_v1)에서 뽑은 60건을 그대로 쓴다"
+  },
+  "B": {
+    "n": 300,
+    "population": 4394,
+    "method": "모집단 반복문에서 단순 무작위 추출(random.Random(seed_B).sample)",
+    "population_rule": "DB 라이브러리를 직접·간접 import하는 패키지, 생성 코드 제외, 호출(내장 함수·형 변환 제외)이 하나 이상"
+  },
+  "draw_order": "random.Random(seed_B): B → 판정 자료 사례 순서 섞기",
+  "cases_judged": 270,
+  "cases_auto_only": 86
+}

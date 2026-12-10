@@ -1,0 +1,22 @@
+{
+  "different_row_facts": "New thumbnail row and original photo row are different IDs; three SQL writes retained. Actual blob writes and transaction state precede returned hydration.",
+  "observed_route": "One shared group and N photos; only varying qualified read is post-update original attachment hydration. Temporal subscription loop also has cancellation probes.",
+  "packet_id": "RV-119",
+  "read_templates": [
+    {
+      "branches": "Subscriber can accept metadata groupID per message; varied groups not executed or closed by this fixture.",
+      "same_iteration_write": "No group row update in CreateThumbnail subtree; group info supports upload path. Fixture same group gives d1.",
+      "table_key": "groups(id=message groupID)"
+    },
+    {
+      "branches": "Successful PNG branch observed; different file formats and failures unverified.",
+      "same_iteration_write": "Original attachment is UPDATED with newly inserted thumbnail association before returned hydration SELECT. No later original attachment update in observed target; new thumbnail INSERT is a different row.",
+      "table_key": "attachments(id=original attachmentID), hydration after association update"
+    }
+  ],
+  "source_refs": [
+    "homebox/backend/app/api/recurring.go:137-160",
+    "backend/internal/data/repo/repo_item_attachments.go:621,851-865",
+    "quality_review/per_template_read_checks.json RV-119"
+  ]
+}

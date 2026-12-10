@@ -1,0 +1,27 @@
+{
+  "packet_id": "RV-029",
+  "saved_before_execution": true,
+  "entrypoint": "NotifyPusher.emailToAdmins",
+  "inputs_and_branch_requirements": "N distinct eligible DB administrators, unique email addresses, legitimate nonadmin comment/site; email transport disabled via nil callback supported by code.",
+  "instrumentation": "Actual FindCreateNotify SQL stacks; distinguish SELECT then create/state-update; no message sent.",
+  "sizes": [
+    1,
+    5,
+    20
+  ],
+  "independent_process_repetitions": 2,
+  "compile_preflight": "Build actual target package offline without original tests; preserve failure logs as concrete blockers, no inference from build failure.",
+  "observations": [
+    "target reachability",
+    "I(N) and C(N)",
+    "SQL/args/stack only in observation window",
+    "distinct read args",
+    "branch validity",
+    "source/hash integrity",
+    "C4 semantics"
+  ],
+  "repair_policy": "At most one justified environment/harness repair after initial attempt. No module fetch or pinned dependency upgrade.",
+  "expected_label": null,
+  "model_identity": "unknown",
+  "exposure_log": null
+}

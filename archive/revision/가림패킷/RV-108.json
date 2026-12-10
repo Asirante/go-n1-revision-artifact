@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-108",
+  "repository": "semaphoreui/semaphore",
+  "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+  "file": "services/project/backup.go",
+  "loop_line": 256,
+  "call_line": 266,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "231: \t}\n232: \n233: \tb.globalRoles, err = store.GetGlobalRoles()\n234: \tif err != nil {\n235: \t\treturn\n236: \t}\n237: \n238: \tb.meta, err = store.GetProject(projectID)\n239: \tif err != nil {\n240: \t\treturn\n241: \t}\n242: \n243: \tb.integrationProjAliases, err = store.GetIntegrationAliases(projectID, nil)\n244: \tif err != nil {\n245: \t\treturn\n246: \t}\n247: \n248: \tb.integrations, err = store.GetIntegrations(projectID, db.RetrieveQueryParams{}, true)\n249: \tif err != nil {\n250: \t\treturn\n251: \t}\n252: \n253: \tb.integrationAliases = make(map[int][]db.IntegrationAlias)\n254: \tb.integrationMatchers = make(map[int][]db.IntegrationMatcher)\n255: \tb.integrationExtractValues = make(map[int][]db.IntegrationExtractValue)\n256: \tfor _, o := range b.integrations {\n257: \n258: \t\tb.integrationAliases[o.ID], err = store.GetIntegrationAliases(projectID, &o.ID)\n259: \t\tif err != nil {\n260: \t\t\treturn\n261: \t\t}\n262: \t\tb.integrationMatchers[o.ID], err = store.GetIntegrationMatchers(projectID, db.RetrieveQueryParams{}, o.ID)\n263: \t\tif err != nil {\n264: \t\t\treturn\n265: \t\t}\n266: \t\tb.integrationExtractValues[o.ID], err = store.GetIntegrationExtractValues(projectID, db.RetrieveQueryParams{}, o.ID)\n267: \t\tif err != nil {\n268: \t\t\treturn\n269: \t\t}\n270: \t}\n271: \n272: \tb.templateRoles = make(map[int][]db.TemplateRolePerm)\n273: \tfor _, t := range b.templates {\n274: \t\tb.templateRoles[t.ID], err = store.GetTemplateRoles(projectID, t.ID)\n275: \t\tif err != nil {\n276: \t\t\treturn\n277: \t\t}\n278: \t}\n279: \n280: \tb.runners, err = store.GetRunners(projectID, false, db.RunnerFilterIgnoreTags, nil)\n281: \tif err != nil {\n282: \t\treturn\n283: \t}\n284: \n285: \tb.workflows, err = workflowStore.GetWorkflowTemplates(projectID, db.RetrieveQueryParams{})\n286: \tif err != nil {\n287: \t\treturn\n288: \t}\n289: \n290: \tb.makeUniqueNames()\n291: \n292: \treturn\n293: }\n294: \n295: func (b *BackupDB) format() (*BackupFormat, error) {\n296: \n297: \troles := make([]BackupRole, len(b.roles))\n298: \tfor i, r := range b.roles {\n299: \t\troles[i] = BackupRole{\n300: \t\t\tr,\n301: \t\t}",
+  "full_source_sha256": "b75c4bb3302b60510bead84552f6af6560d922e6a0469e1ea1ae60bbb43f877c",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

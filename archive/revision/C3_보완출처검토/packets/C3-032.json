@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-032",
+  "repository": "mlogclub/bbs-go",
+  "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "migrations/000001_migration_script_init.go",
+  "loop_line": 87,
+  "call_line": 88,
+  "column": 16,
+  "kind": "static",
+  "callee": "(repositories.categoryRepository).Take",
+  "expression": "repositories.CategoryRepository.Take(tx, \"name = ?\", n.Name)",
+  "source_sha256": "f6378631e800238b2cf2b010bb9793de9a2e3afa7eef0c088a666201b9026912",
+  "code_excerpt": "72: \t\t\t\tType:       r.Type,\n73: \t\t\t\tName:       r.Name,\n74: \t\t\t\tCode:       r.Code,\n75: \t\t\t\tSortNo:     r.SortNo,\n76: \t\t\t\tRemark:     r.Remark,\n77: \t\t\t\tStatus:     r.Status,\n78: \t\t\t\tCreateTime: now,\n79: \t\t\t\tUpdateTime: now,\n80: \t\t\t}\n81: \t\t\tif err := repositories.RoleRepository.Create(tx, role); err != nil {\n82: \t\t\t\treturn err\n83: \t\t\t}\n84: \t\t}\n85: \n86: \t\tcategoryIDMap := make(map[int64]int64)\n87: \t\tfor _, n := range seed.Categories {\n88: \t\t\texisting := repositories.CategoryRepository.Take(tx, \"name = ?\", n.Name)\n89: \t\t\tif existing != nil {\n90: \t\t\t\texisting.Description = n.Description\n91: \t\t\t\texisting.Logo = n.Logo\n92: \t\t\t\texisting.SortNo = n.SortNo\n93: \t\t\t\texisting.Status = n.Status\n94: \t\t\t\tif err := repositories.CategoryRepository.Update(tx, existing); err != nil {\n95: \t\t\t\t\treturn err\n96: \t\t\t\t}\n97: \t\t\t\tcategoryIDMap[n.ID] = existing.Id\n98: \t\t\t\tcontinue\n99: \t\t\t}\n100: \n101: \t\t\tcategory := &models.Category{\n102: \t\t\t\tModel:       models.Model{Id: n.ID},\n103: \t\t\t\tName:        n.Name,\n104: \t\t\t\tDescription: n.Description,\n105: \t\t\t\tLogo:        n.Logo,\n106: \t\t\t\tSortNo:      n.SortNo,\n107: \t\t\t\tStatus:      n.Status,\n108: \t\t\t\tCreateTime:  now,\n109: \t\t\t}\n110: \t\t\tif err := repositories.CategoryRepository.Create(tx, category); err != nil {\n111: \t\t\t\treturn err\n112: \t\t\t}\n113: \t\t\tcategoryIDMap[n.ID] = category.Id\n114: \t\t}\n115: \n116: \t\tfor _, c := range seed.SysConfigs {\n117: \t\t\texisting := repositories.SysConfigRepository.GetByKey(tx, c.Key)\n118: \t\t\tif existing != nil {\n119: \t\t\t\texisting.Value = toConfigValue(c.Value)\n120: \t\t\t\texisting.Name = c.Name\n121: \t\t\t\texisting.Description = c.Description\n122: \t\t\t\texisting.UpdateTime = now"
+}

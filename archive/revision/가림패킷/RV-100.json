@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-100",
+  "repository": "go-admin-team/go-admin",
+  "commit": "e6b9fea4241480fb8da3c72b05adebff9d68e0f1",
+  "file": "app/admin/service/sys_config.go",
+  "loop_line": 87,
+  "call_line": 91,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "62: \treturn nil\n63: }\n64: \n65: // Update 修改SysConfig对象\n66: func (e *SysConfig) Update(c *dto.SysConfigControl) error {\n67: \tvar err error\n68: \tvar model = models.SysConfig{}\n69: \te.Orm.First(&model, c.GetId())\n70: \tc.Generate(&model)\n71: \tdb := e.Orm.Save(&model)\n72: \terr = db.Error\n73: \tif err != nil {\n74: \t\te.Log.Errorf(\"Service UpdateSysConfig error:%s\", err)\n75: \t\treturn err\n76: \t}\n77: \tif db.RowsAffected == 0 {\n78: \t\treturn errors.New(\"无权更新该数据\")\n79: \n80: \t}\n81: \treturn nil\n82: }\n83: \n84: // SetSysConfig 修改SysConfig对象\n85: func (e *SysConfig) SetSysConfig(c *[]dto.GetSetSysConfigReq) error {\n86: \tvar err error\n87: \tfor _, req := range *c {\n88: \t\tvar model = models.SysConfig{}\n89: \t\te.Orm.Where(\"config_key = ?\", req.ConfigKey).First(&model)\n90: \t\tif model.Id != 0 {\n91: \t\t\treq.Generate(&model)\n92: \t\t\tdb := e.Orm.Save(&model)\n93: \t\t\terr = db.Error\n94: \t\t\tif err != nil {\n95: \t\t\t\te.Log.Errorf(\"Service SetSysConfig error:%s\", err)\n96: \t\t\t\treturn err\n97: \t\t\t}\n98: \t\t\tif db.RowsAffected == 0 {\n99: \t\t\t\treturn errors.New(\"无权更新该数据\")\n100: \t\t\t}\n101: \t\t}\n102: \t}\n103: \treturn nil\n104: }\n105: \n106: func (e *SysConfig) GetForSet(c *[]dto.GetSetSysConfigReq) error {\n107: \tvar err error\n108: \tvar data models.SysConfig\n109: \n110: \terr = e.Orm.Model(&data).\n111: \t\tFind(c).Error\n112: \tif err != nil {\n113: \t\te.Log.Errorf(\"Service GetSysConfigPage error:%s\", err)\n114: \t\treturn err\n115: \t}\n116: \treturn nil\n117: }\n118: \n119: func (e *SysConfig) UpdateForSet(c *[]dto.GetSetSysConfigReq) error {\n120: \tm := *c\n121: \tfor _, req := range m {\n122: \t\tvar data models.SysConfig\n123: \t\tif err := e.Orm.Where(\"config_key = ?\", req.ConfigKey).\n124: \t\t\tFirst(&data).Error; err != nil {\n125: \t\t\te.Log.Errorf(\"Service GetSysConfigPage error:%s\", err)\n126: \t\t\treturn err",
+  "full_source_sha256": "966a4dc6af85c2b2bae75f6d2673ac62678fff69b6c6532f1d191b0e3a48dfcc",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

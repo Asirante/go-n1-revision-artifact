@@ -1,0 +1,205 @@
+{
+  "packet_id": "RV-064",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "Original Restore invokes real MoveOrCopy per owned trashed empty folder; real transaction reads and moves retained."
+  },
+  "C2": {
+    "value": true,
+    "basis": "See per-template sql_templates.json and raw SQL/arguments; exact bound/effective query distinction retained."
+  },
+  "C3": {
+    "value": true,
+    "proven_bound": null,
+    "basis": "Variable input/DB/timer source. No enforced normal B<20 established; missing numeric bound is not by itself uncertainty."
+  },
+  "C4": {
+    "basis": "Original SoftDelete creates metadata before window; empty folders only, normal owner checks, locks/settings/event hub/inventory; no manager or direct-link route.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 6,
+        "event": "summary",
+        "scope": "original SoftDelete creates real restore metadata before window; original Restore moves N owned empty folders; ordinary owner checks intact; no manager/direct-link workflow",
+        "target_read_queries": 10
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 6,
+        "event": "summary",
+        "scope": "original SoftDelete creates real restore metadata before window; original Restore moves N owned empty folders; ordinary owner checks intact; no manager/direct-link workflow",
+        "target_read_queries": 10
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 80,
+        "event": "summary",
+        "scope": "original SoftDelete creates real restore metadata before window; original Restore moves N owned empty folders; ordinary owner checks intact; no manager/direct-link workflow",
+        "target_read_queries": 143
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 81,
+        "event": "summary",
+        "scope": "original SoftDelete creates real restore metadata before window; original Restore moves N owned empty folders; ordinary owner checks intact; no manager/direct-link workflow",
+        "target_read_queries": 143
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 22,
+        "event": "summary",
+        "scope": "original SoftDelete creates real restore metadata before window; original Restore moves N owned empty folders; ordinary owner checks intact; no manager/direct-link workflow",
+        "target_read_queries": 38
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 21,
+        "event": "summary",
+        "scope": "original SoftDelete creates real restore metadata before window; original Restore moves N owned empty folders; ordinary owner checks intact; no manager/direct-link workflow",
+        "target_read_queries": 38
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs/manage.go:525.3,525.82 1 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs/manage.go:525.3,525.82 1 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs/manage.go:525.3,525.82 1 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs/manage.go:525.3,525.82 1 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs/manage.go:525.3,525.82 1 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs/manage.go:525.3,525.82 1 5"
+        ]
+      }
+    ],
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 10,
+          "5": 38,
+          "20": 143
+        },
+        "d_bound_argument_vectors": {
+          "1": 6,
+          "5": 22,
+          "20": 80
+        },
+        "read_growth_predicate": true,
+        "distinct_bound_argument_growth_predicate": true
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 10,
+          "5": 38,
+          "20": 143
+        },
+        "d_bound_argument_vectors": {
+          "1": 6,
+          "5": 21,
+          "20": 81
+        },
+        "read_growth_predicate": true,
+        "distinct_bound_argument_growth_predicate": true
+      }
+    ],
+    "loop_accounting": "I=C=N for Restore target loop."
+  },
+  "proposed_label": "반복쓰기",
+  "not_final_study_label": true,
+  "repair_count": 0,
+  "limitations": [
+    "I=C=N for Restore target loop.",
+    "Original SoftDelete creates metadata before window; empty folders only, normal owner checks, locks/settings/event hub/inventory; no manager or direct-link route."
+  ],
+  "source_hashes": {
+    "target_sha256": "f6858736ef5634772f276fb75be455b7a0c8d0faafe3fb842a6242e310caa41a",
+    "expected": "f6858736ef5634772f276fb75be455b7a0c8d0faafe3fb842a6242e310caa41a",
+    "matches": true,
+    "harness_sha256": "f775ec33160dc04d9a4813fb7c36e9385f8cc950293ead29f27fd4891a93e217"
+  },
+  "command_log": {
+    "build": "RV-064/build_command.json",
+    "runs": [
+      "RV-064/n1_r1.command.json",
+      "RV-064/n1_r2.command.json",
+      "RV-064/n20_r1.command.json",
+      "RV-064/n20_r2.command.json",
+      "RV-064/n5_r1.command.json",
+      "RV-064/n5_r2.command.json"
+    ]
+  },
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "denominator_retained": true,
+  "blinding_log": "blinding_log.json",
+  "review_status": "pending independent evidence audit",
+  "evidence_files": [
+    "RV-064/build.log",
+    "RV-064/build_command.json",
+    "RV-064/callsite.json",
+    "RV-064/executed_harness.go",
+    "RV-064/harness_design.json",
+    "RV-064/n1_r1.command.json",
+    "RV-064/n1_r1.cover",
+    "RV-064/n1_r1.log",
+    "RV-064/n1_r2.command.json",
+    "RV-064/n1_r2.cover",
+    "RV-064/n1_r2.log",
+    "RV-064/n20_r1.command.json",
+    "RV-064/n20_r1.cover",
+    "RV-064/n20_r1.log",
+    "RV-064/n20_r2.command.json",
+    "RV-064/n20_r2.cover",
+    "RV-064/n20_r2.log",
+    "RV-064/n5_r1.command.json",
+    "RV-064/n5_r1.cover",
+    "RV-064/n5_r1.log",
+    "RV-064/n5_r2.command.json",
+    "RV-064/n5_r2.cover",
+    "RV-064/n5_r2.log",
+    "RV-064/observations.json",
+    "RV-064/orchestration.log",
+    "RV-064/packet.json",
+    "RV-064/plan.json",
+    "RV-064/preflight.log",
+    "RV-064/preflight_command.json",
+    "RV-064/target_source.go"
+  ]
+}

@@ -1,0 +1,13 @@
+package database
+import("context";"database/sql";"database/sql/driver";"fmt";"os";"runtime/debug";"strconv";"testing";"github.com/lib/pq";"github.com/jmoiron/sqlx";"github.com/huandu/go-sqlbuilder";"github.com/go-shiori/shiori/internal/model")
+type rvDriver struct{inner driver.Driver;t *testing.T;active *bool}
+func(d rvDriver)Open(s string)(driver.Conn,error){c,e:=d.inner.Open(s);if e!=nil{return nil,e};return rvConn{c,d},nil}
+type rvConn struct{driver.Conn;d rvDriver}
+func(c rvConn)Prepare(q string)(driver.Stmt,error){s,e:=c.Conn.Prepare(q);if e!=nil{return nil,e};return rvStmt{s,q,c.d},nil}
+func(c rvConn)BeginTx(ctx context.Context,opts driver.TxOptions)(driver.Tx,error){return c.Conn.(driver.ConnBeginTx).BeginTx(ctx,opts)}
+type rvStmt struct{driver.Stmt;q string;d rvDriver}
+func(s rvStmt)Query(a []driver.Value)(driver.Rows,error){if *s.d.active{s.d.t.Logf("SQL query=%q args=%v STACK=%s",s.q,a,debug.Stack())};return s.Stmt.Query(a)}
+func(s rvStmt)Exec(a []driver.Value)(driver.Result,error){if *s.d.active{s.d.t.Logf("WRITE query=%q args=%v STACK=%s",s.q,a,debug.Stack())};return s.Stmt.Exec(a)}
+func rvCheck(t *testing.T,e error){t.Helper();if e!=nil{t.Fatal(e)}}
+
+func TestRV093(t *testing.T){n,e:=strconv.Atoi(os.Getenv("RV_N"));rvCheck(t,e);ctx:=context.Background();base:="host=127.0.0.1 port=58432 user=postgres password=review-local-only sslmode=disable ";admin,e:=sql.Open("postgres",base+"dbname=postgres");rvCheck(t,e);name:=fmt.Sprintf("rv_a_093_%d",os.Getpid());_,e=admin.Exec("CREATE DATABASE "+name);rvCheck(t,e);t.Cleanup(func(){admin.Exec("DROP DATABASE "+name);admin.Close()});dsn:=base+"dbname="+name;setup,e:=OpenPGDatabase(ctx,dsn);rvCheck(t,e);rvCheck(t,setup.Migrate(ctx));setup.WriterDB().Close();active:=false;sql.Register("rvtrace",rvDriver{&pq.Driver{},t,&active});raw,e:=sql.Open("rvtrace",dsn);rvCheck(t,e);defer raw.Close();dbx:=sqlx.NewDb(raw,"postgres");d:=&PGDatabase{dbbase:NewDBBase(dbx,dbx,sqlbuilder.PostgreSQL)};books:=[]model.BookmarkDTO{};for i:=0;i<n;i++{books=append(books,model.BookmarkDTO{URL:fmt.Sprintf("https://example.invalid/%d",i),Title:fmt.Sprintf("Bookmark%d",i),Tags:[]model.TagDTO{{Tag:model.Tag{Name:fmt.Sprintf("tag%d",i)}}}})};_,e=d.SaveBookmarks(ctx,true,books...);rvCheck(t,e);active=true;out,e:=d.GetBookmarks(ctx,model.DBGetBookmarksOptions{});active=false;rvCheck(t,e);if len(out)!=n{t.Fatal(len(out))};for _,book:=range out{if len(book.Tags)!=1{t.Fatal("tag hydration missing")}};t.Logf("OBS N=%d bookmarks=%d tag_count_each=1",n,len(out))}

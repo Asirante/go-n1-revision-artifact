@@ -1,0 +1,14 @@
+{
+  "timing": "before first harness build/runtime",
+  "entry": "original client.CreateUploadSession",
+  "source_bound": "both original callers onedrive.go:169 and api.go:283 pass exactly one WithConflictBehavior; no synthetic option callbacks or artificial N-sized option list",
+  "fixture": "original real MemoStore/CredManager with valid local placeholder access token; original HTTP client to fresh loopback httptest endpoint; no external request",
+  "measurements": "I=C=1 for each requested N slot, original optionFunc and WithConflictBehavior closure coverage and actual returned upload URL; q=0 structural pure callback proof separated from surrounding protocol",
+  "limitations": "normal closed call-site bound only, not universal bound on external package consumers; full Driver.Token path not executed",
+  "sizes": [
+    1,
+    5,
+    20
+  ],
+  "repetitions": 2
+}

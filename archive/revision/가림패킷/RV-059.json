@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-059",
+  "repository": "casdoor/casdoor",
+  "commit": "8eb7b2ec0ae4a90593d5be4bf4abeb48aa0390de",
+  "file": "object/adapter_safe.go",
+  "loop_line": 89,
+  "call_line": 91,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "64: \treturn err\n65: }\n66: \n67: func (a *SafeAdapter) UpdatePolicy(sec string, ptype string, oldRule []string, newRule []string) error {\n68: \toldLine := a.buildCasbinRule(ptype, oldRule)\n69: \tnewLine := a.buildCasbinRule(ptype, newRule)\n70: \n71: \tsession := a.engine.NewSession()\n72: \tdefer session.Close()\n73: \n74: \tif a.tableName != \"\" {\n75: \t\tsession = session.Table(a.tableName)\n76: \t}\n77: \n78: \t_, err := session.\n79: \t\tWhere(\"ptype = ? AND v0 = ? AND v1 = ? AND v2 = ? AND v3 = ? AND v4 = ? AND v5 = ?\",\n80: \t\t\toldLine.Ptype, oldLine.V0, oldLine.V1, oldLine.V2, oldLine.V3, oldLine.V4, oldLine.V5).\n81: \t\tMustCols(\"ptype\", \"v0\", \"v1\", \"v2\", \"v3\", \"v4\", \"v5\").\n82: \t\tUpdate(newLine)\n83: \n84: \treturn err\n85: }\n86: \n87: func (a *SafeAdapter) UpdatePolicies(sec string, ptype string, oldRules [][]string, newRules [][]string) error {\n88: \t_, err := a.engine.Transaction(func(tx *xorm.Session) (interface{}, error) {\n89: \t\tfor i, oldRule := range oldRules {\n90: \t\t\toldLine := a.buildCasbinRule(ptype, oldRule)\n91: \t\t\tnewLine := a.buildCasbinRule(ptype, newRules[i])\n92: \n93: \t\t\tvar session *xorm.Session\n94: \t\t\tif a.tableName != \"\" {\n95: \t\t\t\tsession = tx.Table(a.tableName)\n96: \t\t\t} else {\n97: \t\t\t\tsession = tx\n98: \t\t\t}\n99: \n100: \t\t\t_, err := session.\n101: \t\t\t\tWhere(\"ptype = ? AND v0 = ? AND v1 = ? AND v2 = ? AND v3 = ? AND v4 = ? AND v5 = ?\",\n102: \t\t\t\t\toldLine.Ptype, oldLine.V0, oldLine.V1, oldLine.V2, oldLine.V3, oldLine.V4, oldLine.V5).\n103: \t\t\t\tMustCols(\"ptype\", \"v0\", \"v1\", \"v2\", \"v3\", \"v4\", \"v5\").\n104: \t\t\t\tUpdate(newLine)\n105: \t\t\tif err != nil {\n106: \t\t\t\treturn nil, err\n107: \t\t\t}\n108: \t\t}\n109: \t\treturn nil, nil\n110: \t})\n111: \treturn err\n112: }\n113: \n114: func (a *SafeAdapter) GetRules() ([]*xormadapter.CasbinRule, error) {\n115: \trules := []*xormadapter.CasbinRule{}\n116: \tsession := a.engine.NewSession()\n117: \tdefer session.Close()\n118: \n119: \tif a.tableName != \"\" {\n120: \t\tsession = session.Table(a.tableName)\n121: \t}\n122: \n123: \terr := session.Find(&rules)\n124: \treturn rules, err\n125: }\n126: ",
+  "full_source_sha256": "9596d2df0d7e4182fca5d03f8479338c5c0a0a6c44dbef7a67bd1913009bb156",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

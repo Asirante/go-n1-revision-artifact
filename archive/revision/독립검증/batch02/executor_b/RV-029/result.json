@@ -1,0 +1,245 @@
+{
+  "packet_id": "RV-029",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "FindCreateNotify executes FindNotify SELECT then creates notification row when absent."
+  },
+  "C2": {
+    "value": true,
+    "basis": "Distinct target read argument vectors and per-run stack logs retained."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Caller input/DB/HTTP-derived list variable; no source-enforced B<20 established. Execution size is not a bound proof."
+  },
+  "C4": {
+    "basis": "Find-or-create notification state; no external email callback supplied, all send callbacks disabled. Repeated lookup/create is write-centric.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "mail_callback": "nil; no external mail",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "mail_callback": "nil; no external mail",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "mail_callback": "nil; no external mail",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "mail_callback": "nil; no external mail",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "mail_callback": "nil; no external mail",
+        "target_read_queries": 5
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "mail_callback": "nil; no external mail",
+        "target_read_queries": 5
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "loop_and_target_blocks": [
+          "github.com/artalkjs/artalk/v2/internal/notify_pusher/email.go:29.2,30.50 2 1",
+          "github.com/artalkjs/artalk/v2/internal/notify_pusher/email.go:42.3,44.1 3 1"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/artalkjs/artalk/v2/internal/notify_pusher/email.go:32.3,32.47 1 1"
+      },
+      {
+        "file": "n1_r2.cover",
+        "loop_and_target_blocks": [
+          "github.com/artalkjs/artalk/v2/internal/notify_pusher/email.go:29.2,30.50 2 1",
+          "github.com/artalkjs/artalk/v2/internal/notify_pusher/email.go:42.3,44.1 3 1"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/artalkjs/artalk/v2/internal/notify_pusher/email.go:32.3,32.47 1 1"
+      },
+      {
+        "file": "n20_r1.cover",
+        "loop_and_target_blocks": [
+          "github.com/artalkjs/artalk/v2/internal/notify_pusher/email.go:29.2,30.50 2 1",
+          "github.com/artalkjs/artalk/v2/internal/notify_pusher/email.go:42.3,44.1 3 20"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/artalkjs/artalk/v2/internal/notify_pusher/email.go:32.3,32.47 1 20"
+      },
+      {
+        "file": "n20_r2.cover",
+        "loop_and_target_blocks": [
+          "github.com/artalkjs/artalk/v2/internal/notify_pusher/email.go:29.2,30.50 2 1",
+          "github.com/artalkjs/artalk/v2/internal/notify_pusher/email.go:42.3,44.1 3 20"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/artalkjs/artalk/v2/internal/notify_pusher/email.go:32.3,32.47 1 20"
+      },
+      {
+        "file": "n5_r1.cover",
+        "loop_and_target_blocks": [
+          "github.com/artalkjs/artalk/v2/internal/notify_pusher/email.go:29.2,30.50 2 1",
+          "github.com/artalkjs/artalk/v2/internal/notify_pusher/email.go:42.3,44.1 3 5"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/artalkjs/artalk/v2/internal/notify_pusher/email.go:32.3,32.47 1 5"
+      },
+      {
+        "file": "n5_r2.cover",
+        "loop_and_target_blocks": [
+          "github.com/artalkjs/artalk/v2/internal/notify_pusher/email.go:29.2,30.50 2 1",
+          "github.com/artalkjs/artalk/v2/internal/notify_pusher/email.go:42.3,44.1 3 5"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/artalkjs/artalk/v2/internal/notify_pusher/email.go:32.3,32.47 1 5"
+      }
+    ],
+    "C4_semantics": "Find-or-create notification state; no external email callback supplied, all send callbacks disabled. Repeated lookup/create is write-centric.",
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      }
+    ]
+  },
+  "proposed_label": "반복쓰기",
+  "not_final_study_label": true,
+  "evidence_files": [
+    "RV-029/build.log",
+    "RV-029/build_command.json",
+    "RV-029/callsite.json",
+    "RV-029/executed_harness.go",
+    "RV-029/n1_r1.command.json",
+    "RV-029/n1_r1.cover",
+    "RV-029/n1_r1.log",
+    "RV-029/n1_r2.command.json",
+    "RV-029/n1_r2.cover",
+    "RV-029/n1_r2.log",
+    "RV-029/n20_r1.command.json",
+    "RV-029/n20_r1.cover",
+    "RV-029/n20_r1.log",
+    "RV-029/n20_r2.command.json",
+    "RV-029/n20_r2.cover",
+    "RV-029/n20_r2.log",
+    "RV-029/n5_r1.command.json",
+    "RV-029/n5_r1.cover",
+    "RV-029/n5_r1.log",
+    "RV-029/n5_r2.command.json",
+    "RV-029/n5_r2.cover",
+    "RV-029/n5_r2.log",
+    "RV-029/observations.json",
+    "RV-029/orchestration.log",
+    "RV-029/packet.json",
+    "RV-029/plan.json",
+    "RV-029/repair.json",
+    "RV-029/target_source.go",
+    "RV-029/attempt1/build.log",
+    "RV-029/attempt1/build_command.json",
+    "RV-029/attempt1/harness.go",
+    "RV-029/attempt1/n1_r1.command.json",
+    "RV-029/attempt1/n1_r1.log",
+    "RV-029/attempt1/orchestration.log"
+  ],
+  "source_hashes": {
+    "target_sha256": "5161bf120763c0e3d3faab23d959bfc6a15999afc8e1ba6d616c30e18ac4f143",
+    "expected": "5161bf120763c0e3d3faab23d959bfc6a15999afc8e1ba6d616c30e18ac4f143",
+    "matches": true,
+    "harness_sha256": "3381850c41cf79116005eb5bb125fd2329ccec8d1fa3c3e9c01efedfc11f98d2"
+  },
+  "command_log": {
+    "build": "RV-029/build_command.json",
+    "runs": [
+      "RV-029/n1_r1.command.json",
+      "RV-029/n1_r2.command.json",
+      "RV-029/n20_r1.command.json",
+      "RV-029/n20_r2.command.json",
+      "RV-029/n5_r1.command.json",
+      "RV-029/n5_r2.command.json",
+      "RV-029/attempt1/n1_r1.command.json"
+    ],
+    "setup_scripts": [
+      "amend28.py",
+      "finalize.py",
+      "plans.py",
+      "preflight.py",
+      "prepare.py",
+      "repair21.py",
+      "repair_cloud.py",
+      "repair_group2.py",
+      "runner_config.py",
+      "run_group1.py",
+      "run_group2.py",
+      "run_group3.py",
+      "run_harness.py",
+      "run_last.py",
+      "summarize.py",
+      "write_harnesses1.py",
+      "write_harnesses2.py"
+    ]
+  },
+  "limitations": [
+    "One repair initialized AdminEmailConf pointer before entrypoint. No external messages sent.",
+    "Find/create semantics preserved; not treated as freely batchable lookup."
+  ],
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "prohibited_exposure": null,
+  "source_integrity_manifest": "production_source_integrity.json",
+  "instrumentation_inventory": "added_instrumentation.json"
+}

@@ -1,0 +1,71 @@
+{
+  "C3": "O",
+  "proven_bound": null,
+  "exclusion_kind": null,
+  "bound_scope": "Nearest loop iterable; selected-call bound is recorded separately",
+  "variable_source": "The map comes from variable site.Challenges. A matching ACME token invokes responseOk187 and unconditionally returns188.",
+  "operating_entrypoints": [
+    "handleRequest -> site.GetChallengeMap -> ACME challenge loop -> selected responseOk -> return"
+  ],
+  "checked_alternative_paths": [
+    "Nonmatching tokens may cause many loop iterations.",
+    "The later MP_verify responseOk200 is a distinct loop/call.",
+    "The map construction from site.Challenges provides no fixed length, and no map-length bound is claimed.",
+    "Immediate exit proves at most one selected call, not a fixed/small iterable; C3 therefore follows the variable source."
+  ],
+  "assumptions": [],
+  "C1_structural_observation": "Selected call emits an HTTP response; no dynamic DB attribution performed.",
+  "limitations": [
+    "The target_call_bound1 is specific to this call and request, not the entire source list or service lifetime.",
+    "C3 supplement only: not a new execution sample, not an AI-error-rate denominator addition, and not a final N+1/reference label."
+  ],
+  "target_call_bound": 1,
+  "packet_id": "C3-067",
+  "repository": "casdoor/casdoor",
+  "commit": "8eb7b2ec0ae4a90593d5be4bf4abeb48aa0390de",
+  "target": {
+    "file": "service/proxy.go",
+    "loop_line": 185,
+    "call_line": 187,
+    "callee": "service.responseOk",
+    "expression": "responseOk(w, \"%s\", keyAuth)"
+  },
+  "evidence_files": [
+    {
+      "repository": "casdoor/casdoor",
+      "commit": "8eb7b2ec0ae4a90593d5be4bf4abeb48aa0390de",
+      "path": "service/proxy.go",
+      "line_start": 185,
+      "line_end": 187,
+      "sha256": "4acf6259f927dfffdb58179c8ad3bf7d342e2ae618d3d756902b8b792072709c",
+      "snapshot": "sources/C3-067/service/proxy.go"
+    },
+    {
+      "repository": "casdoor/casdoor",
+      "commit": "8eb7b2ec0ae4a90593d5be4bf4abeb48aa0390de",
+      "path": "service/proxy.go",
+      "line_start": 148,
+      "line_end": 204,
+      "sha256": "4acf6259f927dfffdb58179c8ad3bf7d342e2ae618d3d756902b8b792072709c",
+      "snapshot": "sources/C3-067/service/proxy.go"
+    },
+    {
+      "repository": "casdoor/casdoor",
+      "commit": "8eb7b2ec0ae4a90593d5be4bf4abeb48aa0390de",
+      "path": "object/site.go",
+      "line_start": 224,
+      "line_end": 231,
+      "sha256": "8b3223bfca7ee70d8eda4b349d36db6635381cad53891b46b761b4cf9809aec8",
+      "snapshot": "sources/C3-067/object/site.go"
+    }
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "execution_performed": false,
+  "model_identity": "unknown",
+  "created_at": "2026-12-10T10:47:24.644791+00:00",
+  "search_evidence": [
+    "C3-067/search_193349247680.json",
+    "C3-067/search_193512921784.json"
+  ]
+}

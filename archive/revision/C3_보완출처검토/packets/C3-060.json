@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-060",
+  "repository": "mlogclub/bbs-go",
+  "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "internal/spam/spam.go",
+  "loop_line": 47,
+  "call_line": 48,
+  "column": 13,
+  "kind": "iface",
+  "callee": "(spam.Strategy).CheckComment",
+  "expression": "strategy.CheckComment(user, form)",
+  "source_sha256": "a40e5e25637cf831897af60821da9cd748ee550317c27a5872cdc49e1adc8e63",
+  "code_excerpt": "32: \t\treturn nil\n33: \t}\n34: \tfor _, strategy := range strategies {\n35: \t\tif err := strategy.CheckArticle(user, form); err != nil {\n36: \t\t\tslog.Warn(\"[Article]命中策略\", slog.Any(\"strategy\", strategy.Name()), slog.Any(\"userId\", user.Id))\n37: \t\t\treturn err\n38: \t\t}\n39: \t}\n40: \treturn nil\n41: }\n42: \n43: func CheckComment(user *models.User, form req.CreateCommentReq) error {\n44: \tif len(strategies) == 0 {\n45: \t\treturn nil\n46: \t}\n47: \tfor _, strategy := range strategies {\n48: \t\tif err := strategy.CheckComment(user, form); err != nil {\n49: \t\t\tslog.Warn(\"[Comment]命中策略\", slog.Any(\"strategy\", strategy.Name()), slog.Any(\"userId\", user.Id))\n50: \t\t\treturn err\n51: \t\t}\n52: \t}\n53: \treturn nil\n54: }"
+}

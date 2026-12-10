@@ -1,0 +1,369 @@
+{
+  "packet_id": "RV-011",
+  "status": "execution_complete",
+  "followup_not_blind": true,
+  "human_expert_review": false,
+  "model_identity": "unknown",
+  "not_final_study_label": true,
+  "proposed_label": "반복쓰기",
+  "C1": {
+    "value": true,
+    "basis": "Actual EntityRepository.CheckRef stack and original CsvImport:294 coverage; real modernc SQLite under concrete Ent driver."
+  },
+  "C2": {
+    "value": true,
+    "basis": "Per-run exact logged SQL bound arguments, distinct import_ref for each CSV row."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Original IOSheet.Read parses variable CSV input rows; full original row loop traverses all supplied rows. No enforced B<20 proved by source; tested N is not a bound."
+  },
+  "C4": {
+    "value": "read_modify_write_import",
+    "basis": "service_entities.go:294 CheckRef selects create/existing branch; original same-row Create/GetByRef and UpdateByGroup then affect DB state visible to later rows. Repeated refs can change later branch; batching equivalence not established."
+  },
+  "observations": [
+    {
+      "N": 1,
+      "repetition": 1,
+      "exit": 0,
+      "summary": {
+        "N": 1,
+        "all_window_sql": 33,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "finished": 1,
+        "packet_id": "RV-011",
+        "persisted_entities": 2,
+        "tags": 0,
+        "target_nonread_queries": 0,
+        "target_read_queries": 1,
+        "target_stack_match": "(*EntityRepository).CheckRef"
+      },
+      "original_source_blocks": [
+        {
+          "start": 21,
+          "end": 22,
+          "count": 7,
+          "raw": "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:21.2,22.1 1 7"
+        },
+        {
+          "start": 279,
+          "end": 280,
+          "count": 1,
+          "raw": "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:279.3,280.1 5 1"
+        },
+        {
+          "start": 294,
+          "end": 295,
+          "count": 1,
+          "raw": "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:294.4,295.18 2 1"
+        }
+      ],
+      "target_query_count_recount": 1,
+      "target_distinct_arguments_recount": 1,
+      "all_observed_window_queries": 33,
+      "read_errors": [],
+      "evidence": [
+        "attempt1/n1_r1.log",
+        "attempt1/n1_r1.cover",
+        "attempt1/n1_r1.command.json"
+      ]
+    },
+    {
+      "N": 1,
+      "repetition": 2,
+      "exit": 0,
+      "summary": {
+        "N": 1,
+        "all_window_sql": 33,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "finished": 1,
+        "packet_id": "RV-011",
+        "persisted_entities": 2,
+        "tags": 0,
+        "target_nonread_queries": 0,
+        "target_read_queries": 1,
+        "target_stack_match": "(*EntityRepository).CheckRef"
+      },
+      "original_source_blocks": [
+        {
+          "start": 21,
+          "end": 22,
+          "count": 7,
+          "raw": "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:21.2,22.1 1 7"
+        },
+        {
+          "start": 279,
+          "end": 280,
+          "count": 1,
+          "raw": "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:279.3,280.1 5 1"
+        },
+        {
+          "start": 294,
+          "end": 295,
+          "count": 1,
+          "raw": "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:294.4,295.18 2 1"
+        }
+      ],
+      "target_query_count_recount": 1,
+      "target_distinct_arguments_recount": 1,
+      "all_observed_window_queries": 33,
+      "read_errors": [],
+      "evidence": [
+        "attempt1/n1_r2.log",
+        "attempt1/n1_r2.cover",
+        "attempt1/n1_r2.command.json"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 1,
+      "exit": 0,
+      "summary": {
+        "N": 5,
+        "all_window_sql": 141,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "finished": 5,
+        "packet_id": "RV-011",
+        "persisted_entities": 6,
+        "tags": 0,
+        "target_nonread_queries": 0,
+        "target_read_queries": 5,
+        "target_stack_match": "(*EntityRepository).CheckRef"
+      },
+      "original_source_blocks": [
+        {
+          "start": 21,
+          "end": 22,
+          "count": 11,
+          "raw": "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:21.2,22.1 1 11"
+        },
+        {
+          "start": 279,
+          "end": 280,
+          "count": 5,
+          "raw": "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:279.3,280.1 5 5"
+        },
+        {
+          "start": 294,
+          "end": 295,
+          "count": 5,
+          "raw": "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:294.4,295.18 2 5"
+        }
+      ],
+      "target_query_count_recount": 5,
+      "target_distinct_arguments_recount": 5,
+      "all_observed_window_queries": 141,
+      "read_errors": [],
+      "evidence": [
+        "attempt1/n5_r1.log",
+        "attempt1/n5_r1.cover",
+        "attempt1/n5_r1.command.json"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 2,
+      "exit": 0,
+      "summary": {
+        "N": 5,
+        "all_window_sql": 141,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "finished": 5,
+        "packet_id": "RV-011",
+        "persisted_entities": 6,
+        "tags": 0,
+        "target_nonread_queries": 0,
+        "target_read_queries": 5,
+        "target_stack_match": "(*EntityRepository).CheckRef"
+      },
+      "original_source_blocks": [
+        {
+          "start": 21,
+          "end": 22,
+          "count": 11,
+          "raw": "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:21.2,22.1 1 11"
+        },
+        {
+          "start": 279,
+          "end": 280,
+          "count": 5,
+          "raw": "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:279.3,280.1 5 5"
+        },
+        {
+          "start": 294,
+          "end": 295,
+          "count": 5,
+          "raw": "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:294.4,295.18 2 5"
+        }
+      ],
+      "target_query_count_recount": 5,
+      "target_distinct_arguments_recount": 5,
+      "all_observed_window_queries": 141,
+      "read_errors": [],
+      "evidence": [
+        "attempt1/n5_r2.log",
+        "attempt1/n5_r2.cover",
+        "attempt1/n5_r2.command.json"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 1,
+      "exit": 0,
+      "summary": {
+        "N": 20,
+        "all_window_sql": 546,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "finished": 20,
+        "packet_id": "RV-011",
+        "persisted_entities": 21,
+        "tags": 0,
+        "target_nonread_queries": 0,
+        "target_read_queries": 20,
+        "target_stack_match": "(*EntityRepository).CheckRef"
+      },
+      "original_source_blocks": [
+        {
+          "start": 21,
+          "end": 22,
+          "count": 26,
+          "raw": "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:21.2,22.1 1 26"
+        },
+        {
+          "start": 279,
+          "end": 280,
+          "count": 20,
+          "raw": "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:279.3,280.1 5 20"
+        },
+        {
+          "start": 294,
+          "end": 295,
+          "count": 20,
+          "raw": "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:294.4,295.18 2 20"
+        }
+      ],
+      "target_query_count_recount": 20,
+      "target_distinct_arguments_recount": 20,
+      "all_observed_window_queries": 546,
+      "read_errors": [],
+      "evidence": [
+        "attempt1/n20_r1.log",
+        "attempt1/n20_r1.cover",
+        "attempt1/n20_r1.command.json"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 2,
+      "exit": 0,
+      "summary": {
+        "N": 20,
+        "all_window_sql": 546,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "finished": 20,
+        "packet_id": "RV-011",
+        "persisted_entities": 21,
+        "tags": 0,
+        "target_nonread_queries": 0,
+        "target_read_queries": 20,
+        "target_stack_match": "(*EntityRepository).CheckRef"
+      },
+      "original_source_blocks": [
+        {
+          "start": 21,
+          "end": 22,
+          "count": 26,
+          "raw": "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:21.2,22.1 1 26"
+        },
+        {
+          "start": 279,
+          "end": 280,
+          "count": 20,
+          "raw": "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:279.3,280.1 5 20"
+        },
+        {
+          "start": 294,
+          "end": 295,
+          "count": 20,
+          "raw": "github.com/sysadminsmedia/homebox/backend/internal/core/services/service_entities.go:294.4,295.18 2 20"
+        }
+      ],
+      "target_query_count_recount": 20,
+      "target_distinct_arguments_recount": 20,
+      "all_observed_window_queries": 546,
+      "read_errors": [],
+      "evidence": [
+        "attempt1/n20_r2.log",
+        "attempt1/n20_r2.cover",
+        "attempt1/n20_r2.command.json"
+      ]
+    }
+  ],
+  "source_hashes": {
+    "commit": "3d84c421a225e78eb9d71a533c5601a0b76aceb9",
+    "target_sha256": "d250987604786f3d032ae1bf1b6975f534f774dcd1a7b897e0a962d22a0e1dc1",
+    "expected": "d250987604786f3d032ae1bf1b6975f534f774dcd1a7b897e0a962d22a0e1dc1",
+    "matches": true,
+    "harness_sha256": "0b6d5922b3e0d0165fc4a151efe11366997ee3e677d39167ebd05408040015ee",
+    "runtime_binary_sha256": "b382219607a3335ea1376a666fea07b37b3bc77929fd0bbf44f107c5d54d9689",
+    "integrity_report": "../source_integrity_final.json"
+  },
+  "attempts_this_followup": 1,
+  "repair_attempts_this_followup": 0,
+  "prior_result": "독립검증/batch01/executor_b/RV-011/result.json",
+  "prior_result_sha256": "d6135bb46afe372c621a4a8f0c0c26fd514f6f456c051ee7ff8dda2818326a77",
+  "command_log": {
+    "build": "../homebox_build/build.command.json",
+    "attempt": "attempt1",
+    "runs": [
+      "attempt1/n1_r1.command.json",
+      "attempt1/n1_r2.command.json",
+      "attempt1/n5_r1.command.json",
+      "attempt1/n5_r2.command.json",
+      "attempt1/n20_r1.command.json",
+      "attempt1/n20_r2.command.json"
+    ]
+  },
+  "evidence_files": [
+    "attempt1/executed_harness.go",
+    "attempt1/n1_r1.command.json",
+    "attempt1/n1_r1.cover",
+    "attempt1/n1_r1.log",
+    "attempt1/n1_r2.command.json",
+    "attempt1/n1_r2.cover",
+    "attempt1/n1_r2.log",
+    "attempt1/n20_r1.command.json",
+    "attempt1/n20_r1.cover",
+    "attempt1/n20_r1.log",
+    "attempt1/n20_r2.command.json",
+    "attempt1/n20_r2.cover",
+    "attempt1/n20_r2.log",
+    "attempt1/n5_r1.command.json",
+    "attempt1/n5_r1.cover",
+    "attempt1/n5_r1.log",
+    "attempt1/n5_r2.command.json",
+    "attempt1/n5_r2.cover",
+    "attempt1/n5_r2.log",
+    "callsite.json",
+    "observations.json",
+    "packet.json",
+    "plan.json",
+    "result.json",
+    "sql_templates.json",
+    "target_source.go"
+  ],
+  "limitations": [
+    "AI-assisted followup after previous results/harnesses were viewed; not blinded or human expert validation.",
+    "Only stated valid local synthetic fixture; transport/auth, file attachments and external service paths not exercised.",
+    "Original source and modules unchanged; prior evidence and study labels/statistics not modified.",
+    "No general semantic equivalence or batching-safety claim."
+  ],
+  "created_utc": "2026-12-10T12:17:43.746125+00:00"
+}

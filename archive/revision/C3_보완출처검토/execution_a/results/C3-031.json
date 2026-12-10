@@ -1,0 +1,74 @@
+{
+  "C3": "X",
+  "proven_bound": 3,
+  "exclusion_kind": "closed_local_literal",
+  "bound_scope": "One v17 migration invocation; selected config loop",
+  "variable_source": "defaultConfigTable is freshly constructed with exactly three Config entries128,129,130 and is not extended before iteration.",
+  "operating_entrypoints": [
+    "Migration registry v1.2.0 -> addRecoverPermission -> local defaultConfigTable loop."
+  ],
+  "checked_alternative_paths": [
+    "Existing-row Update and absent-row Insert branches are alternatives; errors can shorten iteration.",
+    "Earlier migration privilege/configuration loops are separate and do not change this local list."
+  ],
+  "assumptions": [],
+  "C1_structural_observation": "Selected Engine.Context configures the session; the sibling Get/Update/Insert is a distinct call identity. No runtime C1 validation.",
+  "limitations": [
+    "Count3 is per local config loop, not the entire migration registry or all DB operations.",
+    "C3 supplement only: not a new execution sample, not an AI-error-rate denominator addition, and not a final N+1/reference label."
+  ],
+  "packet_id": "C3-031",
+  "repository": "apache/answer",
+  "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+  "target": {
+    "file": "internal/migrations/v17.go",
+    "loop_line": 81,
+    "call_line": 87,
+    "callee": "(xorm.Engine).Context",
+    "expression": "x.Context(ctx)"
+  },
+  "evidence_files": [
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/migrations/v17.go",
+      "line_start": 81,
+      "line_end": 87,
+      "sha256": "ca988e1a0d983e8b510d39880b382e0fbbbbd7c2fa4624956c33099315a7dcbd",
+      "snapshot": "sources/C3-031/internal/migrations/v17.go"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/migrations/v17.go",
+      "line_start": 76,
+      "line_end": 99,
+      "sha256": "ca988e1a0d983e8b510d39880b382e0fbbbbd7c2fa4624956c33099315a7dcbd",
+      "snapshot": "sources/C3-031/internal/migrations/v17.go"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/migrations/v17.go",
+      "line_start": 32,
+      "line_end": 38,
+      "sha256": "ca988e1a0d983e8b510d39880b382e0fbbbbd7c2fa4624956c33099315a7dcbd",
+      "snapshot": "sources/C3-031/internal/migrations/v17.go"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/migrations/migrations.go",
+      "line_start": 76,
+      "line_end": 113,
+      "sha256": "23eca8e9ac115cb6972ceae47b8055cb84d00d37a7550a877db1cca19ac9cfe6",
+      "snapshot": "sources/C3-058/internal/migrations/migrations.go"
+    }
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "execution_performed": false,
+  "model_identity": "unknown",
+  "created_at": "2026-12-10T10:47:24.629087+00:00",
+  "search_evidence": []
+}

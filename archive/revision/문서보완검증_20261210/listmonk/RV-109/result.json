@@ -1,0 +1,450 @@
+{
+  "packet_id": "RV-109",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "Actual original handler/callee stack + successful SELECT + exact designated-call coverage."
+  },
+  "C2": {
+    "value": true,
+    "basis": "Distinct serialized real DB argument vectors in designated-call SQL."
+  },
+  "C3": {
+    "value": true,
+    "proven_bound": null,
+    "basis": "RV066 request id list; RV109 persisted subscriber rows. No enforced B<20 in inspected supported path. Source scope only; no universal mathematical growth claim."
+  },
+  "C4": {
+    "structural_exclusion": true,
+    "prefetch_equivalence_proven": false,
+    "basis": "Original Core.ExportSubscribers captures last row id, uses id>previous and LIMIT, advances id after each batch; App.ExportSubscribers streams CSV and flushes each batch."
+  },
+  "proposed_label": "음성",
+  "proposed_label_basis": "C4 pagination/stream exclusion despite growing read SQL",
+  "not_final_study_label": true,
+  "blinded": false,
+  "human_expert_review": false,
+  "prior_results_exposed": true,
+  "repair_count": 0,
+  "runs": [
+    {
+      "N": 1,
+      "repetition": 1,
+      "accepted": true,
+      "summary": {
+        "N": 1,
+        "batch_size": 1,
+        "csv_data_rows": 1,
+        "distinct_target_read_args": 2,
+        "event": "summary",
+        "http_status": 200,
+        "packet_id": "RV-109",
+        "pid": 11732,
+        "target_read_queries": 2
+      },
+      "q": 2,
+      "d": 2,
+      "callsite_coverage_blocks": [
+        {
+          "start": 201,
+          "end": 202,
+          "count": 2,
+          "raw": "github.com/knadh/listmonk/cmd/subscribers.go:201.3,202.17 2 2"
+        }
+      ],
+      "designated_call_count": 2,
+      "fixture": [
+        {
+          "N": 1,
+          "batch_size": 1,
+          "batch_size_support": "frontend/src/views/settings/performance.vue min=1; schema setting app.batch_size; cmd Config.DBBatchSize",
+          "event": "fixture",
+          "packet_id": "RV-109",
+          "persisted_user_loaded": true,
+          "subscriber_get_all": true
+        }
+      ],
+      "non_target_sql_events": 2,
+      "command_log": "RV-109\\n1_r1.command.json",
+      "log_sha256": "a428e83cbd6f4af94e03708980f4d87b5190d44d314e8b144b113608d6951d1a",
+      "cleanup": [
+        {
+          "database": "fu_lm_109_11732_1",
+          "error": "<nil>",
+          "event": "cleanup",
+          "success": true
+        }
+      ]
+    },
+    {
+      "N": 1,
+      "repetition": 2,
+      "accepted": true,
+      "summary": {
+        "N": 1,
+        "batch_size": 1,
+        "csv_data_rows": 1,
+        "distinct_target_read_args": 2,
+        "event": "summary",
+        "http_status": 200,
+        "packet_id": "RV-109",
+        "pid": 11741,
+        "target_read_queries": 2
+      },
+      "q": 2,
+      "d": 2,
+      "callsite_coverage_blocks": [
+        {
+          "start": 201,
+          "end": 202,
+          "count": 2,
+          "raw": "github.com/knadh/listmonk/cmd/subscribers.go:201.3,202.17 2 2"
+        }
+      ],
+      "designated_call_count": 2,
+      "fixture": [
+        {
+          "N": 1,
+          "batch_size": 1,
+          "batch_size_support": "frontend/src/views/settings/performance.vue min=1; schema setting app.batch_size; cmd Config.DBBatchSize",
+          "event": "fixture",
+          "packet_id": "RV-109",
+          "persisted_user_loaded": true,
+          "subscriber_get_all": true
+        }
+      ],
+      "non_target_sql_events": 2,
+      "command_log": "RV-109\\n1_r2.command.json",
+      "log_sha256": "800faeb03714f74ab8def2114e0324fc36780bd719bdfb0f5cfdbdb5ee422b6d",
+      "cleanup": [
+        {
+          "database": "fu_lm_109_11741_1",
+          "error": "<nil>",
+          "event": "cleanup",
+          "success": true
+        }
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 1,
+      "accepted": true,
+      "summary": {
+        "N": 5,
+        "batch_size": 1,
+        "csv_data_rows": 5,
+        "distinct_target_read_args": 6,
+        "event": "summary",
+        "http_status": 200,
+        "packet_id": "RV-109",
+        "pid": 11749,
+        "target_read_queries": 6
+      },
+      "q": 6,
+      "d": 6,
+      "callsite_coverage_blocks": [
+        {
+          "start": 201,
+          "end": 202,
+          "count": 6,
+          "raw": "github.com/knadh/listmonk/cmd/subscribers.go:201.3,202.17 2 6"
+        }
+      ],
+      "designated_call_count": 6,
+      "fixture": [
+        {
+          "N": 5,
+          "batch_size": 1,
+          "batch_size_support": "frontend/src/views/settings/performance.vue min=1; schema setting app.batch_size; cmd Config.DBBatchSize",
+          "event": "fixture",
+          "packet_id": "RV-109",
+          "persisted_user_loaded": true,
+          "subscriber_get_all": true
+        }
+      ],
+      "non_target_sql_events": 2,
+      "command_log": "RV-109\\n5_r1.command.json",
+      "log_sha256": "7704970ae595dd8ebce8a055a0fe754366ce5c523b2e459fdb29c0e9d320b1b3",
+      "cleanup": [
+        {
+          "database": "fu_lm_109_11749_5",
+          "error": "<nil>",
+          "event": "cleanup",
+          "success": true
+        }
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 2,
+      "accepted": true,
+      "summary": {
+        "N": 5,
+        "batch_size": 1,
+        "csv_data_rows": 5,
+        "distinct_target_read_args": 6,
+        "event": "summary",
+        "http_status": 200,
+        "packet_id": "RV-109",
+        "pid": 11758,
+        "target_read_queries": 6
+      },
+      "q": 6,
+      "d": 6,
+      "callsite_coverage_blocks": [
+        {
+          "start": 201,
+          "end": 202,
+          "count": 6,
+          "raw": "github.com/knadh/listmonk/cmd/subscribers.go:201.3,202.17 2 6"
+        }
+      ],
+      "designated_call_count": 6,
+      "fixture": [
+        {
+          "N": 5,
+          "batch_size": 1,
+          "batch_size_support": "frontend/src/views/settings/performance.vue min=1; schema setting app.batch_size; cmd Config.DBBatchSize",
+          "event": "fixture",
+          "packet_id": "RV-109",
+          "persisted_user_loaded": true,
+          "subscriber_get_all": true
+        }
+      ],
+      "non_target_sql_events": 2,
+      "command_log": "RV-109\\n5_r2.command.json",
+      "log_sha256": "e274344106e4866d636ea8067c863f4c89c26fbfc603158758e71d49885c7bb1",
+      "cleanup": [
+        {
+          "database": "fu_lm_109_11758_5",
+          "error": "<nil>",
+          "event": "cleanup",
+          "success": true
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 1,
+      "accepted": true,
+      "summary": {
+        "N": 20,
+        "batch_size": 1,
+        "csv_data_rows": 20,
+        "distinct_target_read_args": 21,
+        "event": "summary",
+        "http_status": 200,
+        "packet_id": "RV-109",
+        "pid": 11766,
+        "target_read_queries": 21
+      },
+      "q": 21,
+      "d": 21,
+      "callsite_coverage_blocks": [
+        {
+          "start": 201,
+          "end": 202,
+          "count": 21,
+          "raw": "github.com/knadh/listmonk/cmd/subscribers.go:201.3,202.17 2 21"
+        }
+      ],
+      "designated_call_count": 21,
+      "fixture": [
+        {
+          "N": 20,
+          "batch_size": 1,
+          "batch_size_support": "frontend/src/views/settings/performance.vue min=1; schema setting app.batch_size; cmd Config.DBBatchSize",
+          "event": "fixture",
+          "packet_id": "RV-109",
+          "persisted_user_loaded": true,
+          "subscriber_get_all": true
+        }
+      ],
+      "non_target_sql_events": 2,
+      "command_log": "RV-109\\n20_r1.command.json",
+      "log_sha256": "15c62520ec5ddf854b279a177fb3708170cc76590873527888c9b0a7af42f5e5",
+      "cleanup": [
+        {
+          "database": "fu_lm_109_11766_20",
+          "error": "<nil>",
+          "event": "cleanup",
+          "success": true
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 2,
+      "accepted": true,
+      "summary": {
+        "N": 20,
+        "batch_size": 1,
+        "csv_data_rows": 20,
+        "distinct_target_read_args": 21,
+        "event": "summary",
+        "http_status": 200,
+        "packet_id": "RV-109",
+        "pid": 11782,
+        "target_read_queries": 21
+      },
+      "q": 21,
+      "d": 21,
+      "callsite_coverage_blocks": [
+        {
+          "start": 201,
+          "end": 202,
+          "count": 21,
+          "raw": "github.com/knadh/listmonk/cmd/subscribers.go:201.3,202.17 2 21"
+        }
+      ],
+      "designated_call_count": 21,
+      "fixture": [
+        {
+          "N": 20,
+          "batch_size": 1,
+          "batch_size_support": "frontend/src/views/settings/performance.vue min=1; schema setting app.batch_size; cmd Config.DBBatchSize",
+          "event": "fixture",
+          "packet_id": "RV-109",
+          "persisted_user_loaded": true,
+          "subscriber_get_all": true
+        }
+      ],
+      "non_target_sql_events": 2,
+      "command_log": "RV-109\\n20_r2.command.json",
+      "log_sha256": "fa430b4617d44d61fd640904efdf73cb44e1f14d336ca82e35031f04d0b8c028",
+      "cleanup": [
+        {
+          "database": "fu_lm_109_11782_20",
+          "error": "<nil>",
+          "event": "cleanup",
+          "success": true
+        }
+      ]
+    }
+  ],
+  "growth_checks": [
+    {
+      "repetition": 1,
+      "q": [
+        2,
+        6,
+        21
+      ],
+      "d": [
+        2,
+        6,
+        21
+      ],
+      "q_growth": true,
+      "d_growth": true
+    },
+    {
+      "repetition": 2,
+      "q": [
+        2,
+        6,
+        21
+      ],
+      "d": [
+        2,
+        6,
+        21
+      ],
+      "q_growth": true,
+      "d_growth": true
+    }
+  ],
+  "observations": {
+    "run_count": 6,
+    "accepted_runs": 6,
+    "q": [
+      2,
+      2,
+      6,
+      6,
+      21,
+      21
+    ],
+    "d": [
+      2,
+      2,
+      6,
+      6,
+      21,
+      21
+    ],
+    "designated_call_counts": [
+      2,
+      2,
+      6,
+      6,
+      21,
+      21
+    ]
+  },
+  "command_log": [
+    "RV-109\\n1_r1.command.json",
+    "RV-109\\n1_r2.command.json",
+    "RV-109\\n5_r1.command.json",
+    "RV-109\\n5_r2.command.json",
+    "RV-109\\n20_r1.command.json",
+    "RV-109\\n20_r2.command.json",
+    "build_tests.command.json",
+    "build_bootstrap.command.json",
+    "bootstrap_create.command.json",
+    "bootstrap_install.command.json",
+    "bootstrap_drop.command.json"
+  ],
+  "loop_accounting": "N data batches plus one terminal empty fetch: designated C=I=N+1, not silently equated to N; exact coverage and SQL counts reported.",
+  "source_hashes": {
+    "target": "8cc851a3ba7ea763bf2bb49fa2f04df02222586a9c12e959ed118e1bbed5c6c8",
+    "expected": "8cc851a3ba7ea763bf2bb49fa2f04df02222586a9c12e959ed118e1bbed5c6c8",
+    "harness": "0e11f37e571910762cbc43cc5fc76e4888de1e5715f5c9eb827c11ac53542226",
+    "source_archive": "5e444926978442262dab720160de6a1522db106651e977bf6736036c1e50bc41",
+    "test_binary": "b1ced58ebf7021435b695e5112c1bf122b1048f0896601e525b7f4c194980c2a",
+    "all_pristine_files_preserved": true
+  },
+  "plan_sha256": "88b0b5f4272e1f2079444284322c04f128cb620c44d34598623bafe895d5e18a",
+  "limitations": [
+    "After-results followup by an AI agent, not blinded or independent human validation.",
+    "Only the supported local fixture path; authentication middleware and live concurrent permission changes outside observation.",
+    "Original labels/statistics are untouched; proposed classification requires administrator integration.",
+    "N109 iterator count includes terminal empty fetch; the strict I(N)=N checklist needs this explicit accounting exception."
+  ],
+  "evidence_files": [
+    "RV-109\\callsite.json",
+    "RV-109\\n1_r1.command.json",
+    "RV-109\\n1_r1.cover",
+    "RV-109\\n1_r1.log",
+    "RV-109\\n1_r2.command.json",
+    "RV-109\\n1_r2.cover",
+    "RV-109\\n1_r2.log",
+    "RV-109\\n20_r1.command.json",
+    "RV-109\\n20_r1.cover",
+    "RV-109\\n20_r1.log",
+    "RV-109\\n20_r2.command.json",
+    "RV-109\\n20_r2.cover",
+    "RV-109\\n20_r2.log",
+    "RV-109\\n5_r1.command.json",
+    "RV-109\\n5_r1.cover",
+    "RV-109\\n5_r1.log",
+    "RV-109\\n5_r2.command.json",
+    "RV-109\\n5_r2.cover",
+    "RV-109\\n5_r2.log",
+    "RV-109\\packet.json",
+    "RV-109\\result.json",
+    "plan.json",
+    "execution_freeze.json",
+    "pristine_source_hashes.json",
+    "source_preservation.json",
+    "followup_test.go.txt",
+    "bootstrap.go.txt",
+    "toolchain_version.txt",
+    "execution_evidence_audit.json",
+    "build_tests.command.json",
+    "build_tests.log",
+    "bootstrap_install.command.json",
+    "bootstrap_drop.command.json"
+  ],
+  "created_utc": "2026-12-10T12:15:31.680630+00:00"
+}

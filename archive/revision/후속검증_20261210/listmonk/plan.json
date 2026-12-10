@@ -1,0 +1,37 @@
+{
+  "version": "listmonk-followup-v1",
+  "packets": [
+    "RV-066",
+    "RV-109"
+  ],
+  "fixed_before_first_application_execution": true,
+  "parent_plan": "../후속검증_계획고정.json",
+  "protocol": "../../독립검증/batch01/검증자지침.txt",
+  "blinded": false,
+  "human_expert_review": false,
+  "exposure": "이 에이전트는 앞서 통합 통계를 검토했고 이번 후속에서 지정 두 기존 result/harness 및 원 소스를 읽었다. 과거 결과 열람 후 환경/하네스 보완이며 독립 가림 검증이 아니다.",
+  "source": {
+    "repository": "knadh/listmonk",
+    "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+    "acquisition": "로컬 원 git 저장소의 지정 커밋 archive를 새 copies에 추출; 네트워크 사용 안 함"
+  },
+  "fixture_RV066": "원 GetCampaignViewAnalytics 핸들러. 활성 사용자와 campaign:get 역할, list parent-role 아래 실제 list permission child를 구성하고 원 core.GetUser/GetPermittedLists로 단일 허용 목록 확인. 캠페인 N개를 해당 목록에 연결하고 실제 정상 조회 요청. blanket campaign/list 권한 없음. 인증 미들웨어는 관측 범위 밖.",
+  "fixture_RV109": "원 ExportSubscribers 핸들러와 원 core.ExportSubscribers iterator. 서로 다른 정상 subscriber N개, 지원 app.batch_size=1로 keyset 페이지 크기 고정. get-all 조회 사용자 컨텍스트의 정상 허용 경로. CSV 데이터 행 N개와 terminal empty 호출을 별도 관측. 응용 반복문 재작성 안 함.",
+  "environment": "WSL Go /home/researcher/.local/go/bin/go, GOPROXY/GOSUMDB off, GOTOOLCHAIN local. 원 모듈 캐시 읽기, 새 하위 gocache/gotmp. root 소유 PostgreSQL msdiq-review-20261210-pg의 localhost:58432만 사용. bootstrap 및 매 process 전용 고유 DB 생성/정리; 기존 DB 내용 접근·수정 금지.",
+  "bootstrap": "원 cmd init은 수정하지 않음. 원 설치 명령으로 전용 bootstrap DB에 정규 schema/settings 생성. 로컬 config와 렌더링하지 않는 frontend placeholder만 추가. 계측하지 않는 실제 pq 드라이버로 준비 multi-command schema를 실행하고, 관측 driver는 QueryContext/ExecContext/BeginTx/Prepare를 원 드라이버로 위임해 호환성 보존.",
+  "instrumentation": "관측 창에서 실제 DB SQL/인자/debug.Stack를 JSON으로 기록. RV066은 checkCampaignPerm+GetCampaignViewAnalytics 스택, RV109는 core.ExportSubscribers.func+App.ExportSubscribers 스택으로 귀속. cmd 및 core coverage로 campaigns.go:623, subscribers.go:201 실제 횟수 확인. 준비/정리와 pre-loop SQL은 목표 q에서 제외.",
+  "runs": "각 packet N=1,5,20 × 2회, 각기 새 독립 process와 DB. 모든 시도와 coverage 저장. N109는 데이터 행수이며 iterator 호출에는 terminal empty 1회 추가될 수 있으므로 I/C를 관측값으로 분리.",
+  "retry_limit": "이번 후속 최초 실행 + 명확한 환경/하네스 수정 1회만. 운영 코드/범주 기준/대상 호출은 변경하지 않음. 모든 실패 보존; 한도 도달 시 미확정.",
+  "no_expected_label": true,
+  "protected": [
+    "기존 원본·사본",
+    "최종통합",
+    "통계",
+    "RV-054",
+    "RV-076",
+    "RV-086",
+    "RV-113",
+    "RV-117"
+  ],
+  "deliverable": "C1-C4, 실행 도달, SQL q/서로 다른 인자 d/coverage I/C, 소스·하네스 해시, 한계가 있는 새 결과만 기록. 최종 연구 라벨·통계 변경 없음."
+}

@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-029",
+  "repository": "gotify/server",
+  "commit": "d02796bd084af7fb6d81168ec0f79d9d496d1dd8",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "api/user.go",
+  "loop_line": 52,
+  "call_line": 53,
+  "column": 13,
+  "kind": "dynamic",
+  "callee": "(함수 값)",
+  "expression": "cb(uid)",
+  "source_sha256": "aa0c42954532d9e34a061bd90c23321f61c7b18f07ca8b80ffa05dcce9c7981e",
+  "code_excerpt": "37: // OnUserAdded is called on user creation.\n38: func (c *UserChangeNotifier) OnUserAdded(cb func(uid uint) error) {\n39: \tc.userAddedCallbacks = append(c.userAddedCallbacks, cb)\n40: }\n41: \n42: func (c *UserChangeNotifier) fireUserDeleted(uid uint) error {\n43: \tfor _, cb := range c.userDeletedCallbacks {\n44: \t\tif err := cb(uid); err != nil {\n45: \t\t\treturn err\n46: \t\t}\n47: \t}\n48: \treturn nil\n49: }\n50: \n51: func (c *UserChangeNotifier) fireUserAdded(uid uint) error {\n52: \tfor _, cb := range c.userAddedCallbacks {\n53: \t\tif err := cb(uid); err != nil {\n54: \t\t\treturn err\n55: \t\t}\n56: \t}\n57: \treturn nil\n58: }\n59: \n60: // The UserAPI provides handlers for managing users.\n61: type UserAPI struct {\n62: \tDB                 UserDatabase\n63: \tPasswordStrength   int\n64: \tUserChangeNotifier *UserChangeNotifier\n65: \tRegistration       bool\n66: }\n67: \n68: // GetUsers returns all the users\n69: // swagger:operation GET /user user getUsers\n70: //\n71: // Return all users.\n72: //\n73: // Requires elevated authentication.\n74: //\n75: //\t---\n76: //\tproduces: [application/json]\n77: //\tsecurity: [clientTokenAuthorizationHeader: [], clientTokenHeader: [], clientTokenQuery: [], basicAuth: []]\n78: //\tresponses:\n79: //\t  200:\n80: //\t    description: Ok\n81: //\t    schema:\n82: //\t      type: array\n83: //\t      items:\n84: //\t        $ref: \"#/definitions/User\"\n85: //\t  401:\n86: //\t    description: Unauthorized\n87: //\t    schema:"
+}

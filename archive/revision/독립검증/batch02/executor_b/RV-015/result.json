@@ -1,0 +1,248 @@
+{
+  "packet_id": "RV-015",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "AttachmentRepo.Delete executes owner validation SELECT then DELETE on supported external-link attachment branch."
+  },
+  "C2": {
+    "value": true,
+    "basis": "Distinct target read argument vectors and per-run stack logs retained."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Caller input/DB/HTTP-derived list variable; no source-enforced B<20 established. Execution size is not a bound proof."
+  },
+  "C4": {
+    "basis": "Read/delete helper; external-link path avoids file/blob removal. Entity deletion follows all attachment deletions.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "branch": "valid supported external link attachments; no network fetch or file removal",
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "branch": "valid supported external link attachments; no network fetch or file removal",
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "branch": "valid supported external link attachments; no network fetch or file removal",
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "branch": "valid supported external link attachments; no network fetch or file removal",
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "branch": "valid supported external link attachments; no network fetch or file removal",
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "target_read_queries": 5
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "branch": "valid supported external link attachments; no network fetch or file removal",
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "target_read_queries": 5
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "loop_and_target_blocks": [
+          "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:1560.3,1562.43 2 1",
+          "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:1563.4,1564.18 2 1"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:1563.4,1564.18 2 1"
+      },
+      {
+        "file": "n1_r2.cover",
+        "loop_and_target_blocks": [
+          "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:1560.3,1562.43 2 1",
+          "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:1563.4,1564.18 2 1"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:1563.4,1564.18 2 1"
+      },
+      {
+        "file": "n20_r1.cover",
+        "loop_and_target_blocks": [
+          "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:1560.3,1562.43 2 1",
+          "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:1563.4,1564.18 2 20"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:1563.4,1564.18 2 20"
+      },
+      {
+        "file": "n20_r2.cover",
+        "loop_and_target_blocks": [
+          "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:1560.3,1562.43 2 1",
+          "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:1563.4,1564.18 2 20"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:1563.4,1564.18 2 20"
+      },
+      {
+        "file": "n5_r1.cover",
+        "loop_and_target_blocks": [
+          "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:1560.3,1562.43 2 1",
+          "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:1563.4,1564.18 2 5"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:1563.4,1564.18 2 5"
+      },
+      {
+        "file": "n5_r2.cover",
+        "loop_and_target_blocks": [
+          "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:1560.3,1562.43 2 1",
+          "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:1563.4,1564.18 2 5"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:1563.4,1564.18 2 5"
+      }
+    ],
+    "C4_semantics": "Read/delete helper; external-link path avoids file/blob removal. Entity deletion follows all attachment deletions.",
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      }
+    ]
+  },
+  "proposed_label": "반복쓰기",
+  "not_final_study_label": true,
+  "evidence_files": [
+    "RV-015/build.log",
+    "RV-015/build_command.json",
+    "RV-015/callsite.json",
+    "RV-015/executed_harness.go",
+    "RV-015/n1_r1.command.json",
+    "RV-015/n1_r1.cover",
+    "RV-015/n1_r1.log",
+    "RV-015/n1_r2.command.json",
+    "RV-015/n1_r2.cover",
+    "RV-015/n1_r2.log",
+    "RV-015/n20_r1.command.json",
+    "RV-015/n20_r1.cover",
+    "RV-015/n20_r1.log",
+    "RV-015/n20_r2.command.json",
+    "RV-015/n20_r2.cover",
+    "RV-015/n20_r2.log",
+    "RV-015/n5_r1.command.json",
+    "RV-015/n5_r1.cover",
+    "RV-015/n5_r1.log",
+    "RV-015/n5_r2.command.json",
+    "RV-015/n5_r2.cover",
+    "RV-015/n5_r2.log",
+    "RV-015/observations.json",
+    "RV-015/orchestration.log",
+    "RV-015/packet.json",
+    "RV-015/plan.json",
+    "RV-015/plan_amendment.json",
+    "RV-015/preflight_command.json",
+    "RV-015/repair.json",
+    "RV-015/target_source.go",
+    "RV-015/attempt1/build.log",
+    "RV-015/attempt1/build_command.json",
+    "RV-015/attempt1/harness.go",
+    "RV-015/attempt1/n1_r1.command.json",
+    "RV-015/attempt1/n1_r1.cover",
+    "RV-015/attempt1/n1_r1.log",
+    "RV-015/attempt1/orchestration.log",
+    "RV-015/attempt1/preflight.log"
+  ],
+  "source_hashes": {
+    "target_sha256": "48953a8ae2ba4e913a790efc34392dddfb811d8721915a09d824e7950ec56b1d",
+    "expected": "48953a8ae2ba4e913a790efc34392dddfb811d8721915a09d824e7950ec56b1d",
+    "matches": true,
+    "harness_sha256": "4be9e5ec1b80cfc5752b1639ba85e7c5880621be5ecb769d117f52a03f1cab9f"
+  },
+  "command_log": {
+    "build": "RV-015/build_command.json",
+    "runs": [
+      "RV-015/n1_r1.command.json",
+      "RV-015/n1_r2.command.json",
+      "RV-015/n20_r1.command.json",
+      "RV-015/n20_r2.command.json",
+      "RV-015/n5_r1.command.json",
+      "RV-015/n5_r2.command.json",
+      "RV-015/attempt1/n1_r1.command.json"
+    ],
+    "setup_scripts": [
+      "amend28.py",
+      "finalize.py",
+      "plans.py",
+      "preflight.py",
+      "prepare.py",
+      "repair21.py",
+      "repair_cloud.py",
+      "repair_group2.py",
+      "runner_config.py",
+      "run_group1.py",
+      "run_group2.py",
+      "run_group3.py",
+      "run_harness.py",
+      "run_last.py",
+      "summarize.py",
+      "write_harnesses1.py",
+      "write_harnesses2.py"
+    ]
+  },
+  "limitations": [
+    "One required EntityType fixture repair. Supported external-link branch only; local storage cleanup not tested."
+  ],
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "prohibited_exposure": null,
+  "source_integrity_manifest": "production_source_integrity.json",
+  "instrumentation_inventory": "added_instrumentation.json"
+}

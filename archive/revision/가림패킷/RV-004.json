@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-004",
+  "repository": "songquanpeng/one-api",
+  "commit": "8df4a2670b98266bd287c698243fff327d9748cf",
+  "file": "controller/model.go",
+  "loop_line": 85,
+  "call_line": 89,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "60: \t\tAllowFineTuning:    false,\n61: \t\tOrganization:       \"*\",\n62: \t\tGroup:              nil,\n63: \t\tIsBlocking:         false,\n64: \t})\n65: \t// https://platform.openai.com/docs/models/model-endpoint-compatibility\n66: \tfor i := 0; i < apitype.Dummy; i++ {\n67: \t\tif i == apitype.AIProxyLibrary {\n68: \t\t\tcontinue\n69: \t\t}\n70: \t\tadaptor := relay.GetAdaptor(i)\n71: \t\tchannelName := adaptor.GetChannelName()\n72: \t\tmodelNames := adaptor.GetModelList()\n73: \t\tfor _, modelName := range modelNames {\n74: \t\t\tmodels = append(models, OpenAIModels{\n75: \t\t\t\tId:         modelName,\n76: \t\t\t\tObject:     \"model\",\n77: \t\t\t\tCreated:    1626777600,\n78: \t\t\t\tOwnedBy:    channelName,\n79: \t\t\t\tPermission: permission,\n80: \t\t\t\tRoot:       modelName,\n81: \t\t\t\tParent:     nil,\n82: \t\t\t})\n83: \t\t}\n84: \t}\n85: \tfor _, channelType := range openai.CompatibleChannels {\n86: \t\tif channelType == channeltype.Azure {\n87: \t\t\tcontinue\n88: \t\t}\n89: \t\tchannelName, channelModelList := openai.GetCompatibleChannelMeta(channelType)\n90: \t\tfor _, modelName := range channelModelList {\n91: \t\t\tmodels = append(models, OpenAIModels{\n92: \t\t\t\tId:         modelName,\n93: \t\t\t\tObject:     \"model\",\n94: \t\t\t\tCreated:    1626777600,\n95: \t\t\t\tOwnedBy:    channelName,\n96: \t\t\t\tPermission: permission,\n97: \t\t\t\tRoot:       modelName,\n98: \t\t\t\tParent:     nil,\n99: \t\t\t})\n100: \t\t}\n101: \t}\n102: \tmodelsMap = make(map[string]OpenAIModels)\n103: \tfor _, model := range models {\n104: \t\tmodelsMap[model.Id] = model\n105: \t}\n106: \tchannelId2Models = make(map[int][]string)\n107: \tfor i := 1; i < channeltype.Dummy; i++ {\n108: \t\tadaptor := relay.GetAdaptor(channeltype.ToAPIType(i))\n109: \t\tmeta := &meta.Meta{\n110: \t\t\tChannelType: i,\n111: \t\t}\n112: \t\tadaptor.Init(meta)\n113: \t\tchannelId2Models[i] = adaptor.GetModelList()\n114: \t}\n115: }\n116: \n117: func DashboardListModels(c *gin.Context) {\n118: \tc.JSON(http.StatusOK, gin.H{\n119: \t\t\"success\": true,\n120: \t\t\"message\": \"\",\n121: \t\t\"data\":    channelId2Models,\n122: \t})\n123: }\n124: ",
+  "full_source_sha256": "9c11072c8750430335e660dff2190a94578cf3fedd82e5b9301b4706e56102b8",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

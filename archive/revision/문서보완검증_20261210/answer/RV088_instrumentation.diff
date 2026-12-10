@@ -1,0 +1,10 @@
+--- pinned/internal/base/data/data.go
++++ copy088/internal/base/data/data.go
+@@ -91,6 +91,7 @@
+ 		engine.SetConnMaxLifetime(time.Duration(dataConf.ConnMaxLifeTime) * time.Second)
+ 	}
+ 	engine.SetColumnMapper(names.GonicMapper{})
++	if DocumentFollowupObserver != nil { DocumentFollowupObserver(engine) }
+ 	return engine, nil
+ }
+ 

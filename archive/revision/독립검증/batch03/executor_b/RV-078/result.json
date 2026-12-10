@@ -1,0 +1,210 @@
+{
+  "packet_id": "RV-078",
+  "status": "execution_complete",
+  "C1": {
+    "value": false,
+    "basis": "formatTime converts time through Unix milliseconds without DB access."
+  },
+  "C2": {
+    "value": "not_applicable",
+    "basis": "No target DB reads."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Variable input list/group source; no enforced normal B<20 established. N20 test is not a bound proof."
+  },
+  "C4": {
+    "basis": "Exact UpdatedAt call excludes CreatedAt conversion; actual legacy-to-Ent migration reads/writes retained.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "branch": "real local policy migration writes preserved; designated UpdatedAt formatTime pure conversion separated from CreatedAt conversion",
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "target_calls": 1,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "branch": "real local policy migration writes preserved; designated UpdatedAt formatTime pure conversion separated from CreatedAt conversion",
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "target_calls": 1,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "branch": "real local policy migration writes preserved; designated UpdatedAt formatTime pure conversion separated from CreatedAt conversion",
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "target_calls": 20,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "branch": "real local policy migration writes preserved; designated UpdatedAt formatTime pure conversion separated from CreatedAt conversion",
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "target_calls": 20,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "branch": "real local policy migration writes preserved; designated UpdatedAt formatTime pure conversion separated from CreatedAt conversion",
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "target_calls": 5,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "branch": "real local policy migration writes preserved; designated UpdatedAt formatTime pure conversion separated from CreatedAt conversion",
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "target_calls": 5,
+        "target_read_queries": 0
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/policy.go:135.3,150.1 2 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/policy.go:135.3,150.1 2 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/policy.go:135.3,150.1 2 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/policy.go:135.3,150.1 2 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/policy.go:135.3,150.1 2 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/policy.go:135.3,150.1 2 5"
+        ]
+      }
+    ],
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "d": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "read_growth_predicate": false,
+        "distinct_growth_predicate": false
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "d": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "read_growth_predicate": false,
+        "distinct_growth_predicate": false
+      }
+    ],
+    "loop_accounting": "For the selected nonrecursive/leaf/distinct-item fixture, raw designated loop body iterations I=N and designated calls C=N; original source blocks retained above. Loop header entry count is not substituted for body iterations. Async completion/other nested loops noted separately when applicable."
+  },
+  "proposed_label": "음성",
+  "not_final_study_label": true,
+  "repair_count": 1,
+  "limitations": [
+    "Exact UpdatedAt call excludes CreatedAt conversion; actual legacy-to-Ent migration reads/writes retained."
+  ],
+  "source_hashes": {
+    "target_sha256": "98c4c4eb2462afd8d090467e7ca81fed3af56e4646b3dae3a2f2ed56ec454ed3",
+    "expected": "98c4c4eb2462afd8d090467e7ca81fed3af56e4646b3dae3a2f2ed56ec454ed3",
+    "matches": true,
+    "harness_sha256": "e2b0bfa9aeda1548f745b718b33adb1e3965c26d098e877a1cdcedac852c4ad1"
+  },
+  "evidence_files": [
+    "RV-078/build.log",
+    "RV-078/build_command.json",
+    "RV-078/callsite.json",
+    "RV-078/executed_harness.go",
+    "RV-078/harness_design.json",
+    "RV-078/n1_r1.command.json",
+    "RV-078/n1_r1.cover",
+    "RV-078/n1_r1.log",
+    "RV-078/n1_r2.command.json",
+    "RV-078/n1_r2.cover",
+    "RV-078/n1_r2.log",
+    "RV-078/n20_r1.command.json",
+    "RV-078/n20_r1.cover",
+    "RV-078/n20_r1.log",
+    "RV-078/n20_r2.command.json",
+    "RV-078/n20_r2.cover",
+    "RV-078/n20_r2.log",
+    "RV-078/n5_r1.command.json",
+    "RV-078/n5_r1.cover",
+    "RV-078/n5_r1.log",
+    "RV-078/n5_r2.command.json",
+    "RV-078/n5_r2.cover",
+    "RV-078/n5_r2.log",
+    "RV-078/observations.json",
+    "RV-078/orchestration.log",
+    "RV-078/packet.json",
+    "RV-078/plan.json",
+    "RV-078/preflight.log",
+    "RV-078/preflight_command.json",
+    "RV-078/repair.json",
+    "RV-078/target_source.go"
+  ],
+  "command_log": {
+    "build": "RV-078/build_command.json",
+    "runs": [
+      "RV-078/n1_r1.command.json",
+      "RV-078/n1_r2.command.json",
+      "RV-078/n20_r1.command.json",
+      "RV-078/n20_r2.command.json",
+      "RV-078/n5_r1.command.json",
+      "RV-078/n5_r2.command.json"
+    ]
+  },
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "denominator_retained": true,
+  "blinding_log": "blinding_log.json",
+  "review_status": "pending independent evidence audit"
+}

@@ -1,0 +1,78 @@
+{
+  "packet_id": "C3-020",
+  "C3": "X",
+  "exclusion_kind": "closed_fixed_callsite_arguments",
+  "proven_bound": 2,
+  "bound_scope": "고정 커밋의 확인된 정상 앱 경로에서 해당 반복문 1회 진입의 목록 길이. 다른 커밋·외부 라이브러리 호출·직접 소스 변조로 일반화하지 않음.",
+  "variable_source": "비공개 handleClient의 checks variadic; 앱 인증 미들웨어가 0개, 1개, 2개 함수 리터럴 인자를 전달.",
+  "operating_entrypoints": [
+    "adminHandlers(2), RequireClient(0), RequireElevatedClient(1), RequireApplicationOrClient(0) → handleClient"
+  ],
+  "checked_alternative_paths": [
+    "운영 handleClient 전체 참조 검색; 외부 입력 슬라이스를 확장 전달하는 경로 없음.",
+    "check 결과의 조기 return은 이미 2개 이하인 목록의 실행 횟수만 줄인다."
+  ],
+  "evidence_files": [
+    {
+      "repository": "gotify/server",
+      "commit": "d02796bd084af7fb6d81168ec0f79d9d496d1dd8",
+      "path": "auth/authentication.go",
+      "lines": [
+        216,
+        225
+      ],
+      "sha256": "92e13faa5b7525c51bd7432b909011fbd66c000d97aae6b9d7e3abb8ca58724d",
+      "local_copy": "sources\\gotify__server\\auth\\authentication.go",
+      "supports": "패킷 지정 반복문 및 지정 호출"
+    },
+    {
+      "repository": "gotify/server",
+      "commit": "d02796bd084af7fb6d81168ec0f79d9d496d1dd8",
+      "path": "auth/authentication.go",
+      "lines": [
+        63,
+        100
+      ],
+      "sha256": "92e13faa5b7525c51bd7432b909011fbd66c000d97aae6b9d7e3abb8ca58724d",
+      "local_copy": "sources\\gotify__server\\auth\\authentication.go",
+      "supports": "모든 확인된 정상 호출처의 고정 인자"
+    },
+    {
+      "repository": "gotify/server",
+      "commit": "d02796bd084af7fb6d81168ec0f79d9d496d1dd8",
+      "path": "auth/authentication.go",
+      "lines": [
+        186,
+        226
+      ],
+      "sha256": "92e13faa5b7525c51bd7432b909011fbd66c000d97aae6b9d7e3abb8ca58724d",
+      "local_copy": "sources\\gotify__server\\auth\\authentication.go",
+      "supports": "variadic을 그대로 닫아 반복하는 closure"
+    }
+  ],
+  "assumptions": [
+    "정상 운영 코드와 패킷의 고정 커밋만 사용; 테스트/mock은 출처·상한 근거에서 제외.",
+    "C3는 반복 목록 출처/길이에 적용하고, 지정 호출의 return/break 상한은 target_call_bound에 별도 기록."
+  ],
+  "target_call_bound": 2,
+  "C1_structural_observation": null,
+  "limitations": [
+    "구조 분석만 수행했으며 앱·DB·테스트를 실행하지 않음. 실제 SQL 횟수나 최종 라벨은 판정하지 않음."
+  ],
+  "target": {
+    "file": "auth/authentication.go",
+    "loop_line": 219,
+    "call_line": 220,
+    "callee": "(함수 값)",
+    "expression": "check(client)",
+    "column": 21
+  },
+  "search_evidence": [
+    "searches.jsonl",
+    "continuation_searches.jsonl"
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "model_identity": "unknown",
+  "review_session": "continuation_session.json"
+}

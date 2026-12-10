@@ -1,0 +1,22 @@
+{
+  "args": [
+    "git",
+    "-C",
+    "/home/researcher/projects/go-n1/repos/zhenorzz__goploy",
+    "grep",
+    "-n",
+    "-E",
+    "middlewares|WithMiddleware|Middleware",
+    "436d5e3f34718eb53e123e58d46e35857709a9dd",
+    "--",
+    "*.go",
+    ":(exclude)**/*_test.go",
+    ":(exclude)**/test/**",
+    ":(exclude)**/tests/**",
+    ":(exclude)**/testdata/**",
+    ":(exclude)**/eval/**",
+    ":(exclude)**/dyn/**"
+  ],
+  "exit": 0,
+  "output": "cmd/server/api/agent/handler.go:20:\t\tserver.NewWhiteRoute(\"/agent/report\", http.MethodPost, a.Report).Middleware(middleware.CheckSign),\ncmd/server/api/agent/handler.go:21:\t\tserver.NewWhiteRoute(\"/agent/getServerID\", http.MethodPost, a.GetServerID).Middleware(middleware.CheckSign),\ncmd/server/api/agent/handler.go:22:\t\tserver.NewWhiteRoute(\"/agent/getCronList\", http.MethodPost, a.GetCronList).Middleware(middleware.CheckSign),\ncmd/server/api/agent/handler.go:23:\t\tserver.NewWhiteRoute(\"/agent/getCronLogs\", http.MethodPost, a.GetCronLogs).Middleware(middleware.CheckSign),\ncmd/server/api/agent/handler.go:24:\t\tserver.NewWhiteRoute(\"/agent/cronReport\", http.MethodPost, a.CronReport).Middleware(middleware.CheckSign),\ncmd/server/api/deploy/handler.go:53:\t\tserver.NewRoute(\"/deploy/publish\", http.MethodPost, d.Publish).Permissions(config.DeployProject).Middleware(middleware.HasProjectPermission).LogFunc(middleware.AddOPLog),\ncmd/server/api/deploy/handler.go:54:\t\tserver.NewRoute(\"/deploy/rebuild\", http.MethodPost, d.Rebuild).Permissions(config.DeployRollback).Middleware(middleware.HasProjectPermission).LogFunc(middleware.AddOPLog),\ncmd/server/api/deploy/handler.go:55:\t\tserver.NewRoute(\"/deploy/greyPublish\", http.MethodPost, d.GreyPublish).Permissions(config.GreyDeploy).Middleware(middleware.HasProjectPermission).LogFunc(middleware.AddOPLog),\ncmd/server/api/deploy/handler.go:56:\t\tserver.NewWhiteRoute(\"/deploy/webhook\", http.MethodPost, d.Webhook).Middleware(middleware.FilterEvent),\ninternal/server/route.go:14:\tmiddlewares   []func(gp *Goploy) error  // Middlewares run before callback, trigger error will end the request\ninternal/server/route.go:48:// Middleware global Middleware handle function\ninternal/server/route.go:49:func (r Route) Middleware(middleware func(gp *Goploy) error) Route {\ninternal/server/route.go:50:\tr.middlewares = append(r.middlewares, middleware)\ninternal/server/router.go:25:// Router is Route slice and global middlewares\ninternal/server/router.go:28:\tmiddlewares *[]func(gp *Goploy) error // Middlewares run before all Route\ninternal/server/router.go:34:\t\tmiddlewares: new([]func(gp *Goploy) error),\ninternal/server/router.go:40:func (rt *Router) Middleware(middleware func(gp *Goploy) error) {\ninternal/server/router.go:41:\t*rt.middlewares = append(*rt.middlewares, middleware)\ninternal/server/router.go:194:\t// common middlewares\ninternal/server/router.go:195:\tfor _, middleware := range *rt.middlewares {\ninternal/server/router.go:202:\t// route middlewares\ninternal/server/router.go:203:\tfor _, middleware := range route.middlewares {\n"
+}

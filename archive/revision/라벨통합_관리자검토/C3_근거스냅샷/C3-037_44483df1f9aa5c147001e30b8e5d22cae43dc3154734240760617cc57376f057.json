@@ -1,0 +1,80 @@
+{
+  "C3": "X",
+  "proven_bound": 5,
+  "exclusion_kind": "enforced_small_query_bound",
+  "bound_scope": "Length of answerlist entering selected loop1375",
+  "variable_source": "SearchUserTopList creates a fresh AnswerSearch with PageSize5. AnswerCommon.Search delegates to answerRepo.SearchList, whose LIMIT(search.PageSize,offset) precedes FindAndCount. One AnswerInfo is appended per returned row.",
+  "operating_entrypoints": [
+    "QuestionService.SearchUserTopList -> AnswerCommon.Search -> answerRepo.SearchList -> answerList -> answerlist -> copier.Copy1377"
+  ],
+  "checked_alternative_paths": [
+    "Default PageSize replacement only applies when zero; the supplied5 remains unchanged.",
+    "Selected loop is the answer list; separate question loop1368 is not used as the proof.",
+    "The service constructs the search internally; callers cannot supply a larger PageSize through this method."
+  ],
+  "assumptions": [
+    "Normal supported xorm query LIMIT semantics."
+  ],
+  "C1_structural_observation": "Selected copier.Copy copies response structs; this review does not execute or dynamically trace the dependency.",
+  "limitations": [
+    "Bound5 is the response item list for this service method; the underlying answer table can grow.",
+    "C3 supplement only: not a new execution sample, not an AI-error-rate denominator addition, and not a final N+1/reference label."
+  ],
+  "packet_id": "C3-037",
+  "repository": "apache/answer",
+  "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+  "target": {
+    "file": "internal/service/content/question_service.go",
+    "loop_line": 1375,
+    "call_line": 1377,
+    "callee": "copier.Copy",
+    "expression": "copier.Copy(info, item)"
+  },
+  "evidence_files": [
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/service/content/question_service.go",
+      "line_start": 1375,
+      "line_end": 1377,
+      "sha256": "73f627c59b4bb116ee1b4a8537d5c54b969a886463cd99a6237ea6962d1d45ce",
+      "snapshot": "sources/C3-037/internal/service/content/question_service.go"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/service/content/question_service.go",
+      "line_start": 1320,
+      "line_end": 1384,
+      "sha256": "73f627c59b4bb116ee1b4a8537d5c54b969a886463cd99a6237ea6962d1d45ce",
+      "snapshot": "sources/C3-037/internal/service/content/question_service.go"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/service/answer_common/answer.go",
+      "line_start": 88,
+      "line_end": 94,
+      "sha256": "6f58013b86c8e595ca0f084d68a70ed8a37ae5709b0f9cb0bbbb1134ae828764",
+      "snapshot": "sources/C3-037/internal/service/answer_common/answer.go"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/repo/answer/answer_repo.go",
+      "line_start": 333,
+      "line_end": 387,
+      "sha256": "67da6796471cc9aa455bdfb5bd0870a749580e6546ba594a860aea67481f5ba3",
+      "snapshot": "sources/C3-037/internal/repo/answer/answer_repo.go"
+    }
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "execution_performed": false,
+  "model_identity": "unknown",
+  "created_at": "2026-12-10T10:46:30.156494+00:00",
+  "search_evidence": [
+    "C3-037/search_193348888507.json",
+    "C3-037/search_193511199139.json"
+  ]
+}

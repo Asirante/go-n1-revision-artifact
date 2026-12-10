@@ -1,0 +1,373 @@
+=== RUN   TestRV034
+    rv_blind_test.go:4: XORM [xorm] [info]  2026/12/10 18:08:14.968044 [SQL] SELECT `owner`, `name`, `created_time`, `updated_time`, `deleted_time`, `id`, `external_id`, `type`, `password`, `password_salt`, `password_type`, `display_name`, `first_name`, `last_name`, `avatar`, `avatar_type`, `permanent_avatar`, `email`, `email_verified`, `phone`, `country_code`, `region`, `location`, `address`, `addresses`, `affiliation`, `title`, `id_card_type`, `id_card`, `real_name`, `is_verified`, `homepage`, `bio`, `tag`, `language`, `gender`, `birthday`, `education`, `score`, `karma`, `ranking`, `balance`, `balance_credit`, `currency`, `balance_currency`, `is_default_avatar`, `is_online`, `is_admin`, `is_forbidden`, `is_deleted`, `signup_application`, `hash`, `pre_hash`, `register_type`, `register_source`, `access_token`, `original_token`, `original_refresh_token`, `created_ip`, `last_signin_time`, `last_signin_ip`, `github`, `google`, `qq`, `wechat`, `facebook`, `dingtalk`, `weibo`, `gitee`, `linkedin`, `wecom`, `lark`, `gitlab`, `adfs`, `baidu`, `alipay`, `casdoor`, `infoflow`, `apple`, `azuread`, `azureadb2c`, `slack`, `steam`, `bilibili`, `okta`, `douyin`, `kwai`, `line`, `amazon`, `auth0`, `battlenet`, `bitbucket`, `box`, `cloudfoundry`, `dailymotion`, `deezer`, `digitalocean`, `discord`, `dropbox`, `eveonline`, `fitbit`, `gitea`, `heroku`, `influxcloud`, `instagram`, `intercom`, `kakao`, `lastfm`, `mailru`, `meetup`, `microsoftonline`, `naver`, `nextcloud`, `onedrive`, `oura`, `patreon`, `paypal`, `salesforce`, `shopify`, `soundcloud`, `spotify`, `strava`, `stripe`, `telegram`, `tiktok`, `tumblr`, `twitch`, `twitter`, `typetalk`, `uber`, `vk`, `wepay`, `xero`, `yahoo`, `yammer`, `yandex`, `zoom`, `oidc`, `custom`, `custom2`, `custom3`, `custom4`, `custom5`, `custom6`, `custom7`, `custom8`, `custom9`, `custom10`, `webauthnCredentials`, `preferred_mfa_type`, `recovery_codes`, `totp_secret`, `mfa_phone_enabled`, `mfa_email_enabled`, `mfa_radius_enabled`, `mfa_radius_username`, `mfa_radius_provider`, `mfa_push_enabled`, `mfa_push_receiver`, `mfa_push_provider`, `invitation`, `invitation_code`, `face_ids`, `cart`, `ldap`, `uid_number`, `properties`, `roles`, `permissions`, `groups`, `last_change_password_time`, `last_signin_wrong_time`, `signin_wrong_times`, `managedAccounts`, `mfaAccounts`, `mfa_items`, `mfa_remember_deadline`, `need_update_password`, `ip_whitelist`, `application_scopes` FROM `user` WHERE `id`=? LIMIT 1 [rv-id-0000] - 203.854µs
+         STACK=goroutine 41 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/casdoor/casdoor/scim.rvWriter.Write({0x3752032d1448?, 0x37520388094a?}, {0x3752038cac00, 0x993, 0xc00})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/rv_blind_test.go:4 +0x55
+        log.(*Logger).output(0x375203899500, 0x0, 0x3, 0x375202e393c8)
+        	/home/researcher/.local/go/src/log/log.go:244 +0x42c
+        log.(*Logger).Output(...)
+        	/home/researcher/.local/go/src/log/log.go:194
+        github.com/xorm-io/xorm/log.(*SimpleLogger).Infof(0x375203899560, {0x1f73665?, 0x1?}, {0x37520368dd80?, 0x3752035a1500?, 0xaa2bfb?})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/log/logger.go:168 +0x6b
+        github.com/xorm-io/xorm/log.(*LoggerAdapter).AfterSQL(0x3752036d6f50, {{0xc2beb8dfb9b0022c, 0x7297956, 0x47dac20}, {0x461cea8, 0x47fe380}, {0x3752035a1500, 0x948}, {0x3752038855a0, 0x1, ...}, ...})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/log/logger_context.go:72 +0x219
+        github.com/xorm-io/xorm/core.(*DB).afterProcess(0x375202ee1860, 0x375202ec4f00)
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/core/db.go:300 +0x132
+        github.com/xorm-io/xorm/core.(*DB).QueryContext(0x375202ee1860, {0x461cea8, 0x47fe380}, {0x3752035a1500, 0x948}, {0x3752038855a0, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/core/db.go:153 +0x1d7
+        github.com/xorm-io/xorm.(*Session).queryRows(0x3752038a35f0, {0x3752035a1500, 0x948}, {0x3752038855a0, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_raw.go:56 +0x2da
+        github.com/xorm-io/xorm.(*Session).nocacheGet(0x3752038a35f0, 0x19, 0x3752037501e0, {0x3f34b88, 0x3752036fb408}, {0x3752035a1500, 0x948}, {0x3752038855a0, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_get.go:112 +0xed
+        github.com/xorm-io/xorm.(*Session).get(0x3752038a35f0, {0x3f34b88, 0x3752036fb408?})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_get.go:99 +0x6e7
+        github.com/xorm-io/xorm.(*Session).Get(0x3752032cc360?, {0x3f34b88?, 0x3752036fb408?})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_get.go:30 +0x65
+        github.com/xorm-io/xorm.(*Engine).Get(0x375202e59808?, {0x3f34b88, 0x3752036fb408})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/engine.go:1214 +0x68
+        github.com/casdoor/casdoor/object.GetUserByUserIdOnly({0x375203880a96, 0xa})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user.go:623 +0xd7
+        github.com/casdoor/casdoor/scim.getGroupMember({0x1f65031, 0xd}, {0x375203880a96?, 0xa?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/group_handler.go:388 +0x52
+        github.com/casdoor/casdoor/scim.setGroupMembers({0x1f65031, 0xd}, {0x375202e39f00, 0x1, 0x1?}, {0x0, 0x0, 0x2bab1d9?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/group_handler.go:429 +0x330
+        github.com/casdoor/casdoor/scim.TestRV034(0x3752032d1448)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/rv_blind_test.go:8 +0x3b7
+        testing.tRunner(0x3752032d1448, 0x462abd0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: XORM [xorm] [info]  2026/12/10 18:08:14.970245 [SQL] SELECT `owner`, `name`, `created_time`, `updated_time`, `deleted_time`, `id`, `external_id`, `type`, `password`, `password_salt`, `password_type`, `display_name`, `first_name`, `last_name`, `avatar`, `avatar_type`, `permanent_avatar`, `email`, `email_verified`, `phone`, `country_code`, `region`, `location`, `address`, `addresses`, `affiliation`, `title`, `id_card_type`, `id_card`, `real_name`, `is_verified`, `homepage`, `bio`, `tag`, `language`, `gender`, `birthday`, `education`, `score`, `karma`, `ranking`, `balance`, `balance_credit`, `currency`, `balance_currency`, `is_default_avatar`, `is_online`, `is_admin`, `is_forbidden`, `is_deleted`, `signup_application`, `hash`, `pre_hash`, `register_type`, `register_source`, `access_token`, `original_token`, `original_refresh_token`, `created_ip`, `last_signin_time`, `last_signin_ip`, `github`, `google`, `qq`, `wechat`, `facebook`, `dingtalk`, `weibo`, `gitee`, `linkedin`, `wecom`, `lark`, `gitlab`, `adfs`, `baidu`, `alipay`, `casdoor`, `infoflow`, `apple`, `azuread`, `azureadb2c`, `slack`, `steam`, `bilibili`, `okta`, `douyin`, `kwai`, `line`, `amazon`, `auth0`, `battlenet`, `bitbucket`, `box`, `cloudfoundry`, `dailymotion`, `deezer`, `digitalocean`, `discord`, `dropbox`, `eveonline`, `fitbit`, `gitea`, `heroku`, `influxcloud`, `instagram`, `intercom`, `kakao`, `lastfm`, `mailru`, `meetup`, `microsoftonline`, `naver`, `nextcloud`, `onedrive`, `oura`, `patreon`, `paypal`, `salesforce`, `shopify`, `soundcloud`, `spotify`, `strava`, `stripe`, `telegram`, `tiktok`, `tumblr`, `twitch`, `twitter`, `typetalk`, `uber`, `vk`, `wepay`, `xero`, `yahoo`, `yammer`, `yandex`, `zoom`, `oidc`, `custom`, `custom2`, `custom3`, `custom4`, `custom5`, `custom6`, `custom7`, `custom8`, `custom9`, `custom10`, `webauthnCredentials`, `preferred_mfa_type`, `recovery_codes`, `totp_secret`, `mfa_phone_enabled`, `mfa_email_enabled`, `mfa_radius_enabled`, `mfa_radius_username`, `mfa_radius_provider`, `mfa_push_enabled`, `mfa_push_receiver`, `mfa_push_provider`, `invitation`, `invitation_code`, `face_ids`, `cart`, `ldap`, `uid_number`, `properties`, `roles`, `permissions`, `groups`, `last_change_password_time`, `last_signin_wrong_time`, `signin_wrong_times`, `managedAccounts`, `mfaAccounts`, `mfa_items`, `mfa_remember_deadline`, `need_update_password`, `ip_whitelist`, `application_scopes` FROM `user` WHERE `owner`=? AND `name`=? LIMIT 1 [rvorg user0000] - 203.75µs
+         STACK=goroutine 41 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/casdoor/casdoor/scim.rvWriter.Write({0x3752032d1448?, 0x37520388094a?}, {0x3752038cac00, 0x9a6, 0xc00})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/rv_blind_test.go:4 +0x55
+        log.(*Logger).output(0x375203899500, 0x0, 0x3, 0x375202e392e8)
+        	/home/researcher/.local/go/src/log/log.go:244 +0x42c
+        log.(*Logger).Output(...)
+        	/home/researcher/.local/go/src/log/log.go:194
+        github.com/xorm-io/xorm/log.(*SimpleLogger).Infof(0x375203899560, {0x1f73665?, 0x2?}, {0x37520368de00?, 0x3752038d0a80?, 0xaa2bfb?})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/log/logger.go:168 +0x6b
+        github.com/xorm-io/xorm/log.(*LoggerAdapter).AfterSQL(0x3752036d6f50, {{0xc2beb8dfb9d19df5, 0x74b1519, 0x47dac20}, {0x461cea8, 0x47fe380}, {0x3752038d0a80, 0x958}, {0x375203103a20, 0x2, ...}, ...})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/log/logger_context.go:72 +0x219
+        github.com/xorm-io/xorm/core.(*DB).afterProcess(0x375202ee1860, 0x375202ec4f80)
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/core/db.go:300 +0x132
+        github.com/xorm-io/xorm/core.(*DB).QueryContext(0x375202ee1860, {0x461cea8, 0x47fe380}, {0x3752038d0a80, 0x958}, {0x375203103a20, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/core/db.go:153 +0x1d7
+        github.com/xorm-io/xorm.(*Session).queryRows(0x3752038a3790, {0x3752038d0a80, 0x958}, {0x375203103a20, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_raw.go:56 +0x2da
+        github.com/xorm-io/xorm.(*Session).nocacheGet(0x3752038a3790, 0x19, 0x3752037501e0, {0x3f34b88, 0x375203737008}, {0x3752038d0a80, 0x958}, {0x375203103a20, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_get.go:112 +0xed
+        github.com/xorm-io/xorm.(*Session).get(0x3752038a3790, {0x3f34b88, 0x375203737008?})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_get.go:99 +0x6e7
+        github.com/xorm-io/xorm.(*Session).Get(0x3752032cc360?, {0x3f34b88?, 0x375203737008?})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_get.go:30 +0x65
+        github.com/xorm-io/xorm.(*Engine).Get(0x2?, {0x3f34b88, 0x375203737008})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/engine.go:1214 +0x68
+        github.com/casdoor/casdoor/object.getUser({0x37520377aff0, 0x5}, {0x37520377aff6, 0x8})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user.go:451 +0x118
+        github.com/casdoor/casdoor/object.UpdateUser({0x37520377aff0, 0xe}, 0x3752036fb408, {0x375202e39da8, 0x1, 0x1}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user.go:850 +0xdb
+        github.com/casdoor/casdoor/scim.setGroupMembers({0x1f65031, 0xd}, {0x375202e39f00, 0x1, 0x1?}, {0x0, 0x0, 0x2bab1d9?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/group_handler.go:435 +0x9b4
+        github.com/casdoor/casdoor/scim.TestRV034(0x3752032d1448)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/rv_blind_test.go:8 +0x3b7
+        testing.tRunner(0x3752032d1448, 0x462abd0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: XORM [xorm] [info]  2026/12/10 18:08:14.970485 [SQL] DELETE FROM `casbin_rule` WHERE `ptype`=? AND `v0`=? [g rvorg/user0000] - 20.666µs
+         STACK=goroutine 41 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/casdoor/casdoor/scim.rvWriter.Write({0x3752032d1448?, 0x37520388094a?}, {0x3752038cac00, 0x84, 0xc00})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/rv_blind_test.go:4 +0x55
+        log.(*Logger).output(0x375203899500, 0x0, 0x3, 0x375202e39188)
+        	/home/researcher/.local/go/src/log/log.go:244 +0x42c
+        log.(*Logger).Output(...)
+        	/home/researcher/.local/go/src/log/log.go:194
+        github.com/xorm-io/xorm/log.(*SimpleLogger).Infof(0x375203899560, {0x1f73665?, 0x2?}, {0x37520368de80?, 0xa7ba40?, 0xaa2bfb?})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/log/logger.go:168 +0x6b
+        github.com/xorm-io/xorm/log.(*LoggerAdapter).AfterSQL(0x3752036d6f50, {{0xc2beb8dfb9d815fe, 0x7518d28, 0x47dac20}, {0x461cea8, 0x47fe380}, {0x375203668840, 0x34}, {0x375203103c40, 0x2, ...}, ...})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/log/logger_context.go:72 +0x219
+        github.com/xorm-io/xorm/core.(*DB).afterProcess(0x375202ee1860, 0x375202ec5000)
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/core/db.go:300 +0x132
+        github.com/xorm-io/xorm/core.(*DB).ExecContext(0x375202ee1860, {0x461cea8, 0x47fe380}, {0x375203668840, 0x34}, {0x375203103c40, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/core/db.go:275 +0x1d0
+        github.com/xorm-io/xorm.(*Session).exec(0x3752038a3860, {0x375203668840, 0x34}, {0x375203103c40, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_raw.go:137 +0x250
+        github.com/xorm-io/xorm.(*Session).Delete(0x3752038a3860, {0x3fe76c0, 0x37520361c360})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_delete.go:218 +0x1254
+        github.com/xorm-io/xorm.(*Engine).Delete(0x375202e396e0?, {0x3fe76c0, 0x37520361c360})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/engine.go:1206 +0x6c
+        github.com/casdoor/xorm-adapter/v3.(*Adapter).RemoveFilteredPolicy(0x37520366c0f0, {0x37520377a1c0?, 0x8?}, {0x238e258, 0x1}, 0x0, {0x375203239130, 0x1, 0x37520377a1c0?})
+        	/home/researcher/go/pkg/mod/github.com/casdoor/xorm-adapter/v3@v3.1.0/adapter.go:418 +0x356
+        github.com/casbin/casbin/v2.(*Enforcer).removeFilteredPolicyWithoutNotify(0x375202ec03c0, {0x238e258, 0x1}, {0x238e258, 0x1}, 0x0, {0x375203239130, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/internal_api.go:243 +0xd5
+        github.com/casbin/casbin/v2.(*Enforcer).removeFilteredPolicy(0x375202ec03c0, {0x238e258, 0x1}, {0x238e258, 0x1}, 0x0, {0x375203239130, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/internal_api.go:433 +0x53
+        github.com/casbin/casbin/v2.(*Enforcer).RemoveFilteredNamedGroupingPolicy(...)
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/management_api.go:442
+        github.com/casbin/casbin/v2.(*Enforcer).RemoveFilteredGroupingPolicy(0x10?, 0x3fee460?, {0x375203239130?, 0x238e258?, 0x1?})
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/management_api.go:397 +0x35
+        github.com/casbin/casbin/v2.(*Enforcer).DeleteRolesForUser(0x375202ec03c0, {0x375203240460, 0xe}, {0x0?, 0x238e258?, 0x1?})
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/rbac_api.go:93 +0x119
+        github.com/casbin/casbin/v2.(*SyncedEnforcer).DeleteRolesForUser(0x375203898a80, {0x375203240460, 0xe}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/rbac_api_synced.go:67 +0xc5
+        github.com/casdoor/casdoor/object.(*UserGroupEnforcer).DeleteGroupsForUser(0x3752033024a8, {0x375203240460, 0xe})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user_enforcer.go:68 +0x89
+        github.com/casdoor/casdoor/object.(*UserGroupEnforcer).UpdateGroupsForUser(0x3752033024a8, {0x375203240460, 0xe}, {0x375203726f00, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user_enforcer.go:156 +0x7f
+        github.com/casdoor/casdoor/object.UpdateUser({0x37520377aff0, 0xe}, 0x3752036fb408, {0x375202e39da8, 0x1, 0x1}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user.go:919 +0xddd
+        github.com/casdoor/casdoor/scim.setGroupMembers({0x1f65031, 0xd}, {0x375202e39f00, 0x1, 0x1?}, {0x0, 0x0, 0x2bab1d9?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/group_handler.go:435 +0x9b4
+        github.com/casdoor/casdoor/scim.TestRV034(0x3752032d1448)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/rv_blind_test.go:8 +0x3b7
+        testing.tRunner(0x3752032d1448, 0x462abd0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: XORM [xorm] [info]  2026/12/10 18:08:14.971487 [SQL] BEGIN TRANSACTION [] - 21.296µs
+         STACK=goroutine 41 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/casdoor/casdoor/scim.rvWriter.Write({0x3752032d1448?, 0x37520388094a?}, {0x3752038cac00, 0x51, 0xc00})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/rv_blind_test.go:4 +0x55
+        log.(*Logger).output(0x375203899500, 0x0, 0x3, 0x375202e39328)
+        	/home/researcher/.local/go/src/log/log.go:244 +0x42c
+        log.(*Logger).Output(...)
+        	/home/researcher/.local/go/src/log/log.go:194
+        github.com/xorm-io/xorm/log.(*SimpleLogger).Infof(0x375203899560, {0x1f73665?, 0x0?}, {0x37520368dec0?, 0x375202e39398?, 0xaa2bfb?})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/log/logger.go:168 +0x6b
+        github.com/xorm-io/xorm/log.(*LoggerAdapter).AfterSQL(0x3752036d6f50, {{0xc2beb8dfb9e75ccf, 0x760d3fd, 0x47dac20}, {0x461cea8, 0x47fe380}, {0x1f70622, 0x11}, {0x0, 0x0, ...}, ...})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/log/logger_context.go:72 +0x219
+        github.com/xorm-io/xorm/core.(*DB).afterProcess(0x375202ee1860, 0x375202ec5080)
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/core/db.go:300 +0x132
+        github.com/xorm-io/xorm/core.(*DB).BeginTx(0x375202ee1860, {0x461cea8, 0x47fe380}, 0x0)
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/core/tx.go:34 +0x14e
+        github.com/xorm-io/xorm.(*Session).Begin(0x3752038a3930)
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_tx.go:10 +0x3e
+        github.com/xorm-io/xorm.(*Engine).Transaction(0x7aee5058fe20?, 0x375202e39608)
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/engine.go:1389 +0x5f
+        github.com/casdoor/xorm-adapter/v3.(*Adapter).AddPolicies(0x476cc70?, {0x3fe7548?, 0x1?}, {0x238e258?, 0x1?}, {0x3752038f79c8?, 0x1?, 0x375202e396b8?})
+        	/home/researcher/go/pkg/mod/github.com/casdoor/xorm-adapter/v3@v3.1.0/adapter.go:359 +0x53
+        github.com/casbin/casbin/v2.(*Enforcer).addPoliciesWithoutNotify(0x375202ec03c0, {0x238e258, 0x1}, {0x238e258, 0x1}, {0x3752038f79c8, 0x1, 0x1}, 0xe6?)
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/internal_api.go:80 +0x33f
+        github.com/casbin/casbin/v2.(*Enforcer).addPolicies(0x375202ec03c0, {0x238e258, 0x1}, {0x238e258, 0x1}, {0x3752038f79c8, 0x1, 0x1}, 0xc8?)
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/internal_api.go:334 +0x4b
+        github.com/casbin/casbin/v2.(*Enforcer).AddNamedGroupingPolicies(...)
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/management_api.go:375
+        github.com/casbin/casbin/v2.(*Enforcer).AddGroupingPolicies(0x0?, {0x3752038f79c8?, 0x375202e397d0?, 0x491d8b?})
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/management_api.go:341 +0x35
+        github.com/casbin/casbin/v2.(*Enforcer).AddRolesForUser(0x375202ec03c0, {0x375203240460, 0xe}, {0x375202e39930?, 0x375202e398a8?, 0x375202e39898?}, {0x0, 0x0, 0x0?})
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/rbac_api.go:71 +0x253
+        github.com/casbin/casbin/v2.(*SyncedEnforcer).AddRolesForUser(0x375203898a80, {0x375203240460, 0xe}, {0x375202e39930, 0x1, 0x1}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/rbac_api_synced.go:51 +0xfb
+        github.com/casdoor/casdoor/object.(*UserGroupEnforcer).AddGroupsForUser(0x3752033024a8, {0x375203240460, 0xe}, {0x375203726f00, 0x1, 0x375202eac000?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user_enforcer.go:50 +0x1d6
+        github.com/casdoor/casdoor/object.(*UserGroupEnforcer).UpdateGroupsForUser(0x3752033024a8, {0x375203240460, 0xe}, {0x375203726f00, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user_enforcer.go:161 +0xae
+        github.com/casdoor/casdoor/object.UpdateUser({0x37520377aff0, 0xe}, 0x3752036fb408, {0x375202e39da8, 0x1, 0x1}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user.go:919 +0xddd
+        github.com/casdoor/casdoor/scim.setGroupMembers({0x1f65031, 0xd}, {0x375202e39f00, 0x1, 0x1?}, {0x0, 0x0, 0x2bab1d9?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/group_handler.go:435 +0x9b4
+        github.com/casdoor/casdoor/scim.TestRV034(0x3752032d1448)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/rv_blind_test.go:8 +0x3b7
+        testing.tRunner(0x3752032d1448, 0x462abd0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: XORM [xorm] [info]  2026/12/10 18:08:14.971659 [SQL] INSERT INTO `casbin_rule` (`ptype`,`v0`,`v1`,`v2`,`v3`,`v4`,`v5`) VALUES (?,?,?,?,?,?,?) [g rvorg/user0000 group:rvorg/rvgroup    ] - 44.802µs
+         STACK=goroutine 41 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/casdoor/casdoor/scim.rvWriter.Write({0x3752032d1448?, 0x37520388094a?}, {0x3752038cac00, 0xc0, 0xc00})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/rv_blind_test.go:4 +0x55
+        log.(*Logger).output(0x375203899500, 0x0, 0x3, 0x375202e38f10)
+        	/home/researcher/.local/go/src/log/log.go:244 +0x42c
+        log.(*Logger).Output(...)
+        	/home/researcher/.local/go/src/log/log.go:194
+        github.com/xorm-io/xorm/log.(*SimpleLogger).Infof(0x375203899560, {0x1f73665?, 0x8?}, {0x375203890180?, 0x375202e38ee8?, 0xaa2bfb?})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/log/logger.go:168 +0x6b
+        github.com/xorm-io/xorm/log.(*LoggerAdapter).AfterSQL(0x3752036d6f50, {{0xc2beb8dfb9e9a0ff, 0x7631828, 0x47dac20}, {0x461cea8, 0x47fe380}, {0x37520307bce0, 0x58}, {0x375202ec5200, 0x7, ...}, ...})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/log/logger_context.go:72 +0x219
+        github.com/xorm-io/xorm/core.(*DB).afterProcess(0x375202ee1860, 0x375202ec5280)
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/core/db.go:300 +0x132
+        github.com/xorm-io/xorm/core.(*Tx).ExecContext(0x375203103cc0, {0x461cea8, 0x47fe380}, {0x37520307bce0, 0x58}, {0x375202ec5200, 0x7, 0x8})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/core/tx.go:139 +0x1fb
+        github.com/xorm-io/xorm.(*Session).exec(0x3752038a3930, {0x37520307bce0, 0x58}, {0x375202ec5200, 0x7, 0x8})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_raw.go:121 +0x2a8
+        github.com/xorm-io/xorm.(*Session).innerInsert(0x3752038a3930, {0x3fe76c0, 0x37520361c5a0})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_insert.go:421 +0xeae
+        github.com/xorm-io/xorm.(*Session).InsertOne(0x37520366c0f0?, {0x3fe76c0?, 0x37520361c5a0?})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_insert.go:473 +0x69
+        github.com/casdoor/xorm-adapter/v3.(*Adapter).AddPolicies.func1(0x3752038a3930)
+        	/home/researcher/go/pkg/mod/github.com/casdoor/xorm-adapter/v3@v3.1.0/adapter.go:362 +0x99
+        github.com/xorm-io/xorm.(*Engine).Transaction(0x7aee5058fe20?, 0x375202e39608)
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/engine.go:1393 +0x78
+        github.com/casdoor/xorm-adapter/v3.(*Adapter).AddPolicies(0x476cc70?, {0x3fe7548?, 0x1?}, {0x238e258?, 0x1?}, {0x3752038f79c8?, 0x1?, 0x375202e396b8?})
+        	/home/researcher/go/pkg/mod/github.com/casdoor/xorm-adapter/v3@v3.1.0/adapter.go:359 +0x53
+        github.com/casbin/casbin/v2.(*Enforcer).addPoliciesWithoutNotify(0x375202ec03c0, {0x238e258, 0x1}, {0x238e258, 0x1}, {0x3752038f79c8, 0x1, 0x1}, 0xe6?)
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/internal_api.go:80 +0x33f
+        github.com/casbin/casbin/v2.(*Enforcer).addPolicies(0x375202ec03c0, {0x238e258, 0x1}, {0x238e258, 0x1}, {0x3752038f79c8, 0x1, 0x1}, 0xc8?)
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/internal_api.go:334 +0x4b
+        github.com/casbin/casbin/v2.(*Enforcer).AddNamedGroupingPolicies(...)
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/management_api.go:375
+        github.com/casbin/casbin/v2.(*Enforcer).AddGroupingPolicies(0x0?, {0x3752038f79c8?, 0x375202e397d0?, 0x491d8b?})
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/management_api.go:341 +0x35
+        github.com/casbin/casbin/v2.(*Enforcer).AddRolesForUser(0x375202ec03c0, {0x375203240460, 0xe}, {0x375202e39930?, 0x375202e398a8?, 0x375202e39898?}, {0x0, 0x0, 0x0?})
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/rbac_api.go:71 +0x253
+        github.com/casbin/casbin/v2.(*SyncedEnforcer).AddRolesForUser(0x375203898a80, {0x375203240460, 0xe}, {0x375202e39930, 0x1, 0x1}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/rbac_api_synced.go:51 +0xfb
+        github.com/casdoor/casdoor/object.(*UserGroupEnforcer).AddGroupsForUser(0x3752033024a8, {0x375203240460, 0xe}, {0x375203726f00, 0x1, 0x375202eac000?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user_enforcer.go:50 +0x1d6
+        github.com/casdoor/casdoor/object.(*UserGroupEnforcer).UpdateGroupsForUser(0x3752033024a8, {0x375203240460, 0xe}, {0x375203726f00, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user_enforcer.go:161 +0xae
+        github.com/casdoor/casdoor/object.UpdateUser({0x37520377aff0, 0xe}, 0x3752036fb408, {0x375202e39da8, 0x1, 0x1}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user.go:919 +0xddd
+        github.com/casdoor/casdoor/scim.setGroupMembers({0x1f65031, 0xd}, {0x375202e39f00, 0x1, 0x1?}, {0x0, 0x0, 0x2bab1d9?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/group_handler.go:435 +0x9b4
+        github.com/casdoor/casdoor/scim.TestRV034(0x3752032d1448)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/rv_blind_test.go:8 +0x3b7
+        testing.tRunner(0x3752032d1448, 0x462abd0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: XORM [xorm] [info]  2026/12/10 18:08:14.971802 [SQL] COMMIT [] - 14.949µs
+         STACK=goroutine 41 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/casdoor/casdoor/scim.rvWriter.Write({0x3752032d1448?, 0x37520388094a?}, {0x3752038cac00, 0x46, 0xc00})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/rv_blind_test.go:4 +0x55
+        log.(*Logger).output(0x375203899500, 0x0, 0x3, 0x375202e39280)
+        	/home/researcher/.local/go/src/log/log.go:244 +0x42c
+        log.(*Logger).Output(...)
+        	/home/researcher/.local/go/src/log/log.go:194
+        github.com/xorm-io/xorm/log.(*SimpleLogger).Infof(0x375203899560, {0x1f73665?, 0x0?}, {0x3752038901c0?, 0xa6bbc2?, 0xaa2bfb?})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/log/logger.go:168 +0x6b
+        github.com/xorm-io/xorm/log.(*LoggerAdapter).AfterSQL(0x3752036d6f50, {{0xc2beb8dfb9ec48b7, 0x765bfdf, 0x47dac20}, {0x461cea8, 0x47fe380}, {0x1f54a35, 0x6}, {0x0, 0x0, ...}, ...})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/log/logger_context.go:72 +0x219
+        github.com/xorm-io/xorm/core.(*DB).afterProcess(0x375202ee1860, 0x375202ec5300)
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/core/db.go:300 +0x132
+        github.com/xorm-io/xorm/core.(*Tx).Commit(0x375203103cc0)
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/core/tx.go:54 +0x13b
+        github.com/xorm-io/xorm.(*Session).Commit(0x3752038a3930)
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_tx.go:42 +0x97
+        github.com/xorm-io/xorm.(*Engine).Transaction(0x7aee5058fe20?, 0x375202e39608)
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/engine.go:1398 +0x9d
+        github.com/casdoor/xorm-adapter/v3.(*Adapter).AddPolicies(0x476cc70?, {0x3fe7548?, 0x1?}, {0x238e258?, 0x1?}, {0x3752038f79c8?, 0x1?, 0x375202e396b8?})
+        	/home/researcher/go/pkg/mod/github.com/casdoor/xorm-adapter/v3@v3.1.0/adapter.go:359 +0x53
+        github.com/casbin/casbin/v2.(*Enforcer).addPoliciesWithoutNotify(0x375202ec03c0, {0x238e258, 0x1}, {0x238e258, 0x1}, {0x3752038f79c8, 0x1, 0x1}, 0xe6?)
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/internal_api.go:80 +0x33f
+        github.com/casbin/casbin/v2.(*Enforcer).addPolicies(0x375202ec03c0, {0x238e258, 0x1}, {0x238e258, 0x1}, {0x3752038f79c8, 0x1, 0x1}, 0xc8?)
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/internal_api.go:334 +0x4b
+        github.com/casbin/casbin/v2.(*Enforcer).AddNamedGroupingPolicies(...)
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/management_api.go:375
+        github.com/casbin/casbin/v2.(*Enforcer).AddGroupingPolicies(0x0?, {0x3752038f79c8?, 0x375202e397d0?, 0x491d8b?})
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/management_api.go:341 +0x35
+        github.com/casbin/casbin/v2.(*Enforcer).AddRolesForUser(0x375202ec03c0, {0x375203240460, 0xe}, {0x375202e39930?, 0x375202e398a8?, 0x375202e39898?}, {0x0, 0x0, 0x0?})
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/rbac_api.go:71 +0x253
+        github.com/casbin/casbin/v2.(*SyncedEnforcer).AddRolesForUser(0x375203898a80, {0x375203240460, 0xe}, {0x375202e39930, 0x1, 0x1}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/github.com/casbin/casbin/v2@v2.77.2/rbac_api_synced.go:51 +0xfb
+        github.com/casdoor/casdoor/object.(*UserGroupEnforcer).AddGroupsForUser(0x3752033024a8, {0x375203240460, 0xe}, {0x375203726f00, 0x1, 0x375202eac000?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user_enforcer.go:50 +0x1d6
+        github.com/casdoor/casdoor/object.(*UserGroupEnforcer).UpdateGroupsForUser(0x3752033024a8, {0x375203240460, 0xe}, {0x375203726f00, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user_enforcer.go:161 +0xae
+        github.com/casdoor/casdoor/object.UpdateUser({0x37520377aff0, 0xe}, 0x3752036fb408, {0x375202e39da8, 0x1, 0x1}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user.go:919 +0xddd
+        github.com/casdoor/casdoor/scim.setGroupMembers({0x1f65031, 0xd}, {0x375202e39f00, 0x1, 0x1?}, {0x0, 0x0, 0x2bab1d9?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/group_handler.go:435 +0x9b4
+        github.com/casdoor/casdoor/scim.TestRV034(0x3752032d1448)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/rv_blind_test.go:8 +0x3b7
+        testing.tRunner(0x3752032d1448, 0x462abd0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: XORM [xorm] [info]  2026/12/10 18:08:14.971998 [SQL] SELECT `owner`, `name`, `created_time`, `organization`, `type`, `database_type`, `ssl_mode`, `ssh_type`, `host`, `port`, `user`, `password`, `ssh_host`, `ssh_port`, `ssh_user`, `ssh_password`, `cert`, `database`, `table`, `table_columns`, `affiliation_table`, `avatar_base_url`, `error_text`, `sync_interval`, `is_read_only`, `is_enabled` FROM `syncer` WHERE `owner`=? ORDER BY `created_time` DESC [admin] - 43.816µs
+         STACK=goroutine 41 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/casdoor/casdoor/scim.rvWriter.Write({0x3752032d1448?, 0x37520388094a?}, {0x3752038cac00, 0x1d2, 0xc00})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/rv_blind_test.go:4 +0x55
+        log.(*Logger).output(0x375203899500, 0x0, 0x3, 0x375202e39208)
+        	/home/researcher/.local/go/src/log/log.go:244 +0x42c
+        log.(*Logger).Output(...)
+        	/home/researcher/.local/go/src/log/log.go:194
+        github.com/xorm-io/xorm/log.(*SimpleLogger).Infof(0x375203899560, {0x1f73665?, 0x1?}, {0x375203890300?, 0x3752038be580?, 0xaa2bfb?})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/log/logger.go:168 +0x6b
+        github.com/xorm-io/xorm/log.(*LoggerAdapter).AfterSQL(0x3752036d6f50, {{0xc2beb8dfb9eed385, 0x7684aad, 0x47dac20}, {0x461cea8, 0x47fe380}, {0x3752038be580, 0x18d}, {0x37520345cf10, 0x1, ...}, ...})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/log/logger_context.go:72 +0x219
+        github.com/xorm-io/xorm/core.(*DB).afterProcess(0x375202ee1860, 0x375202ec5480)
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/core/db.go:300 +0x132
+        github.com/xorm-io/xorm/core.(*DB).QueryContext(0x375202ee1860, {0x461cea8, 0x47fe380}, {0x3752038be580, 0x18d}, {0x37520345cf10, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/core/db.go:153 +0x1d7
+        github.com/xorm-io/xorm.(*Session).queryRows(0x3752038a3ad0, {0x3752038be580, 0x18d}, {0x37520345cf10, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_raw.go:56 +0x2da
+        github.com/xorm-io/xorm.(*Session).noCacheFind(0x3752038a3ad0, 0x375203654000, {0x3ff9ac8?, 0x37520326cb40?, 0xe?}, {0x3752038be580?, 0x4a91fd?}, {0x37520345cf10, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_find.go:164 +0x98
+        github.com/xorm-io/xorm.(*Session).find(0x3752038a3ad0, {0x3e32940, 0x37520326cb40?}, {0x375202e39828, 0x1, 0x375202e397e8?})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_find.go:160 +0x8f8
+        github.com/xorm-io/xorm.(*Session).Find(0x18?, {0x3e32940?, 0x37520326cb40?}, {0x375202e39828?, 0x37520377aff0?, 0xe?})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_find.go:31 +0x6a
+        github.com/casdoor/casdoor/object.GetSyncers({0x1f5291e, 0x5})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/syncer.go:77 +0x106
+        github.com/casdoor/casdoor/object.getDbSyncerForUser(0x3752036fb408)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/syncer_public_api.go:20 +0x4e
+        github.com/casdoor/casdoor/object.calculateHash(0x3752036fb408)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user_cred.go:23 +0x45
+        github.com/casdoor/casdoor/object.(*User).UpdateUserHash(0x3752036fb408)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user_cred.go:36 +0x45
+        github.com/casdoor/casdoor/object.updateUser({0x37520377aff0?, 0x375203240460?}, 0x3752036fb408, {0x375203103b60, 0x2, 0x2})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user.go:943 +0xc8
+        github.com/casdoor/casdoor/object.UpdateUser({0x37520377aff0, 0xe}, 0x3752036fb408, {0x375202e39da8, 0x1, 0x1}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user.go:925 +0xe25
+        github.com/casdoor/casdoor/scim.setGroupMembers({0x1f65031, 0xd}, {0x375202e39f00, 0x1, 0x1?}, {0x0, 0x0, 0x2bab1d9?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/group_handler.go:435 +0x9b4
+        github.com/casdoor/casdoor/scim.TestRV034(0x3752032d1448)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/rv_blind_test.go:8 +0x3b7
+        testing.tRunner(0x3752032d1448, 0x462abd0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: XORM [xorm] [info]  2026/12/10 18:08:14.972388 [SQL] UPDATE `user` SET `updated_time` = ?, `hash` = ?, `groups` = ? WHERE `owner`=? AND `name`=? [2026-12-10T18:08:14+09:00  ["rvorg/rvgroup"] rvorg user0000] - 69.909µs
+         STACK=goroutine 41 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/casdoor/casdoor/scim.rvWriter.Write({0x3752032d1448?, 0x37520388094a?}, {0x3752038cac00, 0xd6, 0xc00})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/rv_blind_test.go:4 +0x55
+        log.(*Logger).output(0x375203899500, 0x0, 0x3, 0x375202e39050)
+        	/home/researcher/.local/go/src/log/log.go:244 +0x42c
+        log.(*Logger).Output(...)
+        	/home/researcher/.local/go/src/log/log.go:194
+        github.com/xorm-io/xorm/log.(*SimpleLogger).Infof(0x375203899560, {0x1f73665?, 0xb4?}, {0x3752038903c0?, 0xa7ba40?, 0xaa2bfb?})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/log/logger.go:168 +0x6b
+        github.com/xorm-io/xorm/log.(*LoggerAdapter).AfterSQL(0x3752036d6f50, {{0xc2beb8dfb9f45c85, 0x76dd3a8, 0x47dac20}, {0x461cea8, 0x47fe380}, {0x37520307bd40, 0x5b}, {0x375203658c08, 0x5, ...}, ...})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/log/logger_context.go:72 +0x219
+        github.com/xorm-io/xorm/core.(*DB).afterProcess(0x375202ee1860, 0x375202ec5500)
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/core/db.go:300 +0x132
+        github.com/xorm-io/xorm/core.(*DB).ExecContext(0x375202ee1860, {0x461cea8, 0x47fe380}, {0x37520307bd40, 0x5b}, {0x375203658c08, 0x5, 0xb4})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/core/db.go:275 +0x1d0
+        github.com/xorm-io/xorm.(*Session).exec(0x3752038a3ba0, {0x37520307bd40, 0x5b}, {0x375203658c08, 0x5, 0xb4})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_raw.go:137 +0x250
+        github.com/xorm-io/xorm.(*Session).Update(0x3752038a3ba0, {0x3f34b88, 0x3752036fb408}, {0x0, 0x0, 0x0?})
+        	/home/researcher/go/pkg/mod/github.com/xorm-io/xorm@v1.1.6/session_update.go:421 +0x2f85
+        github.com/casdoor/casdoor/object.updateUser({0x37520377aff0?, 0x375203240460?}, 0x3752036fb408, {0x375203103b60, 0x2, 0x2})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user.go:953 +0x2e5
+        github.com/casdoor/casdoor/object.UpdateUser({0x37520377aff0, 0xe}, 0x3752036fb408, {0x375202e39da8, 0x1, 0x1}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/object/user.go:925 +0xe25
+        github.com/casdoor/casdoor/scim.setGroupMembers({0x1f65031, 0xd}, {0x375202e39f00, 0x1, 0x1?}, {0x0, 0x0, 0x2bab1d9?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/group_handler.go:435 +0x9b4
+        github.com/casdoor/casdoor/scim.TestRV034(0x3752032d1448)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/casdoor__casdoor/scim/rv_blind_test.go:8 +0x3b7
+        testing.tRunner(0x3752032d1448, 0x462abd0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: OBS N=1 members=1
+--- PASS: TestRV034 (0.02s)
+PASS
+coverage: 0.9% of statements in github.com/casdoor/casdoor/scim, github.com/casdoor/casdoor/object

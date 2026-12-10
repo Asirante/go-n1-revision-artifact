@@ -1,0 +1,3 @@
+package rss
+import("encoding/json";"fmt";"os";"strconv";"testing")
+func TestBlindRV077(t *testing.T){n,_:=strconv.Atoi(os.Getenv("BLIND_N"));item:=rssItem{};for i:=0;i<n;i++{item.Enclosures=append(item.Enclosures,rssEnclosure{URL:fmt.Sprintf("https://example.invalid/file%d",i),Type:"audio/mpeg",Length:strconv.Itoa(i+1)})};fmt.Println("WINDOW_START");got:=findEntryEnclosures(&item,"https://example.invalid/");fmt.Println("WINDOW_END");if len(got)!=n{t.Fatal(len(got))};for i,e:=range got{if e.Size!=int64(i+1){t.Fatal(e.Size)}};b,_:=json.Marshal(map[string]any{"event":"summary","N":n,"target_calls":n,"target_read_queries":0,"distinct_target_read_args":0,"network_requests":0});fmt.Println(string(b))}

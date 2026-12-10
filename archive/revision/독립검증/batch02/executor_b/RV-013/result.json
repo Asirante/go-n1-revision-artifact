@@ -1,0 +1,258 @@
+{
+  "packet_id": "RV-013",
+  "status": "execution_complete",
+  "C1": {
+    "value": false,
+    "basis": "Ent Tx starts a transaction; it does not execute a data SELECT. Subsequent migration reads/writes are outside designated call."
+  },
+  "C2": {
+    "value": "not_applicable",
+    "basis": "No accepted target database read sequence."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Caller input/DB/HTTP-derived list variable; no source-enforced B<20 established. Execution size is not a bound proof."
+  },
+  "C4": {
+    "basis": "Migration per-page transaction, missing-folder skip branch, state checkpoint and terminal empty-page query. Raw I=N+1, target Tx=N.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "branch": "original migration missing-folder skip branch; actual begin+commit per productive page; final empty-page probe included in I",
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "legacy_rows": 1000,
+        "raw_loop_iterations": 2,
+        "target_calls": 1,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "branch": "original migration missing-folder skip branch; actual begin+commit per productive page; final empty-page probe included in I",
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "legacy_rows": 1000,
+        "raw_loop_iterations": 2,
+        "target_calls": 1,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "branch": "original migration missing-folder skip branch; actual begin+commit per productive page; final empty-page probe included in I",
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "legacy_rows": 20000,
+        "raw_loop_iterations": 21,
+        "target_calls": 20,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "branch": "original migration missing-folder skip branch; actual begin+commit per productive page; final empty-page probe included in I",
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "legacy_rows": 20000,
+        "raw_loop_iterations": 21,
+        "target_calls": 20,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "branch": "original migration missing-folder skip branch; actual begin+commit per productive page; final empty-page probe included in I",
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "legacy_rows": 5000,
+        "raw_loop_iterations": 6,
+        "target_calls": 5,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "branch": "original migration missing-folder skip branch; actual begin+commit per productive page; final empty-page probe included in I",
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "legacy_rows": 5000,
+        "raw_loop_iterations": 6,
+        "target_calls": 5,
+        "target_read_queries": 0
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "loop_and_target_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:34.1,35.6 1 1",
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:50.3,51.17 2 1"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:36.3,38.85 3 2"
+      },
+      {
+        "file": "n1_r2.cover",
+        "loop_and_target_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:34.1,35.6 1 1",
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:50.3,51.17 2 1"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:36.3,38.85 3 2"
+      },
+      {
+        "file": "n20_r1.cover",
+        "loop_and_target_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:34.1,35.6 1 1",
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:50.3,51.17 2 20"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:36.3,38.85 3 21"
+      },
+      {
+        "file": "n20_r2.cover",
+        "loop_and_target_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:34.1,35.6 1 1",
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:50.3,51.17 2 20"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:36.3,38.85 3 21"
+      },
+      {
+        "file": "n5_r1.cover",
+        "loop_and_target_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:34.1,35.6 1 1",
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:50.3,51.17 2 5"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:36.3,38.85 3 6"
+      },
+      {
+        "file": "n5_r2.cover",
+        "loop_and_target_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:34.1,35.6 1 1",
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:50.3,51.17 2 5"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:36.3,38.85 3 6"
+      }
+    ],
+    "C4_semantics": "Migration per-page transaction, missing-folder skip branch, state checkpoint and terminal empty-page query. Raw I=N+1, target Tx=N.",
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "d": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "read_growth_predicate": false,
+        "distinct_growth_predicate": false
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "d": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "read_growth_predicate": false,
+        "distinct_growth_predicate": false
+      }
+    ]
+  },
+  "proposed_label": "음성",
+  "not_final_study_label": true,
+  "evidence_files": [
+    "RV-013/build.log",
+    "RV-013/build_command.json",
+    "RV-013/callsite.json",
+    "RV-013/executed_harness.go",
+    "RV-013/n1_r1.command.json",
+    "RV-013/n1_r1.cover",
+    "RV-013/n1_r1.log",
+    "RV-013/n1_r2.command.json",
+    "RV-013/n1_r2.cover",
+    "RV-013/n1_r2.log",
+    "RV-013/n20_r1.command.json",
+    "RV-013/n20_r1.cover",
+    "RV-013/n20_r1.log",
+    "RV-013/n20_r2.command.json",
+    "RV-013/n20_r2.cover",
+    "RV-013/n20_r2.log",
+    "RV-013/n5_r1.command.json",
+    "RV-013/n5_r1.cover",
+    "RV-013/n5_r1.log",
+    "RV-013/n5_r2.command.json",
+    "RV-013/n5_r2.cover",
+    "RV-013/n5_r2.log",
+    "RV-013/observations.json",
+    "RV-013/packet.json",
+    "RV-013/plan.json",
+    "RV-013/preflight.log",
+    "RV-013/preflight_command.json",
+    "RV-013/repair.json",
+    "RV-013/target_source.go"
+  ],
+  "source_hashes": {
+    "target_sha256": "e5036e7f0e0d42cf2385cd0d3daecc0696e12cb4b3baf31c11e3f095babd7be3",
+    "expected": "e5036e7f0e0d42cf2385cd0d3daecc0696e12cb4b3baf31c11e3f095babd7be3",
+    "matches": true,
+    "harness_sha256": "babbb5aebea692b5b127f6fa36eb30e62002c71369b3d8832d52f2ab6fce7152"
+  },
+  "command_log": {
+    "build": "RV-013/build_command.json",
+    "runs": [
+      "RV-013/n1_r1.command.json",
+      "RV-013/n1_r2.command.json",
+      "RV-013/n20_r1.command.json",
+      "RV-013/n20_r2.command.json",
+      "RV-013/n5_r1.command.json",
+      "RV-013/n5_r2.command.json"
+    ],
+    "setup_scripts": [
+      "amend28.py",
+      "finalize.py",
+      "plans.py",
+      "preflight.py",
+      "prepare.py",
+      "repair21.py",
+      "repair_cloud.py",
+      "repair_group2.py",
+      "runner_config.py",
+      "run_group1.py",
+      "run_group2.py",
+      "run_group3.py",
+      "run_harness.py",
+      "run_last.py",
+      "summarize.py",
+      "write_harnesses1.py",
+      "write_harnesses2.py"
+    ]
+  },
+  "limitations": [
+    "Raw loop I=N+1 does not meet literal rule7 I=N or fixed k*N; report pure-target source/reach under rule9, not proportional-query evidence.",
+    "One inert embed ZIP repair; static-serving package coverage must remain zero. UI artifact is isolated placeholder.",
+    "Target NoSQL basis combines unchanged Ent source with caller coverage, not a live SQL callback trace for transaction constructor."
+  ],
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "prohibited_exposure": null,
+  "source_integrity_manifest": "production_source_integrity.json",
+  "instrumentation_inventory": "added_instrumentation.json"
+}

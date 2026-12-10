@@ -1,0 +1,107 @@
+{
+  "C3": "O",
+  "proven_bound": null,
+  "exclusion_kind": null,
+  "bound_scope": "Roles in the persisted User model",
+  "variable_source": "GetAllBasePathsFromRoles iterates u.Role. CreateUser/UpdateUser bind model.User from requests, permit ordinary custom roles, and persist the model without a count cap in the traced path.",
+  "operating_entrypoints": [
+    "User permission/base-path checks -> GetAllBasePathsFromRoles; FetchRole is installed by internal/op as GetRole.",
+    "CreateUser and UpdateUser handlers -> op -> internal/db model persistence."
+  ],
+  "checked_alternative_paths": [
+    "Builtin admin/guest restrictions and default role insertion do not cap custom role-array length.",
+    "Deduplicating output permission paths does not reduce the number of role lookup attempts.",
+    "The exported FetchRole callback is initialized by production op code; role cache behavior is separate from list length."
+  ],
+  "assumptions": [],
+  "C1_structural_observation": "Selected callback is role retrieval in production; cache/miss DB behavior is not dynamically measured.",
+  "limitations": [
+    "No universal numeric bound is proven; authorization and C2/C4 are outside this source-only C3 decision.",
+    "C3 supplement only: not a new execution sample, not an AI-error-rate denominator addition, and not a final N+1/reference label."
+  ],
+  "packet_id": "C3-040",
+  "repository": "AlistGo/alist",
+  "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+  "target": {
+    "file": "internal/model/user.go",
+    "loop_line": 231,
+    "call_line": 235,
+    "callee": "(함수 값)",
+    "expression": "FetchRole(uint(rid))"
+  },
+  "evidence_files": [
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "internal/model/user.go",
+      "line_start": 231,
+      "line_end": 235,
+      "sha256": "79b0d9b2233118d9d9f575ad13a720f1cb4f22641c7704a9da247aca24c6e4bf",
+      "snapshot": "sources/C3-040/internal/model/user.go"
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "internal/model/user.go",
+      "line_start": 222,
+      "line_end": 249,
+      "sha256": "79b0d9b2233118d9d9f575ad13a720f1cb4f22641c7704a9da247aca24c6e4bf",
+      "snapshot": "sources/C3-040/internal/model/user.go"
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "server/handles/user.go",
+      "line_start": 34,
+      "line_end": 54,
+      "sha256": "afacbf50b6380341ac7e410375a69f4a3c7f6c16ae878894275aeb0563e9d13e",
+      "snapshot": "sources/C3-040/server/handles/user.go"
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "server/handles/user.go",
+      "line_start": 57,
+      "line_end": 113,
+      "sha256": "afacbf50b6380341ac7e410375a69f4a3c7f6c16ae878894275aeb0563e9d13e",
+      "snapshot": "sources/C3-040/server/handles/user.go"
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "internal/op/user.go",
+      "line_start": 113,
+      "line_end": 144,
+      "sha256": "2e83e629c0e8fb8bbcb494731aa2ddd863831a3ef4e89ee10cb718c63fc13a0b",
+      "snapshot": "sources/C3-040/internal/op/user.go"
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "internal/op/role.go",
+      "line_start": 15,
+      "line_end": 45,
+      "sha256": "34c7115feff1d1975617853318853f5b612edf7734d25cf398a59553211dd5a0",
+      "snapshot": "sources/C3-040/internal/op/role.go"
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "internal/db/user.go",
+      "line_start": 60,
+      "line_end": 80,
+      "sha256": "5c25de266ddf86813ece09eeab7e59dc48ec199462092c16c4acb6d6bd4911ba",
+      "snapshot": "sources/C3-040/internal/db/user.go"
+    }
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "execution_performed": false,
+  "model_identity": "unknown",
+  "created_at": "2026-12-10T10:47:24.633595+00:00",
+  "search_evidence": [
+    "C3-040/search_193348987405.json",
+    "C3-040/search_193511333911.json",
+    "C3-040/search_194039420867.json"
+  ]
+}

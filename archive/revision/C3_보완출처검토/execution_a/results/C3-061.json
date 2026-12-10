@@ -1,0 +1,91 @@
+{
+  "C3": "X",
+  "proven_bound": 1,
+  "exclusion_kind": "closed_application_registry",
+  "bound_scope": "extra health checks in the pinned application",
+  "variable_source": "The only production Register invocation adds schemaCheckName=\"schema\". Register rejects duplicate names before appending; registered returns a copy of extra.",
+  "operating_entrypoints": [
+    "cmd/api/server.go calls registerSchemaCheck -> health.Register(\"schema\",schemaCheck); health.Ready ranges registered checks."
+  ],
+  "checked_alternative_paths": [
+    "Pinned production searches for health.Register, registration wrapper and extra assignments found no additional registered check producer.",
+    "Repeated wrapper calls cannot grow the list because the fixed duplicate name panics.",
+    "The two built-in checks in Ready128-130 are outside selected loop132."
+  ],
+  "assumptions": [
+    "Scope is the current application wiring; exported Register is available to external applications and can register more distinct names."
+  ],
+  "C1_structural_observation": "safely invokes the callback and recovers panics; schemaCheck can query database state, so no blanket pure-call assumption.",
+  "limitations": [
+    "One check does not bound the number of databases inspected inside that callback.",
+    "C3 supplement only: not a new execution sample, not an AI-error-rate denominator addition, and not a final N+1/reference label."
+  ],
+  "packet_id": "C3-061",
+  "repository": "go-admin-team/go-admin",
+  "commit": "e6b9fea4241480fb8da3c72b05adebff9d68e0f1",
+  "target": {
+    "file": "common/health/health.go",
+    "loop_line": 132,
+    "call_line": 133,
+    "callee": "health.safely",
+    "expression": "safely(c.name, func() error { return c.fn(ctx) })"
+  },
+  "evidence_files": [
+    {
+      "repository": "go-admin-team/go-admin",
+      "commit": "e6b9fea4241480fb8da3c72b05adebff9d68e0f1",
+      "path": "common/health/health.go",
+      "line_start": 132,
+      "line_end": 133,
+      "sha256": "0d040d777e41f8075202bfefae8463a5e5f88016c9282dddfc4e8b774f427416",
+      "snapshot": "sources/C3-061/common/health/health.go"
+    },
+    {
+      "repository": "go-admin-team/go-admin",
+      "commit": "e6b9fea4241480fb8da3c72b05adebff9d68e0f1",
+      "path": "common/health/health.go",
+      "line_start": 88,
+      "line_end": 135,
+      "sha256": "0d040d777e41f8075202bfefae8463a5e5f88016c9282dddfc4e8b774f427416",
+      "snapshot": "sources/C3-061/common/health/health.go"
+    },
+    {
+      "repository": "go-admin-team/go-admin",
+      "commit": "e6b9fea4241480fb8da3c72b05adebff9d68e0f1",
+      "path": "cmd/api/schema.go",
+      "line_start": 17,
+      "line_end": 35,
+      "sha256": "29a063830c400ad1b6adda72d2286bf065ba72de8c40cff0fa4dcf31706942d0",
+      "snapshot": "sources/C3-061/cmd/api/schema.go"
+    },
+    {
+      "repository": "go-admin-team/go-admin",
+      "commit": "e6b9fea4241480fb8da3c72b05adebff9d68e0f1",
+      "path": "cmd/api/schema.go",
+      "line_start": 48,
+      "line_end": 65,
+      "sha256": "29a063830c400ad1b6adda72d2286bf065ba72de8c40cff0fa4dcf31706942d0",
+      "snapshot": "sources/C3-061/cmd/api/schema.go"
+    },
+    {
+      "repository": "go-admin-team/go-admin",
+      "commit": "e6b9fea4241480fb8da3c72b05adebff9d68e0f1",
+      "path": "cmd/api/server.go",
+      "line_start": 80,
+      "line_end": 92,
+      "sha256": "99623c5430aea38ee32ea56617eab316d92fdb79de2b03b67e596b224633010b",
+      "snapshot": "sources/C3-061/cmd/api/server.go"
+    }
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "execution_performed": false,
+  "model_identity": "unknown",
+  "created_at": "2026-12-10T10:47:24.641764+00:00",
+  "search_evidence": [
+    "C3-061/search_193253992485.json",
+    "C3-061/search_193316279517.json",
+    "C3-061/search_193513028441.json",
+    "C3-061/search_194039863558.json"
+  ]
+}

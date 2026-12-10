@@ -1,0 +1,7 @@
+import pathlib,subprocess,json,hashlib
+B=pathlib.Path(__file__).resolve().parent;C=B/'copies/gotify__server';commit=json.loads((B/'RV-062/packet.json').read_text())['commit'];repo='/home/researcher/projects/go-n1/repos/gotify__server';records=[]
+for name in ('docs/package.go','docs/swagger.go','docs/ui.go','docs/spec.json'):
+ cmd=['git','-C',repo,'show',commit+':'+name];data=subprocess.check_output(cmd);p=C/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data);records.append({'path':name,'sha256':hashlib.sha256(data).hexdigest(),'cmd':cmd,'provenance':'exact pinned production router dependency, omitted by initial generic docs filter'})
+for name,data in [('ui/build/index.html',b'<html>isolated build asset %CONFIG%</html>'),('ui/build/manifest.json',b'{}')]:
+ p=C/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data);records.append({'path':name,'sha256':hashlib.sha256(data).hexdigest(),'provenance':'inert generated UI asset needed by original router initialization; target DELETE route does not serve UI content'})
+(B/'RV-062/initial_router_environment.json').write_text(json.dumps({'saved_before_initial_harness_build':True,'files':records,'limitation':'Generated UI substitution is disclosed; no production Go modification, no distribution UI behavior claim. Coverage must show actual callbacks and no UI-serving handler execution.'},indent=2));print('Gotify original router dependencies prepared')

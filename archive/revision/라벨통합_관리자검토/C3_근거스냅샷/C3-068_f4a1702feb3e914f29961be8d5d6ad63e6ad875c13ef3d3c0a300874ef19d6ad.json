@@ -1,0 +1,128 @@
+{
+  "packet_id": "C3-068",
+  "C3": "X",
+  "exclusion_kind": "closed_fixed_callsite_arguments",
+  "proven_bound": 9,
+  "bound_scope": "고정 커밋의 확인된 정상 앱 경로에서 해당 반복문 1회 진입의 목록 길이. 다른 커밋·외부 라이브러리 호출·직접 소스 변조로 일반화하지 않음.",
+  "variable_source": "queue.New opts는 dependency의 여섯 생성 경로에 명시된 7/8/9개 옵션.",
+  "operating_entrypoints": [
+    "dependency.ThumbQueue/MediaMetaQueue/IoIntenseQueue/RemoteDownloadQueue/EntityRecycleQueue/SlaveQueue → queue.New"
+  ],
+  "checked_alternative_paths": [
+    "전체 queue.New 운영 참조 검색: 여섯 생성 경로. WithResumeTaskType의 내부 타입 수를 Option 개수와 구분.",
+    "런타임 queue setting은 옵션의 값만 바꾸며 인자 목록의 개수는 바꾸지 않는다.",
+    "reload는 새 생성 호출 횟수만 바꾸고 한 opts 반복문의 길이를 바꾸지 않는다."
+  ],
+  "evidence_files": [
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/queue/queue.go",
+      "lines": [
+        67,
+        76
+      ],
+      "sha256": "b791e909b5d7770a97e98837f08db45ab8618573be3fa96565bdbaad329330e4",
+      "local_copy": "sources\\cloudreve__Cloudreve\\pkg\\queue\\queue.go",
+      "supports": "패킷 지정 반복문 및 지정 호출"
+    },
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "application/dependency/dependency.go",
+      "lines": [
+        611,
+        619
+      ],
+      "sha256": "4881bccea08394097b287503c80f40a829a2d71c224c67ff04b4f3ebdab0642f",
+      "local_copy": "sources\\cloudreve__Cloudreve\\application\\dependency\\dependency.go",
+      "supports": "7개 옵션"
+    },
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "application/dependency/dependency.go",
+      "lines": [
+        639,
+        655
+      ],
+      "sha256": "4881bccea08394097b287503c80f40a829a2d71c224c67ff04b4f3ebdab0642f",
+      "local_copy": "sources\\cloudreve__Cloudreve\\application\\dependency\\dependency.go",
+      "supports": "8개 옵션"
+    },
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "application/dependency/dependency.go",
+      "lines": [
+        675,
+        685
+      ],
+      "sha256": "4881bccea08394097b287503c80f40a829a2d71c224c67ff04b4f3ebdab0642f",
+      "local_copy": "sources\\cloudreve__Cloudreve\\application\\dependency\\dependency.go",
+      "supports": "9개 옵션"
+    },
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "application/dependency/dependency.go",
+      "lines": [
+        705,
+        715
+      ],
+      "sha256": "4881bccea08394097b287503c80f40a829a2d71c224c67ff04b4f3ebdab0642f",
+      "local_copy": "sources\\cloudreve__Cloudreve\\application\\dependency\\dependency.go",
+      "supports": "9개 옵션"
+    },
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "application/dependency/dependency.go",
+      "lines": [
+        735,
+        773
+      ],
+      "sha256": "4881bccea08394097b287503c80f40a829a2d71c224c67ff04b4f3ebdab0642f",
+      "local_copy": "sources\\cloudreve__Cloudreve\\application\\dependency\\dependency.go",
+      "supports": "9개 및 7개 옵션"
+    },
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/queue/options.go",
+      "lines": [
+        9,
+        19
+      ],
+      "sha256": "c39678b2779a2b7a982d84f66fcf8796a7e9f1dfdb82b6923adbf56c5151cbf7",
+      "local_copy": "sources\\cloudreve__Cloudreve\\pkg\\queue\\options.go",
+      "supports": "옵션 함수 위임"
+    }
+  ],
+  "assumptions": [
+    "정상 운영 코드와 패킷의 고정 커밋만 사용; 테스트/mock은 출처·상한 근거에서 제외.",
+    "C3는 반복 목록 출처/길이에 적용하고, 지정 호출의 return/break 상한은 target_call_bound에 별도 기록."
+  ],
+  "target_call_bound": 9,
+  "C1_structural_observation": "확인된 정상 옵션 구현은 options 필드에 값을 대입한다. 해당 apply 호출에서 DB 읽기를 실행하는 근거가 없으며 실제 실행 검증은 하지 않음.",
+  "limitations": [
+    "구조 분석만 수행했으며 앱·DB·테스트를 실행하지 않음. 실제 SQL 횟수나 최종 라벨은 판정하지 않음.",
+    "큐에 등록된 task/worker 수와 무관한 생성 옵션 목록. 외부 라이브러리의 임의 variadic 호출은 상한 범위 밖."
+  ],
+  "target": {
+    "file": "pkg/queue/queue.go",
+    "loop_line": 70,
+    "call_line": 71,
+    "callee": "(queue.Option).apply",
+    "expression": "opt.apply(o)",
+    "column": 3
+  },
+  "search_evidence": [
+    "searches.jsonl",
+    "continuation_searches.jsonl"
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "model_identity": "unknown",
+  "review_session": "continuation_session.json"
+}

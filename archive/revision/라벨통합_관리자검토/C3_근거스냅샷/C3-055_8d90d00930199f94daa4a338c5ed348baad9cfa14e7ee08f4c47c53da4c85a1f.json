@@ -1,0 +1,96 @@
+{
+  "C3": "O",
+  "proven_bound": null,
+  "exclusion_kind": null,
+  "bound_scope": "Lifetime event subscription over externally supplied heartbeat data",
+  "variable_source": "SummaryService subscribes to EventHeartbeatCreate and ranges the receiver. HeartbeatService.InsertBatch persists filtered input then publishes each heartbeat through notifyBatch; HTTP ingestion and settings import feed it.",
+  "operating_entrypoints": [
+    "routes/api heartbeat ingestion and settings import -> HeartbeatService.InsertBatch -> notifyBatch -> SummaryService subscription -> conditional GetLatestBySingleUser"
+  ],
+  "checked_alternative_paths": [
+    "Cold/earlier-heartbeat cache condition can suppress calls but is not a fixed event-count bound.",
+    "Deduplication is per inserted batch; later batches/events still extend the subscription stream.",
+    "Channel capacity, TTL and number of cached keys do not impose a lifetime iteration limit."
+  ],
+  "assumptions": [],
+  "C1_structural_observation": "Selected function is latest summary retrieval; no new SQL count or runtime cache experiment.",
+  "limitations": [
+    "A stream loop is kept separate from finite batch cardinality. C4 applicability is not decided by this C3 result.",
+    "C3 supplement only: not a new execution sample, not an AI-error-rate denominator addition, and not a final N+1/reference label."
+  ],
+  "packet_id": "C3-055",
+  "repository": "muety/wakapi",
+  "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+  "target": {
+    "file": "services/summary.go",
+    "loop_line": 58,
+    "call_line": 63,
+    "callee": "(services.SummaryService).GetLatestBySingleUser",
+    "expression": "srv.GetLatestBySingleUser(heartbeat.UserID)"
+  },
+  "evidence_files": [
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "services/summary.go",
+      "line_start": 58,
+      "line_end": 63,
+      "sha256": "979c7c34096bbf6784e1503b4960c584e6e07a62c7b6af5595cd0f3d6f14030d",
+      "snapshot": "sources/C3-055/services/summary.go"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "services/summary.go",
+      "line_start": 56,
+      "line_end": 75,
+      "sha256": "979c7c34096bbf6784e1503b4960c584e6e07a62c7b6af5595cd0f3d6f14030d",
+      "snapshot": "sources/C3-055/services/summary.go"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "services/heartbeat.go",
+      "line_start": 58,
+      "line_end": 80,
+      "sha256": "6eb2b8e688686ac4164afd2ae0e3261125aac114ef2a6ebd1c4050f7665b5ae8",
+      "snapshot": "sources/C3-055/services/heartbeat.go"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "services/heartbeat.go",
+      "line_start": 358,
+      "line_end": 365,
+      "sha256": "6eb2b8e688686ac4164afd2ae0e3261125aac114ef2a6ebd1c4050f7665b5ae8",
+      "snapshot": "sources/C3-055/services/heartbeat.go"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/api/heartbeat.go",
+      "line_start": 125,
+      "line_end": 150,
+      "sha256": "af4455e88c573609c8990704311efb4ca4e5f573c034a0565eee939b8c899244",
+      "snapshot": "sources/C3-055/routes/api/heartbeat.go"
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/settings.go",
+      "line_start": 740,
+      "line_end": 765,
+      "sha256": "76f5c6e5c2d440771feed93749e59af406ecb9e025b331f31b5dcc8ebe609ad3",
+      "snapshot": "sources/C3-055/routes/settings.go"
+    }
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "execution_performed": false,
+  "model_identity": "unknown",
+  "created_at": "2026-12-10T10:47:24.639764+00:00",
+  "search_evidence": [
+    "C3-055/search_194039790015.json",
+    "C3-055/search_194113498706.json"
+  ]
+}

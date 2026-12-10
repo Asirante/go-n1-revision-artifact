@@ -1,0 +1,99 @@
+{
+  "packet_id": "C3-054",
+  "C3": "X",
+  "exclusion_kind": "closed_migration_registry",
+  "proven_bound": 19,
+  "variable_source": "getPendingMigrations returns suffix of nineteen literal migList entries.",
+  "operating_entrypoints": [
+    "cmd/upgrade.go:28,53,125"
+  ],
+  "evidence_files": [
+    {
+      "repository": "knadh/listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "cmd/upgrade.go",
+      "loop_line": 79,
+      "call_line": 81,
+      "sha256": "78592d1c38087b2ae59a3278f84fa5b2e1d04005ae4b345d01c99eb2bde52d7d",
+      "packet_hash_match": true
+    }
+  ],
+  "checked_alternative_paths": [
+    "Production migList references searched; no additional registration/mutation found.",
+    "Nightly record=false affects repeated invocations, not per-invocation list length."
+  ],
+  "assumptions": [
+    "Scope is this designated loop in the pinned commit; repeated invocations or nested callback work do not change its per-invocation bound."
+  ],
+  "C1_structural_observation": "Migration callbacks may read/write DB; no execution.",
+  "limitations": [
+    "Source-only; no runtime test and no final reference label.",
+    "Not an added execution sample or AI-error-rate denominator."
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "supporting_path_evidence": [
+    {
+      "repository": "knadh/listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "cmd/main.go",
+      "sha256": "b74a7c865049990fb0302feff48b1ec8c5478cc5af281486c8e50d16cbe94ba2",
+      "matching_lines": [
+        148
+      ]
+    },
+    {
+      "repository": "knadh/listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "cmd/manager_store.go",
+      "sha256": "391a1890f1bce26e1c87435b28aeac86569ed5770c13f9385d59e5734bdb1b39",
+      "matching_lines": [
+        39
+      ]
+    },
+    {
+      "repository": "knadh/listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "cmd/upgrade.go",
+      "sha256": "78592d1c38087b2ae59a3278f84fa5b2e1d04005ae4b345d01c99eb2bde52d7d",
+      "matching_lines": [
+        25,
+        28,
+        67,
+        104,
+        123,
+        125,
+        134,
+        136
+      ]
+    },
+    {
+      "repository": "knadh/listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "models/campaigns.go",
+      "sha256": "2ddbf4f6bd5639dd16d5cf865fb4e48a473524e5c5054af8ec9f415bdaf872ee",
+      "matching_lines": [
+        63
+      ]
+    },
+    {
+      "repository": "knadh/listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "models/queries.go",
+      "sha256": "b07771285412a884637afbb4f6e3ba049b67731aebca800a2cba87585f8feb2b",
+      "matching_lines": [
+        83
+      ]
+    },
+    {
+      "repository": "knadh/listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "queries/campaigns.sql",
+      "sha256": "97ed4ccb18662226bd21e27ca9c702ed07c060a538c622cdd7acfdefa30b9b5a",
+      "matching_lines": [
+        174
+      ]
+    }
+  ],
+  "supporting_path_artifact": "quality_review/path_traces.json"
+}

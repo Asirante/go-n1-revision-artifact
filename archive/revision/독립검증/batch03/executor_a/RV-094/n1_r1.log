@@ -1,0 +1,28 @@
+=== RUN   TestRV094
+    rv_blind_test.go:3: SQL query="SELECT * FROM `attachments` WHERE id = ? ORDER BY `attachments`.`id` LIMIT 1" args=[00000000-0000-4000-8000-000000000000] err=<nil> STACK=goroutine 72 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        bbs-go/internal/services.rvDB.func2(0x1f073f64f3b0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1f073f2cde00, 0x1fc00a8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x1f073f5e9050?, {0x1dd02f8, 0x1f073f64cd00}, {0x1f073f196140, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        bbs-go/internal/repositories.(*attachmentRepository).Get(0x1f073f5e9050?, 0x1f073f64f320, {0x1f073f5e9050, 0x24})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/repositories/attachment_repository.go:24 +0xe5
+        bbs-go/internal/services.(*attachmentService).CheckAttachmentsExistAndOwned(0x1f073f057380?, 0x1f073f52bc80, 0x1, {0x1f073f52bee8?, 0x2102e20?, 0x0?}, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/attachment_service.go:274 +0xe6
+        bbs-go/internal/services.TestRV094.func1(0x1f073f3e21e0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/rv_blind_test.go:6 +0x45
+        gorm.io/gorm.(*DB).Transaction(0x1f073f3e21e0, 0x1f073f52bf28, {0x0?, 0x0?, 0x0?})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:654 +0x29a
+        bbs-go/internal/services.TestRV094(0x1f073f1da6c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/mlogclub__bbs-go/internal/services/rv_blind_test.go:6 +0x310
+        testing.tRunner(0x1f073f1da6c8, 0x1fcb450)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:6: OBS N=1 distinct_owned_unbound_attachments=1
+--- PASS: TestRV094 (0.02s)
+PASS
+coverage: 1.9% of statements in bbs-go/internal/services, bbs-go/internal/handlers/render, bbs-go/internal/services, bbs-go/internal/repositories

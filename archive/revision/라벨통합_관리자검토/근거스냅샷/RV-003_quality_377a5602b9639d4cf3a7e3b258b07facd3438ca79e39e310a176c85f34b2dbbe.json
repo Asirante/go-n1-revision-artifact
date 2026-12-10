@@ -1,0 +1,29 @@
+{
+  "decision": "unresolved",
+  "evidence_type": "structure_only_with_direct_helper_execution",
+  "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+  "justification": "Pinned fs.WithEntity only returns a field-setting option closure. Six direct helper/Apply tests pass, but the harness reconstructs a loop and never executes archive.go:625. This supports helper behavior only; it cannot prove designated original workflow reach.",
+  "limitations": [
+    "No original archive workflow execution; no target I(N) or SQL observation window in that workflow."
+  ],
+  "observations": {
+    "direct_helper_runs": 6,
+    "original_callsite_coverage": [],
+    "original_callsite_reached": false
+  },
+  "packet_id": "RV-003",
+  "protocol_compliance": "Original callsite not executed; structure_only supplemental evidence, not execution completion.",
+  "references": [
+    "executor_a/RV-003/plan.json",
+    "executor_a/RV-003/harness.go.txt",
+    "executor_a/RV-003/n20_r2.log",
+    "quality_review/independent_callee_extracts.json",
+    "quality_review/independent_observations.json",
+    "quality_review/copy_integrity.json",
+    "executor_a/RV-003/result.json"
+  ],
+  "required_next_steps": [
+    "Keep structure_only; require a valid original archive-task fixture to claim original execution completion."
+  ],
+  "verification_basis": "structure_only_with_direct_helper_execution"
+}

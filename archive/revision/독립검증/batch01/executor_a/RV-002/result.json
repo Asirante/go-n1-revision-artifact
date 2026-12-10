@@ -1,0 +1,168 @@
+{
+  "packet_id": "RV-002",
+  "status": "unresolved",
+  "C1": "true on observed cold-cache first call: actual SELECT config by id; later calls use real cache",
+  "C2": "unresolved for distinct-type workload; observed all SQL arguments [3], one distinct vector per run",
+  "C3": "activity rows are DB-variable and GetObjectAllActivity has no LIMIT; hard bound on valid distinct activity types not proved",
+  "C4": "config cache state is populated on miss and reused. No cross-iteration business-state writes in target; cache semantics must be preserved",
+  "observations": [
+    "Full real timeline service reached target N times with N valid question.voted_up records from distinct voters.",
+    "Actual memory cache preserved. One config SELECT per process, N-1 hits for repeated type3. Duplicate-key result does not prove absence of a scaling workload."
+  ],
+  "runs": [
+    {
+      "N": 1,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 133,
+          "end": 134,
+          "count": 1
+        }
+      ],
+      "q_target": 1,
+      "d_argument_vectors": 1,
+      "evidence": [
+        "n1_r1.log",
+        "n1_r1.cover"
+      ]
+    },
+    {
+      "N": 1,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 133,
+          "end": 134,
+          "count": 1
+        }
+      ],
+      "q_target": 1,
+      "d_argument_vectors": 1,
+      "evidence": [
+        "n1_r2.log",
+        "n1_r2.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 133,
+          "end": 134,
+          "count": 20
+        }
+      ],
+      "q_target": 1,
+      "d_argument_vectors": 1,
+      "evidence": [
+        "n20_r1.log",
+        "n20_r1.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 133,
+          "end": 134,
+          "count": 20
+        }
+      ],
+      "q_target": 1,
+      "d_argument_vectors": 1,
+      "evidence": [
+        "n20_r2.log",
+        "n20_r2.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 133,
+          "end": 134,
+          "count": 5
+        }
+      ],
+      "q_target": 1,
+      "d_argument_vectors": 1,
+      "evidence": [
+        "n5_r1.log",
+        "n5_r1.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 133,
+          "end": 134,
+          "count": 5
+        }
+      ],
+      "q_target": 1,
+      "d_argument_vectors": 1,
+      "evidence": [
+        "n5_r2.log",
+        "n5_r2.cover"
+      ]
+    }
+  ],
+  "proposed_label": "미확정",
+  "evidence_files": [
+    "plan.json",
+    "callsite.json",
+    "source_metadata.json",
+    "pinned_sources/",
+    "attempt1_n1_r1.cover",
+    "attempt1_n1_r1.log",
+    "build.log",
+    "harness.go.txt",
+    "n1_r1.cover",
+    "n1_r1.log",
+    "n1_r2.cover",
+    "n1_r2.log",
+    "n20_r1.cover",
+    "n20_r1.log",
+    "n20_r2.cover",
+    "n20_r2.log",
+    "n5_r1.cover",
+    "n5_r1.log",
+    "n5_r2.cover",
+    "n5_r2.log",
+    "repair.txt",
+    "runs.json"
+  ],
+  "source_hashes": {
+    "internal/service/activity/activity.go": "9cbd399ad38e78f2cd64a44830ac9fb91a46da3bc62ef0213ae7811ab6b4809d",
+    "internal/service/config/config_service.go": "01cd21ca5c17ece39941f39ebc2f1dec1d469fd7ff857c58b6add2d7ea60b27d",
+    "internal/repo/config/config_repo.go": "fe0efe9de1a6ad293e75c9169714465fe1ef44e0444b2276f7b5121e498ccdad",
+    "internal/repo/activity/activity_repo.go": "4cb4acbb2f68959edf72e5a092943fd5f26987b31fdd5ae97021185b0f31dd29",
+    "internal/entity/activity_entity.go": "aa64d4b10815b38f8def012b352ff04b3f987b4a05c2fbe49940b7c556356565",
+    "internal/migrations/init_data.go": "64f7ba9ac04ec4fe12ccc1f66c8efcd5638dc00611da984d154f1b32312b4d15",
+    "pkg/uid/sid.go": "3fa2353f2f39b02e06500dbead888893a55eb840b417221f3897b3f492ae920b"
+  },
+  "command_log": [
+    "build_command.json",
+    "build.log",
+    "runs.json"
+  ],
+  "limitations": [
+    "Need valid mixed-type timeline fixture and proof of reachable distinct-type domain; do not infer a DB-row bound from enum size or UNIQUE.",
+    "One harness repair: replace short-format numeric fixture IDs with valid17-digit IDs; initial failure and coverage retained."
+  ],
+  "model_identity": "unknown",
+  "review_type": "AI-assisted execution and structural evidence; not human expert review or finalized study label",
+  "finalized_utc": "2026-12-10T08:42:28.853192+00:00"
+}

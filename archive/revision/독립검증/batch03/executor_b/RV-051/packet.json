@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-051",
+  "repository": "cloudreve/Cloudreve",
+  "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+  "file": "pkg/filemanager/fs/fs.go",
+  "loop_line": 726,
+  "call_line": 731,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "701: \n702: func LockApp(a ApplicationType) lock.Application {\n703: \treturn lock.Application{Type: string(a)}\n704: }\n705: \n706: type LockSessionCtxKey struct{}\n707: \n708: // LockSessionToContext stores lock session to context.\n709: func LockSessionToContext(ctx context.Context, session LockSession) context.Context {\n710: \treturn context.WithValue(ctx, LockSessionCtxKey{}, session)\n711: }\n712: \n713: // FindDesiredEntity finds the desired entity from the file.\n714: // entityType is optional, if it is not nil, it will only return the entity with the given type.\n715: func FindDesiredEntity(file File, version string, hasher hashid.Encoder, entityType *types.EntityType) (bool, Entity) {\n716: \tif version == \"\" {\n717: \t\treturn true, file.PrimaryEntity()\n718: \t}\n719: \n720: \trequestedVersion, err := hasher.Decode(version, hashid.EntityID)\n721: \tif err != nil {\n722: \t\treturn false, nil\n723: \t}\n724: \n725: \thasVersions := false\n726: \tfor _, entity := range file.Entities() {\n727: \t\tif entity.Type() == types.EntityTypeVersion {\n728: \t\t\thasVersions = true\n729: \t\t}\n730: \n731: \t\tif entity.ID() == requestedVersion && (entityType == nil || *entityType == entity.Type()) {\n732: \t\t\treturn true, entity\n733: \t\t}\n734: \t}\n735: \n736: \t// Happy path for: File has no versions, requested version is empty entity\n737: \tif !hasVersions && requestedVersion == 0 {\n738: \t\treturn true, file.PrimaryEntity()\n739: \t}\n740: \n741: \treturn false, nil\n742: }\n743: \n744: type DbEntity struct {\n745: \tmodel *ent.Entity\n746: }\n747: \n748: func NewEntity(model *ent.Entity) Entity {\n749: \treturn &DbEntity{model: model}\n750: }\n751: \n752: func (e *DbEntity) ID() int {\n753: \treturn e.model.ID\n754: }\n755: \n756: func (e *DbEntity) Type() types.EntityType {\n757: \treturn types.EntityType(e.model.Type)\n758: }\n759: \n760: func (e *DbEntity) Size() int64 {\n761: \treturn e.model.Size\n762: }\n763: \n764: func (e *DbEntity) UpdatedAt() time.Time {\n765: \treturn e.model.UpdatedAt\n766: }",
+  "full_source_sha256": "510bf23cebc9cca42ca3604ebe6203be1ec7641d2b979f90b9ddfc5c80baf7c3",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

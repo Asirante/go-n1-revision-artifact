@@ -1,0 +1,197 @@
+{
+  "packet_id": "RV-075",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "Original full backup load queries integration matchers per integration."
+  },
+  "C2": {
+    "value": true,
+    "basis": "Measured target bound argument vectors retained separately from surrounding SQL."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Variable input list/group source; no enforced normal B<20 established. N20 test is not a bound proof."
+  },
+  "C4": {
+    "basis": "Empty matcher lists tested. Other backup reads excluded; no equivalence of batching assumed.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "target_read_queries": 5
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "target_read_queries": 5
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/semaphoreui/semaphore/services/project/backup.go:262.3,263.17 2 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/semaphoreui/semaphore/services/project/backup.go:262.3,263.17 2 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/semaphoreui/semaphore/services/project/backup.go:262.3,263.17 2 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/semaphoreui/semaphore/services/project/backup.go:262.3,263.17 2 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/semaphoreui/semaphore/services/project/backup.go:262.3,263.17 2 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/semaphoreui/semaphore/services/project/backup.go:262.3,263.17 2 5"
+        ]
+      }
+    ],
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      }
+    ],
+    "loop_accounting": "For the selected nonrecursive/leaf/distinct-item fixture, raw designated loop body iterations I=N and designated calls C=N; original source blocks retained above. Loop header entry count is not substituted for body iterations. Async completion/other nested loops noted separately when applicable."
+  },
+  "proposed_label": "양성",
+  "not_final_study_label": true,
+  "repair_count": 0,
+  "limitations": [
+    "Empty matcher lists tested. Other backup reads excluded; no equivalence of batching assumed."
+  ],
+  "source_hashes": {
+    "target_sha256": "b75c4bb3302b60510bead84552f6af6560d922e6a0469e1ea1ae60bbb43f877c",
+    "expected": "b75c4bb3302b60510bead84552f6af6560d922e6a0469e1ea1ae60bbb43f877c",
+    "matches": true,
+    "harness_sha256": "b82654ff3d692dee387324087cd079f7ddcbfdb5b47147ed09821d851b8e9352"
+  },
+  "evidence_files": [
+    "RV-075/build.log",
+    "RV-075/build_command.json",
+    "RV-075/callsite.json",
+    "RV-075/executed_harness.go",
+    "RV-075/harness_design.json",
+    "RV-075/n1_r1.command.json",
+    "RV-075/n1_r1.cover",
+    "RV-075/n1_r1.log",
+    "RV-075/n1_r2.command.json",
+    "RV-075/n1_r2.cover",
+    "RV-075/n1_r2.log",
+    "RV-075/n20_r1.command.json",
+    "RV-075/n20_r1.cover",
+    "RV-075/n20_r1.log",
+    "RV-075/n20_r2.command.json",
+    "RV-075/n20_r2.cover",
+    "RV-075/n20_r2.log",
+    "RV-075/n5_r1.command.json",
+    "RV-075/n5_r1.cover",
+    "RV-075/n5_r1.log",
+    "RV-075/n5_r2.command.json",
+    "RV-075/n5_r2.cover",
+    "RV-075/n5_r2.log",
+    "RV-075/observations.json",
+    "RV-075/orchestration.log",
+    "RV-075/packet.json",
+    "RV-075/plan.json",
+    "RV-075/preflight.log",
+    "RV-075/preflight_command.json",
+    "RV-075/target_source.go"
+  ],
+  "command_log": {
+    "build": "RV-075/build_command.json",
+    "runs": [
+      "RV-075/n1_r1.command.json",
+      "RV-075/n1_r2.command.json",
+      "RV-075/n20_r1.command.json",
+      "RV-075/n20_r2.command.json",
+      "RV-075/n5_r1.command.json",
+      "RV-075/n5_r2.command.json"
+    ]
+  },
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "denominator_retained": true,
+  "blinding_log": "blinding_log.json",
+  "review_status": "pending independent evidence audit"
+}

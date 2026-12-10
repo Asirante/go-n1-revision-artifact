@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-034",
+  "repository": "sysadminsmedia/homebox",
+  "commit": "3d84c421a225e78eb9d71a533c5601a0b76aceb9",
+  "module_dir": "backend",
+  "build_tags": "",
+  "file": "backend/internal/core/services/service_exports.go",
+  "loop_line": 1385,
+  "call_line": 1387,
+  "column": 15,
+  "kind": "dynamic",
+  "callee": "(함수 값)",
+  "expression": "remapFK(target, v)",
+  "source_sha256": "af4122986e6f4e76722cf9d51e0ba5865298602c610bdb3aacf883fefd8d2a63",
+  "code_excerpt": "1370: \t\t\tnewID = uuid.NewString()\n1371: \t\t\trow[spec.pkCol] = newID\n1372: \t\t\trememberID(spec.name, old, newID)\n1373: \t\t}\n1374: \t}\n1375: \tfor _, col := range spec.groupCols {\n1376: \t\tif _, ok := row[col]; ok {\n1377: \t\t\trow[col] = gid.String()\n1378: \t\t}\n1379: \t}\n1380: \tfor _, col := range spec.userCols {\n1381: \t\tif _, ok := row[col]; ok {\n1382: \t\t\trow[col] = userID.String()\n1383: \t\t}\n1384: \t}\n1385: \tfor col, target := range spec.fkCols {\n1386: \t\tif v, ok := row[col]; ok {\n1387: \t\t\trow[col] = remapFK(target, v)\n1388: \t\t}\n1389: \t}\n1390: \t// Attachment paths are \"{group_id}/documents/{hash}\"; rewrite the source\n1391: \t// gid prefix to the destination so the row points at where we will\n1392: \t// actually upload the blob and so cascade-cleanup on group delete sweeps\n1393: \t// it correctly.\n1394: \t//\n1395: \t// The zip is attacker-controlled (an admin imports a file they\n1396: \t// uploaded). Without validation, a crafted path like\n1397: \t// \"{srcGid}/documents/../../etc/foo\" would survive rewriteBlobPath\n1398: \t// (it only swaps the gid prefix) and reach the blob writer; the\n1399: \t// fileblob backend doesn't resolve \"..\" segments. Validate the\n1400: \t// source shape strictly, then re-validate the result.\n1401: \tif spec.name == \"attachments\" {\n1402: \t\tif err := rewriteAttachmentPath(row, srcGroupID, gid); err != nil {\n1403: \t\t\treturn \"\", err\n1404: \t\t}\n1405: \t}\n1406: \treturn newID, nil\n1407: }\n1408: \n1409: // rewriteAttachmentPath validates the attachment row's path column, swaps\n1410: // the source gid prefix for the destination gid, and re-validates the\n1411: // result. Mutates row in place.\n1412: func rewriteAttachmentPath(row map[string]any, srcGroupID, dstGroupID uuid.UUID) error {\n1413: \tv, ok := row[\"path\"]\n1414: \tif !ok {\n1415: \t\treturn fmt.Errorf(\"attachment row missing path column\")\n1416: \t}\n1417: \tstr, ok := v.(string)\n1418: \tif !ok || str == \"\" {\n1419: \t\treturn fmt.Errorf(\"attachment row has empty/non-string path\")\n1420: \t}"
+}

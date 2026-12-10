@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-042",
+  "repository": "semaphoreui/semaphore",
+  "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "services/export/Task.go",
+  "loop_line": 20,
+  "call_line": 21,
+  "column": 21,
+  "kind": "iface",
+  "callee": "(db.TaskManager).GetProjectTasks",
+  "expression": "store.GetProjectTasks(proj, db.RetrieveQueryParams{})",
+  "source_sha256": "1a3401ab9e66f9edc8cd1d2dcce9846f677e106c38958183290ff3e9e8ed7eab",
+  "code_excerpt": "5: \t\"strconv\"\n6: \n7: \t\"github.com/semaphoreui/semaphore/db\"\n8: )\n9: \n10: type TaskExporter struct {\n11: \tValueMap[db.Task]\n12: }\n13: \n14: func (e *TaskExporter) load(store db.Store, exporter DataExporter, progress Progress) error {\n15: \tprojs, err := exporter.getLoadedKeysInt(Project, GlobalScope)\n16: \tif err != nil {\n17: \t\treturn err\n18: \t}\n19: \n20: \tfor _, proj := range projs {\n21: \t\ttasksTmpl, err := store.GetProjectTasks(proj, db.RetrieveQueryParams{})\n22: \t\tif err != nil {\n23: \t\t\treturn err\n24: \t\t}\n25: \n26: \t\ttasks := make([]db.Task, len(tasksTmpl))\n27: \t\tfor i, task := range tasksTmpl {\n28: \t\t\ttasks[i] = task.Task\n29: \t\t}\n30: \n31: \t\tslices.Reverse(tasks)\n32: \n33: \t\terr = e.appendValues(tasks, strconv.Itoa(proj))\n34: \t\tif err != nil {\n35: \t\t\treturn err\n36: \t\t}\n37: \t}\n38: \n39: \treturn nil\n40: }\n41: func (e *TaskExporter) restore(store db.Store, exporter DataExporter, progress Progress) (err error) {\n42: \treturn e.restoreValues(store, exporter, progress, e)\n43: }\n44: \n45: func (e *TaskExporter) restoreValue(val EntityObject[db.Task], store db.Store, exporter DataExporter) (err error) {\n46: \told := val.value\n47: \n48: \told.ProjectID, err = exporter.getNewKeyInt(Project, GlobalScope, old.ProjectID)\n49: \tif err != nil {\n50: \t\treturn err\n51: \t}\n52: \n53: \told.TemplateID, err = exporter.getNewKeyInt(Template, val.scope, old.TemplateID)\n54: \tif err != nil {\n55: \t\treturn err"
+}

@@ -1,0 +1,14 @@
+{
+  "timing": "before harness runtime",
+  "entry": "original startMonitorTask then Shutdown",
+  "fixture": "production goploy.sql loaded through original SQLRunner.ImportSQL; empty monitor table",
+  "timer": "unchanged original one second time.Tick, wait N successful actual monitor reads then original Shutdown",
+  "raw_loop": "N timer iterations plus one stop select iteration; no silent I=N assertion",
+  "transport": "transparent real MySQL database/sql driver, original model.Open used before wrapping",
+  "sizes": [
+    1,
+    5,
+    20
+  ],
+  "repetitions": 2
+}

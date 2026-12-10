@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-043",
+  "repository": "apache/answer",
+  "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "internal/migrations/v17.go",
+  "loop_line": 81,
+  "call_line": 82,
+  "column": 17,
+  "kind": "sink",
+  "callee": "(xorm.Session).Get",
+  "expression": "x.Context(ctx).Get(&entity.Config{ID: c.ID})",
+  "source_sha256": "ca988e1a0d983e8b510d39880b382e0fbbbbd7c2fa4624956c33099315a7dcbd",
+  "code_excerpt": "66: \t\t}\n67: \t\tif exist {\n68: \t\t\tcontinue\n69: \t\t}\n70: \t\t_, err = x.Context(ctx).Insert(rel)\n71: \t\tif err != nil {\n72: \t\t\treturn err\n73: \t\t}\n74: \t}\n75: \n76: \tdefaultConfigTable := []*entity.Config{\n77: \t\t{ID: 128, Key: \"rank.answer.undeleted\", Value: `-1`},\n78: \t\t{ID: 129, Key: \"rank.question.undeleted\", Value: `-1`},\n79: \t\t{ID: 130, Key: \"rank.tag.undeleted\", Value: `-1`},\n80: \t}\n81: \tfor _, c := range defaultConfigTable {\n82: \t\texist, err := x.Context(ctx).Get(&entity.Config{ID: c.ID})\n83: \t\tif err != nil {\n84: \t\t\treturn fmt.Errorf(\"get config failed: %w\", err)\n85: \t\t}\n86: \t\tif exist {\n87: \t\t\tif _, err = x.Context(ctx).Update(c, &entity.Config{ID: c.ID}); err != nil {\n88: \t\t\t\tlog.Errorf(\"update %+v config failed: %s\", c, err)\n89: \t\t\t\treturn fmt.Errorf(\"update config failed: %w\", err)\n90: \t\t\t}\n91: \t\t\tcontinue\n92: \t\t}\n93: \t\tif _, err = x.Context(ctx).Insert(&entity.Config{ID: c.ID, Key: c.Key, Value: c.Value}); err != nil {\n94: \t\t\tlog.Errorf(\"insert %+v config failed: %s\", c, err)\n95: \t\t\treturn fmt.Errorf(\"add config failed: %w\", err)\n96: \t\t}\n97: \t}\n98: \treturn nil\n99: }"
+}

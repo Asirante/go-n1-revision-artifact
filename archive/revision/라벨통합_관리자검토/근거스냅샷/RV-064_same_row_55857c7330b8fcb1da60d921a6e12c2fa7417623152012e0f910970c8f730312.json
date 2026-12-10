@@ -1,0 +1,61 @@
+{
+  "different_row_facts": "At least the varying entity/edge read routes are separate from the file/metadata writes. A mixed-write callee alone does not classify every read as same-row RMW. Locks, source/destination resolution, metadata-derived destination and error ordering remain constraints; no universal batching equivalence asserted.",
+  "evidence_refs": [
+    "executor_b/RV-064/n1_r1.log",
+    "quality_review/per_template_read_checks.json"
+  ],
+  "packet_id": "RV-064",
+  "read_templates": [
+    {
+      "branches": "The observed restored source exists. Missing source/destination returns error; successful moves do not imply absent-row creation.",
+      "same_iteration_write": "The source folder is subsequently updated by SetParent and Rename in this designated MoveOrCopy invocation. The destination root is a different row and is not updated by this move branch.",
+      "table_key": "files: owner/no-parent/name=unique trash name; files.id IN(source, destination root)"
+    },
+    {
+      "same_iteration_write": "Source sys:restore_uri and sys:expected_collect_time metadata are subsequently deleted by RemoveMetadata. Other metadata and destination root metadata are not thereby deleted. UpsertMetadata with nil privateMask sets is_public=true, so the restoration metadata is within these read predicates.",
+      "table_key": "metadata: public rows for source file_id, or source and destination root file_ids"
+    },
+    {
+      "branches": "Observed folders have no entities, but each SQL template still varies its source file key and independently satisfies q/d thresholds in both repetitions. Nonempty entity relationships are not asserted to have been tested.",
+      "same_iteration_write": "Neither entity rows nor file_entities edges are changed by the observed move branch. File parent/name UPDATE and restoration metadata DELETE affect different tables.",
+      "table_key": "entities JOIN file_entities: file_id IN(source), and file_id IN(source, destination root)"
+    },
+    {
+      "same_iteration_write": "Read occurs AFTER the same source row has been updated; it observes post-update state and cannot simply be moved before that update.",
+      "table_key": "files: id=source, hydration after Rename UPDATE"
+    },
+    {
+      "same_iteration_write": "Constant cold-setup descendant reads in the target window; no same-row write in this observed move branch. These constant templates do not independently satisfy distinct-key growth.",
+      "table_key": "users.id, groups.id, destination root path"
+    }
+  ],
+  "source_refs": [
+    "Cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/manage.go:525,637,969-1006",
+    "Cloudreve__Cloudreve/inventory/file.go:707-731,745,989,1023,1106,1141"
+  ],
+  "unchanged_entity_template_thresholds": {
+    "both_repetitions_qualify": true,
+    "each_template_each_repetition": {
+      "N": [
+        1,
+        5,
+        20
+      ],
+      "d": [
+        1,
+        5,
+        20
+      ],
+      "q": [
+        1,
+        5,
+        20
+      ]
+    },
+    "source": "quality_review/per_template_read_checks.json",
+    "template_ids": [
+      "7fcabff432e3355b",
+      "107d80fa8112864c"
+    ]
+  }
+}

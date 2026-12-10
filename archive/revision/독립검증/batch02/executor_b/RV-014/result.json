@@ -1,0 +1,233 @@
+{
+  "packet_id": "RV-014",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "Store.GetAttachment executes SELECT by current attachment UID; outer cleanup then deletes the attachment."
+  },
+  "C2": {
+    "value": true,
+    "basis": "Distinct target read argument vectors and per-run stack logs retained."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Caller input/DB/HTTP-derived list variable; no source-enforced B<20 established. Execution size is not a bound proof."
+  },
+  "C4": {
+    "basis": "Read/delete cleanup, unbound owned EXTERNAL attachments; later iterations may observe deletion if input repeats. No prefetch equivalence claim.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "target_read_queries": 5
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "target_read_queries": 5
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "loop_and_target_blocks": [
+          "github.com/usememos/memos/server/api/v1/user_service_memo_import.go:574.2,574.41 1 1",
+          "github.com/usememos/memos/server/api/v1/user_service_memo_import.go:579.3,580.91 2 1"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/usememos/memos/server/api/v1/user_service_memo_import.go:575.3,576.17 2 1"
+      },
+      {
+        "file": "n1_r2.cover",
+        "loop_and_target_blocks": [
+          "github.com/usememos/memos/server/api/v1/user_service_memo_import.go:574.2,574.41 1 1",
+          "github.com/usememos/memos/server/api/v1/user_service_memo_import.go:579.3,580.91 2 1"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/usememos/memos/server/api/v1/user_service_memo_import.go:575.3,576.17 2 1"
+      },
+      {
+        "file": "n20_r1.cover",
+        "loop_and_target_blocks": [
+          "github.com/usememos/memos/server/api/v1/user_service_memo_import.go:574.2,574.41 1 1",
+          "github.com/usememos/memos/server/api/v1/user_service_memo_import.go:579.3,580.91 2 20"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/usememos/memos/server/api/v1/user_service_memo_import.go:575.3,576.17 2 20"
+      },
+      {
+        "file": "n20_r2.cover",
+        "loop_and_target_blocks": [
+          "github.com/usememos/memos/server/api/v1/user_service_memo_import.go:574.2,574.41 1 1",
+          "github.com/usememos/memos/server/api/v1/user_service_memo_import.go:579.3,580.91 2 20"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/usememos/memos/server/api/v1/user_service_memo_import.go:575.3,576.17 2 20"
+      },
+      {
+        "file": "n5_r1.cover",
+        "loop_and_target_blocks": [
+          "github.com/usememos/memos/server/api/v1/user_service_memo_import.go:574.2,574.41 1 1",
+          "github.com/usememos/memos/server/api/v1/user_service_memo_import.go:579.3,580.91 2 5"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/usememos/memos/server/api/v1/user_service_memo_import.go:575.3,576.17 2 5"
+      },
+      {
+        "file": "n5_r2.cover",
+        "loop_and_target_blocks": [
+          "github.com/usememos/memos/server/api/v1/user_service_memo_import.go:574.2,574.41 1 1",
+          "github.com/usememos/memos/server/api/v1/user_service_memo_import.go:579.3,580.91 2 5"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/usememos/memos/server/api/v1/user_service_memo_import.go:575.3,576.17 2 5"
+      }
+    ],
+    "C4_semantics": "Read/delete cleanup, unbound owned EXTERNAL attachments; later iterations may observe deletion if input repeats. No prefetch equivalence claim.",
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      }
+    ]
+  },
+  "proposed_label": "반복쓰기",
+  "not_final_study_label": true,
+  "evidence_files": [
+    "RV-014/build.log",
+    "RV-014/build_command.json",
+    "RV-014/callsite.json",
+    "RV-014/executed_harness.go",
+    "RV-014/n1_r1.command.json",
+    "RV-014/n1_r1.cover",
+    "RV-014/n1_r1.log",
+    "RV-014/n1_r2.command.json",
+    "RV-014/n1_r2.cover",
+    "RV-014/n1_r2.log",
+    "RV-014/n20_r1.command.json",
+    "RV-014/n20_r1.cover",
+    "RV-014/n20_r1.log",
+    "RV-014/n20_r2.command.json",
+    "RV-014/n20_r2.cover",
+    "RV-014/n20_r2.log",
+    "RV-014/n5_r1.command.json",
+    "RV-014/n5_r1.cover",
+    "RV-014/n5_r1.log",
+    "RV-014/n5_r2.command.json",
+    "RV-014/n5_r2.cover",
+    "RV-014/n5_r2.log",
+    "RV-014/observations.json",
+    "RV-014/orchestration.log",
+    "RV-014/packet.json",
+    "RV-014/plan.json",
+    "RV-014/plan_amendment.json",
+    "RV-014/preflight.log",
+    "RV-014/preflight_command.json",
+    "RV-014/target_source.go"
+  ],
+  "source_hashes": {
+    "target_sha256": "d00e2476d46bae4bc7f1802279aac9d3e7ee5ce289501393ffb872ece0001a65",
+    "expected": "d00e2476d46bae4bc7f1802279aac9d3e7ee5ce289501393ffb872ece0001a65",
+    "matches": true,
+    "harness_sha256": "4b2d11123bd8b1f9c5a6960f5e6bd785c462b332e4f7d8e3e12b18ce357b8607"
+  },
+  "command_log": {
+    "build": "RV-014/build_command.json",
+    "runs": [
+      "RV-014/n1_r1.command.json",
+      "RV-014/n1_r2.command.json",
+      "RV-014/n20_r1.command.json",
+      "RV-014/n20_r2.command.json",
+      "RV-014/n5_r1.command.json",
+      "RV-014/n5_r2.command.json"
+    ],
+    "setup_scripts": [
+      "amend28.py",
+      "finalize.py",
+      "plans.py",
+      "preflight.py",
+      "prepare.py",
+      "repair21.py",
+      "repair_cloud.py",
+      "repair_group2.py",
+      "runner_config.py",
+      "run_group1.py",
+      "run_group2.py",
+      "run_group3.py",
+      "run_harness.py",
+      "run_last.py",
+      "summarize.py",
+      "write_harnesses1.py",
+      "write_harnesses2.py"
+    ]
+  },
+  "limitations": [
+    "Direct memoImporter cleanup helper; HTTP/auth layers outside scope. EXTERNAL storage branch only."
+  ],
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "prohibited_exposure": null,
+  "source_integrity_manifest": "production_source_integrity.json",
+  "instrumentation_inventory": "added_instrumentation.json"
+}

@@ -1,0 +1,267 @@
+{
+  "limits": [
+    "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+    "Same-row writes and cross-iteration independence are separate source facts.",
+    "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+    "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+  ],
+  "logs": [
+    {
+      "N": 1,
+      "attributed_reads": 3,
+      "file": "executor_a/RV-127/n1_r1.log",
+      "rep": 1,
+      "sha256": "201b0765ff14e043f8fbe7b6acd9a8c17423cd9b6747d5e71c49b7f09f8d28ad"
+    },
+    {
+      "N": 1,
+      "attributed_reads": 3,
+      "file": "executor_a/RV-127/n1_r2.log",
+      "rep": 2,
+      "sha256": "458b6c83cfa2f91054d3483fe71d4ce839c7e9554f6493fa70254c4825549663"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 60,
+      "file": "executor_a/RV-127/n20_r1.log",
+      "rep": 1,
+      "sha256": "d258bca30cff4534f6a023c5b848b36eacbed8fe4ad3cc2b07f10955fc955d70"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 60,
+      "file": "executor_a/RV-127/n20_r2.log",
+      "rep": 2,
+      "sha256": "71f926eed748924f97f3b980b3c9aff636968524a0ecb6a6c7c3012acb8e4474"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 15,
+      "file": "executor_a/RV-127/n5_r1.log",
+      "rep": 1,
+      "sha256": "29bab449372f3a906f8938cbe65ed8a3f2e83c938f85d4f95b08dd73b09bf710"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 15,
+      "file": "executor_a/RV-127/n5_r2.log",
+      "rep": 2,
+      "sha256": "8ae848ce7068749c7947bafbbe5fdff97e645cddc8d2d57e8e0a612b5dde5d02"
+    }
+  ],
+  "no_parsed_reads_logs": [],
+  "packet_id": "RV-127",
+  "qualified_template_ids": [
+    "c933477c958a235a",
+    "ad9eb887916cc7b8"
+  ],
+  "same_read_template_qualifies": true,
+  "same_row_write_review_needed": false,
+  "status": "per_template_verified",
+  "templates": [
+    {
+      "method": "independent_original_stack_filter",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 1,
+          "d5": 1,
+          "distinct_growth": false,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 1,
+          "d5": 1,
+          "distinct_growth": false,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": false,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 1,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 1,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 1,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 1,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT row_status, role FROM user WHERE id = ?",
+      "template_id": "e29b9f93e7f27fca"
+    },
+    {
+      "method": "independent_original_stack_filter",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT id, uid, creator_id, UNIX_TIMESTAMP(created_ts), UNIX_TIMESTAMP(updated_ts), row_status, content, visibility, pinned, payload, space_id FROM memo WHERE id = ?",
+      "template_id": "c933477c958a235a"
+    },
+    {
+      "method": "independent_original_stack_filter",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT `creator_id`, `content` FROM `memo` WHERE `id` = ? FOR UPDATE",
+      "template_id": "ad9eb887916cc7b8"
+    }
+  ]
+}

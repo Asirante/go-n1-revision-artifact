@@ -1,0 +1,25 @@
+{
+  "args": [
+    "git",
+    "-C",
+    "/home/researcher/projects/go-n1/repos/knadh__listmonk",
+    "grep",
+    "-n",
+    "-E",
+    "initSMTPMessengers\\(|initSettings\\(|UpdateSettings\\(|handleSettingsRestart|func.*reload",
+    "c13bba4e2f840b3d2628eb636202a878fd91e984",
+    "--",
+    "*.go",
+    ":(exclude)**/*_test.go",
+    ":(exclude)**/test/**",
+    ":(exclude)**/tests/**",
+    ":(exclude)**/testdata/**",
+    ":(exclude)**/eval/**",
+    ":(exclude)**/dyn/**",
+    ":(exclude)mocks/**",
+    ":(exclude)**/mocks/**",
+    ":(exclude)**/mock/**"
+  ],
+  "exit": 0,
+  "output": "cmd/init.go:434:func initSettings(query string, db *sqlx.DB, ko *koanf.Koanf) {\ncmd/init.go:668:func initSMTPMessengers() []manager.Messenger {\ncmd/main.go:186:\t\tinitSettings(q.Query, db, ko)\ncmd/main.go:213:\t\tmsgrs = append(initSMTPMessengers(), initPostbackMessengers(ko)...)\ncmd/settings.go:88:func (a *App) UpdateSettings(c echo.Context) error {\ncmd/settings.go:314:\tif err := a.core.UpdateSettings(set); err != nil {\ncmd/settings.go:318:\treturn a.handleSettingsRestart(c)\ncmd/settings.go:339:\treturn a.handleSettingsRestart(c)\ncmd/settings.go:342:// handleSettingsRestart checks for running campaigns and either triggers an\ncmd/settings.go:344:func (a *App) handleSettingsRestart(c echo.Context) error {\ninternal/core/settings.go:35:func (c *Core) UpdateSettings(s models.Settings) error {\n"
+}

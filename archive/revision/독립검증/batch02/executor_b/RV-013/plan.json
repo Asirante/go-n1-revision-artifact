@@ -1,0 +1,27 @@
+{
+  "packet_id": "RV-013",
+  "saved_before_execution": true,
+  "entrypoint": "Migrator.migrateFile",
+  "inputs_and_branch_requirements": "N populated v3 pages of 1000 rows against isolated v3/v4 DBs; migration maps valid or intentionally missing according to supported skip behavior; distinguish terminating empty-page probe.",
+  "instrumentation": "Instrument actual Ent SQL transaction begin and SQL stacks; target Tx is independent from prior page SELECT.",
+  "sizes": [
+    1,
+    5,
+    20
+  ],
+  "independent_process_repetitions": 2,
+  "compile_preflight": "Build actual target package offline without original tests; preserve failure logs as concrete blockers, no inference from build failure.",
+  "observations": [
+    "target reachability",
+    "I(N) and C(N)",
+    "SQL/args/stack only in observation window",
+    "distinct read args",
+    "branch validity",
+    "source/hash integrity",
+    "C4 semantics"
+  ],
+  "repair_policy": "At most one justified environment/harness repair after initial attempt. No module fetch or pinned dependency upgrade.",
+  "expected_label": null,
+  "model_identity": "unknown",
+  "exposure_log": null
+}

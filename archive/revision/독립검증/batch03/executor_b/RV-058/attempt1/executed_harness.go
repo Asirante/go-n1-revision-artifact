@@ -1,0 +1,16 @@
+package services
+import("context";"database/sql";"database/sql/driver";"encoding/json";"fmt";"os";"runtime/debug";"strconv";"strings";"testing";"github.com/sysadminsmedia/homebox/backend/internal/data/repo";"entgo.io/ent/dialect";entsql "entgo.io/ent/dialect/sql";"modernc.org/sqlite";"github.com/sysadminsmedia/homebox/backend/internal/data/ent";_ "github.com/sysadminsmedia/homebox/backend/internal/data/ent/runtime";"github.com/sysadminsmedia/homebox/backend/internal/sys/config";"github.com/sysadminsmedia/homebox/backend/internal/core/services/reporting/eventbus")
+const TARGET="(*EntityRepository).GetByRef"
+
+var blindActive bool
+var blindQ int
+var blindDistinct=map[string]bool{}
+type blindDriver struct{driver.Driver}
+type blindConn struct{driver.Conn}
+func(d blindDriver)Open(s string)(driver.Conn,error){c,e:=d.Driver.Open(s);if e!=nil{return nil,e};return blindConn{c},nil}
+func(c blindConn)BeginTx(ctx context.Context,o driver.TxOptions)(driver.Tx,error){return c.Conn.(driver.ConnBeginTx).BeginTx(ctx,o)}
+func blindSQL(q string,a any,e error){if !blindActive{return};st:=string(debug.Stack());target:=strings.Contains(st,TARGET)&&strings.Contains(st,"service_entities.go:390");read:=strings.HasPrefix(strings.TrimSpace(strings.ToUpper(q)),"SELECT");if target&&read{blindQ++;blindDistinct[fmt.Sprint(a)]=true};b,_:=json.Marshal(map[string]any{"event":"sql","sql":q,"args":a,"stack":st,"target":target,"read":read,"error":fmt.Sprint(e)});fmt.Println(string(b))}
+func(c blindConn)QueryContext(ctx context.Context,q string,a []driver.NamedValue)(driver.Rows,error){r,e:=c.Conn.(driver.QueryerContext).QueryContext(ctx,q,a);blindSQL(q,a,e);return r,e}
+func(c blindConn)ExecContext(ctx context.Context,q string,a []driver.NamedValue)(driver.Result,error){r,e:=c.Conn.(driver.ExecerContext).ExecContext(ctx,q,a);blindSQL(q,a,e);return r,e}
+
+func TestBlindRV058(t *testing.T){n,e:=strconv.Atoi(os.Getenv("BLIND_N"));if e!=nil{t.Fatal(e)};sql.Register("blind_sqlite",blindDriver{&sqlite.Driver{}});raw,e:=sql.Open("blind_sqlite",":memory:?_pragma=foreign_keys(1)");if e!=nil{t.Fatal(e)};raw.SetMaxOpenConns(1);cl:=ent.NewClient(ent.Driver(entsql.OpenDB(dialect.SQLite,raw)));defer cl.Close();ctx:=context.Background();if e=cl.Schema.Create(ctx);e!=nil{t.Fatal(e)};g,e:=cl.Group.Create().SetName("blind group").Save(ctx);if e!=nil{t.Fatal(e)};et,e:=cl.EntityType.Create().SetName("item").SetGroup(g).SetIsLocation(false).Save(ctx);if e!=nil{t.Fatal(e)};var csv strings.Builder;csv.WriteString("HB.name,HB.import_ref,HB.quantity\n");for i:=0;i<n;i++{ref:=fmt.Sprintf("ref%d",i);if _,e=cl.Entity.Create().SetEntityType(et).SetGroup(g).SetName(fmt.Sprintf("before%d",i)).SetImportRef(ref).Save(ctx);e!=nil{t.Fatal(e)};fmt.Fprintf(&csv,"after%d,%s,1\n",i,ref)};repos:=repo.New(cl,eventbus.New(),config.Storage{},"",config.Thumbnail{},nil);svc:=EntityService{repo:repos};fmt.Println("WINDOW_START");blindActive=true;finished,e:=svc.CsvImport(ctx,g.ID,strings.NewReader(csv.String()));blindActive=false;fmt.Println("WINDOW_END");if e!=nil||finished!=n{t.Fatal(finished,e)};b,_:=json.Marshal(map[string]any{"event":"summary","N":n,"target_read_queries":blindQ,"distinct_target_read_args":len(blindDistinct)});fmt.Println(string(b))}

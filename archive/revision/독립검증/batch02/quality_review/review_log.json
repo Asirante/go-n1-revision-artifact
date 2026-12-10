@@ -1,0 +1,52 @@
+{
+  "model_snapshot": "unknown",
+  "scope": "RV-013 through RV-048; pinned production source and NEW authorized artifacts only",
+  "blinding": "See exposure_log.json; no old-study content read, but limited reviewer-to-executor NEW setup disclosure occurred.",
+  "source_audit": "All 36 designated target hashes match packets and original target files match pinned bytes. Direct callee definitions saved separately.",
+  "plan_reviews": [
+    {
+      "packets": "RV-013..030",
+      "executor": "executor_b",
+      "timing": "Before first execution, executor explicitly reported no runs started",
+      "decision": "accepted_plan_with_conditions",
+      "conditions": [
+        "RV013 terminal empty-page iteration must remain in raw I(N).",
+        "RV025 recursive rescanning may make raw loop iterations nonlinear; target calls and loop iterations must be separate.",
+        "RV016 recursive query attribution must include parent callsite111 and exclude sibling parent lookup.",
+        "No external API/email delivery; local protocol fixtures only.",
+        "Preserve one repair maximum and configuration compatibility."
+      ]
+    },
+    {
+      "packets": "RV-031/036/043/045",
+      "executor": "executor_a",
+      "timing": "Before first app execution",
+      "decision": "accepted_plan_with_conditions",
+      "conditions": [
+        "Valid original normalizer/deletion facade with actual MySQL and persisted owner/memo/space/member/attachment state.",
+        "Distinct query families and callsites must be separately attributed.",
+        "Reviewer's non-default-isolation concern was false for this path: DeleteAttachmentsWithPolicy uses BeginTx(ctx,nil). Corrected before execution; optional BeginTx delegation preserves driver interface but is not a blocker/repair claim."
+      ]
+    },
+    {
+      "packets": "RV-038",
+      "executor": "executor_a",
+      "timing": "Plan inspected after execution had begun/completed",
+      "decision": "accepted_evidence_pending_final_json",
+      "conditions": [
+        "Fresh process and database observations required despite reuse of own previously built binary.",
+        "Exact target GetCollectionLastPostTime query/call coverage checked independently: N1/5/20 twice, q=d=N, six passes.",
+        "Valid zero-post no-row result is normal; rendering-only override and middleware scope remain disclosed."
+      ]
+    }
+  ],
+  "reviewer_corrections": [
+    {
+      "topic": "RV036/043/045 driver.BeginTx",
+      "initial_feedback": "Reviewer incorrectly stated path uses nondefault isolation and missing delegation would fail.",
+      "corrected_source": "store/db/mysql/attachment_delete.go:16 uses BeginTx(ctx,nil)",
+      "resolution": "Corrected before app execution; no fabricated failure or consumed repair attributed to this feedback."
+    }
+  ],
+  "final_decisions": "All36 final executor result JSONs reviewed:29 accepted_evidence,7 unresolved. See packet_reviews.json for precise scope and hashes; no final study labels adjudicated."
+}

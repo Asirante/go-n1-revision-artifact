@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-088",
+  "repository": "apache/answer",
+  "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+  "file": "internal/migrations/migrations.go",
+  "loop_line": 176,
+  "call_line": 180,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "151: \t}\n152: \tengine, err := data.NewDB(debug, dbConf)\n153: \tif err != nil {\n154: \t\tfmt.Println(\"new database failed: \", err.Error())\n155: \t\treturn err\n156: \t}\n157: \tdefer func() {\n158: \t\t_ = engine.Close()\n159: \t}()\n160: \n161: \tcurrentDBVersion, err := GetCurrentDBVersion(engine)\n162: \tif err != nil {\n163: \t\treturn err\n164: \t}\n165: \texpectedVersion := ExpectedVersion()\n166: \tif len(upgradeToSpecificVersion) > 0 {\n167: \t\tfmt.Printf(\"[migrate] user set upgrade to version: %s\\n\", upgradeToSpecificVersion)\n168: \t\tfor i, m := range migrations {\n169: \t\t\tif m.Version() == upgradeToSpecificVersion {\n170: \t\t\t\tcurrentDBVersion = int64(i)\n171: \t\t\t\tbreak\n172: \t\t\t}\n173: \t\t}\n174: \t}\n175: \n176: \tfor currentDBVersion < expectedVersion {\n177: \t\tfmt.Printf(\"[migrate] current db version is %d, try to migrate version %d, latest version is %d\\n\",\n178: \t\t\tcurrentDBVersion, currentDBVersion+1, expectedVersion)\n179: \t\tmigrationFunc := migrations[currentDBVersion]\n180: \t\tfmt.Printf(\"[migrate] try to migrate Answer version %s, description: %s\\n\", migrationFunc.Version(), migrationFunc.Description())\n181: \t\tif err := migrationFunc.Migrate(context.Background(), engine); err != nil {\n182: \t\t\tfmt.Printf(\"[migrate] migrate to db version %d failed: %s\\n\", currentDBVersion+1, err.Error())\n183: \t\t\treturn err\n184: \t\t}\n185: \t\tif migrationFunc.ShouldCleanCache() {\n186: \t\t\tif err := cache.Flush(context.Background()); err != nil {\n187: \t\t\t\tfmt.Printf(\"[migrate] flush cache failed: %s\\n\", err.Error())\n188: \t\t\t}\n189: \t\t}\n190: \t\tfmt.Printf(\"[migrate] migrate to db version %d success\\n\", currentDBVersion+1)\n191: \t\tif _, err := engine.Update(&entity.Version{ID: 1, VersionNumber: currentDBVersion + 1}); err != nil {\n192: \t\t\tfmt.Printf(\"[migrate] migrate to db version %d, update failed: %s\", currentDBVersion+1, err.Error())\n193: \t\t\treturn err\n194: \t\t}\n195: \t\tcurrentDBVersion++\n196: \t}\n197: \tif cache != nil {\n198: \t\tcacheCleanup()\n199: \t}\n200: \treturn nil\n201: }",
+  "full_source_sha256": "23eca8e9ac115cb6972ceae47b8055cb84d00d37a7550a877db1cca19ac9cfe6",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

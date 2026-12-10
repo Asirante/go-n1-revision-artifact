@@ -1,0 +1,87 @@
+=== RUN   TestRV107
+    rv_107_test.go:3: SQLTRACE [xorm] [info]  2026/12/10 19:17:41.547974 [SQL] SELECT `id`, `created_at`, `updated_at`, `user_id`, `source`, `channels`, `enabled` FROM `user_notification_config` WHERE `user_id`=? AND `source`=? LIMIT 1 [10040000000000001 inbox] - 14.698µs
+         STACK=goroutine 51 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/apache/answer/internal/service/notification_test.rvWriter.Write({0xc63db4c9320?}, {0xc63db4c9320, 0xf3, 0x120})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/apache__answer/internal/service/notification/rv_107_test.go:3 +0x34
+        log.(*Logger).output(0xc63dc5bbce0, 0x0, 0x3, 0xc63d9dfb708)
+        	/home/researcher/.local/go/src/log/log.go:244 +0x42c
+        log.(*Logger).Output(...)
+        	/home/researcher/.local/go/src/log/log.go:194
+        xorm.io/xorm/log.(*SimpleLogger).Infof(0xc63dc5bbd40, {0xd95740?, 0x2?}, {0xc63dc5b0c80?, 0xc63dbffed80?, 0x95eadb?})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/log/logger.go:168 +0x6b
+        xorm.io/xorm/log.(*LoggerAdapter).AfterSQL(0xc63dc5bf080, {{0xc2bebcf160a9271a, 0x8a7870, 0x182ff20}, {0x16cf808, 0x1856ce0}, {0xc63dbffed80, 0x9c}, {0xc63dc5973e0, 0x2, ...}, ...})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/log/logger_context.go:72 +0x219
+        xorm.io/xorm/core.(*DB).afterProcess(0xc63dc482600, 0xc63dc59f580)
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/core/db.go:300 +0x132
+        xorm.io/xorm/core.(*DB).QueryContext(0xc63dc482600, {0x16cf808, 0x1856ce0}, {0xc63dbffed80, 0x9c}, {0xc63dc5973e0, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/core/db.go:153 +0x229
+        xorm.io/xorm.(*Session).queryRows(0xc63dc5b4f70, {0xc63dbffed80, 0x9c}, {0xc63dc5973e0, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_raw.go:52 +0x30c
+        xorm.io/xorm.(*Session).nocacheGet(0xc63dc5b4f70, 0x19, 0xc63dc5bc4b0, {0xc63d9dfbcc0, 0x1, 0x1}, {0xc63dbffed80?, 0x70b3b3d84a00?}, {0xc63dc5973e0, 0x2, ...})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:147 +0x92
+        xorm.io/xorm.(*Session).get(0xc63dc5b4f70, {0xc63d9dfbcc0, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:120 +0x945
+        xorm.io/xorm.(*Session).Get(0xc63dbfa8060?, {0xc63d9dfbcc0?, 0x1856ce0?, 0xc63d9dfbca0?})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:34 +0x5f
+        github.com/apache/answer/internal/repo/user_notification_config.(*userNotificationConfigRepo).GetByUserIDAndSource(0xc63dbfa0ef8, {0x16cf808, 0x1856ce0}, {0xd92d34, 0x11}, {0xd63f6d, 0x5})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/apache__answer/internal/repo/user_notification_config/user_notification_config_repo.go:110 +0xe5
+        github.com/apache/answer/internal/service/notification.(*ExternalNotificationService).handleInviteAnswerNotification(0xc63d9dfbee0, {0x16cf808, 0x1856ce0}, 0xc63dc5a15e0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/apache__answer/internal/service/notification/invite_answer_notification.go:36 +0x10f
+        github.com/apache/answer/internal/service/notification.RVInvite(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/apache__answer/internal/service/notification/rv_blind_instrumentation.go:3
+        github.com/apache/answer/internal/service/notification_test.TestRV107(0xc63dc378fc8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/apache__answer/internal/service/notification/rv_107_test.go:5 +0x6a5
+        testing.tRunner(0xc63dc378fc8, 0x16d58f0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_107_test.go:3: SQLTRACE [xorm] [info]  2026/12/10 19:17:41.548163 [SQL] SELECT `id`, `created_at`, `updated_at`, `suspended_at`, `suspended_until`, `deleted_at`, `last_login_date`, `username`, `pass`, `e_mail`, `mail_status`, `notice_status`, `follow_count`, `answer_count`, `question_count`, `rank`, `status`, `authority_group`, `display_name`, `avatar`, `mobile`, `bio`, `bio_html`, `website`, `location`, `ip_info`, `is_admin`, `language`, `color_scheme` FROM `user` WHERE (id = ?) LIMIT 1 [10040000000000001] - 32.643µs
+         STACK=goroutine 51 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/apache/answer/internal/service/notification_test.rvWriter.Write({0xc63db4c9320?}, {0xc63dc02ab40, 0x1f5, 0x240})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/apache__answer/internal/service/notification/rv_107_test.go:3 +0x34
+        log.(*Logger).output(0xc63dc5bbce0, 0x0, 0x3, 0xc63d9dfb5b0)
+        	/home/researcher/.local/go/src/log/log.go:244 +0x42c
+        log.(*Logger).Output(...)
+        	/home/researcher/.local/go/src/log/log.go:194
+        xorm.io/xorm/log.(*SimpleLogger).Infof(0xc63dc5bbd40, {0xd95740?, 0x1?}, {0xc63dc5b0d00?, 0xc63d9f64f00?, 0x95eadb?})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/log/logger.go:168 +0x6b
+        xorm.io/xorm/log.(*LoggerAdapter).AfterSQL(0xc63dc5bf080, {{0xc2bebcf160abca7d, 0x8d1bd0, 0x182ff20}, {0x16cf808, 0x1856ce0}, {0xc63d9f64f00, 0x1a4}, {0xc63dc5bf660, 0x1, ...}, ...})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/log/logger_context.go:72 +0x219
+        xorm.io/xorm/core.(*DB).afterProcess(0xc63dc482600, 0xc63dc59f600)
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/core/db.go:300 +0x132
+        xorm.io/xorm/core.(*DB).QueryContext(0xc63dc482600, {0x16cf808, 0x1856ce0}, {0xc63d9f64f00, 0x1a4}, {0xc63dc5bf660, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/core/db.go:153 +0x229
+        xorm.io/xorm.(*Session).queryRows(0xc63dc5b5110, {0xc63d9f64f00, 0x1a4}, {0xc63dc5bf660, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_raw.go:52 +0x30c
+        xorm.io/xorm.(*Session).nocacheGet(0xc63dc5b5110, 0x19, 0xc63db4ec780, {0xc63d9dfbb90, 0x1, 0x1}, {0xc63d9f64f00?, 0xc63dc5bf410?}, {0xc63dc5bf660, 0x1, ...})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:147 +0x92
+        xorm.io/xorm.(*Session).get(0xc63dc5b5110, {0xc63d9dfbb90, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:120 +0x945
+        xorm.io/xorm.(*Session).Get(0xc63dc5cab48?, {0xc63d9dfbb90?, 0xde91a0?, 0xc63dc5bf3e0?})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:34 +0x5f
+        github.com/apache/answer/internal/repo/user.(*userRepo).GetByUserID(0xc63dbfa0ef0, {0x16cf808, 0x1856ce0}, {0xd92d34, 0x11})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/apache__answer/internal/repo/user/user_repo.go:191 +0x11a
+        github.com/apache/answer/internal/service/notification.(*ExternalNotificationService).checkUserStatusBeforeNotification(0x15b9028?, {0x16cf808?, 0x1856ce0?}, {0xd92d34, 0x11})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/apache__answer/internal/service/notification/external_notification.go:106 +0x5a
+        github.com/apache/answer/internal/service/notification.(*ExternalNotificationService).sendInviteAnswerNotificationEmail(0xc63d9dfbee0, {0x16cf808, 0x1856ce0}, {0xd92d34, 0x11}, {0xd9ba60, 0x16}, {0x0, 0x0}, 0xc63dc5b0c40)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/apache__answer/internal/service/notification/invite_answer_notification.go:57 +0x8d
+        github.com/apache/answer/internal/service/notification.(*ExternalNotificationService).handleInviteAnswerNotification(0xc63d9dfbee0, {0x16cf808, 0x1856ce0}, 0xc63dc5a15e0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/apache__answer/internal/service/notification/invite_answer_notification.go:49 +0x1f0
+        github.com/apache/answer/internal/service/notification.RVInvite(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/apache__answer/internal/service/notification/rv_blind_instrumentation.go:3
+        github.com/apache/answer/internal/service/notification_test.TestRV107(0xc63dc378fc8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/apache__answer/internal/service/notification/rv_107_test.go:5 +0x6a5
+        testing.tRunner(0xc63dc378fc8, 0x16d58f0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_107_test.go:5: OBS normal_producer_channels=1 selected_email_channel=1 suspended_user_suppresses_delivery=true
+--- PASS: TestRV107 (0.00s)
+PASS
+coverage: 3.4% of statements in github.com/apache/answer/internal/service/notification
+try to create database directory .
+try to send invite answer notification &{ReceiverUserID:10040000000000001 ReceiverEmail:anon-42efface9e99@example.invalid ReceiverLang: NewAnswerTemplateRawData:<nil> NewInviteAnswerTemplateRawData:0xc63dc5b0c40 NewCommentTemplateRawData:<nil> NewQuestionTemplateRawData:<nil>}

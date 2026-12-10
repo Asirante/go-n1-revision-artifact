@@ -1,0 +1,28 @@
+{
+  "packet_id": "RV-008",
+  "saved_before_execution": true,
+  "entrypoint": "Dao.DelUser",
+  "inputs": "One user with N root comments; each comment has one child from another user; isolated SQLite database. Cache disabled through normal option.",
+  "sizes": [
+    1,
+    5,
+    20
+  ],
+  "independent_process_repetitions": 2,
+  "instrumentation": "GORM logger or callbacks record SQL, vars, runtime stacks within DelUser only; identify DelCommentChildren via stack and retain read/write distinctions.",
+  "observations_to_collect": [
+    "actual target reachability",
+    "loop iteration count",
+    "SQL text and arguments excluding setup/teardown",
+    "query provenance stack",
+    "distinct read arguments",
+    "branch validity",
+    "source hashes",
+    "actual errors"
+  ],
+  "no_expected_label": true,
+  "repair_policy": "One justified environment/harness repair retry maximum after initial app test attempt; otherwise unresolved.",
+  "metadata_addition": "Syntax-only callsite sidecar supplied by administrator before harness execution; no old labels.",
+  "model_identity": "unknown",
+  "prohibited_exposure": null
+}

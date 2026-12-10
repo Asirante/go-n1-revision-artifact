@@ -1,0 +1,25 @@
+{
+  "args": [
+    "git",
+    "-C",
+    "/home/researcher/projects/go-n1/repos/knadh__listmonk",
+    "grep",
+    "-n",
+    "-E",
+    "\"smtp\"|initSMTPMessengers|func .*Settings|reload",
+    "c13bba4e2f840b3d2628eb636202a878fd91e984",
+    "--",
+    "*.go",
+    ":(exclude)**/*_test.go",
+    ":(exclude)**/test/**",
+    ":(exclude)**/tests/**",
+    ":(exclude)**/testdata/**",
+    ":(exclude)**/eval/**",
+    ":(exclude)**/dyn/**",
+    ":(exclude)mocks/**",
+    ":(exclude)**/mocks/**",
+    ":(exclude)**/mock/**"
+  ],
+  "exit": 0,
+  "output": "cmd/admin.go:122:// ReloadApp sends a reload signal to the app, causing a full restart.\ncmd/admin.go:127:\t\t// Send the reload signal to trigger the wait loop in main.\ncmd/handlers.go:112:\t\tg.POST(\"/api/admin/reload\", pm(a.ReloadApp, \"settings:manage\"))\ncmd/init.go:434:func initSettings(query string, db *sqlx.DB, ko *koanf.Koanf) {\ncmd/init.go:668:func initSMTPMessengers() []manager.Messenger {\ncmd/init.go:675:\tfor _, item := range ko.Slices(\"smtp\") {\ncmd/init.go:1044:// awaitReload waits for a SIGHUP signal to reload the app. Every setting change on the UI causes a reload.\ncmd/init.go:1057:\t// Listen for reload signal.\ncmd/init.go:1060:\t\t\tlo.Println(\"reloading on signal ...\")\ncmd/main.go:59:\t// Channel for passing reload signals.\ncmd/main.go:213:\t\tmsgrs = append(initSMTPMessengers(), initPostbackMessengers(ko)...)\ncmd/main.go:312:\t// Wait for the reload signal with a callback to gracefully shut down resources.\ncmd/main.go:314:\t// within N seconds, or do a force reload.\ncmd/settings.go:58:func (a *App) GetSettings(c echo.Context) error {\ncmd/settings.go:88:func (a *App) UpdateSettings(c echo.Context) error {\ncmd/settings.go:322:func (a *App) UpdateSettingsByKey(c echo.Context) error {\ncmd/settings.go:344:func (a *App) handleSettingsRestart(c echo.Context) error {\ncmd/settings.go:345:\t// If there are any active campaigns, don't do an auto reload and\ncmd/settings.go:372:func (a *App) TestSMTPSettings(c echo.Context) error {\ninternal/core/settings.go:13:func (c *Core) GetSettings() (models.Settings, error) {\ninternal/core/settings.go:35:func (c *Core) UpdateSettings(s models.Settings) error {\ninternal/core/settings.go:53:func (c *Core) UpdateSettingsByKey(key string, value json.RawMessage) error {\nmodels/settings.go:103:\t} `json:\"smtp\"`\n"
+}

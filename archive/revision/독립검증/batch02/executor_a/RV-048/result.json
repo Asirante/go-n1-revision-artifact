@@ -1,0 +1,178 @@
+{
+  "packet_id": "RV-048",
+  "status": "execution_complete",
+  "C1": "GetTemplateVaults SELECT project/template vault rows",
+  "C2": "Distinct actual SQL argument vectors recorded per run.",
+  "C3": "variable template rows, loadVaults=true",
+  "C4": "Read-only template enrichment. Empty vault fixtures reach initial read but not nested FillTemplateVault; do not infer nested cost.",
+  "observations": [
+    "N templates via CreateTemplate under real project/repository, valid legacy-default app and playbook; no task/vault/environment rows. Call public GetTemplates which passes loadVaults=true; explicit empty-vault branch still executes GetTemplateVaults SQL.",
+    "All six independent runs completed successfully: True.",
+    "SQL selection and exact callsite block counts retained in sql_attribution.json and runs below."
+  ],
+  "runs": [
+    {
+      "N": 1,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 413,
+          "end": 414,
+          "count": 1,
+          "raw": "github.com/semaphoreui/semaphore/db/sql/template.go:413.4,414.18 2 1"
+        }
+      ],
+      "q_target": 1,
+      "d_argument_vectors": 1,
+      "writes_in_target": null,
+      "evidence": [
+        "n1_r1.log",
+        "n1_r1.cover"
+      ]
+    },
+    {
+      "N": 1,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 413,
+          "end": 414,
+          "count": 1,
+          "raw": "github.com/semaphoreui/semaphore/db/sql/template.go:413.4,414.18 2 1"
+        }
+      ],
+      "q_target": 1,
+      "d_argument_vectors": 1,
+      "writes_in_target": null,
+      "evidence": [
+        "n1_r2.log",
+        "n1_r2.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 413,
+          "end": 414,
+          "count": 5,
+          "raw": "github.com/semaphoreui/semaphore/db/sql/template.go:413.4,414.18 2 5"
+        }
+      ],
+      "q_target": 5,
+      "d_argument_vectors": 5,
+      "writes_in_target": null,
+      "evidence": [
+        "n5_r1.log",
+        "n5_r1.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 413,
+          "end": 414,
+          "count": 5,
+          "raw": "github.com/semaphoreui/semaphore/db/sql/template.go:413.4,414.18 2 5"
+        }
+      ],
+      "q_target": 5,
+      "d_argument_vectors": 5,
+      "writes_in_target": null,
+      "evidence": [
+        "n5_r2.log",
+        "n5_r2.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 413,
+          "end": 414,
+          "count": 20,
+          "raw": "github.com/semaphoreui/semaphore/db/sql/template.go:413.4,414.18 2 20"
+        }
+      ],
+      "q_target": 20,
+      "d_argument_vectors": 20,
+      "writes_in_target": null,
+      "evidence": [
+        "n20_r1.log",
+        "n20_r1.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 413,
+          "end": 414,
+          "count": 20,
+          "raw": "github.com/semaphoreui/semaphore/db/sql/template.go:413.4,414.18 2 20"
+        }
+      ],
+      "q_target": 20,
+      "d_argument_vectors": 20,
+      "writes_in_target": null,
+      "evidence": [
+        "n20_r2.log",
+        "n20_r2.cover"
+      ]
+    }
+  ],
+  "proposed_label": "양성",
+  "evidence_files": [
+    "attempt1_n1_r1.cover",
+    "attempt1_n1_r1.log",
+    "attempt1_runs.json",
+    "callsite.json",
+    "n1_r1.cover",
+    "n1_r1.log",
+    "n1_r2.cover",
+    "n1_r2.log",
+    "n20_r1.cover",
+    "n20_r1.log",
+    "n20_r2.cover",
+    "n20_r2.log",
+    "n5_r1.cover",
+    "n5_r1.log",
+    "n5_r2.cover",
+    "n5_r2.log",
+    "packet.json",
+    "plan.json",
+    "repair.txt",
+    "runs.json",
+    "source_hash.json",
+    "sql_attribution.json",
+    "target_source.go.txt",
+    "../source_integrity.json",
+    "../exposure_log.json"
+  ],
+  "source_hashes": {
+    "expected": "807239ceb48f11a422eeb9b4d5e59e0f6f3385807167734867d223f1defd0b2f",
+    "actual": "807239ceb48f11a422eeb9b4d5e59e0f6f3385807167734867d223f1defd0b2f"
+  },
+  "command_log": [
+    "../semaphore/build_command.json",
+    "runs.json"
+  ],
+  "limitations": [
+    "AI-assisted execution/source evidence; not human expert judgment or final study label.",
+    "Fixture-specific evidence; no universal batching semantics claim."
+  ],
+  "execution_type": "actual_original_caller",
+  "model_identity": "unknown",
+  "created_utc": "2026-12-10T09:13:36.067810+00:00"
+}

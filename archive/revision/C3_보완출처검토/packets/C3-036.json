@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-036",
+  "repository": "muety/wakapi",
+  "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "services/summary.go",
+  "loop_line": 58,
+  "call_line": 68,
+  "column": 7,
+  "kind": "static",
+  "callee": "config.Log",
+  "expression": "config.Log()",
+  "source_sha256": "979c7c34096bbf6784e1503b4960c584e6e07a62c7b6af5595cd0f3d6f14030d",
+  "code_excerpt": "43: \t\theartbeatService:    heartbeatService,\n44: \t\tdurationService:     durationService,\n45: \t\taliasService:        aliasService,\n46: \t\tprojectLabelService: projectLabelService,\n47: \t}\n48: \n49: \tsub1 := srv.eventBus.Subscribe(0, config.TopicProjectLabel) // published from project label service\n50: \tgo func(sub *hub.Subscription) {\n51: \t\tfor m := range sub.Receiver {\n52: \t\t\tsrv.invalidateUserCache(m.Fields[config.FieldUserId].(string))\n53: \t\t}\n54: \t}(&sub1)\n55: \n56: \tsub2 := srv.eventBus.Subscribe(0, config.EventHeartbeatCreate)\n57: \tgo func(sub *hub.Subscription) {\n58: \t\tfor m := range sub.Receiver {\n59: \t\t\theartbeat := m.Fields[config.FieldPayload].(*models.Heartbeat)\n60: \t\t\tcacheKey := fmt.Sprintf(\"latest_heartbeat_%s\", heartbeat.UserID)\n61: \n62: \t\t\tif latestHeartbeatTime, ok := srv.heartbeatCache.Get(cacheKey); !ok || heartbeat.Time.T().Before(latestHeartbeatTime.(time.Time)) {\n63: \t\t\t\tif latestSummaryTime, err := srv.GetLatestBySingleUser(heartbeat.UserID); err != nil {\n64: \t\t\t\t\tconfig.Log().Error(\"failed to retrieve latest summary time for user\", \"user\", heartbeat.UserID, \"error\", err)\n65: \t\t\t\t} else if latestSummaryTime.After(heartbeat.Time.T()) {\n66: \t\t\t\t\tslog.Info(\"got heartbeat older than the user's latest summary, clearing newer summaries\", \"user\", heartbeat.UserID, \"heartbeat_time\", heartbeat.Time.T(), \"latest_summary_time\", latestSummaryTime)\n67: \t\t\t\t\tif err := srv.DeleteByUserAfter(heartbeat.UserID, heartbeat.Time.T()); err != nil {\n68: \t\t\t\t\t\tconfig.Log().Error(\"failed to delete user summaries after receiving historical heartbeat\", \"user\", heartbeat.UserID, \"error\", err)\n69: \t\t\t\t\t}\n70: \t\t\t\t}\n71: \t\t\t}\n72: \n73: \t\t\tsrv.heartbeatCache.SetDefault(cacheKey, heartbeat.Time.T())\n74: \t\t}\n75: \t}(&sub2)\n76: \n77: \tsub3 := srv.eventBus.Subscribe(0, config.TopicAlias) // published from alias service\n78: \tgo func(sub *hub.Subscription) {\n79: \t\tfor m := range sub.Receiver {\n80: \t\t\tsrv.invalidateUserCache(m.Fields[config.FieldUserId].(string))\n81: \t\t}\n82: \t}(&sub3)\n83: \n84: \treturn srv\n85: }\n86: \n87: // Public summary generation methods\n88: \n89: // Aliased retrieves or computes a new summary based on the given SummaryRetriever and augments it with entity aliases and project labels\n90: func (srv *SummaryService) Aliased(from, to time.Time, user *models.User, f types.SummaryRetriever, filters *models.Filters, customTimeout *time.Duration, skipCache bool) (*models.Summary, error) {\n91: \trequestedTimeout := getEffectiveTimeout(user, customTimeout)\n92: \n93: \t// Check cache (or skip for sub second-level date precision)"
+}

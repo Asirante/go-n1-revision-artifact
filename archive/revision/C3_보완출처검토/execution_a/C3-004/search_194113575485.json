@@ -1,0 +1,25 @@
+{
+  "args": [
+    "git",
+    "-C",
+    "/home/researcher/projects/go-n1/repos/zhenorzz__goploy",
+    "grep",
+    "-n",
+    "-E",
+    "\\.Middleware\\(|middlewares\\s*=|\\.Register\\(",
+    "436d5e3f34718eb53e123e58d46e35857709a9dd",
+    "--",
+    "*.go",
+    ":(exclude)**/*_test.go",
+    ":(exclude)**/test/**",
+    ":(exclude)**/tests/**",
+    ":(exclude)**/testdata/**",
+    ":(exclude)**/eval/**",
+    ":(exclude)**/dyn/**",
+    ":(exclude)mocks/**",
+    ":(exclude)**/mocks/**",
+    ":(exclude)**/mock/**"
+  ],
+  "exit": 0,
+  "output": "cmd/server/api/agent/handler.go:20:\t\tserver.NewWhiteRoute(\"/agent/report\", http.MethodPost, a.Report).Middleware(middleware.CheckSign),\ncmd/server/api/agent/handler.go:21:\t\tserver.NewWhiteRoute(\"/agent/getServerID\", http.MethodPost, a.GetServerID).Middleware(middleware.CheckSign),\ncmd/server/api/agent/handler.go:22:\t\tserver.NewWhiteRoute(\"/agent/getCronList\", http.MethodPost, a.GetCronList).Middleware(middleware.CheckSign),\ncmd/server/api/agent/handler.go:23:\t\tserver.NewWhiteRoute(\"/agent/getCronLogs\", http.MethodPost, a.GetCronLogs).Middleware(middleware.CheckSign),\ncmd/server/api/agent/handler.go:24:\t\tserver.NewWhiteRoute(\"/agent/cronReport\", http.MethodPost, a.CronReport).Middleware(middleware.CheckSign),\ncmd/server/api/deploy/handler.go:53:\t\tserver.NewRoute(\"/deploy/publish\", http.MethodPost, d.Publish).Permissions(config.DeployProject).Middleware(middleware.HasProjectPermission).LogFunc(middleware.AddOPLog),\ncmd/server/api/deploy/handler.go:54:\t\tserver.NewRoute(\"/deploy/rebuild\", http.MethodPost, d.Rebuild).Permissions(config.DeployRollback).Middleware(middleware.HasProjectPermission).LogFunc(middleware.AddOPLog),\ncmd/server/api/deploy/handler.go:55:\t\tserver.NewRoute(\"/deploy/greyPublish\", http.MethodPost, d.GreyPublish).Permissions(config.GreyDeploy).Middleware(middleware.HasProjectPermission).LogFunc(middleware.AddOPLog),\ncmd/server/api/deploy/handler.go:56:\t\tserver.NewWhiteRoute(\"/deploy/webhook\", http.MethodPost, d.Webhook).Middleware(middleware.FilterEvent),\ncmd/server/main.go:122:\tsrv.Router.Register(user.User{})\ncmd/server/main.go:123:\tsrv.Router.Register(namespace.Namespace{})\ncmd/server/main.go:124:\tsrv.Router.Register(role.Role{})\ncmd/server/main.go:125:\tsrv.Router.Register(project.Project{})\ncmd/server/main.go:126:\tsrv.Router.Register(repository.Repository{})\ncmd/server/main.go:127:\tsrv.Router.Register(monitor.Monitor{})\ncmd/server/main.go:128:\tsrv.Router.Register(deploy.Deploy{})\ncmd/server/main.go:129:\tsrv.Router.Register(server2.Server{})\ncmd/server/main.go:130:\tsrv.Router.Register(logApi.Log{})\ncmd/server/main.go:131:\tsrv.Router.Register(cron.Cron{})\ncmd/server/main.go:132:\tsrv.Router.Register(agent.Agent{})\ncmd/server/main.go:133:\tsrv.Router.Register(template.Template{})\ncmd/server/main.go:134:\tsrv.Router.Register(notification.Notification{})\ncmd/server/main.go:135:\tsrv.Router.Register(ws.GetHub())\ninternal/server/route.go:50:\tr.middlewares = append(r.middlewares, middleware)\ninternal/server/router.go:41:\t*rt.middlewares = append(*rt.middlewares, middleware)\n"
+}

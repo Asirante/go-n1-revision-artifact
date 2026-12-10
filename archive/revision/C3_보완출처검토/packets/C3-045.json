@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-045",
+  "repository": "apache/answer",
+  "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "internal/service/content/vote_service.go",
+  "loop_line": 286,
+  "call_line": 288,
+  "column": 15,
+  "kind": "static",
+  "callee": "(config.ConfigService).GetConfigByKey",
+  "expression": "vs.configService.GetConfigByKey(ctx, action)",
+  "source_sha256": "7b9e275b33981f510f5ff36d185e4193dd292f4a907b46b869b861ab43e0d3e1",
+  "code_excerpt": "271: \t\tif op.VoteUp {\n272: \t\t\tactions = []string{activity_type.QuestionVoteUp, activity_type.QuestionVotedUp}\n273: \t\t} else {\n274: \t\t\tactions = []string{activity_type.QuestionVoteDown, activity_type.QuestionVotedDown}\n275: \t\t}\n276: \tcase constant.AnswerObjectType:\n277: \t\tif op.VoteUp {\n278: \t\t\tactions = []string{activity_type.AnswerVoteUp, activity_type.AnswerVotedUp}\n279: \t\t} else {\n280: \t\t\tactions = []string{activity_type.AnswerVoteDown, activity_type.AnswerVotedDown}\n281: \t\t}\n282: \tcase constant.CommentObjectType:\n283: \t\tactions = []string{activity_type.CommentVoteUp}\n284: \t}\n285: \n286: \tfor _, action := range actions {\n287: \t\tt := &schema.VoteActivity{}\n288: \t\tcfg, err := vs.configService.GetConfigByKey(ctx, action)\n289: \t\tif err != nil {\n290: \t\t\tlog.Warnf(\"get config by key error: %v\", err)\n291: \t\t\tcontinue\n292: \t\t}\n293: \t\tt.ActivityType, t.Rank = cfg.ID, cfg.GetIntValue()\n294: \n295: \t\tif strings.Contains(action, \"voted\") {\n296: \t\t\tt.ActivityUserID = op.ObjectCreatorUserID\n297: \t\t\tt.TriggerUserID = op.OperatingUserID\n298: \t\t} else {\n299: \t\t\tt.ActivityUserID = op.OperatingUserID\n300: \t\t\tt.TriggerUserID = \"0\"\n301: \t\t}\n302: \t\tactivities = append(activities, t)\n303: \t}\n304: \treturn activities\n305: }\n306: \n307: func (vs *VoteService) sendEvent(ctx context.Context,\n308: \treq *schema.VoteReq, objectInfo *schema.SimpleObjectInfo, resp *schema.VoteResp) {\n309: \tvar event *schema.EventMsg\n310: \tswitch objectInfo.ObjectType {\n311: \tcase constant.QuestionObjectType:\n312: \t\tevent = schema.NewEvent(constant.EventQuestionVote, req.UserID).TID(objectInfo.QuestionID).\n313: \t\t\tQID(objectInfo.QuestionID, objectInfo.ObjectCreatorUserID)\n314: \tcase constant.AnswerObjectType:\n315: \t\tevent = schema.NewEvent(constant.EventAnswerVote, req.UserID).TID(objectInfo.AnswerID).\n316: \t\t\tAID(objectInfo.AnswerID, objectInfo.ObjectCreatorUserID)\n317: \tcase constant.CommentObjectType:\n318: \t\tevent = schema.NewEvent(constant.EventCommentVote, req.UserID).TID(objectInfo.CommentID).\n319: \t\t\tCID(objectInfo.CommentID, objectInfo.ObjectCreatorUserID)\n320: \tdefault:\n321: \t\treturn"
+}

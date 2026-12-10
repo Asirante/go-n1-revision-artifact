@@ -1,0 +1,428 @@
+{
+  "packet_id": "RV-052",
+  "method": "Group actual target READ events by whitespace-normalized emitted SQL, preserving placeholders and SQL literal offsets. Distinctness uses actual serialized argument vectors separately within each template/run. No reruns or synthetic queries.",
+  "runs": [
+    {
+      "N": 1,
+      "rep": 1,
+      "file": "n1_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `id`, `created_at`, `updated_at`, `user_id`, `invite_user_id`, `last_edit_user_id`, `title`, `original_text`, `parsed_text`, `pin`, `show`, `status`, `view_count`, `unique_view_count`, `vote_count`, `answer_count`, `hot_score`, `collection_count`, `follow_count`, `accepted_answer_id`, `last_answer_id`, `post_update_time`, `revision_id`, `linked_count` FROM `question` WHERE (id = ?) AND `id`=? LIMIT 1",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[\"10010000000000001\",\"10010000000000001\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `id`, `created_at`, `updated_at`, `user_id`, `reply_user_id`, `reply_comment_id`, `object_id`, `question_id`, `vote_count`, `status`, `original_text`, `parsed_text` FROM `comment` WHERE (status = ?) AND `object_id`=? ORDER BY vote_count DESC,created_at ASC LIMIT 3",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1,\"10010000000000001\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT count(*) FROM `comment` WHERE (status = ?) AND `object_id`=?",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1,\"10010000000000001\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 1,
+      "rep": 2,
+      "file": "n1_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `id`, `created_at`, `updated_at`, `user_id`, `invite_user_id`, `last_edit_user_id`, `title`, `original_text`, `parsed_text`, `pin`, `show`, `status`, `view_count`, `unique_view_count`, `vote_count`, `answer_count`, `hot_score`, `collection_count`, `follow_count`, `accepted_answer_id`, `last_answer_id`, `post_update_time`, `revision_id`, `linked_count` FROM `question` WHERE (id = ?) AND `id`=? LIMIT 1",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[\"10010000000000001\",\"10010000000000001\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `id`, `created_at`, `updated_at`, `user_id`, `reply_user_id`, `reply_comment_id`, `object_id`, `question_id`, `vote_count`, `status`, `original_text`, `parsed_text` FROM `comment` WHERE (status = ?) AND `object_id`=? ORDER BY vote_count DESC,created_at ASC LIMIT 3",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1,\"10010000000000001\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT count(*) FROM `comment` WHERE (status = ?) AND `object_id`=?",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1,\"10010000000000001\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "rep": 1,
+      "file": "n20_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `id`, `created_at`, `updated_at`, `user_id`, `invite_user_id`, `last_edit_user_id`, `title`, `original_text`, `parsed_text`, `pin`, `show`, `status`, `view_count`, `unique_view_count`, `vote_count`, `answer_count`, `hot_score`, `collection_count`, `follow_count`, `accepted_answer_id`, `last_answer_id`, `post_update_time`, `revision_id`, `linked_count` FROM `question` WHERE (id = ?) AND `id`=? LIMIT 1",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[\"10010000000000001\",\"10010000000000001\"]",
+            "[\"10010000000000002\",\"10010000000000002\"]",
+            "[\"10010000000000003\",\"10010000000000003\"]",
+            "[\"10010000000000004\",\"10010000000000004\"]",
+            "[\"10010000000000005\",\"10010000000000005\"]",
+            "[\"10010000000000006\",\"10010000000000006\"]",
+            "[\"10010000000000007\",\"10010000000000007\"]",
+            "[\"10010000000000008\",\"10010000000000008\"]",
+            "[\"10010000000000009\",\"10010000000000009\"]",
+            "[\"10010000000000010\",\"10010000000000010\"]",
+            "[\"10010000000000011\",\"10010000000000011\"]",
+            "[\"10010000000000012\",\"10010000000000012\"]",
+            "[\"10010000000000013\",\"10010000000000013\"]",
+            "[\"10010000000000014\",\"10010000000000014\"]",
+            "[\"10010000000000015\",\"10010000000000015\"]",
+            "[\"10010000000000016\",\"10010000000000016\"]",
+            "[\"10010000000000017\",\"10010000000000017\"]",
+            "[\"10010000000000018\",\"10010000000000018\"]",
+            "[\"10010000000000019\",\"10010000000000019\"]",
+            "[\"10010000000000020\",\"10010000000000020\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `id`, `created_at`, `updated_at`, `user_id`, `reply_user_id`, `reply_comment_id`, `object_id`, `question_id`, `vote_count`, `status`, `original_text`, `parsed_text` FROM `comment` WHERE (status = ?) AND `object_id`=? ORDER BY vote_count DESC,created_at ASC LIMIT 3",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[1,\"10010000000000001\"]",
+            "[1,\"10010000000000002\"]",
+            "[1,\"10010000000000003\"]",
+            "[1,\"10010000000000004\"]",
+            "[1,\"10010000000000005\"]",
+            "[1,\"10010000000000006\"]",
+            "[1,\"10010000000000007\"]",
+            "[1,\"10010000000000008\"]",
+            "[1,\"10010000000000009\"]",
+            "[1,\"10010000000000010\"]",
+            "[1,\"10010000000000011\"]",
+            "[1,\"10010000000000012\"]",
+            "[1,\"10010000000000013\"]",
+            "[1,\"10010000000000014\"]",
+            "[1,\"10010000000000015\"]",
+            "[1,\"10010000000000016\"]",
+            "[1,\"10010000000000017\"]",
+            "[1,\"10010000000000018\"]",
+            "[1,\"10010000000000019\"]",
+            "[1,\"10010000000000020\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT count(*) FROM `comment` WHERE (status = ?) AND `object_id`=?",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[1,\"10010000000000001\"]",
+            "[1,\"10010000000000002\"]",
+            "[1,\"10010000000000003\"]",
+            "[1,\"10010000000000004\"]",
+            "[1,\"10010000000000005\"]",
+            "[1,\"10010000000000006\"]",
+            "[1,\"10010000000000007\"]",
+            "[1,\"10010000000000008\"]",
+            "[1,\"10010000000000009\"]",
+            "[1,\"10010000000000010\"]",
+            "[1,\"10010000000000011\"]",
+            "[1,\"10010000000000012\"]",
+            "[1,\"10010000000000013\"]",
+            "[1,\"10010000000000014\"]",
+            "[1,\"10010000000000015\"]",
+            "[1,\"10010000000000016\"]",
+            "[1,\"10010000000000017\"]",
+            "[1,\"10010000000000018\"]",
+            "[1,\"10010000000000019\"]",
+            "[1,\"10010000000000020\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "rep": 2,
+      "file": "n20_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `id`, `created_at`, `updated_at`, `user_id`, `invite_user_id`, `last_edit_user_id`, `title`, `original_text`, `parsed_text`, `pin`, `show`, `status`, `view_count`, `unique_view_count`, `vote_count`, `answer_count`, `hot_score`, `collection_count`, `follow_count`, `accepted_answer_id`, `last_answer_id`, `post_update_time`, `revision_id`, `linked_count` FROM `question` WHERE (id = ?) AND `id`=? LIMIT 1",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[\"10010000000000001\",\"10010000000000001\"]",
+            "[\"10010000000000002\",\"10010000000000002\"]",
+            "[\"10010000000000003\",\"10010000000000003\"]",
+            "[\"10010000000000004\",\"10010000000000004\"]",
+            "[\"10010000000000005\",\"10010000000000005\"]",
+            "[\"10010000000000006\",\"10010000000000006\"]",
+            "[\"10010000000000007\",\"10010000000000007\"]",
+            "[\"10010000000000008\",\"10010000000000008\"]",
+            "[\"10010000000000009\",\"10010000000000009\"]",
+            "[\"10010000000000010\",\"10010000000000010\"]",
+            "[\"10010000000000011\",\"10010000000000011\"]",
+            "[\"10010000000000012\",\"10010000000000012\"]",
+            "[\"10010000000000013\",\"10010000000000013\"]",
+            "[\"10010000000000014\",\"10010000000000014\"]",
+            "[\"10010000000000015\",\"10010000000000015\"]",
+            "[\"10010000000000016\",\"10010000000000016\"]",
+            "[\"10010000000000017\",\"10010000000000017\"]",
+            "[\"10010000000000018\",\"10010000000000018\"]",
+            "[\"10010000000000019\",\"10010000000000019\"]",
+            "[\"10010000000000020\",\"10010000000000020\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `id`, `created_at`, `updated_at`, `user_id`, `reply_user_id`, `reply_comment_id`, `object_id`, `question_id`, `vote_count`, `status`, `original_text`, `parsed_text` FROM `comment` WHERE (status = ?) AND `object_id`=? ORDER BY vote_count DESC,created_at ASC LIMIT 3",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[1,\"10010000000000001\"]",
+            "[1,\"10010000000000002\"]",
+            "[1,\"10010000000000003\"]",
+            "[1,\"10010000000000004\"]",
+            "[1,\"10010000000000005\"]",
+            "[1,\"10010000000000006\"]",
+            "[1,\"10010000000000007\"]",
+            "[1,\"10010000000000008\"]",
+            "[1,\"10010000000000009\"]",
+            "[1,\"10010000000000010\"]",
+            "[1,\"10010000000000011\"]",
+            "[1,\"10010000000000012\"]",
+            "[1,\"10010000000000013\"]",
+            "[1,\"10010000000000014\"]",
+            "[1,\"10010000000000015\"]",
+            "[1,\"10010000000000016\"]",
+            "[1,\"10010000000000017\"]",
+            "[1,\"10010000000000018\"]",
+            "[1,\"10010000000000019\"]",
+            "[1,\"10010000000000020\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT count(*) FROM `comment` WHERE (status = ?) AND `object_id`=?",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[1,\"10010000000000001\"]",
+            "[1,\"10010000000000002\"]",
+            "[1,\"10010000000000003\"]",
+            "[1,\"10010000000000004\"]",
+            "[1,\"10010000000000005\"]",
+            "[1,\"10010000000000006\"]",
+            "[1,\"10010000000000007\"]",
+            "[1,\"10010000000000008\"]",
+            "[1,\"10010000000000009\"]",
+            "[1,\"10010000000000010\"]",
+            "[1,\"10010000000000011\"]",
+            "[1,\"10010000000000012\"]",
+            "[1,\"10010000000000013\"]",
+            "[1,\"10010000000000014\"]",
+            "[1,\"10010000000000015\"]",
+            "[1,\"10010000000000016\"]",
+            "[1,\"10010000000000017\"]",
+            "[1,\"10010000000000018\"]",
+            "[1,\"10010000000000019\"]",
+            "[1,\"10010000000000020\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 5,
+      "rep": 1,
+      "file": "n5_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `id`, `created_at`, `updated_at`, `user_id`, `invite_user_id`, `last_edit_user_id`, `title`, `original_text`, `parsed_text`, `pin`, `show`, `status`, `view_count`, `unique_view_count`, `vote_count`, `answer_count`, `hot_score`, `collection_count`, `follow_count`, `accepted_answer_id`, `last_answer_id`, `post_update_time`, `revision_id`, `linked_count` FROM `question` WHERE (id = ?) AND `id`=? LIMIT 1",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[\"10010000000000001\",\"10010000000000001\"]",
+            "[\"10010000000000002\",\"10010000000000002\"]",
+            "[\"10010000000000003\",\"10010000000000003\"]",
+            "[\"10010000000000004\",\"10010000000000004\"]",
+            "[\"10010000000000005\",\"10010000000000005\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `id`, `created_at`, `updated_at`, `user_id`, `reply_user_id`, `reply_comment_id`, `object_id`, `question_id`, `vote_count`, `status`, `original_text`, `parsed_text` FROM `comment` WHERE (status = ?) AND `object_id`=? ORDER BY vote_count DESC,created_at ASC LIMIT 3",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[1,\"10010000000000001\"]",
+            "[1,\"10010000000000002\"]",
+            "[1,\"10010000000000003\"]",
+            "[1,\"10010000000000004\"]",
+            "[1,\"10010000000000005\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT count(*) FROM `comment` WHERE (status = ?) AND `object_id`=?",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[1,\"10010000000000001\"]",
+            "[1,\"10010000000000002\"]",
+            "[1,\"10010000000000003\"]",
+            "[1,\"10010000000000004\"]",
+            "[1,\"10010000000000005\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 5,
+      "rep": 2,
+      "file": "n5_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `id`, `created_at`, `updated_at`, `user_id`, `invite_user_id`, `last_edit_user_id`, `title`, `original_text`, `parsed_text`, `pin`, `show`, `status`, `view_count`, `unique_view_count`, `vote_count`, `answer_count`, `hot_score`, `collection_count`, `follow_count`, `accepted_answer_id`, `last_answer_id`, `post_update_time`, `revision_id`, `linked_count` FROM `question` WHERE (id = ?) AND `id`=? LIMIT 1",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[\"10010000000000001\",\"10010000000000001\"]",
+            "[\"10010000000000002\",\"10010000000000002\"]",
+            "[\"10010000000000003\",\"10010000000000003\"]",
+            "[\"10010000000000004\",\"10010000000000004\"]",
+            "[\"10010000000000005\",\"10010000000000005\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `id`, `created_at`, `updated_at`, `user_id`, `reply_user_id`, `reply_comment_id`, `object_id`, `question_id`, `vote_count`, `status`, `original_text`, `parsed_text` FROM `comment` WHERE (status = ?) AND `object_id`=? ORDER BY vote_count DESC,created_at ASC LIMIT 3",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[1,\"10010000000000001\"]",
+            "[1,\"10010000000000002\"]",
+            "[1,\"10010000000000003\"]",
+            "[1,\"10010000000000004\"]",
+            "[1,\"10010000000000005\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT count(*) FROM `comment` WHERE (status = ?) AND `object_id`=?",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[1,\"10010000000000001\"]",
+            "[1,\"10010000000000002\"]",
+            "[1,\"10010000000000003\"]",
+            "[1,\"10010000000000004\"]",
+            "[1,\"10010000000000005\"]"
+          ]
+        }
+      ]
+    }
+  ],
+  "per_template_growth": [
+    {
+      "sql_template": "SELECT `id`, `created_at`, `updated_at`, `user_id`, `invite_user_id`, `last_edit_user_id`, `title`, `original_text`, `parsed_text`, `pin`, `show`, `status`, `view_count`, `unique_view_count`, `vote_count`, `answer_count`, `hot_score`, `collection_count`, `follow_count`, `accepted_answer_id`, `last_answer_id`, `post_update_time`, `revision_id`, `linked_count` FROM `question` WHERE (id = ?) AND `id`=? LIMIT 1",
+      "rep": 1,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `id`, `created_at`, `updated_at`, `user_id`, `invite_user_id`, `last_edit_user_id`, `title`, `original_text`, `parsed_text`, `pin`, `show`, `status`, `view_count`, `unique_view_count`, `vote_count`, `answer_count`, `hot_score`, `collection_count`, `follow_count`, `accepted_answer_id`, `last_answer_id`, `post_update_time`, `revision_id`, `linked_count` FROM `question` WHERE (id = ?) AND `id`=? LIMIT 1",
+      "rep": 2,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `id`, `created_at`, `updated_at`, `user_id`, `reply_user_id`, `reply_comment_id`, `object_id`, `question_id`, `vote_count`, `status`, `original_text`, `parsed_text` FROM `comment` WHERE (status = ?) AND `object_id`=? ORDER BY vote_count DESC,created_at ASC LIMIT 3",
+      "rep": 1,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `id`, `created_at`, `updated_at`, `user_id`, `reply_user_id`, `reply_comment_id`, `object_id`, `question_id`, `vote_count`, `status`, `original_text`, `parsed_text` FROM `comment` WHERE (status = ?) AND `object_id`=? ORDER BY vote_count DESC,created_at ASC LIMIT 3",
+      "rep": 2,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT count(*) FROM `comment` WHERE (status = ?) AND `object_id`=?",
+      "rep": 1,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT count(*) FROM `comment` WHERE (status = ?) AND `object_id`=?",
+      "rep": 2,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    }
+  ]
+}

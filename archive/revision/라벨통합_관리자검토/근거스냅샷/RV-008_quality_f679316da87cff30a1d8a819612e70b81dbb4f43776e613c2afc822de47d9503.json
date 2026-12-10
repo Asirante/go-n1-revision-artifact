@@ -1,0 +1,46 @@
+{
+  "decision": "accepted_evidence",
+  "evidence_type": "actual_app_execution_with_read_delete_semantics",
+  "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+  "justification": "Real Dao.DelUser on isolated SQLite with N user root comments and one child from another user per root. Callback SQL records retain text, arguments, errors, and stacks inside the observation window. All six runs pass. Coverage confirms N original-loop iterations; stack provenance separates DelCommentChildren reads and writes from preceding DelComment and other DelUser reads.",
+  "limitations": [
+    "This is read/delete traversal; counts do not establish batch-prefetch semantic equivalence.",
+    "observed_root_or_child_parameters includes child IDs; use exact loop coverage for N target calls.",
+    "Cache-disabled NewDao path only; no claim for every cache state."
+  ],
+  "observations": {
+    "N": [
+      1,
+      5,
+      20
+    ],
+    "distinct_argument_vectors": [
+      2,
+      10,
+      40
+    ],
+    "repetitions": 2,
+    "target_calls": [
+      1,
+      5,
+      20
+    ],
+    "target_reads": [
+      3,
+      15,
+      60
+    ]
+  },
+  "packet_id": "RV-008",
+  "protocol_compliance": "Evidence accepted only within stated branch and limitations; final study classification remains separate.",
+  "references": [
+    "executor_b/RV-008/plan.json",
+    "executor_b/copies/ArtalkJS__Artalk/internal/dao/blind_rv008_test.go",
+    "executor_b/RV-008/n1_r1.log",
+    "executor_b/RV-008/n20_r2.cover",
+    "quality_review/independent_observations.json",
+    "quality_review/copy_integrity.json",
+    "executor_b/RV-008/result.json"
+  ],
+  "verification_basis": "actual_app_execution_with_read_delete_semantics"
+}

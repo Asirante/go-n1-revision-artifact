@@ -1,0 +1,199 @@
+{
+  "limits": [
+    "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+    "Same-row writes and cross-iteration independence are separate source facts.",
+    "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+    "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+  ],
+  "logs": [
+    {
+      "N": 1,
+      "attributed_reads": 2,
+      "file": "executor_b/RV-010/n1_r1.log",
+      "rep": 1,
+      "sha256": "b2078070d6f3fd3062bcce382e7f4c51ec48dc8e9a614050326e3d2d6393afc6"
+    },
+    {
+      "N": 1,
+      "attributed_reads": 2,
+      "file": "executor_b/RV-010/n1_r2.log",
+      "rep": 2,
+      "sha256": "91cd5a50a804c2d81a5b5d3a018bcfdfd5518ff5d6150326e8dba3e8a6db7857"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 40,
+      "file": "executor_b/RV-010/n20_r1.log",
+      "rep": 1,
+      "sha256": "fa4a6b54f3838e81aa3ea4b0fcf4a42110eb7ba118c121668902cbe800a97a0f"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 40,
+      "file": "executor_b/RV-010/n20_r2.log",
+      "rep": 2,
+      "sha256": "73f0814164a71c726c6ed53105f03972f37467a0cc0e8bc081782a60ba891620"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 10,
+      "file": "executor_b/RV-010/n5_r1.log",
+      "rep": 1,
+      "sha256": "fb1753252923b9a0972fee14d530fd7e39a9e74eaf641b703fa542743adf5d71"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 10,
+      "file": "executor_b/RV-010/n5_r2.log",
+      "rep": 2,
+      "sha256": "ce0daff3ed2c9e13ebe3a7b42bdd705c827af268e4d780a9ad1eee4434e04d80"
+    }
+  ],
+  "no_parsed_reads_logs": [],
+  "packet_id": "RV-010",
+  "qualified_template_ids": [
+    "0cb5e714dd5a1d3f",
+    "f2c7ff65408747c8"
+  ],
+  "same_read_template_qualifies": true,
+  "same_row_write_review_needed": false,
+  "status": "per_template_verified",
+  "templates": [
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT * FROM `t_vote_record` WHERE user_id = ? and vote_id = ? ORDER BY `t_vote_record`.`id` LIMIT 1",
+      "template_id": "0cb5e714dd5a1d3f"
+    },
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT * FROM `t_vote_option` WHERE `vote_id` = (?) ORDER BY `sort_no` ASC,`id` ASC",
+      "template_id": "f2c7ff65408747c8"
+    }
+  ]
+}

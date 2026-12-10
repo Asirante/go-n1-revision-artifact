@@ -1,0 +1,44 @@
+{
+  "recorded_at": "2026-12-10T13:10:16.332286+00:00",
+  "review_type": "post_result_document_assisted_followup",
+  "blinded": false,
+  "human_expert_review": false,
+  "model_identity": "unknown",
+  "core_commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+  "plugin_repository": "apache/answer-plugins",
+  "plugin_commit": "27f129f9ef49d2e49b0fae20292ab36963cd016a",
+  "targets": [
+    "RV-084",
+    "RV-088",
+    "RV-002",
+    "RV-120"
+  ],
+  "preservation": "원본 저장소, 독립검증, 후속검증_20261210, 원 라벨, 통계, 원고, 대시보드 수정 금지. 새 폴더에 결과 제안만 저장.",
+  "attempt_policy": "사례별 최초 시도와 단순 수정 1회. 실패·새 외부 의존·정상성 미확인 시 보류. 안전상 보류5건 또는 동일 거절경로 우회 없음.",
+  "RV-084": {
+    "procedure": "고정 코어의 정상 UserPluginController.GetUserPluginConfig -> 공식 등록된 notification-slack UserConfigFields -> 원 schema66 Label.Translate 실행. 실제 SQLite/xorm 설정 저장소 사용. Slack Notify 호출 금지.",
+    "inputs": "Notification 설정 true/false의 정상 필드 8개/9개, 각각 새 프로세스 두 번. 필드 복제, 임의 Translator 주입 또는 N20 조작 금지.",
+    "structural_rule": "특정 공식 공급자의 닫힌 8/9개 목록과 구체 Translator 구현을 소스로 확인하는 구조 판정 절차다. 일반 N=1,5,20 I=N 검증을 수행했다고 주장하지 않는다.",
+    "measurements": [
+      "원66 포함 coverage 계수",
+      "controller96 도달",
+      "실제 field names/labels",
+      "구체 *Notification 타입",
+      "원 소스/플러그인 해시",
+      "전체 실제 SQL/args/stack 및 지정 Translator 귀속",
+      "외부 전송 없음"
+    ],
+    "acceptance": "원 호출 정상 도달·정상 실제 공급자·응답 필드가 일치하면 source+bounded-path 근거를 제안. 구조 예외에 대한 관리자 품질검토 전 일반 실행성공 통계로 자동승격하지 않음."
+  },
+  "RV-088": {
+    "precondition": "보유 역사적 릴리스의 정상 설치 스키마/설정/버전을 확인하여 고정 최신 migration과 연결 가능한 경우만 진행. 최신 DB의 키를 임의 수정하여 정상 역사 상태라고 주장하지 않음.",
+    "procedure": "정상 historical InitDB 또는 출처가 확인된 DB 스냅샷을 고정 최신 Migrate 입력으로 사용. 원180 Description과 callback181 구분. 충분한 historical 상태를 확보하지 못하면 소스 근거만 보존하고 실행 미확정 유지."
+  },
+  "RV-002": {
+    "precondition": "정상 활동 생성자·기본 config 매핑·단일 timeline의 혼합 type 도메인을 먼저 소스로 연결. enum/UNIQUE를 행 상한으로 사용하지 않음.",
+    "procedure": "정당한 서로 다른 type 입력을 입증할 때만 정상 캐시를 유지하고 기존 N=1,5,20 두 반복 절차 수행. 캐시 무효화/임의 type 추가 금지. 불가하면 미확정 유지."
+  },
+  "RV-120": {
+    "procedure": "실제 로컬 임베딩 서비스·모델 미확보이며 외부 임베딩 API/별도계정 연결은 금지. 임의 mock metadata/embedding/search 결과로 실행검증을 주장하지 않고 보류 유지."
+  }
+}

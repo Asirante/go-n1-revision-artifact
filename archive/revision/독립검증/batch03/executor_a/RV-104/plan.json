@@ -1,0 +1,20 @@
+{
+  "packet_id": "RV-104",
+  "created_utc": "2026-12-10T09:24:08.091286+00:00",
+  "call_identity": {
+    "packet_id": "RV-104",
+    "file": "store/db/postgres/attachment_delete.go",
+    "loop_line": 80,
+    "call_line": 84,
+    "column": 13,
+    "callee": "(sql.Tx).QueryRowContext",
+    "expression": "tx.QueryRowContext(ctx, `SELECT creator_id, row_status, space_id, visibility, content FROM memo WHER…",
+    "call_kind": "sink",
+    "purpose": "syntax identity only; no prior judgment or detector result"
+  },
+  "fixture": "Real PostgreSQL16 unique DB originalschema, user1,N distinct private owned memos and attachedrows, exact expected content map. Actual public DeleteAttachmentsWithPolicy authorizes each snapshot then deletes all attachments in same transaction. Nil spaces allowed on private memos; target84 still reachedN.",
+  "instrumentation": "Go exact original source block coverage; real driver logs SQL/args/stacks active only around caller; preserve READ/WRITE distinction and transaction behavior. Fixture setup/cleanup excluded.",
+  "runs": "N1,5,20 twice independent processes",
+  "retry_policy": "one justified repair maximum",
+  "model_identity": "unknown"
+}

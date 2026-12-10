@@ -1,0 +1,45 @@
+{
+  "decision": "accepted_evidence",
+  "evidence_type": "actual_app_execution",
+  "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+  "justification": "Real ScheduleExporter.load uses migrated SQLite-backed SqlDb and N valid persisted projects. Original callsite block at Schedule.go:25 and getSchedules entry execute N times in all six runs. The helper only projects in-memory fields; preceding GetProjectSchedules reads are explicitly excluded from target SQL. Zero schedules is a valid helper input and does not prevent designated-call reach.",
+  "limitations": [
+    "Execution fixture has zero schedules; nonempty helper loop behavior is established structurally, not by this fixture.",
+    "Direct exporter method test; no claim of full external application request execution."
+  ],
+  "observations": {
+    "N": [
+      1,
+      5,
+      20
+    ],
+    "repetitions": 2,
+    "surrounding_reads_excluded": [
+      1,
+      5,
+      20
+    ],
+    "target_calls": [
+      1,
+      5,
+      20
+    ],
+    "target_reads": [
+      0,
+      0,
+      0
+    ]
+  },
+  "packet_id": "RV-001",
+  "protocol_compliance": "Evidence accepted only within stated branch and limitations; final study classification remains separate.",
+  "references": [
+    "executor_a/RV-001/plan.json",
+    "executor_a/semaphore_harness.go.txt",
+    "executor_a/RV-001/n1_r1.log",
+    "executor_a/RV-001/n20_r2.cover",
+    "quality_review/independent_observations.json",
+    "quality_review/copy_integrity.json",
+    "executor_a/RV-001/result.json"
+  ],
+  "verification_basis": "actual_app_execution"
+}

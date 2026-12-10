@@ -1,0 +1,355 @@
+{
+  "packet_id": "C3-009",
+  "C3": "O",
+  "exclusion_kind": "none",
+  "proven_bound": null,
+  "variable_source": "NewSummaryService consumes heartbeat-created event channel until closure; event count grows with heartbeat ingestion.",
+  "operating_entrypoints": [
+    "services/summary.go:36,56,58"
+  ],
+  "evidence_files": [
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "services/summary.go",
+      "loop_line": 58,
+      "call_line": 64,
+      "sha256": "979c7c34096bbf6784e1503b4960c584e6e07a62c7b6af5595cd0f3d6f14030d",
+      "packet_hash_match": true
+    }
+  ],
+  "checked_alternative_paths": [
+    "Error logging64 is conditional and does not break subscriber loop.",
+    "Cache suppression is not a source cardinality bound."
+  ],
+  "assumptions": [
+    "Scope is this designated loop in the pinned commit; repeated invocations or nested callback work do not change its per-invocation bound."
+  ],
+  "C1_structural_observation": "config.Log accesses logger; source only.",
+  "limitations": [
+    "Source-only; no runtime test and no final reference label.",
+    "Not an added execution sample or AI-error-rate denominator."
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "supporting_path_evidence": [
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "main.go",
+      "sha256": "f8dceccb305e7d1aa1ff4555350c66dab664aaf80f0369eab5307a39c6e2ce4f",
+      "matching_lines": [
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/api/activity.go",
+      "sha256": "3155dc7e6454fba6c3b0a9b03028c82d407065d74b88085afd9679066f674e5e",
+      "matching_lines": [
+        37
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/api/avatar.go",
+      "sha256": "17263f50c033ac9b5be397ac33bdbe374471724c5b0d002376ce2d1da748adef",
+      "matching_lines": [
+        31
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/api/badge.go",
+      "sha256": "0501c357839b5108374c8a13538175bdab69dfa2abc0fc404091a5bac4829530",
+      "matching_lines": [
+        37
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/api/captcha.go",
+      "sha256": "ea5b3ea8db0ae9104b1cf5c8747e3c26c8d04edce7cf74ba6240c91101b57466",
+      "matching_lines": [
+        19
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/api/diagnostics.go",
+      "sha256": "b79911704548f14cc5b5aad055a82bf29cb3ef4911405d84fb73183c69f8f6d2",
+      "matching_lines": [
+        28
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/api/health.go",
+      "sha256": "c32c1c1136016c4e92a3fd06e762a0e29beafbcb7a2c508e9df912f33a81c610",
+      "matching_lines": [
+        26
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/api/heartbeat.go",
+      "sha256": "af4455e88c573609c8990704311efb4ca4e5f573c034a0565eee939b8c899244",
+      "matching_lines": [
+        37
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/api/metrics.go",
+      "sha256": "bafefa73ff42c2644bf64c02b428d553bcaf85e608009db8b2846c183a6a4fbc",
+      "matching_lines": [
+        86
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/api/root.go",
+      "sha256": "e2e6127906a9466b82936d9b9c19175142a50c07d7c7ae16073e3a0c85a6145a",
+      "matching_lines": [
+        17
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/api/summary.go",
+      "sha256": "867fe0783096d2dd496b54380585a2e7ab328a691dae9531e509971ba58dd7fd",
+      "matching_lines": [
+        28
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/compat/shields/v1/badge.go",
+      "sha256": "ff4f839c8f902e587365b554fbd593ba56ca633abf9a46d881fcea60318c22a4",
+      "matching_lines": [
+        36
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/compat/wakatime/v1/all_time.go",
+      "sha256": "a5370e1eb1c0d22c1d4afe62dbae5ad3e86416a40280a4f9b5229e3f865620ff",
+      "matching_lines": [
+        33
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/compat/wakatime/v1/heartbeat.go",
+      "sha256": "fb21d5ab32add29051a84823521f74dc8927fd951613514d7552fff1617e9f10",
+      "matching_lines": [
+        36
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/compat/wakatime/v1/leaders.go",
+      "sha256": "40f1a9e08ede4d158033c20c25984cb71ef487e0ec9cbf5bb0f9fba1db9d1a89",
+      "matching_lines": [
+        35
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/compat/wakatime/v1/projects.go",
+      "sha256": "f4abb830a82cb4f25449871d5d4bd7f36b900427e762155fa016809ca13eba1d",
+      "matching_lines": [
+        37
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/compat/wakatime/v1/stats.go",
+      "sha256": "05c280fee0e0db609b49702fdfc4e1f2c822ab4783b71328754eec68ab4ee1f2",
+      "matching_lines": [
+        32
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/compat/wakatime/v1/statusbar.go",
+      "sha256": "04aa589aefddd737b2902e9d1dc36ebf2f1a3321cfa0be04638ea42e6d3a7738",
+      "matching_lines": [
+        38
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/compat/wakatime/v1/summaries.go",
+      "sha256": "244a2603ec665c9a217f7a0375d2803f0b4aa2e15a7c7455a5d1998fafb0e855",
+      "matching_lines": [
+        36
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/compat/wakatime/v1/user_agents.go",
+      "sha256": "fc39ad65cf684f2df4ac7a46d5d82ab62027f4bdc3e66fec0d7b0e69306b4de0",
+      "matching_lines": [
+        30
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/compat/wakatime/v1/users.go",
+      "sha256": "5e5a968c9ea76398a312b3939459bfb879ab718ec76f08608c44e8a8ed16a951",
+      "matching_lines": [
+        29
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/handler.go",
+      "sha256": "b1aa4bd1c60a5fdbf010128f1cff69d70957d335d32394a57a792e45a66f0c68",
+      "matching_lines": [
+        14
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/home.go",
+      "sha256": "4603e0cc8345a36df2ba97efe4fb4b8f6cfdc40ef230c521a54a8c2251a6e624",
+      "matching_lines": [
+        37
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/imprint.go",
+      "sha256": "59c4d2a33f77da6672b37e03175233035ed7e9c8bb0d2882c0c7381caf5bb736",
+      "matching_lines": [
+        24
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/leaderboard.go",
+      "sha256": "4ec417bd4d33d9842292fa0718ef89e2572844125fcebe1ae47079ba8ff06de7",
+      "matching_lines": [
+        36
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/login.go",
+      "sha256": "0cebdfc59b4bc21c9e2124086c693aa4f76885be94f7d0e4f334e34aeab1bfa7",
+      "matching_lines": [
+        48
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/misc.go",
+      "sha256": "3579972e4d21b827f850f469c10c15027999718c04cb0110191f0d36d3925c15",
+      "matching_lines": [
+        27
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/projects.go",
+      "sha256": "446cd981c19ffd7f12aed651027e8c410f1c9a500cdd787d78588dd5cb5656b2",
+      "matching_lines": [
+        33
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/settings.go",
+      "sha256": "76f5c6e5c2d440771feed93749e59af406ecb9e025b331f31b5dcc8ebe609ad3",
+      "matching_lines": [
+        99
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/setup.go",
+      "sha256": "3cf998f6e9dacf2e3f2ef07d35ea65ff1fab5e2b993e07c97a1beb62fd26dfdb",
+      "matching_lines": [
+        26
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/subscription.go",
+      "sha256": "1a2ce0ccfc595ba4c438e08f470e47f5cbcb35d6380052be39c59b4097be7fa4",
+      "matching_lines": [
+        98
+      ]
+    },
+    {
+      "repository": "muety/wakapi",
+      "commit": "d481be7d22111eb6a1c085e2e371f5297e8cbad1",
+      "path": "routes/summary.go",
+      "sha256": "7e9eeef0724e31a7aefc8cdbd15be568ecd24b10db9811e353ace175f1fe4991",
+      "matching_lines": [
+        45
+      ]
+    }
+  ],
+  "supporting_path_artifact": "quality_review/path_traces.json"
+}

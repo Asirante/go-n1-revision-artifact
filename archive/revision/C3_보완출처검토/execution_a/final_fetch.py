@@ -1,0 +1,5 @@
+import pathlib,subprocess,json
+b=pathlib.Path(__file__).resolve().parent
+jobs={10:['server/source/example/file_upload_download.go','server/source/system/api.go','server/source/system/api_ignore.go','server/source/system/authorities_menus.go','server/source/system/authority.go','server/source/system/casbin.go','server/source/system/dictionary.go','server/source/system/dictionary_detail.go','server/source/system/excel_template.go','server/source/system/menu.go','server/source/system/user.go'],40:['internal/db/user.go'],46:['internal/core/settings.go'],52:['internal/handlers/render/user_render.go','internal/cache/article_tag_cache.go'],61:['cmd/api/server.go']}
+for i,files in jobs.items():subprocess.run(['python3',str(b/'read_source.py'),f'C3-{i:03d}',*files],check=True)
+for i,pat in {19:r'\.load\(|\.clear\(|NewExporter|func .*Load',55:r'heartbeatSrvc.InsertBatch|heartbeatService.InsertBatch|heartbeatService.*InsertBatch|heartbeatSrvc.*InsertBatch',4:r'\.Middleware\(|middlewares\s*=|\.Register\('}.items():subprocess.run(['python3',str(b/'search_source.py'),f'C3-{i:03d}',pat],check=True)

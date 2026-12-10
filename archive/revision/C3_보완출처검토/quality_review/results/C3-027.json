@@ -1,0 +1,259 @@
+{
+  "packet_id": "C3-027",
+  "C3": "O",
+  "exclusion_kind": "runtime_editable_configuration",
+  "proven_bound": null,
+  "variable_source": "S3 buckets decode from DB-backed s3_buckets JSON; admin SaveSettings can replace it at runtime.",
+  "operating_entrypoints": [
+    "server/s3/backend.go:48",
+    "server/s3/utils.go:24",
+    "server/handles/setting.go:105"
+  ],
+  "evidence_files": [
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "server/s3/backend.go",
+      "loop_line": 54,
+      "call_line": 55,
+      "sha256": "6aa67cb12f200f11cbb5754f5ebfa09fecff63764e30a0c82424f5c1522f63f1",
+      "packet_hash_match": true
+    }
+  ],
+  "checked_alternative_paths": [
+    "Bootstrap[] is a default, not a closed list.",
+    "JSON decode into []Bucket and settings-save path do not enforce bucket count. Valid storage paths still required."
+  ],
+  "assumptions": [
+    "Scope is this designated loop in the pinned commit; repeated invocations or nested callback work do not change its per-invocation bound."
+  ],
+  "C1_structural_observation": "fs.Get may resolve backing storage; no universal DB claim.",
+  "limitations": [
+    "Source-only; no runtime test and no final reference label.",
+    "Not an added execution sample or AI-error-rate denominator."
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "supporting_path_evidence": [
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "drivers/quqi/types.go",
+      "sha256": "14a3854f6208ea3f9f32b21e4975b6d1d938d43e2cf64af94e02ddfbea66fcd7",
+      "matching_lines": [
+        86
+      ]
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "internal/bootstrap/data/role.go",
+      "sha256": "bd28ac536f9f3212ca99c0c4ed1d7f82f1f2ca838628b6b78924a72d6d7982c9",
+      "matching_lines": [
+        14
+      ]
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "internal/bootstrap/data/setting.go",
+      "sha256": "5137ee9450d812102e1cfde4f9d29ce3055908eafdd3f3c2cbbc9b910f86ddd7",
+      "matching_lines": [
+        245
+      ]
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "internal/bootstrap/patch.go",
+      "sha256": "0174831e1d36e14e9daa1bc08212d112e887d288a47f2700155562e4be5118a1",
+      "matching_lines": [
+        61
+      ]
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "internal/bootstrap/patch/all.go",
+      "sha256": "aff641bbbb1bf6ea7620a33595bcc1a2ae6877860dbc1f2b102bd948817087fe",
+      "matching_lines": [
+        18,
+        21,
+        27,
+        33,
+        39,
+        45
+      ]
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "internal/bootstrap/patch/v3_46_0/convert_role.go",
+      "sha256": "d77b2a4a5e73e49e530c5c4770f61800a3f7dde6f9e77038044e28151984a3ab",
+      "matching_lines": [
+        17,
+        153
+      ]
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "internal/conf/const.go",
+      "sha256": "58421e6777b73a831ef4934a8088f1528eb4154c9c6a993f6ee2841925ca5b3d",
+      "matching_lines": [
+        120
+      ]
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "internal/db/role.go",
+      "sha256": "d342b38ca52233a9071f6f45064e0bb0ea2efa4aaa5d05168a178a2d8cc53c94",
+      "matching_lines": [
+        10,
+        18,
+        26,
+        37,
+        45,
+        57,
+        69,
+        73
+      ]
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "internal/db/user.go",
+      "sha256": "5c25de266ddf86813ece09eeab7e59dc48ec199462092c16c4acb6d6bd4911ba",
+      "matching_lines": [
+        16,
+        29,
+        172
+      ]
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "internal/model/role.go",
+      "sha256": "dbbd01c4a97b2fbb5a41c96ba56633620bea2c91e54265132e3171c11b7ffd7a",
+      "matching_lines": [
+        28,
+        42
+      ]
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "internal/model/roles.go",
+      "sha256": "fcbdc851f21d933bee47e3df151532c2f9c3d34a17f2b78ce1854ac72ead8069",
+      "matching_lines": [
+        11,
+        15,
+        29
+      ]
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "internal/model/user.go",
+      "sha256": "79b0d9b2233118d9d9f575ad13a720f1cb4f22641c7704a9da247aca24c6e4bf",
+      "matching_lines": [
+        227
+      ]
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "internal/op/role.go",
+      "sha256": "34c7115feff1d1975617853318853f5b612edf7734d25cf398a59553211dd5a0",
+      "matching_lines": [
+        21,
+        29,
+        47,
+        67,
+        86,
+        103,
+        139,
+        143,
+        166,
+        219
+      ]
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "internal/op/user.go",
+      "sha256": "2e83e629c0e8fb8bbcb494731aa2ddd863831a3ef4e89ee10cb718c63fc13a0b",
+      "matching_lines": [
+        73,
+        77
+      ]
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "server/common/role_perm.go",
+      "sha256": "46944a488497b0b5e01d41860c94997131faa15a12fda33cc644c750f8793953",
+      "matching_lines": [
+        40,
+        58,
+        77,
+        103,
+        147
+      ]
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "server/handles/role.go",
+      "sha256": "14c3989872316870dcd20c9267d9b54c0ed99536d504de5ed127d45035ebd760",
+      "matching_lines": [
+        14,
+        30,
+        45,
+        58,
+        96
+      ]
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "server/handles/setting.go",
+      "sha256": "786eaf830a89d1e0905c35fe9c029c335495ceeecba65011f572d2b1d54e0225",
+      "matching_lines": [
+        18
+      ]
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "server/mcp/auth.go",
+      "sha256": "58d540b73686e9817b83310f64b29ab773eab57e1455ea577feff0cc196175ce",
+      "matching_lines": [
+        91
+      ]
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "server/s3/backend.go",
+      "sha256": "6aa67cb12f200f11cbb5754f5ebfa09fecff63764e30a0c82424f5c1522f63f1",
+      "matching_lines": [
+        49,
+        384
+      ]
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "server/s3/utils.go",
+      "sha256": "789c9cdba1d36f5388d7368899f05ba92cf377e5fc7a0f909c96a5cf4678d80c",
+      "matching_lines": [
+        24,
+        26,
+        31
+      ]
+    }
+  ],
+  "supporting_path_artifact": "quality_review/path_traces.json"
+}

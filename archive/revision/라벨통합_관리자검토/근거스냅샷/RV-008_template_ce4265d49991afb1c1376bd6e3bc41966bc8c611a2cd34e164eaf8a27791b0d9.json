@@ -1,0 +1,199 @@
+{
+  "limits": [
+    "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+    "Same-row writes and cross-iteration independence are separate source facts.",
+    "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+    "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+  ],
+  "logs": [
+    {
+      "N": 1,
+      "attributed_reads": 3,
+      "file": "executor_b/RV-008/n1_r1.log",
+      "rep": 1,
+      "sha256": "ce93ce42435ec895c49ccc195091ab21378af0d5f831069f794117276400e81b"
+    },
+    {
+      "N": 1,
+      "attributed_reads": 3,
+      "file": "executor_b/RV-008/n1_r2.log",
+      "rep": 2,
+      "sha256": "8c5910cac8ad0f283fa826bb86ab05082104eb7cad3ca7b68055e1a93f110903"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 60,
+      "file": "executor_b/RV-008/n20_r1.log",
+      "rep": 1,
+      "sha256": "aec23f7913fa42d651f8a3b0f878cdfaf91874f88dbd52ac0af1e17e2b827a99"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 60,
+      "file": "executor_b/RV-008/n20_r2.log",
+      "rep": 2,
+      "sha256": "3c6546badd36be9bb12c851e36d818c4784ea5df59866482fc40b5e03b0961d5"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 15,
+      "file": "executor_b/RV-008/n5_r1.log",
+      "rep": 1,
+      "sha256": "e3645235834ea480016929905b08e7ac12de9eb6c20b1f042a9336cefd88457e"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 15,
+      "file": "executor_b/RV-008/n5_r2.log",
+      "rep": 2,
+      "sha256": "2673e10959dc98c3db31b6860c21f1e1701328b58638e46b2aad4d078767c58f"
+    }
+  ],
+  "no_parsed_reads_logs": [],
+  "packet_id": "RV-008",
+  "qualified_template_ids": [
+    "77dbadd99192158a",
+    "317368bb4b3f67e6"
+  ],
+  "same_read_template_qualifies": true,
+  "same_row_write_review_needed": true,
+  "status": "per_template_verified",
+  "templates": [
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 2,
+          "d20": 40,
+          "d5": 10,
+          "distinct_growth": true,
+          "q1": 2,
+          "q20": 40,
+          "q5": 10,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 2,
+          "d20": 40,
+          "d5": 10,
+          "distinct_growth": true,
+          "q1": 2,
+          "q20": 40,
+          "q5": 10,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 2,
+          "q": 2,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 2,
+          "q": 2,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 10,
+          "q": 10,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 10,
+          "q": 10,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 40,
+          "q": 40,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 40,
+          "q": 40,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT `id` FROM `comments` WHERE `comments`.`rid` = ? AND `comments`.`deleted_at` IS NULL",
+      "template_id": "77dbadd99192158a"
+    },
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT * FROM `comments` WHERE id = ? AND `comments`.`deleted_at` IS NULL ORDER BY `comments`.`id` LIMIT 1",
+      "template_id": "317368bb4b3f67e6"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+try to create database directory /mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/문서보완검증_20261210/answer/runs088/N1_repeat1
+panic: test timed out after 1m30s
+	running tests:
+		TestHistoricalNormalInit (1m30s)
+
+goroutine 55 [running]:
+testing.(*M).startAlarm.func1()
+	/home/researcher/.local/go/src/testing/testing.go:2959 +0x34a
+created by time.goFunc
+	/home/researcher/.local/go/src/time/sleep.go:182 +0x2d
+
+goroutine 1 [chan receive, 1 minutes]:
+testing.(*T).Run(0x372f3ef0ad88, {0xc08c09?, 0x372f3f27faa0?}, 0x1383c28)
+	/home/researcher/.local/go/src/testing/testing.go:2266 +0x4f2
+testing.runTests.func1(0x372f3ef0ad88)
+	/home/researcher/.local/go/src/testing/testing.go:2742 +0x37
+testing.tRunner(0x372f3ef0ad88, 0x372f3f27fbc8)
+	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+testing.runTests({0xc08c21, 0x18}, {0xc23659, 0x2c}, 0x372f3ebf7830, {0x14151a0, 0x5, 0x5}, {0xc2bec7f3a8bfcc02, 0x14f700f0cc, ...})
+	/home/researcher/.local/go/src/testing/testing.go:2740 +0x510
+testing.(*M).Run(0x372f3eed7e00)
+	/home/researcher/.local/go/src/testing/testing.go:2600 +0x6af
+main.main()
+	_testmain.go:54 +0x9b
+
+goroutine 49 [syscall]:
+syscall.Syscall6(0x4a, 0x4, 0x0, 0x0, 0x0, 0x0, 0x0)
+	/home/researcher/.local/go/src/syscall/syscall_linux.go:96 +0x39
+modernc.org/sqlite/internal/libc.___syscall_cp(0x97e53e?, 0x372f3ed2e210?, 0x372f3ec92670?, 0x372f3ec92670?, 0x97a7d4?, 0x372f3ed2e210?, 0x1000?, 0x372f3ec926a0?)
+	/home/researcher/go/pkg/mod/modernc.org/sqlite@v1.33.0/internal/libc/syscall_musl.go:15 +0x28
+modernc.org/sqlite/internal/libc.Xfsync(0x372f3ed2e210, 0x3a000?)
+	/home/researcher/go/pkg/mod/modernc.org/sqlite@v1.33.0/internal/libc/ccgo_linux_amd64.go:148507 +0x2d
+modernc.org/sqlite/lib._full_fsync(0x372f3ed2e210?, 0x14236e0?, 0x0?, 0x3ec926f8?)
+	/home/researcher/go/pkg/mod/modernc.org/sqlite@v1.33.0/lib/sqlite_linux_amd64.go:17353 +0x13
+modernc.org/sqlite/lib._unixSync(0x372f3ed2e210, 0x7825d18009b0, 0x2)
+	/home/researcher/go/pkg/mod/modernc.org/sqlite@v1.33.0/lib/sqlite_linux_amd64.go:17407 +0x8e
+modernc.org/sqlite/lib._sqlite3OsSync(0x372f3ed2e210?, 0x7825d18009b0?, 0x15?)
+	/home/researcher/go/pkg/mod/modernc.org/sqlite@v1.33.0/lib/sqlite_linux_amd64.go:9978 +0x25
+modernc.org/sqlite/lib._sqlite3PagerSync(0x372f3ed2e210?, 0x7825d1800960?, 0x7825d1707060?)
+	/home/researcher/go/pkg/mod/modernc.org/sqlite@v1.33.0/lib/sqlite_linux_amd64.go:24963 +0x77
+modernc.org/sqlite/lib._sqlite3PagerCommitPhaseOne(0x372f3ed2e210, 0x7825d1800828, 0x0, 0x0)
+	/home/researcher/go/pkg/mod/modernc.org/sqlite@v1.33.0/lib/sqlite_linux_amd64.go:25052 +0x2c5
+modernc.org/sqlite/lib._sqlite3BtreeCommitPhaseOne(0x372f3ed2e210, 0x7825d1a000a8, 0x0)
+	/home/researcher/go/pkg/mod/modernc.org/sqlite@v1.33.0/lib/sqlite_linux_amd64.go:31126 +0xe5
+modernc.org/sqlite/lib._vdbeCommit(0x372f3ed2e210, 0x7825d1c00028, 0x7825d1407a08)
+	/home/researcher/go/pkg/mod/modernc.org/sqlite@v1.33.0/lib/sqlite_linux_amd64.go:39479 +0xd45
+modernc.org/sqlite/lib._sqlite3VdbeHalt(0x372f3ed2e210, 0x7825d1407a08)
+	/home/researcher/go/pkg/mod/modernc.org/sqlite@v1.33.0/lib/sqlite_linux_amd64.go:39761 +0x2ae
+modernc.org/sqlite/lib._sqlite3VdbeExec(0x372f3ed2e210, 0x7825d1407a08)
+	/home/researcher/go/pkg/mod/modernc.org/sqlite@v1.33.0/lib/sqlite_linux_amd64.go:44026 +0x4e4a
+modernc.org/sqlite/lib._sqlite3Step(0x372f3ed2e210, 0x7825d1407a08)
+	/home/researcher/go/pkg/mod/modernc.org/sqlite@v1.33.0/lib/sqlite_linux_amd64.go:41779 +0x6c
+modernc.org/sqlite/lib.Xsqlite3_step(0x372f3ed2e210, 0x7825d1407a08)
+	/home/researcher/go/pkg/mod/modernc.org/sqlite@v1.33.0/lib/sqlite_linux_amd64.go:41828 +0xab
+modernc.org/sqlite.(*conn).step(0x372f3f099040, 0x7825d1407a08)
+	/home/researcher/go/pkg/mod/modernc.org/sqlite@v1.33.0/sqlite.go:1027 +0x31
+modernc.org/sqlite.(*stmt).exec.func2(0x372f3ee10be0, 0x372f3ec93250?, {0x372f3f08e6c8?, 0x7825d2621e20?, 0x95ca00?}, 0x372f3ec93260)
+	/home/researcher/go/pkg/mod/modernc.org/sqlite@v1.33.0/sqlite.go:552 +0xf4
+modernc.org/sqlite.(*stmt).exec(0x372f3ee10be0, {0x13802c0, 0x1447800}, {0x372f3f08e6c8, 0xe, 0xe})
+	/home/researcher/go/pkg/mod/modernc.org/sqlite@v1.33.0/sqlite.go:565 +0x265
+modernc.org/sqlite.(*conn).exec(0x0?, {0x13802c0, 0x1447800}, {0x372f3ef7a340?, 0x0?}, {0x372f3f08e6c8, 0xe, 0xe})
+	/home/researcher/go/pkg/mod/modernc.org/sqlite@v1.33.0/sqlite.go:1686 +0xf6
+modernc.org/sqlite.(*conn).ExecContext(0x8049f5?, {0x13802c0?, 0x1447800?}, {0x372f3ef7a340?, 0x0?}, {0x372f3f08e6c8?, 0x372f3ec93420?, 0x372f3f08c1d0?})
+	/home/researcher/go/pkg/mod/modernc.org/sqlite@v1.33.0/sqlite_go18.go:53 +0x27
+database/sql.ctxDriverExec({0x13802c0?, 0x1447800?}, {0x7825d25ff230?, 0x372f3f099040?}, {0x0?, 0x0?}, {0x372f3ef7a340?, 0x0?}, {0x372f3f08e6c8, 0xe, ...})
+	/home/researcher/.local/go/src/database/sql/ctxutil.go:31 +0xbf
+database/sql.(*DB).execDC.func2()
+	/home/researcher/.local/go/src/database/sql/sql.go:1718 +0x15c
+database/sql.withLock({0x137eda0, 0x372f3ed59600}, 0x372f3ec936a8)
+	/home/researcher/.local/go/src/database/sql/sql.go:3621 +0x71
+database/sql.(*DB).execDC(0x372f3ec3e801?, {0x13802c0, 0x1447800}, 0x372f3ed59600, 0x12ecd70?, {0x372f3ef7a340, 0xca}, {0x372f3f08c100, 0xe, 0x10})
+	/home/researcher/.local/go/src/database/sql/sql.go:1713 +0x1f6
+database/sql.(*DB).exec(0x372f3eca5860, {0x13802c0, 0x1447800}, {0x372f3ef7a340, 0xca}, {0x372f3f08c100, 0xe, 0x10}, 0x60?)
+	/home/researcher/.local/go/src/database/sql/sql.go:1698 +0xcf
+database/sql.(*DB).ExecContext.func1(0x1?)
+	/home/researcher/.local/go/src/database/sql/sql.go:1677 +0x4f
+database/sql.(*DB).retry(0xa000001250550?, 0x372f3ec93898)
+	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+database/sql.(*DB).ExecContext(0x372f3ee1e360?, {0x13802c0?, 0x1447800?}, {0x372f3ef7a340?, 0x0?}, {0x372f3f08c100?, 0x372f3ef7a340?, 0x372f3ec93958?})
+	/home/researcher/.local/go/src/database/sql/sql.go:1676 +0x9b
+xorm.io/xorm/core.(*DB).ExecContext(0x372f3ee1e360, {0x13802c0, 0x1447800}, {0x372f3ef7a340, 0xca}, {0x372f3f08c100, 0xe, 0x10})
+	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/core/db.go:273 +0x194
+xorm.io/xorm.(*Session).exec(0x372f3ef7d450, {0x372f3ef7a340, 0xca}, {0x372f3f08c100, 0xe, 0x10})
+	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_raw.go:178 +0x211
+xorm.io/xorm.(*Session).insertStruct(0x372f3ef7d450, {0x1250550, 0x1416210})
+	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_insert.go:391 +0x55b
+xorm.io/xorm.(*Session).Insert(0x372f3ef7d450, {0x372f3ec93d80?, 0x1447800?, 0xbed7e9?})
+	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_insert.go:56 +0x2cd
+github.com/apache/answer/internal/migrations.(*Mentor).initDefaultBadges(0x372f3ec93ea8)
+	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/문서보완검증_20261210/answer/historical_copies/N1/internal/migrations/init.go:607 +0x1bc
+github.com/apache/answer/internal/migrations.(*Mentor).do(0x372f3ec93ea8, {0xc02d43, 0x13}, 0x88?)
+	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/문서보완검증_20261210/answer/historical_copies/N1/internal/migrations/init.go:99 +0x42
+github.com/apache/answer/internal/migrations.(*Mentor).InitDB(0x372f3ec93ea8)
+	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/문서보완검증_20261210/answer/historical_copies/N1/internal/migrations/init.go:89 +0x445
+github.com/apache/answer/internal/migrations.TestHistoricalNormalInit(0x372f3ef0afc8)
+	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/문서보완검증_20261210/answer/historical_copies/N1/internal/migrations/document_historical_test.go:6 +0x1dd
+testing.tRunner(0x372f3ef0afc8, 0x1383c28)
+	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+
+goroutine 50 [select, 1 minutes]:
+database/sql.(*DB).connectionOpener(0x372f3eca5860, {0x13803d8, 0x372f3f19ec80})
+	/home/researcher/.local/go/src/database/sql/sql.go:1266 +0x89
+created by database/sql.OpenDB in goroutine 49
+	/home/researcher/.local/go/src/database/sql/sql.go:846 +0x135

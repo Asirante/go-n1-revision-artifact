@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-010",
+  "repository": "flipped-aurora/gin-vue-admin",
+  "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+  "module_dir": "server",
+  "build_tags": "",
+  "file": "server/service/system/sys_initdb_sqlite.go",
+  "loop_line": 73,
+  "call_line": 75,
+  "column": 45,
+  "kind": "iface",
+  "callee": "(system.SubInitializer).InitializerName",
+  "expression": "init.InitializerName()",
+  "source_sha256": "031dbfc0838b0b3cc1b5b21b318cc6c0ac35a27ea7f6173fce14ea60e4d3dd1a",
+  "code_excerpt": "58: \t}); err != nil {\n59: \t\treturn ctx, err\n60: \t}\n61: \tglobal.GVA_CONFIG.AutoCode.Root, _ = filepath.Abs(\"..\")\n62: \tnext = context.WithValue(next, \"db\", db)\n63: \treturn next, err\n64: }\n65: \n66: func (h SqliteInitHandler) InitTables(ctx context.Context, inits initSlice) error {\n67: \treturn createTables(ctx, inits)\n68: }\n69: \n70: func (h SqliteInitHandler) InitData(ctx context.Context, inits initSlice) error {\n71: \tnext, cancel := context.WithCancel(ctx)\n72: \tdefer cancel()\n73: \tfor _, init := range inits {\n74: \t\tif init.DataInserted(next) {\n75: \t\t\tcolor.Info.Printf(InitDataExist, Sqlite, init.InitializerName())\n76: \t\t\tcontinue\n77: \t\t}\n78: \t\tif n, err := init.InitializeData(next); err != nil {\n79: \t\t\tcolor.Info.Printf(InitDataFailed, Sqlite, init.InitializerName(), err)\n80: \t\t\treturn err\n81: \t\t} else {\n82: \t\t\tnext = n\n83: \t\t\tcolor.Info.Printf(InitDataSuccess, Sqlite, init.InitializerName())\n84: \t\t}\n85: \t}\n86: \tcolor.Info.Printf(InitSuccess, Sqlite)\n87: \treturn nil\n88: }"
+}

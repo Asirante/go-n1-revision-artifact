@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-039",
+  "repository": "go-shiori/shiori",
+  "commit": "9a9a426acaca0e57e205bf20266a44954aaa8264",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "internal/database/sqlite.go",
+  "loop_line": 104,
+  "call_line": 105,
+  "column": 10,
+  "kind": "static",
+  "callee": "(database.SQLiteDatabase).withTx",
+  "expression": "db.withTx(ctx, fn)",
+  "source_sha256": "addc6ad1faf6c7e54a358c271766037acca4a677e983daa45ac385ea39cf4180",
+  "code_excerpt": "89: \n90: \tif err := tx.Commit(); err != nil {\n91: \t\treturn err\n92: \t}\n93: \n94: \treturn nil\n95: }\n96: \n97: // withTxRetry executes the given function within a transaction with retry logic.\n98: // It will retry up to 3 times if the database is locked, with exponential backoff.\n99: // For other errors, it returns immediately.\n100: func (db *SQLiteDatabase) withTxRetry(ctx context.Context, fn func(tx *sqlx.Tx) error) error {\n101: \tmaxRetries := 3\n102: \tvar lastErr error\n103: \n104: \tfor i := 0; i < maxRetries; i++ {\n105: \t\terr := db.withTx(ctx, fn)\n106: \t\tif err == nil {\n107: \t\t\treturn nil\n108: \t\t}\n109: \n110: \t\tif strings.Contains(err.Error(), \"database is locked\") {\n111: \t\t\tlastErr = err\n112: \t\t\ttime.Sleep(time.Duration(i+1) * 100 * time.Millisecond)\n113: \t\t\tcontinue\n114: \t\t}\n115: \n116: \t\treturn fmt.Errorf(\"transaction failed after retry: %w\", err)\n117: \t}\n118: \n119: \treturn fmt.Errorf(\"transaction failed after max retries, last error: %w\", lastErr)\n120: }\n121: \n122: // Init sets up the SQLite database with optimal settings for both reader and writer connections\n123: func (db *SQLiteDatabase) Init(ctx context.Context) error {\n124: \t// Initialize both connections with appropriate settings\n125: \tfor _, conn := range []*sqlx.DB{db.WriterDB(), db.ReaderDB()} {\n126: \t\t// Reuse connections for up to one hour\n127: \t\tconn.SetConnMaxLifetime(time.Hour)\n128: \n129: \t\t// Enable WAL mode for better concurrency\n130: \t\tif _, err := conn.ExecContext(ctx, `PRAGMA journal_mode=WAL`); err != nil {\n131: \t\t\treturn fmt.Errorf(\"failed to set journal mode: %w\", err)\n132: \t\t}\n133: \n134: \t\t// Set busy timeout to avoid \"database is locked\" errors\n135: \t\tif _, err := conn.ExecContext(ctx, `PRAGMA busy_timeout=5000`); err != nil {\n136: \t\t\treturn fmt.Errorf(\"failed to set busy timeout: %w\", err)\n137: \t\t}\n138: \n139: \t\t// Other performance and reliability settings"
+}

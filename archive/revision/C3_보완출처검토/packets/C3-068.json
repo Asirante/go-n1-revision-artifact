@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-068",
+  "repository": "cloudreve/Cloudreve",
+  "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "pkg/queue/queue.go",
+  "loop_line": 70,
+  "call_line": 71,
+  "column": 3,
+  "kind": "iface",
+  "callee": "(queue.Option).apply",
+  "expression": "opt.apply(o)",
+  "source_sha256": "b791e909b5d7770a97e98837f08db45ab8618573be3fa96565bdbaad329330e4",
+  "code_excerpt": "55: \t\t// Options\n56: \t\t*options\n57: \t}\n58: \n59: \tDep interface {\n60: \t\tForkWithLogger(ctx context.Context, l logging.Logger) context.Context\n61: \t}\n62: )\n63: \n64: var (\n65: \tCriticalErr = errors.New(\"non-retryable error\")\n66: )\n67: \n68: func New(l logging.Logger, taskClient inventory.TaskClient, registry TaskRegistry, dep Dep, opts ...Option) Queue {\n69: \to := newDefaultOptions()\n70: \tfor _, opt := range opts {\n71: \t\topt.apply(o)\n72: \t}\n73: \n74: \tctx, cancel := context.WithCancel(context.Background())\n75: \n76: \treturn &queue{\n77: \t\troutineGroup: newRoutineGroup(),\n78: \t\tscheduler:    NewFifoScheduler(0, l),\n79: \t\tquit:         make(chan struct{}),\n80: \t\tready:        make(chan struct{}, 1),\n81: \t\tmetric:       &metric{},\n82: \t\toptions:      o,\n83: \t\tlogger:       l,\n84: \t\tregistry:     registry,\n85: \t\ttaskClient:   taskClient,\n86: \t\tdep:          dep,\n87: \t\trootCtx:      ctx,\n88: \t\tcancel:       cancel,\n89: \t}\n90: }\n91: \n92: // Start to enable all worker\n93: func (q *queue) Start() {\n94: \tq.routineGroup.Run(func() {\n95: \t\t// Resume tasks in DB\n96: \t\tif len(q.options.resumeTaskType) > 0 && q.taskClient != nil {\n97: \n98: \t\t\tctx := context.TODO()\n99: \t\t\tctx = context.WithValue(ctx, inventory.LoadTaskUser{}, true)\n100: \t\t\tctx = context.WithValue(ctx, inventory.LoadUserGroup{}, true)\n101: \t\t\ttasks, err := q.taskClient.GetPendingTasks(ctx, q.resumeTaskType...)\n102: \t\t\tif err != nil {\n103: \t\t\t\tq.logger.Warning(\"Failed to get pending tasks from DB for given type %v: %s\", q.resumeTaskType, err)\n104: \t\t\t}\n105: "
+}

@@ -1,0 +1,130 @@
+{
+  "limits": [
+    "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+    "Same-row writes and cross-iteration independence are separate source facts.",
+    "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+    "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+  ],
+  "logs": [
+    {
+      "N": 1,
+      "attributed_reads": 1,
+      "file": "executor_b/RV-061/n1_r1.log",
+      "rep": 1,
+      "sha256": "d013032aa1948b2301d4c9af01eb5013f1698ceaad32df7ec3abe3cec2f95aa8"
+    },
+    {
+      "N": 1,
+      "attributed_reads": 1,
+      "file": "executor_b/RV-061/n1_r2.log",
+      "rep": 2,
+      "sha256": "67a37a3ca95b5056296a0da4d1dd7c2d43576bad4d037b1425872905bca24b8a"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 20,
+      "file": "executor_b/RV-061/n20_r1.log",
+      "rep": 1,
+      "sha256": "cd4c0e317de0934ba1cf75b7511ada9062e440a68edb5998553803ac9e7b5473"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 20,
+      "file": "executor_b/RV-061/n20_r2.log",
+      "rep": 2,
+      "sha256": "3c4db338b0084a41e4c271f54ac8c01c892bd157dd5d40f3883b5594af775691"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 5,
+      "file": "executor_b/RV-061/n5_r1.log",
+      "rep": 1,
+      "sha256": "b17cf2aafd868f16a37a8f3fad7ac3b350e2062bbd4cf0816c546e7103ffa61b"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 5,
+      "file": "executor_b/RV-061/n5_r2.log",
+      "rep": 2,
+      "sha256": "119da608d486e2345d51b2430f9674b4d8df2c82ba15edd9211ac8b210231199"
+    }
+  ],
+  "no_parsed_reads_logs": [],
+  "packet_id": "RV-061",
+  "qualified_template_ids": [
+    "ff9f830d84d36926"
+  ],
+  "same_read_template_qualifies": true,
+  "same_row_write_review_needed": false,
+  "status": "per_template_verified",
+  "templates": [
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT `tags`.`id`, `tags`.`created_at`, `tags`.`updated_at`, `tags`.`name`, `tags`.`description`, `tags`.`color`, `tags`.`icon` FROM `tags` WHERE EXISTS (SELECT `tags_edge`.`id` FROM `tags` AS `tags_edge` WHERE `tags`.`tag_children` = `tags_edge`.`id` AND `tags_edge`.`id` = ?)",
+      "template_id": "ff9f830d84d36926"
+    }
+  ]
+}

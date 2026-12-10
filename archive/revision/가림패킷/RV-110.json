@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-110",
+  "repository": "semaphoreui/semaphore",
+  "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+  "file": "services/server/secret_storage_sync_scheduler.go",
+  "loop_line": 59,
+  "call_line": 64,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "34: \t}\n35: }\n36: \n37: const secretStorageSyncTickLockID = 0\n38: \n39: func (s *SecretStorageSyncScheduler) SetTickDeduplicator(d interface{ TryLockExecution(scheduleID int) bool }) {\n40: \ts.tickDeduplicator = d\n41: }\n42: \n43: func (s *SecretStorageSyncScheduler) Start() {\n44: \ts.wg.Add(1)\n45: \tgo s.run()\n46: }\n47: \n48: func (s *SecretStorageSyncScheduler) Stop() {\n49: \tclose(s.stop)\n50: \ts.wg.Wait()\n51: }\n52: \n53: func (s *SecretStorageSyncScheduler) run() {\n54: \tdefer s.wg.Done()\n55: \n56: \tticker := time.NewTicker(secretStorageSyncTickInterval)\n57: \tdefer ticker.Stop()\n58: \n59: \tfor {\n60: \t\tselect {\n61: \t\tcase <-s.stop:\n62: \t\t\treturn\n63: \t\tcase <-ticker.C:\n64: \t\t\ts.tick()\n65: \t\t}\n66: \t}\n67: }\n68: \n69: func (s *SecretStorageSyncScheduler) tick() {\n70: \tif s.tickDeduplicator != nil && !s.tickDeduplicator.TryLockExecution(secretStorageSyncTickLockID) {\n71: \t\treturn\n72: \t}\n73: \n74: \tsyncs, err := s.secretSyncRepo.GetSyncEnabledSecretSyncs()\n75: \tif err != nil {\n76: \t\tlog.WithError(err).Warn(\"secret sync: failed to list sync-enabled configs\")\n77: \t\treturn\n78: \t}\n79: \n80: \tnow := tz.Now()\n81: \tfor _, sync := range syncs {\n82: \t\tif !secretSyncDue(sync, now) {\n83: \t\t\tcontinue\n84: \t\t}\n85: \n86: \t\tsyncErr := s.secretStorageService.SyncSecrets(sync)\n87: \t\tmarkTime := tz.Now()\n88: \t\tsuccess := syncErr == nil\n89: \n90: \t\tif syncErr != nil {\n91: \t\t\tlog.WithError(syncErr).\n92: \t\t\t\tWithField(\"sync_id\", sync.ID).\n93: \t\t\t\tWithField(\"storage_id\", sync.StorageID).\n94: \t\t\t\tWarn(\"secret sync failed\")\n95: \t\t}\n96: \n97: \t\tif err := s.secretSyncRepo.MarkSecretSyncSynced(sync.ID, success, markTime); err != nil {\n98: \t\t\tlog.WithError(err).\n99: \t\t\t\tWithField(\"sync_id\", sync.ID).",
+  "full_source_sha256": "87a19942354a55ff39c97ec13915e0aa0bbe88e24cd81eea1acea7087409ce5f",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

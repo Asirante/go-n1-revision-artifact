@@ -1,0 +1,29 @@
+{
+  "packet_id": "RV-022",
+  "created_at": "2026-12-10T13:11:50.545745+00:00",
+  "blinded": false,
+  "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+  "caller": "manager.GetDirectLink",
+  "target": "entity.go:74 dbfs.WithRequiredCapabilities",
+  "fixture": "Official hashid.New + dependency.WithHashIDEncoder and NewFileManager. Real SQLite schema, persisted local policy/group/user/root/entities/files, supported RedirectedSource=true. Local temp files only; URLs are generated, never requested.",
+  "scope": "Original successful caller and exact option construction. Neighboring FS/DirectLink SQL is measured separately; the option constructor itself only creates a closure and assigns capabilities, with no DB calls.",
+  "acceptance": "N=1,5,20 each twice; app success, N output links, exact original callsite block count N, pinned production source integrity. Pure-option source closure must be reviewed separately; caller SQL is not attributed to option constructor.",
+  "retry_policy": "first attempt + one justified repair, retain all logs",
+  "application_code_modified": false,
+  "generated_asset": {
+    "path": "application/statics/assets.zip",
+    "purpose": "go:embed build only, no UI served",
+    "sha256": "bf3b7de05e953ed89850b2224d03079a9745843a37fe8b336383099236bb5c04"
+  },
+  "unchanged_holds": [
+    "RV-035: normal supported local policy does not reach designated error branch; no invented invalid-policy success",
+    "RV-050: one local provider cannot close all provider/configuration branches; existing scope remains"
+  ],
+  "not_started": [
+    "RV-054",
+    "RV-076",
+    "RV-086",
+    "RV-113",
+    "RV-117"
+  ]
+}

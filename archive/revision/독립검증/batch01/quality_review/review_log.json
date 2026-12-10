@@ -1,0 +1,95 @@
+{
+  "reviewer": "independent AI harness reviewer",
+  "model_snapshot": "unknown",
+  "scope": "NEW artifacts only, RV-001 through RV-012",
+  "allowed_inputs": [
+    "검증자지침.txt",
+    "designated blinded packets",
+    "syntax-only callsite sidecars",
+    "pinned production repository source",
+    "new executor_a and executor_b artifacts"
+  ],
+  "blinding_breach": null,
+  "access_notes": [
+    "Initial protocol read decoded incorrectly; immediately reread UTF-8.",
+    "Initial WSL read was denied by sandbox; explicit escalation succeeded. No original repository writes performed.",
+    "A source-search command failed due to unavailable rg in WSL; production-only Python inspection used instead.",
+    "A recursive filename listing of NEW executor_b copies was too broad/noisy; only filenames were listed, not old test or study contents. Subsequent artifact reads are narrow."
+  ],
+  "initial_findings": [
+    {
+      "packet_id": "RV-001",
+      "source": "services/export/Schedule.go:25",
+      "finding": "Target getSchedules projects in-memory schedule fields; GetProjectSchedules at line 21 is outside target."
+    },
+    {
+      "packet_id": "RV-002",
+      "source": "internal/repo/config/config_repo.go:48",
+      "finding": "Cache-hit return precedes DB fallback; cold cache and valid activity types must be real fixtures, no forced-miss query mock."
+    },
+    {
+      "packet_id": "RV-003",
+      "source": "pkg/filemanager/fs/fs.go:530",
+      "finding": "Target WithEntity returns an option closure assigning a field; enclosing GetEntitySource is distinct."
+    },
+    {
+      "packet_id": "RV-004",
+      "source": "relay/adaptor/openai/compatible.go:26",
+      "finding": "Literal CompatibleChannels has 17 members and controller skips Azure; natural call count is 16. Do not mutate list to reach N20."
+    },
+    {
+      "packet_id": "RV-005",
+      "source": "db/Event.go:75",
+      "finding": "UserID nil and repeated username cache entries skip target; unique valid users needed for full target reach."
+    },
+    {
+      "packet_id": "RV-006",
+      "source": "database.go:1569",
+      "finding": "GetAPFollowers issues collection-keyed SELECT; caller requires Federation enabled."
+    },
+    {
+      "packet_id": "RV-007",
+      "source": "store/db/mysql/memo_attachment.go:114",
+      "finding": "Target RowsAffected is distinct from preceding DELETE and transaction reads."
+    },
+    {
+      "packet_id": "RV-008",
+      "source": "internal/dao/query_del.go:40",
+      "finding": "DelCommentChildren loads children then deletes; preserve read/write and current-state semantics."
+    },
+    {
+      "packet_id": "RV-009",
+      "source": "store/memo.go:373",
+      "finding": "NullInt32Pointer converts nullable integer in memory; preceding SELECT must not be attributed to it."
+    },
+    {
+      "packet_id": "RV-010",
+      "source": "internal/handlers/admin/topic_handlers.go:92",
+      "finding": "Same-line ambiguity escalated; syntax-only sidecar resolves render.BuildVote. Callee performs vote-options read and optional current-user vote-record read."
+    },
+    {
+      "packet_id": "RV-011",
+      "source": "backend/internal/data/repo/repo_entities.go:545",
+      "finding": "CheckRef builds group/ref existence query; nonempty ImportRef required, writes later in iteration may affect future checks."
+    },
+    {
+      "packet_id": "RV-012",
+      "source": "posts.go:1017",
+      "finding": "Same-line ambiguity escalated; syntax-only sidecar resolves EmailSubsEnabled, which calls CollectionHasAttribute. Email gate must be enabled; distinct posts do not ensure distinct collection query args."
+    }
+  ],
+  "plan_reviews": [
+    {
+      "scope": "executor_a RV-001..006 initial plan.json",
+      "decision": "needs_fix",
+      "reason": "Initial templates need concrete caller/callee, valid fixture, branches, actual DB and attribution details before execution; sent executor feedback."
+    },
+    {
+      "scope": "executor_b RV-007..012 plan.json",
+      "decision": "accepted_plan_with_conditions",
+      "reason": "Concrete entrypoints/fixtures/instrumentation specified. RV-012 duplicate collection args and RV-009 exact target reach must remain explicit; actual harness still pending."
+    }
+  ],
+  "independent_checks": "All 12 pinned file hashes match packet hashes; all 12 original target worktree files match pinned commit bytes. See independent_source_identity.json and independent_callee_extracts.json.",
+  "final_packet_decisions": "Completed in packet_reviews.json after reviewing all 12 final executor result.json files; no required correction. Acceptance is scoped evidence quality, not final study adjudication."
+}

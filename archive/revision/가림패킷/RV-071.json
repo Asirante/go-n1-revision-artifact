@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-071",
+  "repository": "cloudreve/Cloudreve",
+  "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+  "file": "inventory/user.go",
+  "loop_line": 331,
+  "call_line": 332,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "306: \t}\n307: \tn, err := q.AddStorage(size).Save(ctx)\n308: \tif err != nil {\n309: \t\treturn err\n310: \t}\n311: \tif n == 0 {\n312: \t\treturn ErrInsufficientCapacity\n313: \t}\n314: \treturn nil\n315: }\n316: \n317: // ReleaseStorage unconditionally subtracts size bytes from user uid's\n318: // storage. Like ReserveStorage, it does not retry on MySQL deadlocks.\n319: func (c *userClient) ReleaseStorage(ctx context.Context, uid int, size int64) error {\n320: \tif size == 0 {\n321: \t\treturn nil\n322: \t}\n323: \treturn c.client.User.Update().Where(user.ID(uid)).AddStorage(-size).Exec(ctx)\n324: }\n325: \n326: func (c *userClient) CalculateStorage(ctx context.Context, uid int) (int64, error) {\n327: \tvar sum int64\n328: \tbatchSize := 30000\n329: \toffset := 0\n330: \n331: \tfor {\n332: \t\tallFiles, err := c.client.File.Query().\n333: \t\t\tWhere(file.HasOwnerWith(user.ID(uid))).\n334: \t\t\tWhere(file.Type(int(types.FileTypeFile))).\n335: \t\t\tWithEntities().\n336: \t\t\tOffset(offset).\n337: \t\t\tLimit(batchSize).\n338: \t\t\tAll(ctx)\n339: \t\tif err != nil {\n340: \t\t\treturn 0, fmt.Errorf(\"failed to list user files: %w\", err)\n341: \t\t}\n342: \n343: \t\tif len(allFiles) == 0 {\n344: \t\t\tbreak\n345: \t\t}\n346: \n347: \t\tfor _, file := range allFiles {\n348: \t\t\tfor _, entity := range file.Edges.Entities {\n349: \t\t\t\tsum += entity.Size\n350: \t\t\t}\n351: \t\t}\n352: \n353: \t\toffset += batchSize\n354: \t}\n355: \n356: \tif _, err := c.client.User.UpdateOneID(uid).SetStorage(sum).Save(ctx); err != nil {\n357: \t\treturn 0, err\n358: \t}\n359: \n360: \treturn sum, nil\n361: }\n362: \n363: func (c *userClient) SetStatus(ctx context.Context, u *ent.User, status user.Status) (*ent.User, error) {\n364: \treturn c.client.User.UpdateOne(u).SetStatus(status).Save(ctx)\n365: }\n366: \n367: func (c *userClient) Create(ctx context.Context, args *NewUserArgs) (*ent.User, error) {",
+  "full_source_sha256": "39344b2954b0bda6ba8def2925b9dd7d904141d741478f080a0ccb07e747ea1b",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

@@ -1,0 +1,249 @@
+{
+  "packet_id": "RV-021",
+  "status": "execution_complete",
+  "C1": {
+    "value": false,
+    "basis": "hasMore converts response bool/numeric pagination flag; HTTP page requests are outside target."
+  },
+  "C2": {
+    "value": "not_applicable",
+    "basis": "No accepted target database read sequence."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Caller input/DB/HTTP-derived list variable; no source-enforced B<20 established. Execution size is not a bound proof."
+  },
+  "C4": {
+    "basis": "Pagination uses response flag to request next HTTP page; cannot prefetch page cursor independently.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "http_calls": 1,
+        "target_calls": 1,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "http_calls": 1,
+        "target_calls": 1,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "http_calls": 20,
+        "target_calls": 20,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "http_calls": 20,
+        "target_calls": 20,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "http_calls": 5,
+        "target_calls": 5,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "http_calls": 5,
+        "target_calls": 5,
+        "target_read_queries": 0
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "loop_and_target_blocks": [
+          "github.com/alist-org/alist/v3/drivers/wukong/driver.go:89.2,92.6 4 1",
+          "github.com/alist-org/alist/v3/drivers/wukong/driver.go:130.3,130.66 1 1"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/alist-org/alist/v3/drivers/wukong/driver.go:93.3,111.17 3 1"
+      },
+      {
+        "file": "n1_r2.cover",
+        "loop_and_target_blocks": [
+          "github.com/alist-org/alist/v3/drivers/wukong/driver.go:89.2,92.6 4 1",
+          "github.com/alist-org/alist/v3/drivers/wukong/driver.go:130.3,130.66 1 1"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/alist-org/alist/v3/drivers/wukong/driver.go:93.3,111.17 3 1"
+      },
+      {
+        "file": "n20_r1.cover",
+        "loop_and_target_blocks": [
+          "github.com/alist-org/alist/v3/drivers/wukong/driver.go:89.2,92.6 4 1",
+          "github.com/alist-org/alist/v3/drivers/wukong/driver.go:130.3,130.66 1 20"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/alist-org/alist/v3/drivers/wukong/driver.go:93.3,111.17 3 20"
+      },
+      {
+        "file": "n20_r2.cover",
+        "loop_and_target_blocks": [
+          "github.com/alist-org/alist/v3/drivers/wukong/driver.go:89.2,92.6 4 1",
+          "github.com/alist-org/alist/v3/drivers/wukong/driver.go:130.3,130.66 1 20"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/alist-org/alist/v3/drivers/wukong/driver.go:93.3,111.17 3 20"
+      },
+      {
+        "file": "n5_r1.cover",
+        "loop_and_target_blocks": [
+          "github.com/alist-org/alist/v3/drivers/wukong/driver.go:89.2,92.6 4 1",
+          "github.com/alist-org/alist/v3/drivers/wukong/driver.go:130.3,130.66 1 5"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/alist-org/alist/v3/drivers/wukong/driver.go:93.3,111.17 3 5"
+      },
+      {
+        "file": "n5_r2.cover",
+        "loop_and_target_blocks": [
+          "github.com/alist-org/alist/v3/drivers/wukong/driver.go:89.2,92.6 4 1",
+          "github.com/alist-org/alist/v3/drivers/wukong/driver.go:130.3,130.66 1 5"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/alist-org/alist/v3/drivers/wukong/driver.go:93.3,111.17 3 5"
+      }
+    ],
+    "C4_semantics": "Pagination uses response flag to request next HTTP page; cannot prefetch page cursor independently.",
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "d": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "read_growth_predicate": false,
+        "distinct_growth_predicate": false
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "d": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "read_growth_predicate": false,
+        "distinct_growth_predicate": false
+      }
+    ]
+  },
+  "proposed_label": "음성",
+  "not_final_study_label": true,
+  "evidence_files": [
+    "RV-021/build.log",
+    "RV-021/build_command.json",
+    "RV-021/callsite.json",
+    "RV-021/executed_harness.go",
+    "RV-021/n1_r1.command.json",
+    "RV-021/n1_r1.cover",
+    "RV-021/n1_r1.log",
+    "RV-021/n1_r2.command.json",
+    "RV-021/n1_r2.cover",
+    "RV-021/n1_r2.log",
+    "RV-021/n20_r1.command.json",
+    "RV-021/n20_r1.cover",
+    "RV-021/n20_r1.log",
+    "RV-021/n20_r2.command.json",
+    "RV-021/n20_r2.cover",
+    "RV-021/n20_r2.log",
+    "RV-021/n5_r1.command.json",
+    "RV-021/n5_r1.cover",
+    "RV-021/n5_r1.log",
+    "RV-021/n5_r2.command.json",
+    "RV-021/n5_r2.cover",
+    "RV-021/n5_r2.log",
+    "RV-021/observations.json",
+    "RV-021/packet.json",
+    "RV-021/plan.json",
+    "RV-021/repair.json",
+    "RV-021/target_source.go",
+    "RV-021/attempt1/build.log",
+    "RV-021/attempt1/build_command.json",
+    "RV-021/attempt1/harness.go",
+    "RV-021/attempt1/n1_r1.command.json",
+    "RV-021/attempt1/n1_r1.log",
+    "RV-021/attempt1/orchestration.log"
+  ],
+  "source_hashes": {
+    "target_sha256": "c4f40984a5eb9091af90ad7372855eee2a3f273387ecd42742b9256fbd2df635",
+    "expected": "c4f40984a5eb9091af90ad7372855eee2a3f273387ecd42742b9256fbd2df635",
+    "matches": true,
+    "harness_sha256": "0d135e2fb400a82d6a88f95ec0b2ac8c76edbbf62f1fae744e25ae93cc171456"
+  },
+  "command_log": {
+    "build": "RV-021/build_command.json",
+    "runs": [
+      "RV-021/n1_r1.command.json",
+      "RV-021/n1_r2.command.json",
+      "RV-021/n20_r1.command.json",
+      "RV-021/n20_r2.command.json",
+      "RV-021/n5_r1.command.json",
+      "RV-021/n5_r2.command.json",
+      "RV-021/attempt1/n1_r1.command.json"
+    ],
+    "setup_scripts": [
+      "amend28.py",
+      "finalize.py",
+      "plans.py",
+      "preflight.py",
+      "prepare.py",
+      "repair21.py",
+      "repair_cloud.py",
+      "repair_group2.py",
+      "runner_config.py",
+      "run_group1.py",
+      "run_group2.py",
+      "run_group3.py",
+      "run_harness.py",
+      "run_last.py",
+      "summarize.py",
+      "write_harnesses1.py",
+      "write_harnesses2.py"
+    ]
+  },
+  "limitations": [
+    "One repair initialized application conf.Conf before driver.Init. Only loopback HTTP server used."
+  ],
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "prohibited_exposure": null,
+  "source_integrity_manifest": "production_source_integrity.json",
+  "instrumentation_inventory": "added_instrumentation.json"
+}

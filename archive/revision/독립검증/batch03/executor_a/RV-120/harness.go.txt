@@ -1,0 +1,3 @@
+package controller
+import("context";"strings";"testing";"github.com/apache/answer/internal/service/embedding")
+func TestRV120Blocker(t *testing.T){svc:=embedding.NewEmbeddingService();if svc.Available(){t.Fatal("unexpected plugin availability")};results,e:=svc.SearchSimilar(context.Background(),"review",20);if e==nil||!strings.Contains(e.Error(),"no vector search plugin"){t.Fatalf("unexpected result %v %v",results,e)};t.Logf("BLOCKER actual production embedding facade: %v; original MCP answer447 not reached; no fabricated plugin results",e)}

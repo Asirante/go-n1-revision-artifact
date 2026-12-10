@@ -1,0 +1,25 @@
+{
+  "different_row_facts": "ClaimPosts changes post/collection associations before the entire designated federation loop. It does not mutate collectionkeys/remotefollows/remoteusers. Mentions can add another remote-user lookup, but none were present or measured in this fixture.",
+  "evidence_refs": [
+    "executor_b/RV-070/sql_templates.json",
+    "quality_review/per_template_read_checks.json"
+  ],
+  "iteration_dependency": "Distinct collections have independent existing key/follower lookups in the observed route. Asynchronous completion was awaited; no claim about every external delivery or concurrent-state equivalence.",
+  "packet_id": "RV-070",
+  "read_templates": [
+    {
+      "branches": "Existing keys were persisted before measurement. Absent-key branch is structurally read-or-create, not represented by these observations.",
+      "same_iteration_write": "Observed existing-key branch performs SELECT only. If absent, getCollectionKeys generates and INSERTs the same collection_id key within the designated federatePost invocation.",
+      "table_key": "collectionkeys: collection_id"
+    },
+    {
+      "same_iteration_write": "No write to these follower/user rows occurs in federatePost. The observed result is empty; delivery errors on populated paths are logged, not used here as evidence of row mutation.",
+      "table_key": "remotefollows JOIN remoteusers: collection_id"
+    }
+  ],
+  "source_refs": [
+    "writefreely__writefreely/posts.go:1002-1014",
+    "writefreely__writefreely/activitypub.go:949-1040",
+    "writefreely__writefreely/database.go:1570,2741-2758"
+  ]
+}

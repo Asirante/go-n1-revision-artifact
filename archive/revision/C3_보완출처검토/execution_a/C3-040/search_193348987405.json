@@ -1,0 +1,22 @@
+{
+  "args": [
+    "git",
+    "-C",
+    "/home/researcher/projects/go-n1/repos/AlistGo__alist",
+    "grep",
+    "-n",
+    "-E",
+    "FetchRole|GetAllBasePathsFromRoles",
+    "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+    "--",
+    "*.go",
+    ":(exclude)**/*_test.go",
+    ":(exclude)**/test/**",
+    ":(exclude)**/tests/**",
+    ":(exclude)**/testdata/**",
+    ":(exclude)**/eval/**",
+    ":(exclude)**/dyn/**"
+  ],
+  "exit": 0,
+  "output": "internal/model/user.go:167:\t\tbasePaths := GetAllBasePathsFromRoles(u)\ninternal/model/user.go:222:// FetchRole is used to load role details by id. It should be set by the op package\ninternal/model/user.go:224:var FetchRole func(uint) (*Role, error)\ninternal/model/user.go:226:// GetAllBasePathsFromRoles returns all permission paths from user's roles\ninternal/model/user.go:227:func GetAllBasePathsFromRoles(u *User) []string {\ninternal/model/user.go:232:\t\tif FetchRole == nil {\ninternal/model/user.go:235:\t\trole, err := FetchRole(uint(rid))\ninternal/op/role.go:26:\tmodel.FetchRole = GetRole\nserver/webdav/webdav.go:661:\t\t\tbasePaths := model.GetAllBasePathsFromRoles(user)\n"
+}

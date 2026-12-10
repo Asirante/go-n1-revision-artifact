@@ -1,0 +1,81 @@
+{
+  "recorded_at": "2026-12-10T17:40:21+09:00",
+  "purpose": "new isolated revision-test databases; existing containers not modified",
+  "containers": [
+    {
+      "name": "msdiq-review-20261210-pg",
+      "id": "ad456e8ae0455b1c4c9f8c54dfb61e9fcb573c56c0b23d764f01bea9cc81b7bd",
+      "created": "2026-12-10T08:33:27.808288351Z",
+      "image": "postgres:16-alpine",
+      "image_id": "sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea",
+      "running": true,
+      "port_bindings": {
+        "5432/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "58432"
+          }
+        ]
+      },
+      "tmpfs": {
+        "/var/lib/postgresql/data": ""
+      },
+      "memory_bytes": 536870912,
+      "nano_cpus": 1000000000
+    },
+    {
+      "name": "msdiq-review-20261210-mysql",
+      "id": "0ac19e40d46435cdf22a9f619632e27557b5672af299d6c91132d76fd900bdb9",
+      "created": "2026-12-10T08:33:28.151210695Z",
+      "image": "mysql:8.4",
+      "image_id": "sha256:6ea90827b1100f8f2ae306a539f86d2c264a26ed435a2a9f75551dd5c3aeb242",
+      "running": true,
+      "port_bindings": {
+        "3306/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "58306"
+          }
+        ]
+      },
+      "tmpfs": {
+        "/var/lib/mysql": ""
+      },
+      "memory_bytes": 805306368,
+      "nano_cpus": 1000000000
+    }
+  ],
+  "WSL_connectivity": [
+    {
+      "host": "127.0.0.1",
+      "port": 58432,
+      "connect_code": 0
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 58306,
+      "connect_code": 0
+    },
+    {
+      "host": "172.17.208.1",
+      "port": 58432,
+      "connect_code": 11
+    },
+    {
+      "host": "172.17.208.1",
+      "port": 58306,
+      "connect_code": 11
+    },
+    {
+      "host": "host.docker.internal",
+      "port": 58432,
+      "connect_code": 11
+    },
+    {
+      "host": "host.docker.internal",
+      "port": 58306,
+      "connect_code": 11
+    }
+  ],
+  "credentials": "disposable local test values; no original application credentials used"
+}

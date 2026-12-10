@@ -1,0 +1,955 @@
+=== RUN   TestRV040
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT `users`.`id`, `users`.`created_at`, `users`.`updated_at`, `users`.`deleted_at`, `users`.`email`, `users`.`nick`, `users`.`password`, `users`.`status`, `users`.`storage`, `users`.`two_factor_secret`, `users`.`avatar`, `users`.`settings`, `users`.`group_users` FROM `users` WHERE `users`.`id` = ? AND `users`.`deleted_at` IS NULL LIMIT 1 args=[1]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a16aed80, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a1956600?, 0x173?}, {0x1399a16aed80?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a12597d0}, {0x1399a1956480, 0x156}, {0x3523f80, 0x1399a12547e0}, {0x34ec900, 0x1399a16aec00})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a1297220, {0x391b3a8, 0x1399a12597d0}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a12597d0}, {0x391d1c8, 0x1399a15da150}, 0x1399a144b4a0)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*UserQuery).sqlAll(0x1399a13f4540, {0x391b3a8, 0x1399a12597d0}, {0x0, 0x0, 0x390e278?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/user_query.go:685 +0x225
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x3451088?, 0x1399a13f4540?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a12597d0?}, {0x3451088?, 0x1399a13f4540?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a12597d0}, {0x3451088, 0x1399a13f4540}, {0x390b538, 0x1399a16aebf0?}, {0x1399a16aebc0, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*UserQuery).All(0x1399a13f4540, {0x391b3a8?, 0x1399a12597d0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/user_query.go:384 +0xe9
+        github.com/cloudreve/Cloudreve/v4/ent.(*UserQuery).First(0x1399a13f4540, {0x391b3a8, 0x1399a1259770})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/user_query.go:280 +0x8b
+        github.com/cloudreve/Cloudreve/v4/inventory.(*userClient).GetByID(0x391b3a8?, {0x391b3a8, 0x1399a1259770}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/user.go:423 +0x305
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).To(0x1399a144b440, {0x391b3a8, 0x1399a1259710}, 0x1399a1384740)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:90 +0x198
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).getFileByPath(0x1399a13f42a0, {0x391b3a8, 0x1399a1259710}, {0x39217c8, 0x1399a144b440}, 0x1399a1384740)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:685 +0x4e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).Get(0x1399a13f42a0, {0x391b290, 0x3b80b40}, 0x1399a1384740, {0x1399a12596e0, 0x3, 0x1399a1297b30?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:404 +0x30c
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).Get(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/operation.go:52
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:164 +0x367
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT `groups`.`id`, `groups`.`created_at`, `groups`.`updated_at`, `groups`.`deleted_at`, `groups`.`name`, `groups`.`max_storage`, `groups`.`speed_limit`, `groups`.`permissions`, `groups`.`settings`, `groups`.`storage_policy_id` FROM `groups` WHERE `groups`.`id` IN (?) AND `groups`.`deleted_at` IS NULL args=[1]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a16aeee0, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a196a000?, 0x14d?}, {0x1399a16aeee0?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a12597d0}, {0x1399a1956780, 0x130}, {0x3523f80, 0x1399a1254d80}, {0x34ec900, 0x1399a16aee50})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a1296e08, {0x391b3a8, 0x1399a12597d0}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a12597d0}, {0x391d1c8, 0x1399a15da150}, 0x1399a144b560)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*GroupQuery).sqlAll(0x1399a12f8640, {0x391b3a8, 0x1399a12597d0}, {0x0, 0x0, 0x390e278?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/group_query.go:426 +0x1af
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x343a668?, 0x1399a12f8640?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a12597d0?}, {0x343a668?, 0x1399a12f8640?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a12597d0}, {0x343a668, 0x1399a12f8640}, {0x390b538, 0x1399a16aee40?}, {0x1399a16aebd0, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*GroupQuery).All(0x1399a12f8640, {0x391b3a8?, 0x1399a12597d0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/group_query.go:216 +0xe9
+        github.com/cloudreve/Cloudreve/v4/ent.(*UserQuery).loadGroup(0x391b3a8?, {0x391b3a8, 0x1399a12597d0}, 0x1399a12f8640, {0x1399a1302780, 0x1, 0x35dd53b?}, 0xa?, 0x392b3a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/user_query.go:770 +0x426
+        github.com/cloudreve/Cloudreve/v4/ent.(*UserQuery).sqlAll(0x1399a13f4540, {0x391b3a8, 0x1399a12597d0}, {0x0, 0x0, 0x390e278?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/user_query.go:692 +0x27c
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x3451088?, 0x1399a13f4540?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a12597d0?}, {0x3451088?, 0x1399a13f4540?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a12597d0}, {0x3451088, 0x1399a13f4540}, {0x390b538, 0x1399a16aebf0?}, {0x1399a16aebc0, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*UserQuery).All(0x1399a13f4540, {0x391b3a8?, 0x1399a12597d0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/user_query.go:384 +0xe9
+        github.com/cloudreve/Cloudreve/v4/ent.(*UserQuery).First(0x1399a13f4540, {0x391b3a8, 0x1399a1259770})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/user_query.go:280 +0x8b
+        github.com/cloudreve/Cloudreve/v4/inventory.(*userClient).GetByID(0x391b3a8?, {0x391b3a8, 0x1399a1259770}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/user.go:423 +0x305
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).To(0x1399a144b440, {0x391b3a8, 0x1399a1259710}, 0x1399a1384740)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:90 +0x198
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).getFileByPath(0x1399a13f42a0, {0x391b3a8, 0x1399a1259710}, {0x39217c8, 0x1399a144b440}, 0x1399a1384740)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:685 +0x4e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).Get(0x1399a13f42a0, {0x391b290, 0x3b80b40}, 0x1399a1384740, {0x1399a12596e0, 0x3, 0x1399a1297b30?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:404 +0x30c
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).Get(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/operation.go:52
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:164 +0x367
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT DISTINCT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE (`owner_id` = ? AND (NOT (`files`.`file_children` IS NOT NULL))) AND `files`.`name` = ? LIMIT 1 args=[1 ]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a16af080, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a14ae820?, 0x198?}, {0x1399a16af080?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a1259ce0}, {0x1399a1742800, 0x17a}, {0x3523f80, 0x1399a1255410}, {0x34ec900, 0x1399a16aefc0})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a1297200, {0x391b3a8, 0x1399a1259ce0}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a1259ce0}, {0x391d1c8, 0x1399a15da150}, 0x1399a144b680)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).sqlAll(0x1399a1402f70, {0x391b3a8, 0x1399a1259ce0}, {0x0, 0x0, 0x1399a13054a0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:646 +0x1f5
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x3435c38?, 0x1399a1402f70?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a1259ce0?}, {0x3435c38?, 0x1399a1402f70?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a1259ce0}, {0x3435c38, 0x1399a1402f70}, {0x390b538, 0x1399a16aefb0?}, {0x0, 0x0, 0x0})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).All(0x1399a1402f70, {0x391b3a8?, 0x1399a1259ce0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:358 +0xe9
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).First(0x1399a1402f70, {0x391b3a8, 0x1399a1259770})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:254 +0x8b
+        github.com/cloudreve/Cloudreve/v4/inventory.(*fileClient).Root(0x391b3a8?, {0x391b3a8, 0x1399a1259770}, 0x1399a13054a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/file.go:1061 +0x44a
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).To(0x1399a144b440, {0x391b3a8, 0x1399a1259710}, 0x1399a1384740)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:99 +0x40e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).getFileByPath(0x1399a13f42a0, {0x391b3a8, 0x1399a1259710}, {0x39217c8, 0x1399a144b440}, 0x1399a1384740)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:685 +0x4e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).Get(0x1399a13f42a0, {0x391b290, 0x3b80b40}, 0x1399a1384740, {0x1399a12596e0, 0x3, 0x1399a1297b30?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:404 +0x30c
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).Get(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/operation.go:52
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:164 +0x367
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT DISTINCT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE `file_children` = ? AND `files`.`name` = ? LIMIT 1 args=[1 file0000.txt]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a16af200, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a1956900?, 0x177?}, {0x1399a16af200?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a1259e90}, {0x1399a1742a00, 0x14d}, {0x3523f80, 0x1399a12558f0}, {0x34ec900, 0x1399a16af180})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a1297188, {0x391b3a8, 0x1399a1259e90}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a1259e90}, {0x391d1c8, 0x1399a15da150}, 0x1399a144b860)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).sqlAll(0x1399a1734b60, {0x391b3a8, 0x1399a1259e90}, {0x0, 0x0, 0x1399a139ca50?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:646 +0x1f5
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x3435c38?, 0x1399a1734b60?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a1259e90?}, {0x3435c38?, 0x1399a1734b60?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a1259e90}, {0x3435c38, 0x1399a1734b60}, {0x390b538, 0x1399a16af170?}, {0x0, 0x0, 0x0})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).All(0x1399a1734b60, {0x391b3a8?, 0x1399a1259e90?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:358 +0xe9
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).First(0x1399a1734b60, {0x391b3a8, 0x1399a1259770})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:254 +0x8b
+        github.com/cloudreve/Cloudreve/v4/inventory.(*fileClient).GetChildFile(0x0?, {0x391b3a8, 0x1399a1259770}, 0x1399a128644f?, 0x18204a5?, {0x1399a128644f, 0xc}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/file.go:1023 +0x1da
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*baseNavigator).walkNext(0x1399a1758800?, {0x391b3a8?, 0x1399a1259770?}, 0x1399a144b800, {0x1399a128644f, 0xc}, 0x1?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/navigator.go:193 +0x1e8
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).walkNext(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:133
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).To(0x1399a144b440, {0x391b3a8?, 0x1399a1259710?}, 0x1399a1384740?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:119 +0x846
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).getFileByPath(0x1399a13f42a0, {0x391b3a8, 0x1399a1259710}, {0x39217c8, 0x1399a144b440}, 0x1399a1384740)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:685 +0x4e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).Get(0x1399a13f42a0, {0x391b290, 0x3b80b40}, 0x1399a1384740, {0x1399a12596e0, 0x3, 0x1399a1297b30?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:404 +0x30c
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).Get(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/operation.go:52
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:164 +0x367
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC args=[2]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a16af380, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a13c06c0?, 0x215?}, {0x1399a16af380?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a1259e90}, {0x1399a19582c0, 0x1f8}, {0x3523f80, 0x1399a1255e48}, {0x34ec900, 0x1399a16af2c0})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a1296ed0, {0x391b3a8, 0x1399a1259e90}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a1259e90}, {0x391d1c8, 0x1399a15da150}, 0x1399a144b920)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*EntityQuery).sqlAll(0x1399a139c9a0, {0x391b3a8, 0x1399a1259e90}, {0x1399a1296fe0, 0x1, 0x1399a15e68e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/entity_query.go:463 +0x1c5
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).loadEntities.func2({0x391b3a8?, 0x1399a1259e90?}, {0x1399a13227b0?, 0x391b3a8?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:879 +0x65
+        entgo.io/ent.QuerierFunc.Query(0x428fef?, {0x391b3a8?, 0x1399a1259e90?}, {0x3432f80?, 0x1399a139c9a0?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a1259e90}, {0x3432f80, 0x1399a139c9a0}, {0x390b538, 0x1399a15e6900?}, {0x1399a16af110, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).loadEntities(0x391b3a8?, {0x391b3a8, 0x1399a1259e90}, 0x1399a139c9a0, {0x1399a1302870, 0x1, 0x1ed131e?}, 0x392a938, 0x392a940)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:901 +0x3a5
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).sqlAll(0x1399a1734b60, {0x391b3a8, 0x1399a1259e90}, {0x0, 0x0, 0x1399a139ca50?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:685 +0x3cd
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x3435c38?, 0x1399a1734b60?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a1259e90?}, {0x3435c38?, 0x1399a1734b60?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a1259e90}, {0x3435c38, 0x1399a1734b60}, {0x390b538, 0x1399a16af170?}, {0x0, 0x0, 0x0})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).All(0x1399a1734b60, {0x391b3a8?, 0x1399a1259e90?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:358 +0xe9
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).First(0x1399a1734b60, {0x391b3a8, 0x1399a1259770})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:254 +0x8b
+        github.com/cloudreve/Cloudreve/v4/inventory.(*fileClient).GetChildFile(0x0?, {0x391b3a8, 0x1399a1259770}, 0x1399a128644f?, 0x18204a5?, {0x1399a128644f, 0xc}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/file.go:1023 +0x1da
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*baseNavigator).walkNext(0x1399a1758800?, {0x391b3a8?, 0x1399a1259770?}, 0x1399a144b800, {0x1399a128644f, 0xc}, 0x1?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/navigator.go:193 +0x1e8
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).walkNext(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:133
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).To(0x1399a144b440, {0x391b3a8?, 0x1399a1259710?}, 0x1399a1384740?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:119 +0x846
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).getFileByPath(0x1399a13f42a0, {0x391b3a8, 0x1399a1259710}, {0x39217c8, 0x1399a144b440}, 0x1399a1384740)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:685 +0x4e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).Get(0x1399a13f42a0, {0x391b290, 0x3b80b40}, 0x1399a1384740, {0x1399a12596e0, 0x3, 0x1399a1297b30?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:404 +0x30c
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).Get(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/operation.go:52
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:164 +0x367
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT DISTINCT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE `file_children` = ? AND `files`.`name` = ? LIMIT 1 args=[1 file0001.txt]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a16af520, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a1956c00?, 0x177?}, {0x1399a16af520?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a1441260}, {0x1399a1742c00, 0x14d}, {0x3523f80, 0x1399a15da6c0}, {0x34ec900, 0x1399a16af4b0})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a1297188, {0x391b3a8, 0x1399a1441260}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a1441260}, {0x391d1c8, 0x1399a15da150}, 0x1399a144bb00)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).sqlAll(0x1399a172c0d0, {0x391b3a8, 0x1399a1441260}, {0x0, 0x0, 0x1399a139cd10?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:646 +0x1f5
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x3435c38?, 0x1399a172c0d0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a1441260?}, {0x3435c38?, 0x1399a172c0d0?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a1441260}, {0x3435c38, 0x1399a172c0d0}, {0x390b538, 0x1399a16af4a0?}, {0x0, 0x0, 0x0})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).All(0x1399a172c0d0, {0x391b3a8?, 0x1399a1441260?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:358 +0xe9
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).First(0x1399a172c0d0, {0x391b3a8, 0x1399a1441200})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:254 +0x8b
+        github.com/cloudreve/Cloudreve/v4/inventory.(*fileClient).GetChildFile(0x0?, {0x391b3a8, 0x1399a1441200}, 0x1399a128660f?, 0x18204a5?, {0x1399a128660f, 0xc}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/file.go:1023 +0x1da
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*baseNavigator).walkNext(0x1399a1758800?, {0x391b3a8?, 0x1399a1441200?}, 0x1399a144b800, {0x1399a128660f, 0xc}, 0x1?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/navigator.go:193 +0x1e8
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).walkNext(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:133
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).To(0x1399a144b440, {0x391b3a8?, 0x1399a1441200?}, 0x1399a13f4700?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:119 +0x846
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).getFileByPath(0x1399a13f42a0, {0x391b3a8, 0x1399a1441200}, {0x39217c8, 0x1399a144b440}, 0x1399a13847b0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:685 +0x4e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).Get(0x1399a13f42a0, {0x391b290, 0x3b80b40}, 0x1399a13847b0, {0x1399a14411d0, 0x3, 0x1399a1297b30?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:404 +0x30c
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).Get(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/operation.go:52
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:164 +0x367
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC args=[3]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a16af680, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a13c0900?, 0x215?}, {0x1399a16af680?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a1441260}, {0x1399a1958580, 0x1f8}, {0x3523f80, 0x1399a15dac18}, {0x34ec900, 0x1399a16af5d0})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a1296ed0, {0x391b3a8, 0x1399a1441260}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a1441260}, {0x391d1c8, 0x1399a15da150}, 0x1399a144bbc0)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*EntityQuery).sqlAll(0x1399a139cc60, {0x391b3a8, 0x1399a1441260}, {0x1399a1296fe0, 0x1, 0x1399a15e7120?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/entity_query.go:463 +0x1c5
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).loadEntities.func2({0x391b3a8?, 0x1399a1441260?}, {0x1399a13227b0?, 0x391b3a8?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:879 +0x65
+        entgo.io/ent.QuerierFunc.Query(0x428fef?, {0x391b3a8?, 0x1399a1441260?}, {0x3432f80?, 0x1399a139cc60?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a1441260}, {0x3432f80, 0x1399a139cc60}, {0x390b538, 0x1399a15e7140?}, {0x1399a16af440, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).loadEntities(0x391b3a8?, {0x391b3a8, 0x1399a1441260}, 0x1399a139cc60, {0x1399a1302918, 0x1, 0x1ed131e?}, 0x392a938, 0x392a940)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:901 +0x3a5
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).sqlAll(0x1399a172c0d0, {0x391b3a8, 0x1399a1441260}, {0x0, 0x0, 0x1399a139cd10?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:685 +0x3cd
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x3435c38?, 0x1399a172c0d0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a1441260?}, {0x3435c38?, 0x1399a172c0d0?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a1441260}, {0x3435c38, 0x1399a172c0d0}, {0x390b538, 0x1399a16af4a0?}, {0x0, 0x0, 0x0})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).All(0x1399a172c0d0, {0x391b3a8?, 0x1399a1441260?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:358 +0xe9
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).First(0x1399a172c0d0, {0x391b3a8, 0x1399a1441200})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:254 +0x8b
+        github.com/cloudreve/Cloudreve/v4/inventory.(*fileClient).GetChildFile(0x0?, {0x391b3a8, 0x1399a1441200}, 0x1399a128660f?, 0x18204a5?, {0x1399a128660f, 0xc}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/file.go:1023 +0x1da
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*baseNavigator).walkNext(0x1399a1758800?, {0x391b3a8?, 0x1399a1441200?}, 0x1399a144b800, {0x1399a128660f, 0xc}, 0x1?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/navigator.go:193 +0x1e8
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).walkNext(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:133
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).To(0x1399a144b440, {0x391b3a8?, 0x1399a1441200?}, 0x1399a13f4700?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:119 +0x846
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).getFileByPath(0x1399a13f42a0, {0x391b3a8, 0x1399a1441200}, {0x39217c8, 0x1399a144b440}, 0x1399a13847b0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:685 +0x4e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).Get(0x1399a13f42a0, {0x391b290, 0x3b80b40}, 0x1399a13847b0, {0x1399a14411d0, 0x3, 0x1399a1297b30?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:404 +0x30c
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).Get(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/operation.go:52
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:164 +0x367
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT DISTINCT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE `file_children` = ? AND `files`.`name` = ? LIMIT 1 args=[1 file0002.txt]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a16afa50, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a1956f00?, 0x177?}, {0x1399a16afa50?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a14416e0}, {0x1399a1742e00, 0x14d}, {0x3523f80, 0x1399a15db278}, {0x34ec900, 0x1399a16af9e0})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a1297188, {0x391b3a8, 0x1399a14416e0}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a14416e0}, {0x391d1c8, 0x1399a15da150}, 0x1399a144bda0)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).sqlAll(0x1399a172c4e0, {0x391b3a8, 0x1399a14416e0}, {0x0, 0x0, 0x1399a139cfd0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:646 +0x1f5
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x3435c38?, 0x1399a172c4e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a14416e0?}, {0x3435c38?, 0x1399a172c4e0?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a14416e0}, {0x3435c38, 0x1399a172c4e0}, {0x390b538, 0x1399a16af9d0?}, {0x0, 0x0, 0x0})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).All(0x1399a172c4e0, {0x391b3a8?, 0x1399a14416e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:358 +0xe9
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).First(0x1399a172c4e0, {0x391b3a8, 0x1399a1441680})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:254 +0x8b
+        github.com/cloudreve/Cloudreve/v4/inventory.(*fileClient).GetChildFile(0x0?, {0x391b3a8, 0x1399a1441680}, 0x1399a13a23ef?, 0x18204a5?, {0x1399a13a23ef, 0xc}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/file.go:1023 +0x1da
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*baseNavigator).walkNext(0x1399a1758800?, {0x391b3a8?, 0x1399a1441680?}, 0x1399a144b800, {0x1399a13a23ef, 0xc}, 0x1?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/navigator.go:193 +0x1e8
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).walkNext(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:133
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).To(0x1399a144b440, {0x391b3a8?, 0x1399a1441680?}, 0x1399a13f47e0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:119 +0x846
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).getFileByPath(0x1399a13f42a0, {0x391b3a8, 0x1399a1441680}, {0x39217c8, 0x1399a144b440}, 0x1399a13024b8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:685 +0x4e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).Get(0x1399a13f42a0, {0x391b290, 0x3b80b40}, 0x1399a13024b8, {0x1399a1441650, 0x3, 0x1399a1297b30?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:404 +0x30c
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).Get(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/operation.go:52
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:164 +0x367
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC args=[4]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a16afbb0, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a13c0b40?, 0x215?}, {0x1399a16afbb0?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a14416e0}, {0x1399a1958840, 0x1f8}, {0x3523f80, 0x1399a15db7d0}, {0x34ec900, 0x1399a16afb00})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a1296ed0, {0x391b3a8, 0x1399a14416e0}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a14416e0}, {0x391d1c8, 0x1399a15da150}, 0x1399a144be60)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*EntityQuery).sqlAll(0x1399a139cf20, {0x391b3a8, 0x1399a14416e0}, {0x1399a1296fe0, 0x1, 0x1399a15e7940?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/entity_query.go:463 +0x1c5
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).loadEntities.func2({0x391b3a8?, 0x1399a14416e0?}, {0x1399a13227b0?, 0x391b3a8?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:879 +0x65
+        entgo.io/ent.QuerierFunc.Query(0x428fef?, {0x391b3a8?, 0x1399a14416e0?}, {0x3432f80?, 0x1399a139cf20?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a14416e0}, {0x3432f80, 0x1399a139cf20}, {0x390b538, 0x1399a15e7960?}, {0x1399a16af7d0, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).loadEntities(0x391b3a8?, {0x391b3a8, 0x1399a14416e0}, 0x1399a139cf20, {0x1399a13029b8, 0x1, 0x1ed131e?}, 0x392a938, 0x392a940)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:901 +0x3a5
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).sqlAll(0x1399a172c4e0, {0x391b3a8, 0x1399a14416e0}, {0x0, 0x0, 0x1399a139cfd0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:685 +0x3cd
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x3435c38?, 0x1399a172c4e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a14416e0?}, {0x3435c38?, 0x1399a172c4e0?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a14416e0}, {0x3435c38, 0x1399a172c4e0}, {0x390b538, 0x1399a16af9d0?}, {0x0, 0x0, 0x0})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).All(0x1399a172c4e0, {0x391b3a8?, 0x1399a14416e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:358 +0xe9
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).First(0x1399a172c4e0, {0x391b3a8, 0x1399a1441680})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:254 +0x8b
+        github.com/cloudreve/Cloudreve/v4/inventory.(*fileClient).GetChildFile(0x0?, {0x391b3a8, 0x1399a1441680}, 0x1399a13a23ef?, 0x18204a5?, {0x1399a13a23ef, 0xc}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/file.go:1023 +0x1da
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*baseNavigator).walkNext(0x1399a1758800?, {0x391b3a8?, 0x1399a1441680?}, 0x1399a144b800, {0x1399a13a23ef, 0xc}, 0x1?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/navigator.go:193 +0x1e8
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).walkNext(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:133
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).To(0x1399a144b440, {0x391b3a8?, 0x1399a1441680?}, 0x1399a13f47e0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:119 +0x846
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).getFileByPath(0x1399a13f42a0, {0x391b3a8, 0x1399a1441680}, {0x39217c8, 0x1399a144b440}, 0x1399a13024b8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:685 +0x4e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).Get(0x1399a13f42a0, {0x391b290, 0x3b80b40}, 0x1399a13024b8, {0x1399a1441650, 0x3, 0x1399a1297b30?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:404 +0x30c
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).Get(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/operation.go:52
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:164 +0x367
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT DISTINCT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE `file_children` = ? AND `files`.`name` = ? LIMIT 1 args=[1 file0003.txt]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a16afd50, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a1957200?, 0x177?}, {0x1399a16afd50?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a1441b60}, {0x1399a1743000, 0x14d}, {0x3523f80, 0x1399a15dbe30}, {0x34ec900, 0x1399a16afce0})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a1297188, {0x391b3a8, 0x1399a1441b60}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a1441b60}, {0x391d1c8, 0x1399a15da150}, 0x1399a16b41e0)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).sqlAll(0x1399a172c8f0, {0x391b3a8, 0x1399a1441b60}, {0x0, 0x0, 0x1399a139d290?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:646 +0x1f5
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x3435c38?, 0x1399a172c8f0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a1441b60?}, {0x3435c38?, 0x1399a172c8f0?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a1441b60}, {0x3435c38, 0x1399a172c8f0}, {0x390b538, 0x1399a16afcd0?}, {0x0, 0x0, 0x0})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).All(0x1399a172c8f0, {0x391b3a8?, 0x1399a1441b60?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:358 +0xe9
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).First(0x1399a172c8f0, {0x391b3a8, 0x1399a1441b00})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:254 +0x8b
+        github.com/cloudreve/Cloudreve/v4/inventory.(*fileClient).GetChildFile(0x0?, {0x391b3a8, 0x1399a1441b00}, 0x1399a13a25ef?, 0x18204a5?, {0x1399a13a25ef, 0xc}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/file.go:1023 +0x1da
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*baseNavigator).walkNext(0x1399a1758800?, {0x391b3a8?, 0x1399a1441b00?}, 0x1399a144b800, {0x1399a13a25ef, 0xc}, 0x1?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/navigator.go:193 +0x1e8
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).walkNext(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:133
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).To(0x1399a144b440, {0x391b3a8?, 0x1399a1441b00?}, 0x1399a13f48c0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:119 +0x846
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).getFileByPath(0x1399a13f42a0, {0x391b3a8, 0x1399a1441b00}, {0x39217c8, 0x1399a144b440}, 0x1399a1302698)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:685 +0x4e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).Get(0x1399a13f42a0, {0x391b290, 0x3b80b40}, 0x1399a1302698, {0x1399a1441ad0, 0x3, 0x1399a1297b30?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:404 +0x30c
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).Get(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/operation.go:52
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:164 +0x367
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC args=[5]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a16afeb0, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a13c0d80?, 0x215?}, {0x1399a16afeb0?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a1441b60}, {0x1399a1958b00, 0x1f8}, {0x3523f80, 0x1399a1602498}, {0x34ec900, 0x1399a16afe00})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a1296ed0, {0x391b3a8, 0x1399a1441b60}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a1441b60}, {0x391d1c8, 0x1399a15da150}, 0x1399a16b4780)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*EntityQuery).sqlAll(0x1399a139d1e0, {0x391b3a8, 0x1399a1441b60}, {0x1399a1296fe0, 0x1, 0x1399a15d8be0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/entity_query.go:463 +0x1c5
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).loadEntities.func2({0x391b3a8?, 0x1399a1441b60?}, {0x1399a13227b0?, 0x391b3a8?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:879 +0x65
+        entgo.io/ent.QuerierFunc.Query(0x428fef?, {0x391b3a8?, 0x1399a1441b60?}, {0x3432f80?, 0x1399a139d1e0?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a1441b60}, {0x3432f80, 0x1399a139d1e0}, {0x390b538, 0x1399a15d8c40?}, {0x1399a16afc70, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).loadEntities(0x391b3a8?, {0x391b3a8, 0x1399a1441b60}, 0x1399a139d1e0, {0x1399a1302a58, 0x1, 0x1ed131e?}, 0x392a938, 0x392a940)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:901 +0x3a5
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).sqlAll(0x1399a172c8f0, {0x391b3a8, 0x1399a1441b60}, {0x0, 0x0, 0x1399a139d290?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:685 +0x3cd
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x3435c38?, 0x1399a172c8f0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a1441b60?}, {0x3435c38?, 0x1399a172c8f0?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a1441b60}, {0x3435c38, 0x1399a172c8f0}, {0x390b538, 0x1399a16afcd0?}, {0x0, 0x0, 0x0})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).All(0x1399a172c8f0, {0x391b3a8?, 0x1399a1441b60?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:358 +0xe9
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).First(0x1399a172c8f0, {0x391b3a8, 0x1399a1441b00})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:254 +0x8b
+        github.com/cloudreve/Cloudreve/v4/inventory.(*fileClient).GetChildFile(0x0?, {0x391b3a8, 0x1399a1441b00}, 0x1399a13a25ef?, 0x18204a5?, {0x1399a13a25ef, 0xc}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/file.go:1023 +0x1da
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*baseNavigator).walkNext(0x1399a1758800?, {0x391b3a8?, 0x1399a1441b00?}, 0x1399a144b800, {0x1399a13a25ef, 0xc}, 0x1?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/navigator.go:193 +0x1e8
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).walkNext(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:133
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).To(0x1399a144b440, {0x391b3a8?, 0x1399a1441b00?}, 0x1399a13f48c0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:119 +0x846
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).getFileByPath(0x1399a13f42a0, {0x391b3a8, 0x1399a1441b00}, {0x39217c8, 0x1399a144b440}, 0x1399a1302698)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:685 +0x4e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).Get(0x1399a13f42a0, {0x391b290, 0x3b80b40}, 0x1399a1302698, {0x1399a1441ad0, 0x3, 0x1399a1297b30?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:404 +0x30c
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).Get(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/operation.go:52
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:164 +0x367
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT DISTINCT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE `file_children` = ? AND `files`.`name` = ? LIMIT 1 args=[1 file0004.txt]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a12922b0, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a1957500?, 0x177?}, {0x1399a12922b0?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a1730270}, {0x1399a1743200, 0x14d}, {0x3523f80, 0x1399a1602af8}, {0x34ec900, 0x1399a1292230})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a1297188, {0x391b3a8, 0x1399a1730270}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a1730270}, {0x391d1c8, 0x1399a15da150}, 0x1399a16b4960)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).sqlAll(0x1399a172cd00, {0x391b3a8, 0x1399a1730270}, {0x0, 0x0, 0x1399a139d600?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:646 +0x1f5
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x3435c38?, 0x1399a172cd00?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a1730270?}, {0x3435c38?, 0x1399a172cd00?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a1730270}, {0x3435c38, 0x1399a172cd00}, {0x390b538, 0x1399a1292220?}, {0x0, 0x0, 0x0})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).All(0x1399a172cd00, {0x391b3a8?, 0x1399a1730270?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:358 +0xe9
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).First(0x1399a172cd00, {0x391b3a8, 0x1399a1730150})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:254 +0x8b
+        github.com/cloudreve/Cloudreve/v4/inventory.(*fileClient).GetChildFile(0x0?, {0x391b3a8, 0x1399a1730150}, 0x1399a13a280f?, 0x18204a5?, {0x1399a13a280f, 0xc}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/file.go:1023 +0x1da
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*baseNavigator).walkNext(0x1399a1758800?, {0x391b3a8?, 0x1399a1730150?}, 0x1399a144b800, {0x1399a13a280f, 0xc}, 0x1?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/navigator.go:193 +0x1e8
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).walkNext(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:133
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).To(0x1399a144b440, {0x391b3a8?, 0x1399a1730150?}, 0x1399a13f49a0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:119 +0x846
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).getFileByPath(0x1399a13f42a0, {0x391b3a8, 0x1399a1730150}, {0x39217c8, 0x1399a144b440}, 0x1399a1302700)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:685 +0x4e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).Get(0x1399a13f42a0, {0x391b290, 0x3b80b40}, 0x1399a1302700, {0x1399a17300f0, 0x3, 0x1399a1297b30?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:404 +0x30c
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).Get(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/operation.go:52
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:164 +0x367
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC args=[6]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a1292440, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a13c0fc0?, 0x215?}, {0x1399a1292440?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a1730270}, {0x1399a1958dc0, 0x1f8}, {0x3523f80, 0x1399a1603050}, {0x34ec900, 0x1399a1292370})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a1296ed0, {0x391b3a8, 0x1399a1730270}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a1730270}, {0x391d1c8, 0x1399a15da150}, 0x1399a16b4a20)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*EntityQuery).sqlAll(0x1399a139d4a0, {0x391b3a8, 0x1399a1730270}, {0x1399a1296fe0, 0x1, 0x1399a15d9840?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/entity_query.go:463 +0x1c5
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).loadEntities.func2({0x391b3a8?, 0x1399a1730270?}, {0x1399a13227b0?, 0x391b3a8?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:879 +0x65
+        entgo.io/ent.QuerierFunc.Query(0x428fef?, {0x391b3a8?, 0x1399a1730270?}, {0x3432f80?, 0x1399a139d4a0?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a1730270}, {0x3432f80, 0x1399a139d4a0}, {0x390b538, 0x1399a15d9860?}, {0x1399a12921c0, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).loadEntities(0x391b3a8?, {0x391b3a8, 0x1399a1730270}, 0x1399a139d4a0, {0x1399a1302af8, 0x1, 0x1ed131e?}, 0x392a938, 0x392a940)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:901 +0x3a5
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).sqlAll(0x1399a172cd00, {0x391b3a8, 0x1399a1730270}, {0x0, 0x0, 0x1399a139d600?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:685 +0x3cd
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x3435c38?, 0x1399a172cd00?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a1730270?}, {0x3435c38?, 0x1399a172cd00?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a1730270}, {0x3435c38, 0x1399a172cd00}, {0x390b538, 0x1399a1292220?}, {0x0, 0x0, 0x0})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).All(0x1399a172cd00, {0x391b3a8?, 0x1399a1730270?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:358 +0xe9
+        github.com/cloudreve/Cloudreve/v4/ent.(*FileQuery).First(0x1399a172cd00, {0x391b3a8, 0x1399a1730150})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/file_query.go:254 +0x8b
+        github.com/cloudreve/Cloudreve/v4/inventory.(*fileClient).GetChildFile(0x0?, {0x391b3a8, 0x1399a1730150}, 0x1399a13a280f?, 0x18204a5?, {0x1399a13a280f, 0xc}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/file.go:1023 +0x1da
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*baseNavigator).walkNext(0x1399a1758800?, {0x391b3a8?, 0x1399a1730150?}, 0x1399a144b800, {0x1399a13a280f, 0xc}, 0x1?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/navigator.go:193 +0x1e8
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).walkNext(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:133
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*myNavigator).To(0x1399a144b440, {0x391b3a8?, 0x1399a1730150?}, 0x1399a13f49a0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/my_navigator.go:119 +0x846
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).getFileByPath(0x1399a13f42a0, {0x391b3a8, 0x1399a1730150}, {0x39217c8, 0x1399a144b440}, 0x1399a1302700)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:685 +0x4e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).Get(0x1399a13f42a0, {0x391b290, 0x3b80b40}, 0x1399a1302700, {0x1399a17300f0, 0x3, 0x1399a1297b30?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:404 +0x30c
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).Get(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/operation.go:52
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:164 +0x367
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` WHERE `entities`.`id` IN (?) AND `entities`.`deleted_at` IS NULL args=[1]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a1292a30, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a195afc0?, 0x1a5?}, {0x1399a1292a30?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a16580c0}, {0x1399a1959080, 0x188}, {0x3523f80, 0x1399a1603710}, {0x34ec900, 0x1399a1292990})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a12973e0, {0x391b3a8, 0x1399a16580c0}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a16580c0}, {0x391d1c8, 0x1399a15da150}, 0x1399a16b4c00)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*EntityQuery).sqlAll(0x1399a139d810, {0x391b3a8, 0x1399a16580c0}, {0x0, 0x0, 0x390e278?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/entity_query.go:463 +0x1c5
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x3432f80?, 0x1399a139d810?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a16580c0?}, {0x3432f80?, 0x1399a139d810?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a16580c0}, {0x3432f80, 0x1399a139d810}, {0x390b538, 0x1399a1292980?}, {0x1399a1292960, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*EntityQuery).All(0x1399a139d810, {0x391b290?, 0x3b80b40?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/entity_query.go:240 +0xe9
+        github.com/cloudreve/Cloudreve/v4/inventory.(*fileClient).GetEntitiesByIDs(0x1399a129cba0, {0x391b290, 0x3b80b40}, {0x1399a132cb10?, 0x1399a1297760?, 0x1399a1297708?}, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/file.go:1115 +0x365
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).GetEntity(0x1399a13f42a0, {0x391b290, 0x3b80b40}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:98 +0x90
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).GetEntitySource(0x1399a12f8500, {0x391b290, 0x3b80b40}, 0x1, {0x0, 0x0, 0x7b3906daca60?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/entity.go:329 +0x16a
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).compressFileToArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1f9aad0, 0x1}, {0x3926070, 0x1399a144baa0}, 0x1399a15eb860, 0x0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:225 +0xbf
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:178 +0x78b
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT `storage_policies`.`id`, `storage_policies`.`created_at`, `storage_policies`.`updated_at`, `storage_policies`.`deleted_at`, `storage_policies`.`name`, `storage_policies`.`type`, `storage_policies`.`server`, `storage_policies`.`bucket_name`, `storage_policies`.`is_private`, `storage_policies`.`access_key`, `storage_policies`.`secret_key`, `storage_policies`.`max_size`, `storage_policies`.`dir_name_rule`, `storage_policies`.`file_name_rule`, `storage_policies`.`settings`, `storage_policies`.`node_id` FROM `storage_policies` WHERE `storage_policies`.`id` = ? AND `storage_policies`.`deleted_at` IS NULL LIMIT 1 args=[1]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a1292eb0, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a1959340?, 0x289?}, {0x1399a1292eb0?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a17667e0}, {0x1399a15f4380, 0x26c}, {0x3523f80, 0x1399a1603bd8}, {0x34ec900, 0x1399a1292cb0})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a1297200, {0x391b3a8, 0x1399a17667e0}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a17667e0}, {0x391d1c8, 0x1399a15da150}, 0x1399a16b4d20)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*StoragePolicyQuery).sqlAll(0x1399a139d970, {0x391b3a8, 0x1399a17667e0}, {0x0, 0x0, 0x390e278?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/storagepolicy_query.go:500 +0x1c5
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x344bb98?, 0x1399a139d970?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a17667e0?}, {0x344bb98?, 0x1399a139d970?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a17667e0}, {0x344bb98, 0x1399a139d970}, {0x390b538, 0x1399a1292ca0?}, {0x1399a1292c60, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*StoragePolicyQuery).All(0x1399a139d970, {0x391b3a8?, 0x1399a17667e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/storagepolicy_query.go:264 +0xe9
+        github.com/cloudreve/Cloudreve/v4/ent.(*StoragePolicyQuery).First(0x1399a139d970, {0x391b290, 0x3b80b40})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/storagepolicy_query.go:160 +0x8b
+        github.com/cloudreve/Cloudreve/v4/inventory.(*storagePolicyClient).GetPolicyByID(0x1399a1254618, {0x391b290, 0x3b80b40}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/policy.go:170 +0x56d
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).getEntityPolicyDriver(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x3922cc8, 0x1399a1302bc8}, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/fs.go:104 +0xdb
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).GetEntitySource(0x1399a12f8500, {0x391b290, 0x3b80b40}, 0x1, {0x0, 0x0, 0x7b3906daca60?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/entity.go:339 +0x1ed
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).compressFileToArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1f9aad0, 0x1}, {0x3926070, 0x1399a144baa0}, 0x1399a15eb860, 0x0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:225 +0xbf
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:178 +0x78b
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT `nodes`.`id`, `nodes`.`created_at`, `nodes`.`updated_at`, `nodes`.`deleted_at`, `nodes`.`status`, `nodes`.`name`, `nodes`.`type`, `nodes`.`server`, `nodes`.`slave_key`, `nodes`.`capabilities`, `nodes`.`settings`, `nodes`.`weight` FROM `nodes` WHERE `nodes`.`id` IN (?) AND `nodes`.`deleted_at` IS NULL args=[0]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a1293250, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a196a160?, 0x151?}, {0x1399a1293250?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a17667e0}, {0x1399a1957980, 0x134}, {0x3523f80, 0x1399a17d6288}, {0x34ec900, 0x1399a1293130})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a1296de8, {0x391b3a8, 0x1399a17667e0}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a17667e0}, {0x391d1c8, 0x1399a15da150}, 0x1399a16b4de0)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*NodeQuery).sqlAll(0x1399a136db80, {0x391b3a8, 0x1399a17667e0}, {0x0, 0x0, 0x390e278?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/node_query.go:389 +0x18f
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x343eaf0?, 0x1399a136db80?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a17667e0?}, {0x343eaf0?, 0x1399a136db80?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a17667e0}, {0x343eaf0, 0x1399a136db80}, {0x390b538, 0x1399a1293110?}, {0x1399a1292c70, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*NodeQuery).All(0x1399a136db80, {0x391b3a8?, 0x1399a17667e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/node_query.go:192 +0xe9
+        github.com/cloudreve/Cloudreve/v4/ent.(*StoragePolicyQuery).loadNode(0x391b3a8?, {0x391b3a8, 0x1399a17667e0}, 0x1399a136db80, {0x1399a1302c20, 0x1, 0xa?}, 0x1ed7a15?, 0x392b100)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/storagepolicy_query.go:640 +0x426
+        github.com/cloudreve/Cloudreve/v4/ent.(*StoragePolicyQuery).sqlAll(0x1399a139d970, {0x391b3a8, 0x1399a17667e0}, {0x0, 0x0, 0x390e278?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/storagepolicy_query.go:528 +0x2ff
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x344bb98?, 0x1399a139d970?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a17667e0?}, {0x344bb98?, 0x1399a139d970?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a17667e0}, {0x344bb98, 0x1399a139d970}, {0x390b538, 0x1399a1292ca0?}, {0x1399a1292c60, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*StoragePolicyQuery).All(0x1399a139d970, {0x391b3a8?, 0x1399a17667e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/storagepolicy_query.go:264 +0xe9
+        github.com/cloudreve/Cloudreve/v4/ent.(*StoragePolicyQuery).First(0x1399a139d970, {0x391b290, 0x3b80b40})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/storagepolicy_query.go:160 +0x8b
+        github.com/cloudreve/Cloudreve/v4/inventory.(*storagePolicyClient).GetPolicyByID(0x1399a1254618, {0x391b290, 0x3b80b40}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/policy.go:170 +0x56d
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).getEntityPolicyDriver(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x3922cc8, 0x1399a1302bc8}, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/fs.go:104 +0xdb
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).GetEntitySource(0x1399a12f8500, {0x391b290, 0x3b80b40}, 0x1, {0x0, 0x0, 0x7b3906daca60?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/entity.go:339 +0x1ed
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).compressFileToArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1f9aad0, 0x1}, {0x3926070, 0x1399a144baa0}, 0x1399a15eb860, 0x0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:225 +0xbf
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:178 +0x78b
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` WHERE `entities`.`id` IN (?) AND `entities`.`deleted_at` IS NULL args=[2]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a1448680, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a195b180?, 0x1a5?}, {0x1399a1448680?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a1775e00}, {0x1399a1959600, 0x188}, {0x3523f80, 0x1399a17d6918}, {0x34ec900, 0x1399a14485f0})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a12973e0, {0x391b3a8, 0x1399a1775e00}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a1775e00}, {0x391d1c8, 0x1399a15da150}, 0x1399a16b4f60)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*EntityQuery).sqlAll(0x1399a139db80, {0x391b3a8, 0x1399a1775e00}, {0x0, 0x0, 0x390e278?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/entity_query.go:463 +0x1c5
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x3432f80?, 0x1399a139db80?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a1775e00?}, {0x3432f80?, 0x1399a139db80?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a1775e00}, {0x3432f80, 0x1399a139db80}, {0x390b538, 0x1399a14485e0?}, {0x1399a14485c0, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*EntityQuery).All(0x1399a139db80, {0x391b290?, 0x3b80b40?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/entity_query.go:240 +0xe9
+        github.com/cloudreve/Cloudreve/v4/inventory.(*fileClient).GetEntitiesByIDs(0x1399a129cba0, {0x391b290, 0x3b80b40}, {0x1399a17feb00?, 0x514157?, 0x1399a1297708?}, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/file.go:1115 +0x365
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).GetEntity(0x1399a13f42a0, {0x391b290, 0x3b80b40}, 0x2)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:98 +0x90
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).GetEntitySource(0x1399a12f8500, {0x391b290, 0x3b80b40}, 0x2, {0x0, 0x0, 0x0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/entity.go:329 +0x16a
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).compressFileToArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1f9aad0, 0x1}, {0x3926070, 0x1399a144bd40}, 0x1399a15eb860, 0x0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:225 +0xbf
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:178 +0x78b
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` WHERE `entities`.`id` IN (?) AND `entities`.`deleted_at` IS NULL args=[3]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a14492f0, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a195b340?, 0x1a5?}, {0x1399a14492f0?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a177b2c0}, {0x1399a19598c0, 0x188}, {0x3523f80, 0x1399a17d6ea0}, {0x34ec900, 0x1399a1449260})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a12973e0, {0x391b3a8, 0x1399a177b2c0}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a177b2c0}, {0x391d1c8, 0x1399a15da150}, 0x1399a16b50e0)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*EntityQuery).sqlAll(0x1399a139dce0, {0x391b3a8, 0x1399a177b2c0}, {0x0, 0x0, 0x390e278?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/entity_query.go:463 +0x1c5
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x3432f80?, 0x1399a139dce0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a177b2c0?}, {0x3432f80?, 0x1399a139dce0?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a177b2c0}, {0x3432f80, 0x1399a139dce0}, {0x390b538, 0x1399a1449250?}, {0x1399a1449220, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*EntityQuery).All(0x1399a139dce0, {0x391b290?, 0x3b80b40?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/entity_query.go:240 +0xe9
+        github.com/cloudreve/Cloudreve/v4/inventory.(*fileClient).GetEntitiesByIDs(0x1399a129cba0, {0x391b290, 0x3b80b40}, {0x1399a17fee08?, 0x514157?, 0x1399a1297708?}, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/file.go:1115 +0x365
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).GetEntity(0x1399a13f42a0, {0x391b290, 0x3b80b40}, 0x3)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:98 +0x90
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).GetEntitySource(0x1399a12f8500, {0x391b290, 0x3b80b40}, 0x3, {0x0, 0x0, 0x0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/entity.go:329 +0x16a
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).compressFileToArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1f9aad0, 0x1}, {0x3926070, 0x1399a16b4180}, 0x1399a15eb860, 0x0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:225 +0xbf
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:178 +0x78b
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` WHERE `entities`.`id` IN (?) AND `entities`.`deleted_at` IS NULL args=[4]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a1608b20, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a195b500?, 0x1a5?}, {0x1399a1608b20?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a18241e0}, {0x1399a1959b80, 0x188}, {0x3523f80, 0x1399a17d7428}, {0x34ec900, 0x1399a1449eb0})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a12973e0, {0x391b3a8, 0x1399a18241e0}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a18241e0}, {0x391d1c8, 0x1399a15da150}, 0x1399a16b5260)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*EntityQuery).sqlAll(0x1399a139de40, {0x391b3a8, 0x1399a18241e0}, {0x0, 0x0, 0x390e278?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/entity_query.go:463 +0x1c5
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x3432f80?, 0x1399a139de40?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a18241e0?}, {0x3432f80?, 0x1399a139de40?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a18241e0}, {0x3432f80, 0x1399a139de40}, {0x390b538, 0x1399a1449ea0?}, {0x1399a1449e80, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*EntityQuery).All(0x1399a139de40, {0x391b290?, 0x3b80b40?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/entity_query.go:240 +0xe9
+        github.com/cloudreve/Cloudreve/v4/inventory.(*fileClient).GetEntitiesByIDs(0x1399a129cba0, {0x391b290, 0x3b80b40}, {0x1399a17ff1f8?, 0x514157?, 0x1399a1297708?}, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/file.go:1115 +0x365
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).GetEntity(0x1399a13f42a0, {0x391b290, 0x3b80b40}, 0x4)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:98 +0x90
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).GetEntitySource(0x1399a12f8500, {0x391b290, 0x3b80b40}, 0x4, {0x0, 0x0, 0x0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/entity.go:329 +0x16a
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).compressFileToArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1f9aad0, 0x1}, {0x3926070, 0x1399a16b4900}, 0x1399a15eb860, 0x0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:225 +0xbf
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:178 +0x78b
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL [driver.Query: query=SELECT `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` WHERE `entities`.`id` IN (?) AND `entities`.`deleted_at` IS NULL args=[5]] STACK=goroutine 50 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040.func1({0x1399a1608ca0, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:4 +0x4d
+        entgo.io/ent/dialect.Debug.func1({0x1399a195b6c0?, 0x1a5?}, {0x1399a1608ca0?, 0x2?, 0x2?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:79 +0x26
+        entgo.io/ent/dialect.(*DebugDriver).Query(0x1399a15da150, {0x391b3a8, 0x1399a18243f0}, {0x1399a1854000, 0x188}, {0x3523f80, 0x1399a17d79b0}, {0x34ec900, 0x1399a1608c10})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/dialect.go:110 +0x154
+        entgo.io/ent/dialect/sql/sqlgraph.(*query).nodes(0x1399a12973e0, {0x391b3a8, 0x1399a18243f0}, {0x391d1c8, 0x1399a15da150})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:966 +0x114
+        entgo.io/ent/dialect/sql/sqlgraph.QueryNodes({0x391b3a8, 0x1399a18243f0}, {0x391d1c8, 0x1399a15da150}, 0x1399a16b53e0)
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/dialect/sql/sqlgraph/graph.go:902 +0x7e
+        github.com/cloudreve/Cloudreve/v4/ent.(*EntityQuery).sqlAll(0x1399a15cfce0, {0x391b3a8, 0x1399a18243f0}, {0x0, 0x0, 0x390e278?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/entity_query.go:463 +0x1c5
+        github.com/cloudreve/Cloudreve/v4/ent.querierAll[...].func1({0x3432f80?, 0x1399a15cfce0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:572 +0x63
+        entgo.io/ent.QuerierFunc.Query(0x428889?, {0x391b3a8?, 0x1399a18243f0?}, {0x3432f80?, 0x1399a15cfce0?})
+        	/home/researcher/go/pkg/mod/entgo.io/ent@v0.13.0/ent.go:444 +0x37
+        github.com/cloudreve/Cloudreve/v4/ent.withInterceptors[...]({0x391b3a8, 0x1399a18243f0}, {0x3432f80, 0x1399a15cfce0}, {0x390b538, 0x1399a1608c00?}, {0x1399a1608be0, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/ent.go:592 +0xbb
+        github.com/cloudreve/Cloudreve/v4/ent.(*EntityQuery).All(0x1399a15cfce0, {0x391b290?, 0x3b80b40?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/ent/entity_query.go:240 +0xe9
+        github.com/cloudreve/Cloudreve/v4/inventory.(*fileClient).GetEntitiesByIDs(0x1399a129cba0, {0x391b290, 0x3b80b40}, {0x1399a17ff5e8?, 0x514157?, 0x1399a1297708?}, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/inventory/file.go:1115 +0x365
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).GetEntity(0x1399a13f42a0, {0x391b290, 0x3b80b40}, 0x5)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:98 +0x90
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).GetEntitySource(0x1399a12f8500, {0x391b290, 0x3b80b40}, 0x5, {0x0, 0x0, 0x0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/entity.go:329 +0x16a
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).compressFileToArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1f9aad0, 0x1}, {0x3926070, 0x1399a16b4ba0}, 0x1399a15eb860, 0x0, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:225 +0xbf
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).CreateArchive(0x1399a12f8500, {0x391b290, 0x3b80b40}, {0x1399a17587c0, 0x5, 0x0?}, {0x390a9d8, 0x1399a12596b0}, {0x0, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/archive.go:178 +0x78b
+        github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestRV040(0x1399a13c3688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/cloudreve__Cloudreve/pkg/filemanager/manager/rv_blind_test.go:7 +0x172d
+        testing.tRunner(0x1399a13c3688, 0x3929830)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:7: OBS N=5 archive_entries=5
+--- PASS: TestRV040 (0.07s)
+PASS
+coverage: 5.0% of statements in github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager

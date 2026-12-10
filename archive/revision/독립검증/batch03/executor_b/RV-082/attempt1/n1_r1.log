@@ -1,0 +1,18 @@
+=== RUN   TestBlindRV082
+2026/12/10 19:28:42 INFO creating job queue name=wakapi.processing workers=1
+WINDOW_START
+2026/12/10 19:28:42 INFO regenerating all durations for all users, this may take a long while
+{"args":[],"error":"\u003cnil\u003e","event":"sql","read":true,"sql":"SELECT * FROM `users`","stack":"goroutine 2 [running]:\nruntime/debug.Stack()\n\t/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e\ngithub.com/muety/wakapi/services.TestBlindRV082.func1(0x355f6b5e9a40)\n\t/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_b/copies/muety__wakapi/services/blind_rv082_test.go:6 +0x7a\ngorm.io/gorm.(*processor).Execute(0x355f6b476eb0, 0x18b7650?)\n\t/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks.go:136 +0x4b9\ngorm.io/gorm.(*DB).Find(0x18?, {0x1888ea0, 0x355f6b5282d0}, {0x0, 0x0, 0x0})\n\t/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:182 +0x107\ngithub.com/muety/wakapi/repositories.(*UserRepository).GetAll(0x355f6b482058)\n\t/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_b/copies/muety__wakapi/repositories/user.go:45 +0x77\ngithub.com/muety/wakapi/services.(*UserService).GetAll(0x355f6b3c2620?)\n\t/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_b/copies/muety__wakapi/services/user.go:204 +0x42\ngithub.com/muety/wakapi/services.(*DurationService).RegenerateAll(0x355f6b7461c0)\n\t/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_b/copies/muety__wakapi/services/duration.go:159 +0x99\ngithub.com/muety/wakapi/services.TestBlindRV082(0x355f6b457208)\n\t/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_b/copies/muety__wakapi/services/blind_rv082_test.go:7 +0xf05\ntesting.tRunner(0x355f6b457208, 0x1a83d38)\n\t/home/researcher/.local/go/src/testing/testing.go:2193 +0xea\ncreated by testing.(*T).Run in goroutine 1\n\t/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4\n","target":false}
+WINDOW_END
+    blind_rv082_test.go:7: expected completed user deletes 1, got 0
+--- FAIL: TestBlindRV082 (0.02s)
+FAIL
+
+2026/12/10 19:28:42 [31;1m/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_b/copies/muety__wakapi/repositories/duration.go:88 [35;1msql: database is closed
+[0m[33m[0.013ms] [34;1m[rows:0][0m SELECT * FROM `durations` WHERE `durations`.`user_id` = "blind0" ORDER BY time desc,`durations`.`id` LIMIT 1
+2026/12/10 19:28:42 INFO generating ephemeral durations for user up until now user=blind0 from=0001-01-01T00:00:00.000Z
+
+2026/12/10 19:28:42 [31;1m/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_b/copies/muety__wakapi/repositories/heartbeat.go:115 [35;1msql: database is closed
+[0m[33m[4.067ms] [34;1m[rows:-][0m SELECT * FROM `heartbeats` WHERE `heartbeats`.`user_id` = "blind0" AND time >= -62135596800000 AND time < 1796898522101 AND (type != "app" OR category != "ai coding") ORDER BY time asc
+2026/12/10 19:28:42 ERROR failed to regenerate ephemeral durations for user up until now user=blind0 error="sql: database is closed"
+coverage: 3.8% of statements

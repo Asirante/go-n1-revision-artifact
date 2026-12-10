@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-109",
+  "repository": "knadh/listmonk",
+  "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+  "file": "cmd/subscribers.go",
+  "loop_line": 200,
+  "call_line": 201,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "175: \t\t\treturn echo.NewHTTPError(http.StatusForbidden,\n176: \t\t\t\ta.i18n.Ts(\"globals.messages.permissionDenied\", \"name\", auth.PermSubscribersSqlQuery))\n177: \t\t}\n178: \t}\n179: \n180: \t// Get the batched export iterator.\n181: \texp, err := a.core.ExportSubscribers(searchStr, query, subIDs, listIDs, subStatus, a.cfg.DBBatchSize)\n182: \tif err != nil {\n183: \t\treturn err\n184: \t}\n185: \n186: \tvar (\n187: \t\thdr = c.Response().Header()\n188: \t\twr  = csv.NewWriter(c.Response())\n189: \t)\n190: \n191: \thdr.Set(echo.HeaderContentType, echo.MIMEOctetStream)\n192: \thdr.Set(\"Content-type\", \"text/csv\")\n193: \thdr.Set(echo.HeaderContentDisposition, \"attachment; filename=\"+\"subscribers.csv\")\n194: \thdr.Set(\"Content-Transfer-Encoding\", \"binary\")\n195: \thdr.Set(\"Cache-Control\", \"no-cache\")\n196: \twr.Write([]string{\"uuid\", \"email\", \"name\", \"attributes\", \"status\", \"created_at\", \"updated_at\"})\n197: \n198: loop:\n199: \t// Iterate in batches until there are no more subscribers to export.\n200: \tfor {\n201: \t\tout, err := exp()\n202: \t\tif err != nil {\n203: \t\t\treturn err\n204: \t\t}\n205: \t\tif len(out) == 0 {\n206: \t\t\tbreak\n207: \t\t}\n208: \n209: \t\tfor _, r := range out {\n210: \t\t\tif err = wr.Write([]string{r.UUID, r.Email, r.Name, r.Attribs, r.Status,\n211: \t\t\t\tr.CreatedAt.Time.String(), r.UpdatedAt.Time.String()}); err != nil {\n212: \t\t\t\ta.log.Printf(\"error streaming CSV export: %v\", err)\n213: \t\t\t\tbreak loop\n214: \t\t\t}\n215: \t\t}\n216: \n217: \t\t// Flush CSV to stream after each batch.\n218: \t\twr.Flush()\n219: \t}\n220: \n221: \treturn nil\n222: }\n223: \n224: // CreateSubscriber handles the creation of a new subscriber.\n225: func (a *App) CreateSubscriber(c echo.Context) error {\n226: \t// Get the authenticated user.\n227: \tuser := auth.GetUser(c)\n228: \n229: \t// Get and validate fields.\n230: \tvar req subimporter.SubReq\n231: \tif err := c.Bind(&req); err != nil {\n232: \t\treturn err\n233: \t}\n234: \n235: \t// Validate fields.\n236: \treq, err := a.importer.ValidateFields(req)",
+  "full_source_sha256": "8cc851a3ba7ea763bf2bb49fa2f04df02222586a9c12e959ed118e1bbed5c6c8",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

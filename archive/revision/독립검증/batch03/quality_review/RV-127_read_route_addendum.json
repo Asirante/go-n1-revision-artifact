@@ -1,0 +1,65 @@
+{
+  "packet_id": "RV-127",
+  "review_type": "source_and_retained_trace_facts_only",
+  "model_snapshot": "unknown",
+  "new_runtime": false,
+  "observed_templates": [
+    {
+      "table_key": "user(id=importing actor)",
+      "timing": "validateMySQLMemoCreate before memo INSERT",
+      "q": "N",
+      "d": "1",
+      "same_row_write": "No user row update in observed target; fails varying argument condition."
+    },
+    {
+      "table_key": "memo(id=new generated memoID), full hydration",
+      "timing": "insertMySQLMemo inserts then reads the newly created memo",
+      "q": "N",
+      "d": "N",
+      "same_row_write": "Same row has already been INSERTed in current designated iteration; not a read followed by later update in this NORMAL unpinned fixture. Pre-loop query would not find the row or its generated ID."
+    },
+    {
+      "table_key": "memo(id=new memoID), creator_id/content FOR UPDATE",
+      "timing": "ApplyMemoMutation after insertMySQLMemo and generated-ID assignment, line67",
+      "q": "N",
+      "d": "N",
+      "same_row_write": "Same just-created row is read and locked after INSERT. Cannot move this read before that insertion while preserving result and lock semantics. No later memo update in observed NORMAL unpinned branch."
+    }
+  ],
+  "other_source_reachable_read_routes": [
+    {
+      "route": "createMemo record.Parent -> resolveMemo(record.Parent)",
+      "source": "server/api/v1/user_service_memo_import.go:227,419-427",
+      "fact": "When UID is absent from i.resolved, actual Store.GetMemo queries parent UID with access scope before current child's INSERT. An already-existing accessible parent can be a different unchanged memo row. Earlier imported parent may instead come from resolved cache. Distinct pre-existing parent UIDs are a candidate independent varying read route; no runtime q/d validation for this route was performed."
+    },
+    {
+      "route": "CommentContextMemoID authorization",
+      "source": "store/db/mysql/memo_attachment.go:30-33,48-49",
+      "fact": "Parent authorization occurs before child INSERT; later COMMENT relation insertion writes memo_relation for child/parent, not the parent memo row. Does not by itself establish whole-parent-authorization batching equivalence."
+    },
+    {
+      "route": "resolveSpace",
+      "source": "server/api/v1/user_service_memo_import.go:387-414",
+      "fact": "Loads member spaces once for fixed importing user then resolves UID/title in memory; source does not show one varying SQL lookup per record here."
+    },
+    {
+      "route": "replaceMemo existing attachment list",
+      "source": "server/api/v1/user_service_memo_import.go:272-307",
+      "fact": "Reads attachments of existing memo before attachment/memo mutation; matching row changes depend on retained/replaced attachments. Unobserved in this fixture."
+    },
+    {
+      "route": "resolveAttachmentUID",
+      "source": "server/api/v1/user_service_memo_import.go:539-554",
+      "fact": "Reads attachment UID before creation/binding. Missing UID creates same UID; matching unbound owned same-digest attachment is bound; incompatible existing attachment causes new UID allocation and leaves queried old row separate. Unobserved branches, no per-template runtime qualification."
+    }
+  ],
+  "conclusion": "The two varying templates actually measured have a real post-INSERT ordering constraint. That fact does not close all possible read routes at importMemo168: existing-parent UID lookup is a distinct source-supported candidate before child insertion, and other attachment/replacement branches remain unverified. Do not infer a universal exclusion from the measured new-record branch alone.",
+  "references": [
+    "executor_a/RV-127/sql_attribution.json",
+    "quality_review/per_template_read_checks.json",
+    "quality_review/new_a_read_recount.json",
+    "usememos__memos/server/api/v1/user_service_memo_import.go",
+    "usememos__memos/server/api/v1/memo_attachment_service.go:156",
+    "usememos__memos/store/db/mysql/memo_attachment.go:15"
+  ]
+}

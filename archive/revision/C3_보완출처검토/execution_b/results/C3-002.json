@@ -1,0 +1,91 @@
+{
+  "packet_id": "C3-002",
+  "C3": "X",
+  "exclusion_kind": "closed_fixed_list",
+  "proven_bound": 22,
+  "bound_scope": "고정 커밋의 확인된 정상 앱 경로에서 해당 반복문 1회 진입의 목록 길이. 다른 커밋·외부 라이브러리 호출·직접 소스 변조로 일반화하지 않음.",
+  "variable_source": "init에서 RankAllPrivileges의 22개 리터럴을 고정 level mapping으로 투영한 DefaultPrivilegeOptions[level2].Privileges.",
+  "operating_entrypoints": [
+    "Mentor.initDefaultRankPrivileges → DefaultPrivilegeOptions.Choose(PrivilegeLevel2)"
+  ],
+  "checked_alternative_paths": [
+    "RankAllPrivileges/DefaultPrivilegeOptions 전체 운영 참조 검색. init만 기본 목록을 생성한다.",
+    "GetPrivilegesConfig의 로컬 append와 UpdatePrivilegesConfig의 CustomPrivileges는 기본 level2 목록 길이를 바꾸지 않는다."
+  ],
+  "evidence_files": [
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/migrations/init.go",
+      "lines": [
+        138,
+        147
+      ],
+      "sha256": "898f8a4e9e2254624418eedfdfdc0c2be7f600f584655d6049e1127a446f81b5",
+      "local_copy": "sources\\apache__answer\\internal\\migrations\\init.go",
+      "supports": "패킷 지정 반복문 및 지정 호출"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/schema/siteinfo_schema.go",
+      "lines": [
+        508,
+        595
+      ],
+      "sha256": "eafc9a64b2ade6f723a69ac7c8297f363c59b697fce68b8b344bf4edd80e833c",
+      "local_copy": "sources\\apache__answer\\internal\\schema\\siteinfo_schema.go",
+      "supports": "Choose 및 고정 기본 목록 생성"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/base/constant/privilege.go",
+      "lines": [
+        67,
+        90
+      ],
+      "sha256": "2f24a273e390885a4d2ded86cc1fde8de275743bc077451765861e37e20261eb",
+      "local_copy": "sources\\apache__answer\\internal\\base\\constant\\privilege.go",
+      "supports": "22개 닫힌 권한 목록"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/service/siteinfo/siteinfo_service.go",
+      "lines": [
+        565,
+        645
+      ],
+      "sha256": "4bff59b4dff7f1e4b2489a527a74f850af0e1f2f4e3be253ff2469d921da8977",
+      "local_copy": "sources\\apache__answer\\internal\\service\\siteinfo\\siteinfo_service.go",
+      "supports": "런타임 사용자 설정 경로와 기본 목록을 구분"
+    }
+  ],
+  "assumptions": [
+    "정상 운영 코드와 패킷의 고정 커밋만 사용; 테스트/mock은 출처·상한 근거에서 제외.",
+    "C3는 반복 목록 출처/길이에 적용하고, 지정 호출의 return/break 상한은 target_call_bound에 별도 기록."
+  ],
+  "target_call_bound": null,
+  "C1_structural_observation": null,
+  "limitations": [
+    "구조 분석만 수행했으며 앱·DB·테스트를 실행하지 않음. 실제 SQL 횟수나 최종 라벨은 판정하지 않음.",
+    "22는 B<20 제외가 아니다. 수치 크기와 무관한 코드상 닫힌 고정 출처로 제외한다."
+  ],
+  "target": {
+    "file": "internal/migrations/init.go",
+    "loop_line": 141,
+    "call_line": 142,
+    "callee": "(xorm.Engine).Context",
+    "expression": "m.engine.Context(m.ctx)",
+    "column": 13
+  },
+  "search_evidence": [
+    "searches.jsonl",
+    "continuation_searches.jsonl"
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "model_identity": "unknown",
+  "review_session": "continuation_session.json"
+}

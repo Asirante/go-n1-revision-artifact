@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-102",
+  "repository": "flipped-aurora/gin-vue-admin",
+  "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+  "file": "server/service/system/sys_initdb_sqlite.go",
+  "loop_line": 73,
+  "call_line": 83,
+  "module_dir": "server",
+  "build_tags": "",
+  "code_excerpt": "48: \tnext = context.WithValue(ctx, \"config\", c)\n49: \tif c.Dbname == \"\" {\n50: \t\treturn ctx, nil\n51: \t} // 如果没有数据库名, 则跳出初始化数据\n52: \n53: \tdsn := conf.SqliteEmptyDsn()\n54: \n55: \tvar db *gorm.DB\n56: \tif db, err = gorm.Open(sqlite.Open(dsn), &gorm.Config{\n57: \t\tDisableForeignKeyConstraintWhenMigrating: true,\n58: \t}); err != nil {\n59: \t\treturn ctx, err\n60: \t}\n61: \tglobal.GVA_CONFIG.AutoCode.Root, _ = filepath.Abs(\"..\")\n62: \tnext = context.WithValue(next, \"db\", db)\n63: \treturn next, err\n64: }\n65: \n66: func (h SqliteInitHandler) InitTables(ctx context.Context, inits initSlice) error {\n67: \treturn createTables(ctx, inits)\n68: }\n69: \n70: func (h SqliteInitHandler) InitData(ctx context.Context, inits initSlice) error {\n71: \tnext, cancel := context.WithCancel(ctx)\n72: \tdefer cancel()\n73: \tfor _, init := range inits {\n74: \t\tif init.DataInserted(next) {\n75: \t\t\tcolor.Info.Printf(InitDataExist, Sqlite, init.InitializerName())\n76: \t\t\tcontinue\n77: \t\t}\n78: \t\tif n, err := init.InitializeData(next); err != nil {\n79: \t\t\tcolor.Info.Printf(InitDataFailed, Sqlite, init.InitializerName(), err)\n80: \t\t\treturn err\n81: \t\t} else {\n82: \t\t\tnext = n\n83: \t\t\tcolor.Info.Printf(InitDataSuccess, Sqlite, init.InitializerName())\n84: \t\t}\n85: \t}\n86: \tcolor.Info.Printf(InitSuccess, Sqlite)\n87: \treturn nil\n88: }",
+  "full_source_sha256": "031dbfc0838b0b3cc1b5b21b318cc6c0ac35a27ea7f6173fce14ea60e4d3dd1a",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

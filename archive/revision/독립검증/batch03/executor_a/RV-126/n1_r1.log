@@ -1,0 +1,167 @@
+=== RUN   TestRV095116126
+    rv_blind_test.go:4: SQL kind=sites query="SELECT * FROM `sites` WHERE `sites`.`name` = ? AND `sites`.`deleted_at` IS NULL ORDER BY `sites`.`id` LIMIT 1" args=[RV site 0] error=record not found STACK=goroutine 24 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/artalkjs/artalk/v2/internal/artransfer.TestRV095116126.func1(0x369c73d0fb90)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/rv_blind_test.go:4 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x369c739afa90, 0x14fa978?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x15660794da2523ef?, {0x13f6670, 0x369c73d13280}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:141 +0x127
+        github.com/artalkjs/artalk/v2/internal/artransfer.findSite(0x369c73d0fad0, {0x369c73c457a0, 0x9})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/importer_query.go:37 +0x105
+        github.com/artalkjs/artalk/v2/internal/artransfer.prepareSite(0x369c73d0fad0, {0x369c73c457a0, 0x9}, {0xcd79f8, 0x17})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/importer.go:310 +0xbb
+        github.com/artalkjs/artalk/v2/internal/artransfer.importArtrans(0x369c73d0fad0, 0x369c7390bec0, {0x369c7390bf18, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/importer.go:97 +0x1058
+        github.com/artalkjs/artalk/v2/internal/artransfer.TestRV095116126(0x369c739d2908)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/rv_blind_test.go:6 +0xe2e
+        testing.tRunner(0x369c739d2908, 0x1549d88)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL kind=sites query="INSERT INTO `sites` (`created_at`,`updated_at`,`deleted_at`,`name`,`urls`) VALUES (?,?,?,?,?) RETURNING `id`" args=[2026-12-10 18:22:30.679393948 +0900 KST 2026-12-10 18:22:30.679393948 +0900 KST {0001-01-01 00:00:00 +0000 UTC false} RV site 0 https://example.invalid] error=<nil> STACK=goroutine 24 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/artalkjs/artalk/v2/internal/artransfer.TestRV095116126.func1(0x369c73d0fdd0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/rv_blind_test.go:4 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x369c739afa40, 0x13f6670?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Save(0x0?, {0x13f6670, 0x369c73d13200})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:104 +0x575
+        github.com/artalkjs/artalk/v2/internal/artransfer.dbSave(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/importer_query.go:42
+        github.com/artalkjs/artalk/v2/internal/artransfer.prepareSite(0x369c73d0fad0, {0x369c73c457a0, 0x9}, {0xcd79f8, 0x17})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/importer.go:318 +0x2b4
+        github.com/artalkjs/artalk/v2/internal/artransfer.importArtrans(0x369c73d0fad0, 0x369c7390bec0, {0x369c7390bf18, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/importer.go:97 +0x1058
+        github.com/artalkjs/artalk/v2/internal/artransfer.TestRV095116126(0x369c739d2908)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/rv_blind_test.go:6 +0xe2e
+        testing.tRunner(0x369c739d2908, 0x1549d88)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL kind=pages query="SELECT * FROM `pages` WHERE (`pages`.`key` = ? AND `pages`.`site_name` = ?) AND `pages`.`deleted_at` IS NULL ORDER BY `pages`.`id` LIMIT 1" args=[/rv/0 RV site 0] error=<nil> STACK=goroutine 24 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/artalkjs/artalk/v2/internal/artransfer.TestRV095116126.func1(0x369c73d26180)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/rv_blind_test.go:4 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x369c739afa90, 0x369c73d26180?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x369c73d26150?, {0x13f6618, 0x369c73d01a40}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:182 +0x107
+        gorm.io/gorm.(*DB).FirstOrCreate(0x369c73d260f0, {0x13f6618, 0x369c73d01a40}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:364 +0xd2
+        github.com/artalkjs/artalk/v2/internal/artransfer.findCreatePage(0x369c73d0fad0, {0x369c73c45790, 0x5}, {0x369c73c45795, 0x9}, {0x369c73c457a0, _})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/importer_query.go:28 +0x257
+        github.com/artalkjs/artalk/v2/internal/artransfer.importArtrans(0x369c73d0fad0, 0x369c7390bec0, {0x369c7390bf18, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/importer.go:124 +0x11bf
+        github.com/artalkjs/artalk/v2/internal/artransfer.TestRV095116126(0x369c739d2908)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/rv_blind_test.go:6 +0xe2e
+        testing.tRunner(0x369c739d2908, 0x1549d88)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL kind=pages query="INSERT INTO `pages` (`created_at`,`updated_at`,`deleted_at`,`key`,`title`,`admin_only`,`site_name`,`vote_up`,`vote_down`,`pv`) VALUES (?,?,?,?,?,?,?,?,?,?) RETURNING `id`" args=[2026-12-10 18:22:30.679736205 +0900 KST 2026-12-10 18:22:30.679736205 +0900 KST {0001-01-01 00:00:00 +0000 UTC false} /rv/0 RV page 0 false RV site 0 0 0 0] error=<nil> STACK=goroutine 24 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/artalkjs/artalk/v2/internal/artransfer.TestRV095116126.func1(0x369c73d260f0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/rv_blind_test.go:4 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x369c739afa40, 0x369c739937d0?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Create(0x369c73d26180?, {0x13f6618, 0x369c73d01a40})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:26 +0xac
+        gorm.io/gorm.(*DB).FirstOrCreate(0x369c73d260f0, {0x13f6618, 0x369c73d01a40}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:387 +0x36a
+        github.com/artalkjs/artalk/v2/internal/artransfer.findCreatePage(0x369c73d0fad0, {0x369c73c45790, 0x5}, {0x369c73c45795, 0x9}, {0x369c73c457a0, _})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/importer_query.go:28 +0x257
+        github.com/artalkjs/artalk/v2/internal/artransfer.importArtrans(0x369c73d0fad0, 0x369c7390bec0, {0x369c7390bf18, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/importer.go:124 +0x11bf
+        github.com/artalkjs/artalk/v2/internal/artransfer.TestRV095116126(0x369c739d2908)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/rv_blind_test.go:6 +0xe2e
+        testing.tRunner(0x369c739d2908, 0x1549d88)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL kind=users query="SELECT * FROM `users` WHERE (LOWER(name) = LOWER(?) AND LOWER(email) = LOWER(?)) AND `users`.`deleted_at` IS NULL ORDER BY `users`.`id` LIMIT 1" args=[rv0 anon-5fde3decf212@example.invalid] error=<nil> STACK=goroutine 24 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/artalkjs/artalk/v2/internal/artransfer.TestRV095116126.func1(0x369c73d265d0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/rv_blind_test.go:4 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x369c739afa90, 0x369c73d265d0?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x369c73d265a0?, {0x13f66c8, 0x369c73cba900}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:182 +0x107
+        gorm.io/gorm.(*DB).FirstOrCreate(0x369c73d264e0, {0x13f66c8, 0x369c73cba900}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:364 +0xd2
+        github.com/artalkjs/artalk/v2/internal/artransfer.findCreateUser(_, {_, _}, {_, _}, {_, _})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/importer_query.go:17 +0x2d5
+        github.com/artalkjs/artalk/v2/internal/artransfer.importArtrans(0x369c73d0fad0, 0x369c7390bec0, {0x369c7390bf18, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/importer.go:141 +0x1434
+        github.com/artalkjs/artalk/v2/internal/artransfer.TestRV095116126(0x369c739d2908)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/rv_blind_test.go:6 +0xe2e
+        testing.tRunner(0x369c739d2908, 0x1549d88)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL kind=users query="INSERT INTO `users` (`created_at`,`updated_at`,`deleted_at`,`name`,`email`,`link`,`password`,`badge_name`,`badge_color`,`last_ip`,`last_ua`,`is_admin`,`receive_email`,`token_valid_from`,`is_in_conf`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING `id`" args=[2026-12-10 18:22:30.679980263 +0900 KST 2026-12-10 18:22:30.679980263 +0900 KST {0001-01-01 00:00:00 +0000 UTC false} rv0 anon-5fde3decf212@example.invalid       false true {0001-01-01 00:00:00 +0000 UTC false} false] error=<nil> STACK=goroutine 24 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/artalkjs/artalk/v2/internal/artransfer.TestRV095116126.func1(0x369c73d264e0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/rv_blind_test.go:4 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x369c739afa40, 0x369c739938d0?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Create(0x369c73d265d0?, {0x13f66c8, 0x369c73cba900})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:26 +0xac
+        gorm.io/gorm.(*DB).FirstOrCreate(0x369c73d264e0, {0x13f66c8, 0x369c73cba900}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:387 +0x36a
+        github.com/artalkjs/artalk/v2/internal/artransfer.findCreateUser(_, {_, _}, {_, _}, {_, _})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/importer_query.go:17 +0x2d5
+        github.com/artalkjs/artalk/v2/internal/artransfer.importArtrans(0x369c73d0fad0, 0x369c7390bec0, {0x369c7390bf18, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/importer.go:141 +0x1434
+        github.com/artalkjs/artalk/v2/internal/artransfer.TestRV095116126(0x369c739d2908)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/rv_blind_test.go:6 +0xe2e
+        testing.tRunner(0x369c739d2908, 0x1549d88)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL kind=comments query="INSERT INTO `comments` (`created_at`,`updated_at`,`deleted_at`,`content`,`page_key`,`site_name`,`user_id`,`is_verified`,`ua`,`ip`,`rid`,`is_collapsed`,`is_pending`,`is_pinned`,`vote_up`,`vote_down`,`root_id`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING `id`" args=[2026-12-10 18:22:30.680134197 +0900 KST 2026-12-10 18:22:30.680134197 +0900 KST {0001-01-01 00:00:00 +0000 UTC false} RV comment /rv/0 RV site 0 1 false   0 false true false 0 0 0] error=<nil> STACK=goroutine 24 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/artalkjs/artalk/v2/internal/artransfer.TestRV095116126.func1(0x369c73d26a20)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/rv_blind_test.go:4 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x369c739afa40, 0x369c73d0da10?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).CreateInBatches.func1(0x369c73d269f0)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:53 +0x22d
+        gorm.io/gorm.(*DB).CreateInBatches(0x369c73d0fad0?, {0x13e56e8, 0x369c73d0c738?}, 0x64)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:70 +0x1e6
+        github.com/artalkjs/artalk/v2/internal/artransfer.importArtrans(0x369c73d0fad0, 0x369c7390bec0, {0x369c7390bf18, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/importer.go:212 +0x1fa5
+        github.com/artalkjs/artalk/v2/internal/artransfer.TestRV095116126(0x369c739d2908)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/rv_blind_test.go:6 +0xe2e
+        testing.tRunner(0x369c739d2908, 0x1549d88)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL kind=comments query="UPDATE `comments` SET `created_at`=?,`updated_at`=? WHERE `comments`.`deleted_at` IS NULL AND `id` = ?" args=[2026-01-01 00:00:00 +0900 KST 2026-01-02 00:00:00 +0900 KST 1] error=<nil> STACK=goroutine 24 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/artalkjs/artalk/v2/internal/artransfer.TestRV095116126.func1(0x369c73d26cc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/rv_blind_test.go:4 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x369c739afae0, 0x40cb73?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Updates(0x369c73d0fad0?, {0x14658e0, 0x369c73d26c90})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:423 +0x92
+        github.com/artalkjs/artalk/v2/internal/artransfer.importArtrans(0x369c73d0fad0, 0x369c7390bec0, {0x369c7390bf18, 0x1, 0x1})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/importer.go:251 +0x259d
+        github.com/artalkjs/artalk/v2/internal/artransfer.TestRV095116126(0x369c739d2908)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/ArtalkJS__Artalk/internal/artransfer/rv_blind_test.go:6 +0xe2e
+        testing.tRunner(0x369c739d2908, 0x1549d88)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:6: OBS N=1 imported=1 unique_pages_and_users=true initial_page_user_rows=0
+--- PASS: TestRV095116126 (0.02s)
+PASS
+coverage: 46.0% of statements in github.com/artalkjs/artalk/v2/internal/artransfer

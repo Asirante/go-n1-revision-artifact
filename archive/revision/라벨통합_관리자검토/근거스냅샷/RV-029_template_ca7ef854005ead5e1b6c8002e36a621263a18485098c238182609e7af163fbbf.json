@@ -1,0 +1,130 @@
+{
+  "limits": [
+    "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+    "Same-row writes and cross-iteration independence are separate source facts.",
+    "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+    "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+  ],
+  "logs": [
+    {
+      "N": 1,
+      "attributed_reads": 1,
+      "file": "executor_b/RV-029/n1_r1.log",
+      "rep": 1,
+      "sha256": "92a23bb7d01b37bf7f054332d0f58f2c7daef5350f806374079f6dbcfe8380c1"
+    },
+    {
+      "N": 1,
+      "attributed_reads": 1,
+      "file": "executor_b/RV-029/n1_r2.log",
+      "rep": 2,
+      "sha256": "70d8735588fbb189d6857dcca36c9da5ff83a41f81639e9c4e6d01258455031f"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 20,
+      "file": "executor_b/RV-029/n20_r1.log",
+      "rep": 1,
+      "sha256": "287424cd787dd79ab56cc48c072389c832af9f3d07329fed540381d01e28292e"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 20,
+      "file": "executor_b/RV-029/n20_r2.log",
+      "rep": 2,
+      "sha256": "150c459eb0c71811da8843956d645aa7c2905c2140a6387c609e0898e87e8538"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 5,
+      "file": "executor_b/RV-029/n5_r1.log",
+      "rep": 1,
+      "sha256": "435fbbabe9489bb10c4fae42a1b2dc213a27fe7f0a68ed53c8114c77d4f3d10a"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 5,
+      "file": "executor_b/RV-029/n5_r2.log",
+      "rep": 2,
+      "sha256": "79e2adbed61444a026454b06deffec946e36ec416bae0d6ca5feba520b3c7203"
+    }
+  ],
+  "no_parsed_reads_logs": [],
+  "packet_id": "RV-029",
+  "qualified_template_ids": [
+    "9de464cf70048ab8"
+  ],
+  "same_read_template_qualifies": true,
+  "same_row_write_review_needed": true,
+  "status": "per_template_verified",
+  "templates": [
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT * FROM `notifies` WHERE (user_id = ? AND comment_id = ?) AND `notifies`.`deleted_at` IS NULL ORDER BY `notifies`.`id` LIMIT 1",
+      "template_id": "9de464cf70048ab8"
+    }
+  ]
+}

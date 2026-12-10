@@ -1,0 +1,1172 @@
+{
+  "packet_id": "RV-064",
+  "method": "Group actual target READ events by whitespace-normalized emitted SQL, preserving placeholders and SQL literal offsets. Distinctness uses actual serialized argument vectors separately within each template/run. No reruns or synthetic queries.",
+  "runs": [
+    {
+      "N": 1,
+      "rep": 1,
+      "file": "n1_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT DISTINCT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE (`owner_id` = ? AND (NOT (`files`.`file_children` IS NOT NULL))) AND `files`.`name` = ? LIMIT 1",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1,\"\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE (`files`.`name` <> ? AND `files`.`owner_id` = ? AND (NOT (`files`.`file_children` IS NOT NULL))) AND `files`.`name` = ? LIMIT 1",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[\"\",1,\"e134a47b-afdc-48d5-a626-de1b485561fd\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE `files`.`id` IN (?, ?)",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[2,1]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `groups`.`id`, `groups`.`created_at`, `groups`.`updated_at`, `groups`.`deleted_at`, `groups`.`name`, `groups`.`max_storage`, `groups`.`speed_limit`, `groups`.`permissions`, `groups`.`settings`, `groups`.`storage_policy_id` FROM `groups` WHERE `groups`.`id` IN (?) AND `groups`.`deleted_at` IS NULL",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `id`, `created_at`, `updated_at`, `type`, `name`, `owner_id`, `size`, `primary_entity`, `file_children`, `is_symbolic`, `props`, `storage_policy_files` FROM `files` WHERE `id` = ?",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[2]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `metadata`.`id`, `metadata`.`created_at`, `metadata`.`updated_at`, `metadata`.`deleted_at`, `metadata`.`name`, `metadata`.`value`, `metadata`.`file_id`, `metadata`.`is_public` FROM `metadata` WHERE (`metadata`.`is_public` AND `metadata`.`file_id` IN (?)) AND `metadata`.`deleted_at` IS NULL",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[2]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `metadata`.`id`, `metadata`.`created_at`, `metadata`.`updated_at`, `metadata`.`deleted_at`, `metadata`.`name`, `metadata`.`value`, `metadata`.`file_id`, `metadata`.`is_public` FROM `metadata` WHERE (`metadata`.`is_public` AND `metadata`.`file_id` IN (?, ?)) AND `metadata`.`deleted_at` IS NULL",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1,2]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[2]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?, ?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1,2]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `users`.`id`, `users`.`created_at`, `users`.`updated_at`, `users`.`deleted_at`, `users`.`email`, `users`.`nick`, `users`.`password`, `users`.`status`, `users`.`storage`, `users`.`two_factor_secret`, `users`.`avatar`, `users`.`settings`, `users`.`group_users` FROM `users` WHERE `users`.`id` = ? AND `users`.`deleted_at` IS NULL LIMIT 1",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 1,
+      "rep": 2,
+      "file": "n1_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT DISTINCT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE (`owner_id` = ? AND (NOT (`files`.`file_children` IS NOT NULL))) AND `files`.`name` = ? LIMIT 1",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1,\"\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE (`files`.`name` <> ? AND `files`.`owner_id` = ? AND (NOT (`files`.`file_children` IS NOT NULL))) AND `files`.`name` = ? LIMIT 1",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[\"\",1,\"a490ff3d-1a14-4590-966a-e9f1a020d188\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE `files`.`id` IN (?, ?)",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[2,1]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `groups`.`id`, `groups`.`created_at`, `groups`.`updated_at`, `groups`.`deleted_at`, `groups`.`name`, `groups`.`max_storage`, `groups`.`speed_limit`, `groups`.`permissions`, `groups`.`settings`, `groups`.`storage_policy_id` FROM `groups` WHERE `groups`.`id` IN (?) AND `groups`.`deleted_at` IS NULL",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `id`, `created_at`, `updated_at`, `type`, `name`, `owner_id`, `size`, `primary_entity`, `file_children`, `is_symbolic`, `props`, `storage_policy_files` FROM `files` WHERE `id` = ?",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[2]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `metadata`.`id`, `metadata`.`created_at`, `metadata`.`updated_at`, `metadata`.`deleted_at`, `metadata`.`name`, `metadata`.`value`, `metadata`.`file_id`, `metadata`.`is_public` FROM `metadata` WHERE (`metadata`.`is_public` AND `metadata`.`file_id` IN (?)) AND `metadata`.`deleted_at` IS NULL",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[2]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `metadata`.`id`, `metadata`.`created_at`, `metadata`.`updated_at`, `metadata`.`deleted_at`, `metadata`.`name`, `metadata`.`value`, `metadata`.`file_id`, `metadata`.`is_public` FROM `metadata` WHERE (`metadata`.`is_public` AND `metadata`.`file_id` IN (?, ?)) AND `metadata`.`deleted_at` IS NULL",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1,2]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[2]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?, ?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1,2]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `users`.`id`, `users`.`created_at`, `users`.`updated_at`, `users`.`deleted_at`, `users`.`email`, `users`.`nick`, `users`.`password`, `users`.`status`, `users`.`storage`, `users`.`two_factor_secret`, `users`.`avatar`, `users`.`settings`, `users`.`group_users` FROM `users` WHERE `users`.`id` = ? AND `users`.`deleted_at` IS NULL LIMIT 1",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "rep": 1,
+      "file": "n20_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT DISTINCT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE (`owner_id` = ? AND (NOT (`files`.`file_children` IS NOT NULL))) AND `files`.`name` = ? LIMIT 1",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1,\"\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE (`files`.`name` <> ? AND `files`.`owner_id` = ? AND (NOT (`files`.`file_children` IS NOT NULL))) AND `files`.`name` = ? LIMIT 1",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[\"\",1,\"09a59fd9-a104-4559-b8ce-9e5482598513\"]",
+            "[\"\",1,\"0f024fc3-cc98-49c2-90d6-bc471a8aa116\"]",
+            "[\"\",1,\"22b59cfa-e277-4acd-acc4-ab6572ec20c4\"]",
+            "[\"\",1,\"276b6e80-216f-4008-8c6c-48751e9aa149\"]",
+            "[\"\",1,\"317c51a4-b233-46c9-b2de-3af5f2bc865f\"]",
+            "[\"\",1,\"49832e6e-fdec-4f0e-9934-c718f5220af7\"]",
+            "[\"\",1,\"7641d703-45ed-426e-adfa-2c359a73906a\"]",
+            "[\"\",1,\"8f7ebade-79e6-475f-bf56-63dbff6a8352\"]",
+            "[\"\",1,\"9b0003d2-c0d5-4fd7-b1e1-5b42f9e5797f\"]",
+            "[\"\",1,\"b77de62a-5481-4e23-bebc-adb67b056cc3\"]",
+            "[\"\",1,\"b9794064-5d40-40d0-b60b-d14386d0a711\"]",
+            "[\"\",1,\"c734baf3-9d8b-4c28-ba78-96a8a5037fef\"]",
+            "[\"\",1,\"c8e85bd3-5dc7-4df3-bef3-83c0cd9130a3\"]",
+            "[\"\",1,\"d5b90d21-39f5-41c4-b572-43953c729dbb\"]",
+            "[\"\",1,\"eb123b72-d5be-4a7d-b822-47545ac69747\"]",
+            "[\"\",1,\"f06f3049-26fd-43dc-bcf6-0b037fb6a565\"]",
+            "[\"\",1,\"f1c3fcd2-4c2d-4183-9142-71b34158028b\"]",
+            "[\"\",1,\"f1ceb6bd-e4ec-4780-afc4-00fabad564b1\"]",
+            "[\"\",1,\"f2c9f9f0-7afa-4ba4-8252-a02ee6dd98c8\"]",
+            "[\"\",1,\"fd9b6434-40f0-493e-afcd-0105d0b02f93\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE `files`.`id` IN (?, ?)",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[1,10]",
+            "[1,19]",
+            "[11,1]",
+            "[12,1]",
+            "[13,1]",
+            "[14,1]",
+            "[15,1]",
+            "[16,1]",
+            "[17,1]",
+            "[18,1]",
+            "[2,1]",
+            "[20,1]",
+            "[21,1]",
+            "[3,1]",
+            "[4,1]",
+            "[5,1]",
+            "[6,1]",
+            "[7,1]",
+            "[8,1]",
+            "[9,1]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `groups`.`id`, `groups`.`created_at`, `groups`.`updated_at`, `groups`.`deleted_at`, `groups`.`name`, `groups`.`max_storage`, `groups`.`speed_limit`, `groups`.`permissions`, `groups`.`settings`, `groups`.`storage_policy_id` FROM `groups` WHERE `groups`.`id` IN (?) AND `groups`.`deleted_at` IS NULL",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `id`, `created_at`, `updated_at`, `type`, `name`, `owner_id`, `size`, `primary_entity`, `file_children`, `is_symbolic`, `props`, `storage_policy_files` FROM `files` WHERE `id` = ?",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[10]",
+            "[11]",
+            "[12]",
+            "[13]",
+            "[14]",
+            "[15]",
+            "[16]",
+            "[17]",
+            "[18]",
+            "[19]",
+            "[20]",
+            "[21]",
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]",
+            "[6]",
+            "[7]",
+            "[8]",
+            "[9]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `metadata`.`id`, `metadata`.`created_at`, `metadata`.`updated_at`, `metadata`.`deleted_at`, `metadata`.`name`, `metadata`.`value`, `metadata`.`file_id`, `metadata`.`is_public` FROM `metadata` WHERE (`metadata`.`is_public` AND `metadata`.`file_id` IN (?)) AND `metadata`.`deleted_at` IS NULL",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[10]",
+            "[11]",
+            "[12]",
+            "[13]",
+            "[14]",
+            "[15]",
+            "[16]",
+            "[17]",
+            "[18]",
+            "[19]",
+            "[20]",
+            "[21]",
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]",
+            "[6]",
+            "[7]",
+            "[8]",
+            "[9]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `metadata`.`id`, `metadata`.`created_at`, `metadata`.`updated_at`, `metadata`.`deleted_at`, `metadata`.`name`, `metadata`.`value`, `metadata`.`file_id`, `metadata`.`is_public` FROM `metadata` WHERE (`metadata`.`is_public` AND `metadata`.`file_id` IN (?, ?)) AND `metadata`.`deleted_at` IS NULL",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[1,10]",
+            "[1,11]",
+            "[1,12]",
+            "[1,13]",
+            "[1,14]",
+            "[1,15]",
+            "[1,16]",
+            "[1,17]",
+            "[1,18]",
+            "[1,19]",
+            "[1,20]",
+            "[1,21]",
+            "[1,2]",
+            "[1,3]",
+            "[1,4]",
+            "[1,5]",
+            "[1,6]",
+            "[1,7]",
+            "[1,8]",
+            "[1,9]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[10]",
+            "[11]",
+            "[12]",
+            "[13]",
+            "[14]",
+            "[15]",
+            "[16]",
+            "[17]",
+            "[18]",
+            "[19]",
+            "[20]",
+            "[21]",
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]",
+            "[6]",
+            "[7]",
+            "[8]",
+            "[9]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?, ?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[1,10]",
+            "[1,11]",
+            "[1,12]",
+            "[1,13]",
+            "[1,14]",
+            "[1,15]",
+            "[1,16]",
+            "[1,17]",
+            "[1,18]",
+            "[1,19]",
+            "[1,20]",
+            "[1,21]",
+            "[1,2]",
+            "[1,3]",
+            "[1,4]",
+            "[1,5]",
+            "[1,6]",
+            "[1,7]",
+            "[1,8]",
+            "[1,9]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `users`.`id`, `users`.`created_at`, `users`.`updated_at`, `users`.`deleted_at`, `users`.`email`, `users`.`nick`, `users`.`password`, `users`.`status`, `users`.`storage`, `users`.`two_factor_secret`, `users`.`avatar`, `users`.`settings`, `users`.`group_users` FROM `users` WHERE `users`.`id` = ? AND `users`.`deleted_at` IS NULL LIMIT 1",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "rep": 2,
+      "file": "n20_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT DISTINCT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE (`owner_id` = ? AND (NOT (`files`.`file_children` IS NOT NULL))) AND `files`.`name` = ? LIMIT 1",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1,\"\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE (`files`.`name` <> ? AND `files`.`owner_id` = ? AND (NOT (`files`.`file_children` IS NOT NULL))) AND `files`.`name` = ? LIMIT 1",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[\"\",1,\"0745c383-9e1a-489c-ad9e-1ae0d80e59f1\"]",
+            "[\"\",1,\"146d1697-1447-4fff-b55d-854886fa373e\"]",
+            "[\"\",1,\"2d28902f-2c2f-43dc-b376-fd4b8d991a05\"]",
+            "[\"\",1,\"2f6f66b3-3871-4f61-88cc-e4158920c16c\"]",
+            "[\"\",1,\"344e7f23-5fbf-47cc-91dd-975f4509dc84\"]",
+            "[\"\",1,\"3833902d-9f53-4924-87bb-a505f0edcd9a\"]",
+            "[\"\",1,\"417a1967-62af-4799-a163-6a7ddf994782\"]",
+            "[\"\",1,\"50822f2c-1957-468d-aded-19946be1a1ef\"]",
+            "[\"\",1,\"5cf54e03-a191-40c8-a5aa-eeea71404f08\"]",
+            "[\"\",1,\"5f10fdd8-c02c-404b-9e3f-758b1f32a6e7\"]",
+            "[\"\",1,\"67313eb0-f087-4c60-a8fb-2fe1e9d9c258\"]",
+            "[\"\",1,\"6e37f074-0034-4368-bb6b-d42749ee8bb5\"]",
+            "[\"\",1,\"91417be8-14d0-4c17-a5e8-f173b4853654\"]",
+            "[\"\",1,\"a85c6480-f5b6-45d2-9e93-57cd06a23bc0\"]",
+            "[\"\",1,\"c6c64b7e-1426-43c6-ab45-306ad8ed1b8f\"]",
+            "[\"\",1,\"cfef8ca9-22af-4cfb-94b4-2d8370adbc98\"]",
+            "[\"\",1,\"d35a7c7e-163f-41be-8b3a-7829f43ad634\"]",
+            "[\"\",1,\"ed8125e4-cad4-4ac4-be5a-457c368a0ce0\"]",
+            "[\"\",1,\"f439a4ad-5b8c-4cb6-ada7-f00f5e1f8498\"]",
+            "[\"\",1,\"f6736825-939b-43b4-8896-0fe56751ba53\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE `files`.`id` IN (?, ?)",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[1,4]",
+            "[10,1]",
+            "[11,1]",
+            "[12,1]",
+            "[13,1]",
+            "[14,1]",
+            "[15,1]",
+            "[16,1]",
+            "[17,1]",
+            "[18,1]",
+            "[19,1]",
+            "[2,1]",
+            "[20,1]",
+            "[21,1]",
+            "[3,1]",
+            "[5,1]",
+            "[6,1]",
+            "[7,1]",
+            "[8,1]",
+            "[9,1]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `groups`.`id`, `groups`.`created_at`, `groups`.`updated_at`, `groups`.`deleted_at`, `groups`.`name`, `groups`.`max_storage`, `groups`.`speed_limit`, `groups`.`permissions`, `groups`.`settings`, `groups`.`storage_policy_id` FROM `groups` WHERE `groups`.`id` IN (?) AND `groups`.`deleted_at` IS NULL",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `id`, `created_at`, `updated_at`, `type`, `name`, `owner_id`, `size`, `primary_entity`, `file_children`, `is_symbolic`, `props`, `storage_policy_files` FROM `files` WHERE `id` = ?",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[10]",
+            "[11]",
+            "[12]",
+            "[13]",
+            "[14]",
+            "[15]",
+            "[16]",
+            "[17]",
+            "[18]",
+            "[19]",
+            "[20]",
+            "[21]",
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]",
+            "[6]",
+            "[7]",
+            "[8]",
+            "[9]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `metadata`.`id`, `metadata`.`created_at`, `metadata`.`updated_at`, `metadata`.`deleted_at`, `metadata`.`name`, `metadata`.`value`, `metadata`.`file_id`, `metadata`.`is_public` FROM `metadata` WHERE (`metadata`.`is_public` AND `metadata`.`file_id` IN (?)) AND `metadata`.`deleted_at` IS NULL",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[10]",
+            "[11]",
+            "[12]",
+            "[13]",
+            "[14]",
+            "[15]",
+            "[16]",
+            "[17]",
+            "[18]",
+            "[19]",
+            "[20]",
+            "[21]",
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]",
+            "[6]",
+            "[7]",
+            "[8]",
+            "[9]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `metadata`.`id`, `metadata`.`created_at`, `metadata`.`updated_at`, `metadata`.`deleted_at`, `metadata`.`name`, `metadata`.`value`, `metadata`.`file_id`, `metadata`.`is_public` FROM `metadata` WHERE (`metadata`.`is_public` AND `metadata`.`file_id` IN (?, ?)) AND `metadata`.`deleted_at` IS NULL",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[1,10]",
+            "[1,11]",
+            "[1,12]",
+            "[1,13]",
+            "[1,14]",
+            "[1,15]",
+            "[1,16]",
+            "[1,17]",
+            "[1,18]",
+            "[1,19]",
+            "[1,20]",
+            "[1,21]",
+            "[1,2]",
+            "[1,3]",
+            "[1,4]",
+            "[1,5]",
+            "[1,6]",
+            "[1,7]",
+            "[1,8]",
+            "[1,9]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[10]",
+            "[11]",
+            "[12]",
+            "[13]",
+            "[14]",
+            "[15]",
+            "[16]",
+            "[17]",
+            "[18]",
+            "[19]",
+            "[20]",
+            "[21]",
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]",
+            "[6]",
+            "[7]",
+            "[8]",
+            "[9]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?, ?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[1,10]",
+            "[1,11]",
+            "[1,12]",
+            "[1,13]",
+            "[1,14]",
+            "[1,15]",
+            "[1,16]",
+            "[1,17]",
+            "[1,18]",
+            "[1,19]",
+            "[1,20]",
+            "[1,21]",
+            "[1,2]",
+            "[1,3]",
+            "[1,4]",
+            "[1,5]",
+            "[1,6]",
+            "[1,7]",
+            "[1,8]",
+            "[1,9]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `users`.`id`, `users`.`created_at`, `users`.`updated_at`, `users`.`deleted_at`, `users`.`email`, `users`.`nick`, `users`.`password`, `users`.`status`, `users`.`storage`, `users`.`two_factor_secret`, `users`.`avatar`, `users`.`settings`, `users`.`group_users` FROM `users` WHERE `users`.`id` = ? AND `users`.`deleted_at` IS NULL LIMIT 1",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 5,
+      "rep": 1,
+      "file": "n5_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT DISTINCT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE (`owner_id` = ? AND (NOT (`files`.`file_children` IS NOT NULL))) AND `files`.`name` = ? LIMIT 1",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1,\"\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE (`files`.`name` <> ? AND `files`.`owner_id` = ? AND (NOT (`files`.`file_children` IS NOT NULL))) AND `files`.`name` = ? LIMIT 1",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[\"\",1,\"0af14b21-85d9-4c45-a8f8-b2a124dbe50f\"]",
+            "[\"\",1,\"5e892dac-a1ea-4079-aec8-ceff6019553c\"]",
+            "[\"\",1,\"63cd1a6b-6334-4733-8a2a-c244e586a021\"]",
+            "[\"\",1,\"85e07aaa-a6b8-4658-8f7d-5b8a9d4e44c6\"]",
+            "[\"\",1,\"c30bb0f0-5c3a-43df-abeb-123544d3d43d\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE `files`.`id` IN (?, ?)",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[2,1]",
+            "[3,1]",
+            "[4,1]",
+            "[5,1]",
+            "[6,1]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `groups`.`id`, `groups`.`created_at`, `groups`.`updated_at`, `groups`.`deleted_at`, `groups`.`name`, `groups`.`max_storage`, `groups`.`speed_limit`, `groups`.`permissions`, `groups`.`settings`, `groups`.`storage_policy_id` FROM `groups` WHERE `groups`.`id` IN (?) AND `groups`.`deleted_at` IS NULL",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `id`, `created_at`, `updated_at`, `type`, `name`, `owner_id`, `size`, `primary_entity`, `file_children`, `is_symbolic`, `props`, `storage_policy_files` FROM `files` WHERE `id` = ?",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]",
+            "[6]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `metadata`.`id`, `metadata`.`created_at`, `metadata`.`updated_at`, `metadata`.`deleted_at`, `metadata`.`name`, `metadata`.`value`, `metadata`.`file_id`, `metadata`.`is_public` FROM `metadata` WHERE (`metadata`.`is_public` AND `metadata`.`file_id` IN (?)) AND `metadata`.`deleted_at` IS NULL",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]",
+            "[6]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `metadata`.`id`, `metadata`.`created_at`, `metadata`.`updated_at`, `metadata`.`deleted_at`, `metadata`.`name`, `metadata`.`value`, `metadata`.`file_id`, `metadata`.`is_public` FROM `metadata` WHERE (`metadata`.`is_public` AND `metadata`.`file_id` IN (?, ?)) AND `metadata`.`deleted_at` IS NULL",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[1,2]",
+            "[1,3]",
+            "[1,4]",
+            "[1,5]",
+            "[1,6]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]",
+            "[6]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?, ?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[1,2]",
+            "[1,3]",
+            "[1,4]",
+            "[1,5]",
+            "[1,6]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `users`.`id`, `users`.`created_at`, `users`.`updated_at`, `users`.`deleted_at`, `users`.`email`, `users`.`nick`, `users`.`password`, `users`.`status`, `users`.`storage`, `users`.`two_factor_secret`, `users`.`avatar`, `users`.`settings`, `users`.`group_users` FROM `users` WHERE `users`.`id` = ? AND `users`.`deleted_at` IS NULL LIMIT 1",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 5,
+      "rep": 2,
+      "file": "n5_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT DISTINCT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE (`owner_id` = ? AND (NOT (`files`.`file_children` IS NOT NULL))) AND `files`.`name` = ? LIMIT 1",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1,\"\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE (`files`.`name` <> ? AND `files`.`owner_id` = ? AND (NOT (`files`.`file_children` IS NOT NULL))) AND `files`.`name` = ? LIMIT 1",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[\"\",1,\"20b7b45d-1486-4398-9fc9-537850051514\"]",
+            "[\"\",1,\"77582794-ab2e-48f1-9d7b-685569d80200\"]",
+            "[\"\",1,\"78e5dc02-b6eb-4f87-a35a-b0970336d810\"]",
+            "[\"\",1,\"f0b5aa8e-bfdf-410c-bf64-b6cbf23fe3f4\"]",
+            "[\"\",1,\"fecac576-3cfe-4277-81e1-7aa4e666e81f\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE `files`.`id` IN (?, ?)",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[1,3]",
+            "[2,1]",
+            "[4,1]",
+            "[5,1]",
+            "[6,1]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `groups`.`id`, `groups`.`created_at`, `groups`.`updated_at`, `groups`.`deleted_at`, `groups`.`name`, `groups`.`max_storage`, `groups`.`speed_limit`, `groups`.`permissions`, `groups`.`settings`, `groups`.`storage_policy_id` FROM `groups` WHERE `groups`.`id` IN (?) AND `groups`.`deleted_at` IS NULL",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `id`, `created_at`, `updated_at`, `type`, `name`, `owner_id`, `size`, `primary_entity`, `file_children`, `is_symbolic`, `props`, `storage_policy_files` FROM `files` WHERE `id` = ?",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]",
+            "[6]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `metadata`.`id`, `metadata`.`created_at`, `metadata`.`updated_at`, `metadata`.`deleted_at`, `metadata`.`name`, `metadata`.`value`, `metadata`.`file_id`, `metadata`.`is_public` FROM `metadata` WHERE (`metadata`.`is_public` AND `metadata`.`file_id` IN (?)) AND `metadata`.`deleted_at` IS NULL",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]",
+            "[6]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `metadata`.`id`, `metadata`.`created_at`, `metadata`.`updated_at`, `metadata`.`deleted_at`, `metadata`.`name`, `metadata`.`value`, `metadata`.`file_id`, `metadata`.`is_public` FROM `metadata` WHERE (`metadata`.`is_public` AND `metadata`.`file_id` IN (?, ?)) AND `metadata`.`deleted_at` IS NULL",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[1,2]",
+            "[1,3]",
+            "[1,4]",
+            "[1,5]",
+            "[1,6]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[2]",
+            "[3]",
+            "[4]",
+            "[5]",
+            "[6]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?, ?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[1,2]",
+            "[1,3]",
+            "[1,4]",
+            "[1,5]",
+            "[1,6]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `users`.`id`, `users`.`created_at`, `users`.`updated_at`, `users`.`deleted_at`, `users`.`email`, `users`.`nick`, `users`.`password`, `users`.`status`, `users`.`storage`, `users`.`two_factor_secret`, `users`.`avatar`, `users`.`settings`, `users`.`group_users` FROM `users` WHERE `users`.`id` = ? AND `users`.`deleted_at` IS NULL LIMIT 1",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[1]"
+          ]
+        }
+      ]
+    }
+  ],
+  "per_template_growth": [
+    {
+      "sql_template": "SELECT DISTINCT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE (`owner_id` = ? AND (NOT (`files`.`file_children` IS NOT NULL))) AND `files`.`name` = ? LIMIT 1",
+      "rep": 1,
+      "q": {
+        "1": 1,
+        "5": 1,
+        "20": 1
+      },
+      "d": {
+        "1": 1,
+        "5": 1,
+        "20": 1
+      },
+      "read_growth_predicate": false,
+      "distinct_growth_predicate": false
+    },
+    {
+      "sql_template": "SELECT DISTINCT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE (`owner_id` = ? AND (NOT (`files`.`file_children` IS NOT NULL))) AND `files`.`name` = ? LIMIT 1",
+      "rep": 2,
+      "q": {
+        "1": 1,
+        "5": 1,
+        "20": 1
+      },
+      "d": {
+        "1": 1,
+        "5": 1,
+        "20": 1
+      },
+      "read_growth_predicate": false,
+      "distinct_growth_predicate": false
+    },
+    {
+      "sql_template": "SELECT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE (`files`.`name` <> ? AND `files`.`owner_id` = ? AND (NOT (`files`.`file_children` IS NOT NULL))) AND `files`.`name` = ? LIMIT 1",
+      "rep": 1,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE (`files`.`name` <> ? AND `files`.`owner_id` = ? AND (NOT (`files`.`file_children` IS NOT NULL))) AND `files`.`name` = ? LIMIT 1",
+      "rep": 2,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE `files`.`id` IN (?, ?)",
+      "rep": 1,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `files`.`id`, `files`.`created_at`, `files`.`updated_at`, `files`.`type`, `files`.`name`, `files`.`owner_id`, `files`.`size`, `files`.`primary_entity`, `files`.`file_children`, `files`.`is_symbolic`, `files`.`props`, `files`.`storage_policy_files` FROM `files` WHERE `files`.`id` IN (?, ?)",
+      "rep": 2,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `groups`.`id`, `groups`.`created_at`, `groups`.`updated_at`, `groups`.`deleted_at`, `groups`.`name`, `groups`.`max_storage`, `groups`.`speed_limit`, `groups`.`permissions`, `groups`.`settings`, `groups`.`storage_policy_id` FROM `groups` WHERE `groups`.`id` IN (?) AND `groups`.`deleted_at` IS NULL",
+      "rep": 1,
+      "q": {
+        "1": 1,
+        "5": 1,
+        "20": 1
+      },
+      "d": {
+        "1": 1,
+        "5": 1,
+        "20": 1
+      },
+      "read_growth_predicate": false,
+      "distinct_growth_predicate": false
+    },
+    {
+      "sql_template": "SELECT `groups`.`id`, `groups`.`created_at`, `groups`.`updated_at`, `groups`.`deleted_at`, `groups`.`name`, `groups`.`max_storage`, `groups`.`speed_limit`, `groups`.`permissions`, `groups`.`settings`, `groups`.`storage_policy_id` FROM `groups` WHERE `groups`.`id` IN (?) AND `groups`.`deleted_at` IS NULL",
+      "rep": 2,
+      "q": {
+        "1": 1,
+        "5": 1,
+        "20": 1
+      },
+      "d": {
+        "1": 1,
+        "5": 1,
+        "20": 1
+      },
+      "read_growth_predicate": false,
+      "distinct_growth_predicate": false
+    },
+    {
+      "sql_template": "SELECT `id`, `created_at`, `updated_at`, `type`, `name`, `owner_id`, `size`, `primary_entity`, `file_children`, `is_symbolic`, `props`, `storage_policy_files` FROM `files` WHERE `id` = ?",
+      "rep": 1,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `id`, `created_at`, `updated_at`, `type`, `name`, `owner_id`, `size`, `primary_entity`, `file_children`, `is_symbolic`, `props`, `storage_policy_files` FROM `files` WHERE `id` = ?",
+      "rep": 2,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `metadata`.`id`, `metadata`.`created_at`, `metadata`.`updated_at`, `metadata`.`deleted_at`, `metadata`.`name`, `metadata`.`value`, `metadata`.`file_id`, `metadata`.`is_public` FROM `metadata` WHERE (`metadata`.`is_public` AND `metadata`.`file_id` IN (?)) AND `metadata`.`deleted_at` IS NULL",
+      "rep": 1,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `metadata`.`id`, `metadata`.`created_at`, `metadata`.`updated_at`, `metadata`.`deleted_at`, `metadata`.`name`, `metadata`.`value`, `metadata`.`file_id`, `metadata`.`is_public` FROM `metadata` WHERE (`metadata`.`is_public` AND `metadata`.`file_id` IN (?)) AND `metadata`.`deleted_at` IS NULL",
+      "rep": 2,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `metadata`.`id`, `metadata`.`created_at`, `metadata`.`updated_at`, `metadata`.`deleted_at`, `metadata`.`name`, `metadata`.`value`, `metadata`.`file_id`, `metadata`.`is_public` FROM `metadata` WHERE (`metadata`.`is_public` AND `metadata`.`file_id` IN (?, ?)) AND `metadata`.`deleted_at` IS NULL",
+      "rep": 1,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `metadata`.`id`, `metadata`.`created_at`, `metadata`.`updated_at`, `metadata`.`deleted_at`, `metadata`.`name`, `metadata`.`value`, `metadata`.`file_id`, `metadata`.`is_public` FROM `metadata` WHERE (`metadata`.`is_public` AND `metadata`.`file_id` IN (?, ?)) AND `metadata`.`deleted_at` IS NULL",
+      "rep": 2,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC",
+      "rep": 1,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC",
+      "rep": 2,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?, ?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC",
+      "rep": 1,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `t1`.`file_id`, `entities`.`id`, `entities`.`created_at`, `entities`.`updated_at`, `entities`.`deleted_at`, `entities`.`type`, `entities`.`source`, `entities`.`size`, `entities`.`reference_count`, `entities`.`storage_policy_entities`, `entities`.`created_by`, `entities`.`upload_session_id`, `entities`.`recycle_options` FROM `entities` JOIN `file_entities` AS `t1` ON `entities`.`id` = `t1`.`entity_id` WHERE `t1`.`file_id` IN (?, ?) AND `entities`.`deleted_at` IS NULL ORDER BY `entities`.`id` DESC",
+      "rep": 2,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `users`.`id`, `users`.`created_at`, `users`.`updated_at`, `users`.`deleted_at`, `users`.`email`, `users`.`nick`, `users`.`password`, `users`.`status`, `users`.`storage`, `users`.`two_factor_secret`, `users`.`avatar`, `users`.`settings`, `users`.`group_users` FROM `users` WHERE `users`.`id` = ? AND `users`.`deleted_at` IS NULL LIMIT 1",
+      "rep": 1,
+      "q": {
+        "1": 1,
+        "5": 1,
+        "20": 1
+      },
+      "d": {
+        "1": 1,
+        "5": 1,
+        "20": 1
+      },
+      "read_growth_predicate": false,
+      "distinct_growth_predicate": false
+    },
+    {
+      "sql_template": "SELECT `users`.`id`, `users`.`created_at`, `users`.`updated_at`, `users`.`deleted_at`, `users`.`email`, `users`.`nick`, `users`.`password`, `users`.`status`, `users`.`storage`, `users`.`two_factor_secret`, `users`.`avatar`, `users`.`settings`, `users`.`group_users` FROM `users` WHERE `users`.`id` = ? AND `users`.`deleted_at` IS NULL LIMIT 1",
+      "rep": 2,
+      "q": {
+        "1": 1,
+        "5": 1,
+        "20": 1
+      },
+      "d": {
+        "1": 1,
+        "5": 1,
+        "20": 1
+      },
+      "read_growth_predicate": false,
+      "distinct_growth_predicate": false
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "purpose": "Separate source-fact supplement requested by root. No reruns, frozen result edits, final labels or detector comparisons.",
+  "scope": "Completed batch01/02 cases with writes, RMW or material iteration-state constraints; batch03 supplement will follow its evidence review.",
+  "rule": "Writes near a call do not by themselves exclude an independent read route. Distinguish writes inside the designated callee, caller writes, and whether earlier iterations can affect later reads. Identifying an independent route is not a formal all-workload equivalence proof.",
+  "packets": [
+    {
+      "packet_id": "RV-008",
+      "writes_inside_target": true,
+      "caller_writes": "DelUser deletes user and each parent comment before DelCommentChildren.",
+      "read_route": "DelCommentChildren first recursively materializes descendants via child-ID and child-row reads, then deletes those descendants.",
+      "independent_route": "For disjoint root subtrees, previously deleted other-root descendants do not change the next root's child-ID lookup; this is the observed fixture.",
+      "barrier": "Nested traversal discovers later descendant IDs from earlier results. Overlapping ancestor/descendant roots can see prior deletions; cached child lists and invalidation matter.",
+      "source_refs": [
+        "ArtalkJS/Artalk internal/dao/query_del.go:40,103",
+        "internal/dao/query_find.go:65,84,90"
+      ]
+    },
+    {
+      "packet_id": "RV-014",
+      "writes_inside_target": false,
+      "caller_writes": "discardAttachments579 reads current attachment;583 deletes it after owner/unbound validation.",
+      "independent_route": "Distinct UIDs identify distinct attachment rows. Deleting one EXTERNAL attachment does not change the next distinct row's lookup in the observed fixture.",
+      "barrier": "Repeated UIDs would observe absence after earlier deletion. Other storage cleanup side effects need separate analysis; no unconditional prefetch equivalence.",
+      "source_refs": [
+        "usememos/memos server/api/v1/user_service_memo_import.go:573"
+      ]
+    },
+    {
+      "packet_id": "RV-015",
+      "writes_inside_target": true,
+      "caller_writes": "Entity is deleted only after all attachment calls.",
+      "read_route": "AttachmentRepo.Delete first validates attachment/group at543. External-link branch then deletes by ID. Local-file branch separately reads all attachments sharing Path and possibly thumbnail.",
+      "independent_route": "Distinct external-link attachment IDs yield independent owner-validation reads while parent entity remains; observed fixture uses this route.",
+      "barrier": "Local path-sharing count is explicitly latest-state dependent: earlier deletion changes whether len(all)==1 and whether the file/thumbnail is removed. That barrier does not erase the separate independent validation-read route.",
+      "source_refs": [
+        "homebox backend/internal/data/repo/repo_entities.go:1533",
+        "backend/internal/data/repo/repo_item_attachments.go:538"
+      ]
+    },
+    {
+      "packet_id": "RV-016",
+      "writes_inside_target": "Possible recursively; absent-menu branch creates menu, parameters and buttons.",
+      "caller_writes": "Parent existing lookup selects recursive111 branch; other iterations can create menus.",
+      "independent_route": "Observed existing roots and existing children execute only distinct read lookups inside target, with no intervening writes. This remains a read route despite the helper's broader create behavior.",
+      "barrier": "Missing parents generate IDs needed for child creation; duplicate name/path keys observe earlier inserts. Recursive hierarchy and deduplication must be preserved.",
+      "source_refs": [
+        "gin-vue-admin server/service/system/sys_version.go:104"
+      ]
+    },
+    {
+      "packet_id": "RV-030",
+      "writes_inside_target": false,
+      "caller_writes": "First108 is a query; missing branch134 creates menu and later association rows, then recursively processes children.",
+      "independent_route": "Existing distinct menu keys in the observed tree produce independent reads without writes; all source keys are already present in input objects.",
+      "barrier": "Absent/repeated keys and generated parent IDs make some creation paths state dependent; nearby creation alone does not exclude existing-menu read path.",
+      "source_refs": [
+        "gin-vue-admin server/service/system/sys_version.go:104"
+      ]
+    },
+    {
+      "packet_id": "RV-029",
+      "writes_inside_target": true,
+      "caller_writes": "Notification status/email processing follows FindCreateNotify.",
+      "read_route": "FindCreateNotify queries by userID/commentID and inserts only when absent.",
+      "independent_route": "Distinct admin user IDs with the same comment identify distinct notification keys; previous-key insert does not change next-key lookup. An already-existing-notification route is also structurally possible.",
+      "barrier": "Repeated keys, concurrent creation and helper locking/caching must retain find-or-create semantics; no all-workload equivalence proof.",
+      "source_refs": [
+        "ArtalkJS/Artalk internal/dao/query_find_create.go:86",
+        "internal/notify_pusher/email.go:30"
+      ]
+    },
+    {
+      "packet_id": "RV-034",
+      "writes_inside_target": false,
+      "caller_writes": "setGroupMembers writes current user's groups via UpdateUser435 after getGroupMember429. A separate removal loop follows additions.",
+      "read_route": "getGroupMember reads user by SCIM ID and checks owner; it does not itself query/write membership or Casbin policy.",
+      "independent_route": "newSet deduplicates IDs before iteration. For distinct users in same owner with disabled syncers as observed, updating earlier user's groups does not change next user's row or owner. Thus surrounding RMW does not itself exclude an independent target read route.",
+      "barrier": "Keep per-user validation/error behavior and eventual group-policy updates; enabled synchronization hooks, concurrent changes and broader UpdateUser side effects are not formally proven equivalent.",
+      "source_refs": [
+        "casdoor scim/group_handler.go:387,417"
+      ]
+    },
+    {
+      "packet_id": "RV-037",
+      "writes_inside_target": true,
+      "caller_writes": "Import later creates/updates comment records and page state.",
+      "read_route": "findCreatePage FirstOrCreate matches siteName/pageKey before possible insert.",
+      "independent_route": "Distinct site/page keys yield separate initial lookups; existing-page route has no target insert. Observed distinct new keys do not make one insertion satisfy another key.",
+      "barrier": "Repeated page keys can reuse earlier inserted rows; generated IDs and FirstOrCreate uniqueness/error behavior remain semantic constraints.",
+      "source_refs": [
+        "ArtalkJS/Artalk internal/artransfer/importer_query.go:24",
+        "internal/artransfer/importer.go:124"
+      ]
+    },
+    {
+      "packet_id": "RV-039",
+      "writes_inside_target": true,
+      "caller_writes": "Import creates/updates comments and associated state after user lookup.",
+      "read_route": "findCreateUser matches case-insensitive name/email before possible insert.",
+      "independent_route": "Distinct normalized identities produce independent lookups; existing-user route avoids target insertion.",
+      "barrier": "Case-fold-equivalent identities may observe earlier inserted user. Preserve normalized-key deduplication, generated IDs and transaction behavior.",
+      "source_refs": [
+        "ArtalkJS/Artalk internal/artransfer/importer_query.go:11",
+        "internal/artransfer/importer.go:141"
+      ]
+    },
+    {
+      "packet_id": "RV-031",
+      "writes_inside_target": false,
+      "caller_writes": "Attachment normalizer finishes validation before outer mutation.",
+      "independent_route": "Distinct attachment UID lookups occur without per-iteration writes in the normalization loop.",
+      "barrier": "Authorization, error ordering and concurrent-state requirements remain; no pagination or stream dependency shown for selected loop.",
+      "source_refs": [
+        "usememos/memos server/api/v1/memo_attachment_service.go:279"
+      ]
+    },
+    {
+      "packet_ids": [
+        "RV-009",
+        "RV-036",
+        "RV-043",
+        "RV-045"
+      ],
+      "writes_inside_target": false,
+      "caller_writes": "Attachment mutation/deletion occurs after authorization snapshot loop, within transaction.",
+      "independent_route": "Selected snapshot/space/member lookups occur before deletion, so earlier iterations do not change later DB rows. RV009 target itself is pure NullInt32Pointer, separate from its preceding read.",
+      "barrier": "Transaction isolation, content comparison and authorization must remain. They are security/state requirements, not evidence that this read loop observes prior per-item writes.",
+      "source_refs": [
+        "usememos/memos store/db/mysql/attachment_delete.go:71,83,88",
+        "store/db/postgres/attachment_delete.go:93"
+      ]
+    },
+    {
+      "packet_id": "RV-013",
+      "writes_inside_target": false,
+      "caller_writes": "Tx constructor begins transaction; migration inserts/updates/commits inside each page and advances checkpoint.",
+      "independent_route": "No designated data-read route in Tx itself.",
+      "barrier": "Original pagination with terminal empty probe and checkpoint/transaction lifecycle; I=N+1. Neighboring Find is distinct target in RV072.",
+      "source_refs": [
+        "Cloudreve application/migrator/file.go:35,50"
+      ]
+    },
+    {
+      "packet_id": "RV-007",
+      "writes_inside_target": false,
+      "caller_writes": "RowsAffected examines real preceding DELETE result.",
+      "independent_route": "No designated data-read route; stored driver result access is separate from preceding SELECT/DELETE.",
+      "barrier": "Mutation result availability depends on prior statement; not a target N+1 read.",
+      "source_refs": [
+        "usememos/memos store/db/mysql/memo_attachment.go:114"
+      ]
+    },
+    {
+      "packet_id": "RV-026",
+      "writes_inside_target": false,
+      "caller_writes": "Original import can write, but observed oversized-content error branch fails before memo creation.",
+      "independent_route": "No target data-read route in concrete Error formatting.",
+      "barrier": "Per-item failure branch must be retained; no successful-write semantic inference.",
+      "source_refs": [
+        "usememos/memos server/api/v1/user_service_memo_import.go:170"
+      ]
+    },
+    {
+      "packet_ids": [
+        "RV-041",
+        "RV-044"
+      ],
+      "writes_inside_target": false,
+      "caller_writes": "cronTask reads Project.GetData, then SetRun, then binding lookup and Publish.",
+      "independent_route": "Static distinct-project/binding read route may be separable from task status updates, but no accepted runtime target sequence exists.",
+      "barrier": "SetRun error can skip later target; Publish side effects and task state remain. Do not derive runtime eligibility from source alone.",
+      "source_refs": [
+        "goploy cmd/server/task/deploy/deploy.go:110,118,122"
+      ]
+    },
+    {
+      "packet_id": "RV-046",
+      "writes_inside_target": false,
+      "caller_writes": "CsvImport creates tags/locations/entities and updates imported records around pure tracer getter.",
+      "independent_route": "No designated data-read route in entityServiceTracer.",
+      "barrier": "Original full run failed after one reach; structure plus partial reach remains unresolved validation.",
+      "source_refs": [
+        "homebox backend/internal/core/services/service_entities.go:315"
+      ]
+    }
+  ]
+}

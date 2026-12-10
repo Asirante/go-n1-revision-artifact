@@ -1,0 +1,5 @@
+import pathlib,subprocess,sys
+b=pathlib.Path(__file__).resolve().parent
+jobs={1:'SetConfigFields|UserConfigFields|UserConfig',4:'middlewares|WithMiddleware|Middleware',7:r'CheckCapability\(',10:'RegisterInit|RegisterInitOrder|Register.*Init|initOrder|initSlice',22:r'DeleteBatch\(',25:r'\.Scopes\(',34:'fkCols|remapFK|rewriteRow',61:r'health\.Register|func Register|registered\(',13:'authorizePostgresAttachmentMutation|DeleteAttachmentsWithPolicy',19:'getLoadedKeysInt|func.*ProjectExporter.*load',37:'GetUser.*Question|GetUser.*Answer|GetUserTop|GetUserProfile',40:'FetchRole|GetAllBasePathsFromRoles',46:'initSMTPMessengers|smtp|initSettings',52:'articleBuildArticles|func ArticleList|func.*FindPage',55:'EventHeartbeatCreate|func.*GetLatestBySingleUser',64:'syncLdapGroups|SyncLdapGroups|ldapGroups|GetLdapGroups',67:'GetChallengeMap|ChallengeMap',58:'func ExpectedVersion|migrations =|func Register'}
+for i in map(int,sys.argv[1:]):
+ print('\n### C3-%03d'%i,flush=True);subprocess.run(['python3',str(b/'search_source.py'),'C3-%03d'%i,jobs[i]],check=True)

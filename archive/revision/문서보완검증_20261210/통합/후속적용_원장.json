@@ -1,0 +1,1183 @@
+{
+  "approval_file": "archive/revision\\문서보완검증_20261210\\quality_review\\approvals.json",
+  "approval_sha256": "2bee0b55034961b18967cd654d17a7c57581e76c45425beea9b3db13899b6c5d",
+  "applied": [
+    {
+      "packet_id": "RV-041",
+      "unit_id": "V024-5",
+      "previous_final": "가능성 높음",
+      "followup_final": "가능성 높음",
+      "label_changed": false,
+      "previous_how": "재심 검증 보류(기존 유지): AI 3개 일치",
+      "followup_how": "후속 실행 검증(과거결과 열람·AI보조): RV-041",
+      "result_sha256": "f949309e5ffacc3c54ae25ba11643ccd37ef54f4319dee9c868b189fcc483d60",
+      "quality_approval_and_scope": {
+        "packet_id": "RV-041",
+        "accepted": true,
+        "result_file": "goploy/RV-041.json",
+        "result_sha256": "f949309e5ffacc3c54ae25ba11643ccd37ef54f4319dee9c868b189fcc483d60",
+        "reason": "서버 연결 SELECT는 project_server와 server를 읽는다. 같은 반복의 writes는 project_task, project, publish_trace이며 읽은 연결/서버 행을 갱신하지 않는다. 루프는 채널 소비·pagination이 아닌 materialized task 목록이다. 해당 읽기에 강제되는 최신상태 재조회 또는 이전 결과 의존 근거가 없어 일반 읽기로 수용. 전체 배포의 batch 의미보존 보장은 아님.",
+        "recommended_label": "양성",
+        "quality_report": "goploy.json",
+        "blinded": false,
+        "human_expert_review": false,
+        "execution_round": "previous_followup_20261210",
+        "counts_as_new_execution_in_document_round": false,
+        "executor_proposed_label": "양성",
+        "evidence_kind": "new_followup_execution",
+        "reuse_verification": null,
+        "result_protocol_success": null,
+        "result_execution_scope_exception": null,
+        "result_limitations": [
+          "Queued deployment tasks never executed; observation covers actual cronTask database and enqueue path.",
+          "RMW reclassification is operational interpretation, not automatically original AI inference error."
+        ]
+      }
+    },
+    {
+      "packet_id": "RV-044",
+      "unit_id": "V024-1",
+      "previous_final": "가능성 높음",
+      "followup_final": "반복 쓰기",
+      "label_changed": true,
+      "previous_how": "재심 검증 보류(기존 유지): AI 3개 일치",
+      "followup_how": "후속 실행 검증(과거결과 열람·AI보조): RV-044",
+      "result_sha256": "22eae497c41760e835735fe61d80d1bcc0fb0257abed161397efef9de4ea6dc2",
+      "quality_approval_and_scope": {
+        "packet_id": "RV-044",
+        "accepted": true,
+        "result_file": "goploy/RV-044.json",
+        "result_sha256": "22eae497c41760e835735fe61d80d1bcc0fb0257abed161397efef9de4ea6dc2",
+        "reason": "소스가 조회한 project에 PublisherID/Name, DeployState, LastPublishToken을 설정 후 같은 project.ID로 Publish UPDATE한다. 로그의 SELECT 인자 ID와 UPDATE 마지막 id를 전부 대응 확인. 같은 행 읽기-수정-쓰기 운영 기준에 부합하며 binding행을 읽는041과 구분한다. DB와 반환값을 소비하는 정상 경로의 재분류이지 원 AI 오류의 자동 확정이 아니다.",
+        "recommended_label": "반복 쓰기",
+        "quality_report": "goploy.json",
+        "blinded": false,
+        "human_expert_review": false,
+        "execution_round": "previous_followup_20261210",
+        "counts_as_new_execution_in_document_round": false,
+        "executor_proposed_label": "반복쓰기",
+        "evidence_kind": "new_followup_execution",
+        "reuse_verification": null,
+        "result_protocol_success": null,
+        "result_execution_scope_exception": null,
+        "result_limitations": [
+          "Queued deployment tasks never executed; observation covers actual cronTask database and enqueue path.",
+          "RMW reclassification is operational interpretation, not automatically original AI inference error."
+        ]
+      }
+    },
+    {
+      "packet_id": "RV-011",
+      "unit_id": "V172-3",
+      "previous_final": "가능성 높음",
+      "followup_final": "반복 쓰기",
+      "label_changed": true,
+      "previous_how": "재심 검증 보류(기존 유지): AI 3개 일치",
+      "followup_how": "후속 실행 검증(과거결과 열람·AI보조): RV-011",
+      "result_sha256": "82be68d01b960cd621dbd586af527fa57f5d6c1aa7305542e41ade5687d15740",
+      "quality_approval_and_scope": {
+        "packet_id": "RV-011",
+        "accepted": true,
+        "result_file": "homebox/RV-011/result.json",
+        "result_sha256": "82be68d01b960cd621dbd586af527fa57f5d6c1aa7305542e41ade5687d15740",
+        "reason": "CheckRef의 SELECT는 원294와 구체 repository stack에 함께 귀속되고 실제 groupUUID/import_ref 값이 N개 구별된다. 두 반복 q=d=1,5,20. 동일 group/ref를 가진 entity INSERT 및 그 id의 UPDATE를 로그에서 대응 확인했다. 소스도 CheckRef 후 createRequired 분기와 같은 ref Create/GetByRef 및 UpdateByGroup을 연결한다. 동일 키 존재 확인 후 생성하는 조회를 반복 쓰기로 보는 공통 운영 기준에 부합한다.",
+        "recommended_label": "반복 쓰기",
+        "quality_report": "homebox.json",
+        "blinded": false,
+        "human_expert_review": false,
+        "execution_round": "previous_followup_20261210",
+        "counts_as_new_execution_in_document_round": false,
+        "executor_proposed_label": "반복쓰기",
+        "evidence_kind": "new_followup_execution",
+        "reuse_verification": null,
+        "result_protocol_success": null,
+        "result_execution_scope_exception": null,
+        "result_limitations": [
+          "AI-assisted followup after previous results/harnesses were viewed; not blinded or human expert validation.",
+          "Only stated valid local synthetic fixture; transport/auth, file attachments and external service paths not exercised.",
+          "Original source and modules unchanged; prior evidence and study labels/statistics not modified.",
+          "No general semantic equivalence or batching-safety claim."
+        ]
+      }
+    },
+    {
+      "packet_id": "RV-046",
+      "unit_id": "V172-10",
+      "previous_final": "아님",
+      "followup_final": "아님",
+      "label_changed": false,
+      "previous_how": "재심 검증 보류(기존 유지): AI 3개 일치",
+      "followup_how": "후속 실행 검증(과거결과 열람·AI보조): RV-046",
+      "result_sha256": "4108f239ae14dcff550e09f135a2759f3c1db9189e62fe979a35e5731804f49d",
+      "quality_approval_and_scope": {
+        "packet_id": "RV-046",
+        "accepted": true,
+        "result_file": "homebox/RV-046/result.json",
+        "result_sha256": "4108f239ae14dcff550e09f135a2759f3c1db9189e62fe979a35e5731804f49d",
+        "reason": "정확한 지정 entityServiceTracer()는 tags branch315에서 N회 도달했고 전체 import는 완료했다. 모든 기록 SQL에서 해당 accessor stack은 없고 주변 태그·entity SQL은 분리했다. 고정 본문은 otel.Tracer(service)에 위임하며 의존성 기본 provider의 캐시/생성 경로를 확인했다.",
+        "recommended_label": "음성",
+        "quality_report": "homebox.json",
+        "blinded": false,
+        "human_expert_review": false,
+        "execution_round": "previous_followup_20261210",
+        "counts_as_new_execution_in_document_round": false,
+        "executor_proposed_label": "음성",
+        "evidence_kind": "new_followup_execution",
+        "reuse_verification": null,
+        "result_protocol_success": null,
+        "result_execution_scope_exception": null,
+        "result_limitations": [
+          "AI-assisted followup after previous results/harnesses were viewed; not blinded or human expert validation.",
+          "Only stated valid local synthetic fixture; transport/auth, file attachments and external service paths not exercised.",
+          "Original source and modules unchanged; prior evidence and study labels/statistics not modified.",
+          "No general semantic equivalence or batching-safety claim."
+        ]
+      }
+    },
+    {
+      "packet_id": "RV-066",
+      "unit_id": "V142-1",
+      "previous_final": "가능성 높음",
+      "followup_final": "가능성 높음",
+      "label_changed": false,
+      "previous_how": "재심 검증 보류(기존 유지): AI 3개 일치",
+      "followup_how": "후속 실행 검증(과거결과 열람·AI보조): RV-066",
+      "result_sha256": "03bf8a7607dce6008d1956aafe8e7871a8804fe7b6e2c2948cc7b8c0c96e59e0",
+      "quality_approval_and_scope": {
+        "packet_id": "RV-066",
+        "accepted": true,
+        "result_file": "listmonk/RV-066/result.json",
+        "result_sha256": "03bf8a7607dce6008d1956aafe8e7871a8804fe7b6e2c2948cc7b8c0c96e59e0",
+        "reason": "실제 저장 사용자와 제한된 list 권한 경로에서 원623 checkCampaignPerm과 core.CampaignHasLists SQL이 함께 귀속된다. 실제 인자 campaign ID1..N 및 고정 허용list {1}, I=q=d=N을 두 번씩 확인. 지정 permission path에 쓰기·cursor·페이지·최신상태 재조회 의존은 없다. 별도 analytics CTE는648줄이어서 목표에서 제외했다.",
+        "recommended_label": "양성",
+        "quality_report": "listmonk.json",
+        "blinded": false,
+        "human_expert_review": false,
+        "execution_round": "previous_followup_20261210",
+        "counts_as_new_execution_in_document_round": false,
+        "executor_proposed_label": "양성",
+        "evidence_kind": "new_followup_execution",
+        "reuse_verification": null,
+        "result_protocol_success": null,
+        "result_execution_scope_exception": null,
+        "result_limitations": [
+          "After-results followup by an AI agent, not blinded or independent human validation.",
+          "Only the supported local fixture path; authentication middleware and live concurrent permission changes outside observation.",
+          "Original labels/statistics are untouched; proposed classification requires administrator integration.",
+          "No proof of semantic equivalence for a proposed bulk permission query."
+        ]
+      }
+    },
+    {
+      "packet_id": "RV-109",
+      "unit_id": "V236-1",
+      "previous_final": "아님",
+      "followup_final": "아님",
+      "label_changed": false,
+      "previous_how": "재심 검증 보류(기존 유지): AI 3개 일치",
+      "followup_how": "후속 실행 검증(과거결과 열람·AI보조): RV-109",
+      "result_sha256": "1499e8620388c34a65293f35b30da85a05abba86ce9a3a14f25b2561960e274a",
+      "quality_approval_and_scope": {
+        "packet_id": "RV-109",
+        "accepted": true,
+        "result_file": "listmonk/RV-109/result.json",
+        "result_sha256": "1499e8620388c34a65293f35b30da85a05abba86ce9a3a14f25b2561960e274a",
+        "reason": "실제 원 호출 및 C4 keyset pagination/stream 제외 근거 수용. 일반 I=N/kN 조건은 불충족(strict_protocol_success=false)이며 관리자 사후 terminal empty 예외 수용에 한정한다. 출판 공개 및 RV109 제외 protocol-strict 민감도 분석 필요.",
+        "recommended_label": "음성",
+        "quality_report": "listmonk.json",
+        "blinded": false,
+        "human_expert_review": false,
+        "source_structural_accepted": true,
+        "strict_protocol_success": false,
+        "pending_terminal_exception_approval": false,
+        "administrative_exception_file": "quality_review/RV-109_관리자_예외판단.json",
+        "administrative_exception_sha256": "f2cf8b14acee47785493aa99e40aaeb438788ba86e8b5d4882e945d1ea59d1bc",
+        "execution_round": "previous_followup_20261210",
+        "counts_as_new_execution_in_document_round": false,
+        "original_quality_accepted": true,
+        "generic_I_protocol_success": false,
+        "acceptance_scope": "post_result_administrator_exception_for_execution_and_C4_only",
+        "administrator_exception_file": "archive/revision\\문서보완검증_20261210\\quality_review\\RV-109_관리자_예외판단.json",
+        "administrator_exception_sha256": "f2cf8b14acee47785493aa99e40aaeb438788ba86e8b5d4882e945d1ea59d1bc",
+        "administrator_exception": {
+          "time": "2026-12-10T21:21:13.703173+09:00",
+          "packet_id": "RV-109",
+          "administrator_blinded": false,
+          "human_expert_review": false,
+          "result_sha256": "1499e8620388c34a65293f35b30da85a05abba86ce9a3a14f25b2561960e274a",
+          "decision": "accept_limited_execution_and_C4_evidence",
+          "strict_I_protocol_success": false,
+          "reason": "The real export uses a terminal empty page, hence I=C=q=N+1, documented in case plan before execution. All6 actual calls and bound cursor values are observed; source establishes C4 keyset pagination/stream exclusion. C4 negative does not require a positive growth inference. Accept actual execution plus C4 basis, without claiming conformity to generic I=N/kN rule.",
+          "registration_status": "Individual accounting was prospectively documented; acceptance as exception to generic protocol is a post-result administrator decision.",
+          "publication_disclosure_required": true,
+          "sensitivity_required": "Also retain exclusion of RV109 from accepted followup set as protocol-strict sensitivity; no change to original sample or forecasts."
+        },
+        "executor_proposed_label": "음성",
+        "evidence_kind": "new_followup_execution",
+        "reuse_verification": null,
+        "result_protocol_success": null,
+        "result_execution_scope_exception": null,
+        "result_limitations": [
+          "After-results followup by an AI agent, not blinded or independent human validation.",
+          "Only the supported local fixture path; authentication middleware and live concurrent permission changes outside observation.",
+          "Original labels/statistics are untouched; proposed classification requires administrator integration.",
+          "N109 iterator count includes terminal empty fetch; the strict I(N)=N checklist needs this explicit accounting exception."
+        ]
+      }
+    },
+    {
+      "packet_id": "RV-018",
+      "unit_id": "V258-3",
+      "previous_final": "아님",
+      "followup_final": "아님",
+      "label_changed": false,
+      "previous_how": "재심 검증 보류(기존 유지): AI 3개 일치",
+      "followup_how": "후속 기존 실행 근거 재연결(과거결과 열람·AI보조): RV-018",
+      "result_sha256": "a84546f0479246bcce5f3f7376472097a93933b7f2b0a356b868080787cd29a2",
+      "quality_approval_and_scope": {
+        "packet_id": "RV-018",
+        "accepted": true,
+        "result_file": "quality_review/reuse_RV-018.json",
+        "result_sha256": "a84546f0479246bcce5f3f7376472097a93933b7f2b0a356b868080787cd29a2",
+        "reason": "원 GetObjectTimeline을 실행한 RV028의 여섯 로그에서 원141 블록이 N회 도달했다. 실제 정상 config93 edited 분기로 N개 revision comment를 반환했다. formatActivity433-449의 완전한 정적 본문은 문자열 비교/상수 반환만 수행한다. RV028의 revision SQL 계수를 RV018에 전용하지 않고, 원 호출 도달과 C1 소스 폐쇄성을 결합한다.",
+        "recommended_label": "음성",
+        "status": "existing_execution_evidence_reused",
+        "independent_new_experiment_count": 0,
+        "same_fixed_source": true,
+        "actual_target_coverage_verified": true,
+        "provenance_source_packet": "RV-028",
+        "blinded": false,
+        "human_expert_review": false,
+        "execution_round": "previous_followup_20261210",
+        "counts_as_new_execution_in_document_round": false,
+        "executor_proposed_label": "음성",
+        "evidence_kind": "existing_execution_reuse",
+        "reuse_verification": {
+          "retained_run_count": 6,
+          "source_packet": "RV-028",
+          "all_evidence_hashes_verified": true,
+          "original_callsite_coverage_verified": true,
+          "new_independent_experiments": 0,
+          "evidence_hashes": [
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\n1_r1.log",
+              "sha256": "8300b1dc4f266fab000da16df836c919c26e08222ced2ef92e07d9685986a466"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\n1_r1.cover",
+              "sha256": "61b3fb3826cbab58d35949aa9ce2c47457ffb2a667d7773cf74a820bcaf5b903"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\n1_r1.command.json",
+              "sha256": "30093d32af9ef5a3de0f478d2a79570dedb905cacb2df96bfe8b08fa413cf7f8"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\n1_r2.log",
+              "sha256": "d4399c9ced062f90ad8f29025d23b112e920847965aaef095e01a6298912dab2"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\n1_r2.cover",
+              "sha256": "61b3fb3826cbab58d35949aa9ce2c47457ffb2a667d7773cf74a820bcaf5b903"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\n1_r2.command.json",
+              "sha256": "2a96624ebd395e0554c8378a27a8957e5d7c1df65310e0af49e850dd4cfff5c2"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\n5_r1.log",
+              "sha256": "c7842c766400df56a5a6b28f1494b0d848bfdaf5e69c89a56c04bce943ce6e71"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\n5_r1.cover",
+              "sha256": "3dcf5d34ed5db74ba7fc5ee00b9f5a15a2fe799b78d8fca6d94b27cfb31720da"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\n5_r1.command.json",
+              "sha256": "4dfb788c9e6632744863966c6fad13d2ecdc795247ff88d5ae186708861c6c42"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\n5_r2.log",
+              "sha256": "05678abfe2d9630284af091bb4c7d44d602e7d856380aefd1d9b448fd2bb5007"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\n5_r2.cover",
+              "sha256": "3dcf5d34ed5db74ba7fc5ee00b9f5a15a2fe799b78d8fca6d94b27cfb31720da"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\n5_r2.command.json",
+              "sha256": "7830abc9fc9d35b52430fe532d90bb019fce9486836ace712ff385431b59062e"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\n20_r1.log",
+              "sha256": "8cde102ead64d0c51e5994ddfc2a8f2d93ce700c9f5741b5d9fba1d91fdd9bca"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\n20_r1.cover",
+              "sha256": "9d5d93b71ffc7d0bf7f19f43189a4cf20e78ad8750d989fd0ddffdcfb027f164"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\n20_r1.command.json",
+              "sha256": "53aac775251fc4694ba35e6db752fbfc3b7ff6e2c835c49c6b5b2e9775c8599a"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\n20_r2.log",
+              "sha256": "bd59a68e6c4e0b03dcb47906b2333763477ca2cae8991e61d2d4e1c3078b330d"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\n20_r2.cover",
+              "sha256": "9d5d93b71ffc7d0bf7f19f43189a4cf20e78ad8750d989fd0ddffdcfb027f164"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\n20_r2.command.json",
+              "sha256": "8c92bd8874212bc5df77c752c0dfa8df8e9a44ba452f298c363d3912970f9410"
+            },
+            {
+              "path": "archive/revision\\후속검증_20261210\\source_review\\RV-018.json",
+              "sha256": "3197c96c351612f2ff22014acc32fdbaa76454147be48473b87277a2eb383ca2"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\executed_harness.go",
+              "sha256": "7a75558399b6c089b14fb002973fae4abb53cd3571df7a3fdd8e1440cbc281fa"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\target_source.go",
+              "sha256": "9cbd399ad38e78f2cd64a44830ac9fb91a46da3bc62ef0213ae7811ab6b4809d"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\executor_b\\RV-028\\result.json",
+              "sha256": "092b0a29287465b54fd588262e78dd504a6c059925be2758d6230f0449c21c96"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch02\\quality_review\\packet_reviews.json",
+              "sha256": "7be4c08bfae34553427df01c017c89f9bd9c4ea6891804f48d9ded1ffa891c27"
+            },
+            {
+              "path": "archive/revision\\문서보완검증_20261210\\source_review\\sources\\answer\\internal\\service\\activity\\activity.go",
+              "sha256": "9cbd399ad38e78f2cd64a44830ac9fb91a46da3bc62ef0213ae7811ab6b4809d"
+            },
+            {
+              "path": "archive/revision\\문서보완검증_20261210\\source_review\\sources\\answer\\internal\\base\\constant\\acticity.go",
+              "sha256": "e4ef5f0f4829bc0b441a258c9b9c62e79ffa4efc9c42055ed337bc81b3fbcc0b"
+            }
+          ]
+        },
+        "result_protocol_success": null,
+        "result_execution_scope_exception": null,
+        "result_limitations": [
+          "RV018 기존 configID1 fixture의 결함을 수정한 새 실험이 아니다. RV028의 기존 정상 실행을 사후 연결했다.",
+          "SQL stack에 formatActivity가 없는 관측만으로 무DB를 증명하지 않는다. 무DB 판정은 완전한 정적 함수 본문으로 뒷받침한다.",
+          "같은 여섯 프로세스는 RV028과 공유하므로 새 독립 실험 또는 새 실행 횟수로 합산하지 않는다."
+        ]
+      }
+    },
+    {
+      "packet_id": "RV-003",
+      "unit_id": "V259-4",
+      "previous_final": "아님",
+      "followup_final": "아님",
+      "label_changed": false,
+      "previous_how": "재심 검증 보류(기존 유지): AI 3개 일치",
+      "followup_how": "후속 기존 실행 근거 재연결(과거결과 열람·AI보조): RV-003",
+      "result_sha256": "c6ce307ccac4aaf6b66add488ac104a21f4380a6bb1533e16a5f8364d3b9f040",
+      "quality_approval_and_scope": {
+        "packet_id": "RV-003",
+        "accepted": true,
+        "result_file": "quality_review/reuse_RV-003.json",
+        "result_sha256": "c6ce307ccac4aaf6b66add488ac104a21f4380a6bb1533e16a5f8364d3b9f040",
+        "reason": "RV050은 helper만이 아니라 실제 SlaveCreateArchiveTask.Do를 완료하고 ZIP N개 엔트리를 검증했다. 원625를 포함하는623-628의 straight-line 블록이 N회 도달했다. WithEntity의 정적 구현은 closure 생성이며 Apply도 메모리 필드 대입뿐이다. 지정 호출에 한한 C1 음성 근거와 실제 도달의 결합을 수용한다.",
+        "recommended_label": "음성",
+        "status": "existing_execution_evidence_reused",
+        "independent_new_experiment_count": 0,
+        "same_fixed_source": true,
+        "actual_target_coverage_verified": true,
+        "provenance_source_packet": "RV-050",
+        "blinded": false,
+        "human_expert_review": false,
+        "execution_round": "previous_followup_20261210",
+        "counts_as_new_execution_in_document_round": false,
+        "executor_proposed_label": "음성",
+        "evidence_kind": "existing_execution_reuse",
+        "reuse_verification": {
+          "retained_run_count": 6,
+          "source_packet": "RV-050",
+          "all_evidence_hashes_verified": true,
+          "original_callsite_coverage_verified": true,
+          "new_independent_experiments": 0,
+          "evidence_hashes": [
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\n1_r1.log",
+              "sha256": "157e312a13a46277458b14c4c16d40489b27131a2dcd35f54dc8182e42d74cf7"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\n1_r1.cover",
+              "sha256": "f138e0561e8c8b28d5720c777ade4adaf4a42842dae1adb70681b23bf79d4f78"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\n1_r1.command.json",
+              "sha256": "baabfe636663a672dab5ad7c978ec15d47cd0f386e79f167b78c4d9153bc6849"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\n1_r2.log",
+              "sha256": "2deaa606c45e44fd26c4dbc361229e647de1a7780f5252e11245048ff71b08fb"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\n1_r2.cover",
+              "sha256": "f138e0561e8c8b28d5720c777ade4adaf4a42842dae1adb70681b23bf79d4f78"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\n1_r2.command.json",
+              "sha256": "ac631de444f04953381709ac20e480a498fc690c737cf834e8a146e9f203d83d"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\n5_r1.log",
+              "sha256": "e5961738aeca5cecfc3e569064e0a6bc77649242915a82317e3d8de268a0893d"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\n5_r1.cover",
+              "sha256": "4d0ebad6395995dd054dd79cebe0ddb5bd935d343daafbddaabd601ba0c7a9b0"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\n5_r1.command.json",
+              "sha256": "e496bcd4659850282f632b3793e15724dd11e407ca67bbcd998c0c8a75989f81"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\n5_r2.log",
+              "sha256": "aefbab9e11eb325eb67a1b088444a476ca48ef5f550dcb10ff12ba2d41c24c59"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\n5_r2.cover",
+              "sha256": "4d0ebad6395995dd054dd79cebe0ddb5bd935d343daafbddaabd601ba0c7a9b0"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\n5_r2.command.json",
+              "sha256": "756ce88c4f59d9086b4493acd4006d9540798788d80cef053a83352cd2301e08"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\n20_r1.log",
+              "sha256": "874d24c6ce617a1479cd0b5a6f1180db7c8ebc9d9576e94708eab7bffcbad215"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\n20_r1.cover",
+              "sha256": "bb858275b3c02d79377f264139c01ad1ce4554b5b28ea7bfc2e06bbf2b70ed8b"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\n20_r1.command.json",
+              "sha256": "0683d72ac9dd8612ded7659d7d6debeed0641fb8e0fbfb836884e990979552ae"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\n20_r2.log",
+              "sha256": "bcd70f7ee896aba2e8a3cdb904a452045056e37830cff49698a1dc0c09c99e59"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\n20_r2.cover",
+              "sha256": "bb858275b3c02d79377f264139c01ad1ce4554b5b28ea7bfc2e06bbf2b70ed8b"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\n20_r2.command.json",
+              "sha256": "cba478fb7c281608fd0f101bc329ece177695d89e9259e046347abbf7b4e3920"
+            },
+            {
+              "path": "archive/revision\\후속검증_20261210\\source_review\\RV-003.json",
+              "sha256": "24c2b6ed525ff942fad9a6be7b039eaeb0b7d6fb364cf431f1454d60023a52ac"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\executed_harness.go",
+              "sha256": "73364e9a1860a72a0f355ccf1a466f2468a926d4b2c54558eaea4b137e9dca39"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\target_source.go",
+              "sha256": "53a59fc01e8400b7b99348beb795a9a8f90175f25c5810e961afdbfdbee1faa4"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\executor_b\\RV-050\\result.json",
+              "sha256": "70c787140bdcb4160a221fa259f06318c783169f15ce5a0b36f0e545b41e76c7"
+            },
+            {
+              "path": "archive/revision\\독립검증\\batch03\\quality_review\\packet_reviews.json",
+              "sha256": "25ece435d6731ef5e569056111138d906e70d5c4c32c22680a524f608ac28bf7"
+            },
+            {
+              "path": "archive/revision\\문서보완검증_20261210\\source_review\\sources\\cloudreve\\pkg\\filemanager\\workflows\\archive.go",
+              "sha256": "53a59fc01e8400b7b99348beb795a9a8f90175f25c5810e961afdbfdbee1faa4"
+            },
+            {
+              "path": "archive/revision\\문서보완검증_20261210\\source_review\\sources\\cloudreve\\pkg\\filemanager\\fs\\fs.go",
+              "sha256": "510bf23cebc9cca42ca3604ebe6203be1ec7641d2b979f90b9ddfc5c80baf7c3"
+            },
+            {
+              "path": "archive/revision\\문서보완검증_20261210\\source_review\\sources\\cloudreve\\pkg\\filemanager\\manager\\manager.go",
+              "sha256": "4b5fd30b310673f5cb78f96069fc472a9df003c2e0f620797561692ba34f9993"
+            },
+            {
+              "path": "archive/revision\\문서보완검증_20261210\\source_review\\sources\\cloudreve\\pkg\\filemanager\\manager\\entity.go",
+              "sha256": "1edd8a59e1f5fd7481bb6053778db7a9b0eba1af7b3e068251cef2fb7e0ebc87"
+            }
+          ]
+        },
+        "result_protocol_success": null,
+        "result_execution_scope_exception": null,
+        "result_limitations": [
+          "RV050 summary의 q=0,d=0은 하네스 상수이며 SQL 드라이버 관측이 아니다. 이를 실측 무SQL로 사용하지 않는다.",
+          "원625는 독립 줄 계수가 아닌 원623-628 직선 블록과 완료 조건으로 도달을 증명한다.",
+          "지정 옵션 생성/적용 외 enclosing GetEntitySource 전체의 모든 경로에 일반화하지 않는다.",
+          "새 실행 성공·독립 실험으로 합산하지 않는다."
+        ]
+      }
+    },
+    {
+      "packet_id": "RV-127",
+      "unit_id": "V047-2",
+      "previous_final": "가능성 높음",
+      "followup_final": "가능성 높음",
+      "label_changed": false,
+      "previous_how": "재심 검증 보류(기존 유지): AI 3개 일치",
+      "followup_how": "후속 실행 검증(과거결과 열람·AI보조): RV-127",
+      "result_sha256": "5f48d1f23a106c9ae244bb70d55dabd85132d1bee3f9cc3a7d5410729a08fefe",
+      "quality_approval_and_scope": {
+        "packet_id": "RV-127",
+        "accepted": true,
+        "result_file": "memos/RV-127.json",
+        "result_sha256": "5f48d1f23a106c9ae244bb70d55dabd85132d1bee3f9cc3a7d5410729a08fefe",
+        "reason": "사전 존재하고 archive에 포함되지 않은 서로 다른 부모의 조회 경로에 한정한다. 부모 조회는 자식 생성 전에 이루어지며, 모든 기록 write는 다른 UID의 새 memo INSERT와 새 child->existing parent COMMENT 관계 INSERT뿐이다. 부모 memo 행에 UPDATE/DELETE가 없다. 조회한 부모의 식별자를 새 관계에 쓰는 동작은 동일 부모 행의 읽기-수정-쓰기가 아니다. materialized archive 반복으로 stream/pagination이 아니며 해당 경로의 부모 상태는 앞선 자식 생성 결과에 의존하지 않는다. 따라서 혼합 쓰기 안의 별개 행 읽기에 대한 일반 C4 읽기 기준을 수용한다.",
+        "recommended_label": "양성",
+        "quality_report": "memos.json",
+        "blinded": false,
+        "human_expert_review": false,
+        "execution_round": "previous_followup_20261210",
+        "counts_as_new_execution_in_document_round": false,
+        "executor_proposed_label": "양성",
+        "evidence_kind": "new_followup_execution",
+        "reuse_verification": null,
+        "result_protocol_success": null,
+        "result_execution_scope_exception": null,
+        "result_limitations": [
+          "Original no-parent create branch remains same-row post-create read evidence; it does not negate separately demonstrated parent read path.",
+          "No whole-import batching transformation or semantic equivalence tested."
+        ]
+      }
+    },
+    {
+      "packet_id": "RV-012",
+      "unit_id": "V125-2",
+      "previous_final": "가능성 높음",
+      "followup_final": "가능성 높음",
+      "label_changed": false,
+      "previous_how": "재심 검증 보류(기존 유지): AI 3개 일치",
+      "followup_how": "후속 실행 검증(과거결과 열람·AI보조): RV-012",
+      "result_sha256": "4d75128be75daaa38e7bbcc53f7729489269b65dd49e370086496cc37b59ce63",
+      "quality_approval_and_scope": {
+        "packet_id": "RV-012",
+        "accepted": true,
+        "recommended_label": "양성",
+        "result_file": "homebox_writefreely/RV-012/result.json",
+        "result_sha256": "4d75128be75daaa38e7bbcc53f7729489269b65dd49e370086496cc37b59ce63",
+        "quality_review_file": "quality_review/RV-012_읽기전용검토.json",
+        "quality_review_sha256": "83d9403bcb57da3006993688f7d092d66926c842f5d9eade9a0d2c5cf6f8cf34",
+        "reason": "Six saved normal isolated original-handler executions, exact caller coverage and real distinct target SQL args verified; pinned production source/module hashes unchanged. AI artifact review after safety stop, not a new experiment.",
+        "execution_round": "document_followup_20261210",
+        "counts_as_new_execution_in_document_round": true,
+        "application_executions_during_approval_review": 0,
+        "executor_proposed_label": "양성",
+        "evidence_kind": "new_followup_execution",
+        "reuse_verification": null,
+        "result_protocol_success": true,
+        "result_execution_scope_exception": null,
+        "result_limitations": [
+          "Prior outcomes viewed; AI review is not blinded or human expert validation.",
+          "Fresh processes evidenced by separate saved subprocess commands and timestamps; PID was not logged.",
+          "Email-enabled predicate and absent subscription flag were exercised; actual sending, scheduling and federation were not exercised.",
+          "Approval applies to already saved evidence only; no restart/resumption of auto-classification-stopped application work.",
+          "sqlite.sql plus users.status and collections.post_signature columns matching pinned migrations v3/v10; not a full migration-run validation."
+        ]
+      }
+    },
+    {
+      "packet_id": "RV-020",
+      "unit_id": "V173-1",
+      "previous_final": "가능성 높음",
+      "followup_final": "가능성 높음",
+      "label_changed": false,
+      "previous_how": "재심 검증 보류(기존 유지): AI 3개 일치",
+      "followup_how": "후속 실행 검증(과거결과 열람·AI보조): RV-020",
+      "result_sha256": "fb318181577cedf4cb31bb1ea54e1ea4923dfca75ae1f1f3ec3417f59f83e54f",
+      "quality_approval_and_scope": {
+        "packet_id": "RV-020",
+        "accepted": true,
+        "recommended_label": "양성",
+        "result_file": "semaphore_goploy/semaphore/result.json",
+        "result_sha256": "fb318181577cedf4cb31bb1ea54e1ea4923dfca75ae1f1f3ec3417f59f83e54f",
+        "strict_protocol_success": true,
+        "reviewer": "root; different from executing author; unblinded AI evidence review",
+        "human_expert_review": false,
+        "reason": "Actual driver-bound integration IDs, successful original backup caller and q=d=I=N in all six runs. C4 review: loop accumulates read results; no per-row DB mutation or fixed small bound.",
+        "checks": [
+          {
+            "N": 1,
+            "rep": 1,
+            "read_count": 1,
+            "distinct_real_bound_values": 1,
+            "exact_source_block_count": 1
+          },
+          {
+            "N": 1,
+            "rep": 2,
+            "read_count": 1,
+            "distinct_real_bound_values": 1,
+            "exact_source_block_count": 1
+          },
+          {
+            "N": 5,
+            "rep": 1,
+            "read_count": 5,
+            "distinct_real_bound_values": 5,
+            "exact_source_block_count": 5
+          },
+          {
+            "N": 5,
+            "rep": 2,
+            "read_count": 5,
+            "distinct_real_bound_values": 5,
+            "exact_source_block_count": 5
+          },
+          {
+            "N": 20,
+            "rep": 1,
+            "read_count": 20,
+            "distinct_real_bound_values": 20,
+            "exact_source_block_count": 20
+          },
+          {
+            "N": 20,
+            "rep": 2,
+            "read_count": 20,
+            "distinct_real_bound_values": 20,
+            "exact_source_block_count": 20
+          }
+        ],
+        "pinned_files_verified": 1101,
+        "scope_limitations": [
+          "Initial attempt failed before target because observer connected to a different empty SQLite DB. Sole repair uses supported Hostname and public DSN constructor."
+        ],
+        "reviewed_at": "2026-12-10T13:20:00.821978+00:00",
+        "quality_review_file": "quality_review\\RV-020.json",
+        "quality_review_sha256": "53dc918cfa9c7466dcc3c1b29acee99fa2fa0714357de790050822181f96094a",
+        "execution_round": "document_followup_20261210",
+        "counts_as_new_execution_in_document_round": true,
+        "application_executions_during_approval_review": 0,
+        "executor_proposed_label": "양성",
+        "evidence_kind": "new_followup_execution",
+        "reuse_verification": null,
+        "result_protocol_success": null,
+        "result_execution_scope_exception": null,
+        "result_limitations": [
+          "Initial attempt failed before target because observer connected to a different empty SQLite DB. Sole repair uses supported Hostname and public DSN constructor."
+        ]
+      }
+    },
+    {
+      "packet_id": "RV-022",
+      "unit_id": "V119-3",
+      "previous_final": "아님",
+      "followup_final": "아님",
+      "label_changed": false,
+      "previous_how": "재심 검증 보류(기존 유지): AI 3개 일치",
+      "followup_how": "후속 실행 검증(과거결과 열람·AI보조): RV-022",
+      "result_sha256": "e85d1a138dcd3033a473cde9a6df7c7137f5e6afad2032e46fc27a55a12bf889",
+      "quality_approval_and_scope": {
+        "packet_id": "RV-022",
+        "accepted": true,
+        "recorded_at": "2026-12-10T13:26:31.805957+00:00",
+        "role": "다른 작성자의 후속 실행 결과에 대한 별도 품질검토",
+        "blinded": false,
+        "human_expert_review": false,
+        "exact_model_identity": "unknown",
+        "new_executions_by_quality_reviewer": 0,
+        "result_file_relative_to_H": "문서보완검증_20261210/cloudreve/RV-022.json",
+        "result_sha256": "e85d1a138dcd3033a473cde9a6df7c7137f5e6afad2032e46fc27a55a12bf889",
+        "proposed_label": "음성",
+        "strict_protocol_success": true,
+        "scope": "원 지정 호출 dbfs.WithRequiredCapabilities 자체의 C1 판단. GetDirectLink 또는 모든 저장소 드라이버 전체의 무SQL 판정이 아니다.",
+        "reason": "원 caller71, 옵션 생성128, 실제 closure 적용129가 N=1/5/20 각 2회 N번 도달했다. 고정 concrete optionFunc의 본문은 requiredCapabilities 필드 대입뿐이며 DB·다른 함수 호출이 없다. 실제 caller의 FS SELECT와 DirectLink INSERT는 따로 관측되므로 옵션 생성에 귀속하지 않는 C1 음성 근거가 충분하다.",
+        "normal_fixture_review": "실제 SQLite/Ent 스키마, persisted policy/group/user/root/file/entity와 임시 로컬 파일 사용. 공식 hashid.New가 dependency.WithHashIDEncoder로 연결되며 실제 NewFileManager.GetDirectLink가 N개의 비어 있지 않은 링크를 반환한다. 지원되는 RedirectedSource=true 설정이며 생성 URL을 요청하지 않는다.",
+        "line_correction_review": {
+          "accepted": true,
+          "original_plan_preserved": true,
+          "original_plan_sha256": "a12235b549f4ed0bc6cf6c12c8aefa7f44920018bc6c5f888eea7e0ec9b4c511",
+          "erratum_sha256": "e2265b3e61ed38a3e4199fa0277ddc85740beadb04219ef9572393a153ddd01c",
+          "wrong_line": 74,
+          "correct_line": 71,
+          "assessment": "원 계획은 처음부터 정확한 함수명 WithRequiredCapabilities와 GetDirectLink를 지정했다. 74행은 인접 오류 처리이며 실제 함수는 고정 원문71행이다. 보존된 계획의 별도 정정은 위치 오타 수정으로 타당하다. 하네스·운영 소스·입력·수용 기준을 사후 변경한 흔적은 없다."
+        },
+        "pinned_source_files_verified": 497,
+        "changed_production_files": [],
+        "pinned_git_source_checks": [
+          {
+            "path": "pkg/filemanager/manager/entity.go",
+            "sha256": "1edd8a59e1f5fd7481bb6053778db7a9b0eba1af7b3e068251cef2fb7e0ebc87",
+            "pinned_git_show_match": true
+          },
+          {
+            "path": "pkg/filemanager/fs/dbfs/options.go",
+            "sha256": "1213c6c89b22a4ffa485bdb3a059b13c4d595222ea3b54307094fc7d4564b9a5",
+            "pinned_git_show_match": true
+          }
+        ],
+        "runs": [
+          {
+            "N": 1,
+            "repetition": 1,
+            "pass": true,
+            "target_count": 1,
+            "constructor_count": 1,
+            "closure_apply_count": 1,
+            "actual_distinct_child_name_arguments": [
+              "file0000.txt"
+            ],
+            "caller_select_count": 6,
+            "caller_insert_count": 1,
+            "constructor_database_calls": 0,
+            "hashes_match": true
+          },
+          {
+            "N": 1,
+            "repetition": 2,
+            "pass": true,
+            "target_count": 1,
+            "constructor_count": 1,
+            "closure_apply_count": 1,
+            "actual_distinct_child_name_arguments": [
+              "file0000.txt"
+            ],
+            "caller_select_count": 6,
+            "caller_insert_count": 1,
+            "constructor_database_calls": 0,
+            "hashes_match": true
+          },
+          {
+            "N": 5,
+            "repetition": 1,
+            "pass": true,
+            "target_count": 5,
+            "constructor_count": 5,
+            "closure_apply_count": 5,
+            "actual_distinct_child_name_arguments": [
+              "file0000.txt",
+              "file0001.txt",
+              "file0002.txt",
+              "file0003.txt",
+              "file0004.txt"
+            ],
+            "caller_select_count": 18,
+            "caller_insert_count": 5,
+            "constructor_database_calls": 0,
+            "hashes_match": true
+          },
+          {
+            "N": 5,
+            "repetition": 2,
+            "pass": true,
+            "target_count": 5,
+            "constructor_count": 5,
+            "closure_apply_count": 5,
+            "actual_distinct_child_name_arguments": [
+              "file0000.txt",
+              "file0001.txt",
+              "file0002.txt",
+              "file0003.txt",
+              "file0004.txt"
+            ],
+            "caller_select_count": 18,
+            "caller_insert_count": 5,
+            "constructor_database_calls": 0,
+            "hashes_match": true
+          },
+          {
+            "N": 20,
+            "repetition": 1,
+            "pass": true,
+            "target_count": 20,
+            "constructor_count": 20,
+            "closure_apply_count": 20,
+            "actual_distinct_child_name_arguments": [
+              "file0000.txt",
+              "file0001.txt",
+              "file0002.txt",
+              "file0003.txt",
+              "file0004.txt",
+              "file0005.txt",
+              "file0006.txt",
+              "file0007.txt",
+              "file0008.txt",
+              "file0009.txt",
+              "file0010.txt",
+              "file0011.txt",
+              "file0012.txt",
+              "file0013.txt",
+              "file0014.txt",
+              "file0015.txt",
+              "file0016.txt",
+              "file0017.txt",
+              "file0018.txt",
+              "file0019.txt"
+            ],
+            "caller_select_count": 63,
+            "caller_insert_count": 20,
+            "constructor_database_calls": 0,
+            "hashes_match": true
+          },
+          {
+            "N": 20,
+            "repetition": 2,
+            "pass": true,
+            "target_count": 20,
+            "constructor_count": 20,
+            "closure_apply_count": 20,
+            "actual_distinct_child_name_arguments": [
+              "file0000.txt",
+              "file0001.txt",
+              "file0002.txt",
+              "file0003.txt",
+              "file0004.txt",
+              "file0005.txt",
+              "file0006.txt",
+              "file0007.txt",
+              "file0008.txt",
+              "file0009.txt",
+              "file0010.txt",
+              "file0011.txt",
+              "file0012.txt",
+              "file0013.txt",
+              "file0014.txt",
+              "file0015.txt",
+              "file0016.txt",
+              "file0017.txt",
+              "file0018.txt",
+              "file0019.txt"
+            ],
+            "caller_select_count": 63,
+            "caller_insert_count": 20,
+            "constructor_database_calls": 0,
+            "hashes_match": true
+          }
+        ],
+        "limits": [
+          "이 검토는 과거 결과를 본 뒤 이루어졌으며 가림·사람 전문가 검증이 아니다.",
+          "target q=0은 SQL 로그 누락만으로 결론 내린 것이 아니라 도달한 구체 구현의 완전한 순수 대입 구조와 함께 판단했다.",
+          "지원되는 한 provider 설정의 성공을 다른 provider의 전체 동작이나 다른 RV 항목에 일반화하지 않는다."
+        ],
+        "modified_existing_labels_statistics_manuscripts": false,
+        "result_file": "cloudreve\\RV-022.json",
+        "recommended_label": "음성",
+        "quality_review_file": "quality_review\\RV-022.json",
+        "quality_review_sha256": "cf1ec066e4003f3bfcd46ad5f6abe11f5002513229ff0a067ad9d6e5da9e054b",
+        "execution_round": "document_followup_20261210",
+        "counts_as_new_execution_in_document_round": true,
+        "application_executions_during_approval_review": 0,
+        "executor_proposed_label": "음성",
+        "evidence_kind": "new_followup_execution",
+        "reuse_verification": null,
+        "result_protocol_success": true,
+        "result_execution_scope_exception": null,
+        "result_limitations": [
+          "Past results were read; this is not blinded or human expert validation.",
+          "Neighboring filesystem reads and DirectLink writes in GetDirectLink are not SQL from the option constructor.",
+          "The supported RedirectedSource fixture proves the original option call, not every storage provider.",
+          "Plan line typo74 corrected in a separate preserved erratum to frozen call71; no post-run test changes."
+        ]
+      }
+    },
+    {
+      "packet_id": "RV-063",
+      "unit_id": "V024-4",
+      "previous_final": "아님",
+      "followup_final": "아님",
+      "label_changed": false,
+      "previous_how": "재심 검증 보류(기존 유지): AI 3개 일치",
+      "followup_how": "후속 실행 검증(과거결과 열람·AI보조): RV-063",
+      "result_sha256": "64775041ca86d01642cfcf0fb49e14bc81b7deb54a62b3cd1dc2118b49f11dad",
+      "quality_approval_and_scope": {
+        "packet_id": "RV-063",
+        "accepted": true,
+        "recommended_label": "음성",
+        "result_file": "semaphore_goploy/goploy/result.json",
+        "result_sha256": "64775041ca86d01642cfcf0fb49e14bc81b7deb54a62b3cd1dc2118b49f11dad",
+        "strict_protocol_success": true,
+        "reviewer": "root; different from executing author; unblinded AI evidence review",
+        "human_expert_review": false,
+        "reason": "Actual original error branch and concrete mysql.MySQLError observed N times; closed Error formatter contains string formatting only. Supported READ ONLY session is a predeclared operational-error condition, not healthy deployment. No external deployment was run; do not generalize receiver coverage to arbitrary user Error implementations.",
+        "checks": [
+          {
+            "N": 1,
+            "rep": 1,
+            "actual_prepare_errors": 1,
+            "exact_source_block_count": 1,
+            "SQL_attribution": "zero is concrete formatter source closure, not fabricated per-method measurement"
+          },
+          {
+            "N": 1,
+            "rep": 2,
+            "actual_prepare_errors": 1,
+            "exact_source_block_count": 1,
+            "SQL_attribution": "zero is concrete formatter source closure, not fabricated per-method measurement"
+          },
+          {
+            "N": 5,
+            "rep": 1,
+            "actual_prepare_errors": 5,
+            "exact_source_block_count": 5,
+            "SQL_attribution": "zero is concrete formatter source closure, not fabricated per-method measurement"
+          },
+          {
+            "N": 5,
+            "rep": 2,
+            "actual_prepare_errors": 5,
+            "exact_source_block_count": 5,
+            "SQL_attribution": "zero is concrete formatter source closure, not fabricated per-method measurement"
+          },
+          {
+            "N": 20,
+            "rep": 1,
+            "actual_prepare_errors": 20,
+            "exact_source_block_count": 20,
+            "SQL_attribution": "zero is concrete formatter source closure, not fabricated per-method measurement"
+          },
+          {
+            "N": 20,
+            "rep": 2,
+            "actual_prepare_errors": 20,
+            "exact_source_block_count": 20,
+            "SQL_attribution": "zero is concrete formatter source closure, not fabricated per-method measurement"
+          }
+        ],
+        "pinned_files_verified": 479,
+        "scope_limitations": [
+          "First attempt failed before app execution because ignored web/dist compile asset absent. Sole repair reuses prior embed placeholder; UI not validated.",
+          "Prepare-stage UPDATE has SQL text and real error, but no executed/bound UPDATE args. Project IDs are independently observed in preceding real SELECTs.",
+          "Zero SELECT for err.Error derives from actual concrete mysql.MySQLError formatter source, with original callsite execution corroborated; no healthy deployment claim."
+        ],
+        "reviewed_at": "2026-12-10T13:20:04.183398+00:00",
+        "quality_review_file": "quality_review\\RV-063.json",
+        "quality_review_sha256": "ec3884f0c61221b7d44771649695785e7426714f4ed696f75119ab0d0060513a",
+        "execution_round": "document_followup_20261210",
+        "counts_as_new_execution_in_document_round": true,
+        "application_executions_during_approval_review": 0,
+        "executor_proposed_label": "음성",
+        "evidence_kind": "new_followup_execution",
+        "reuse_verification": null,
+        "result_protocol_success": null,
+        "result_execution_scope_exception": null,
+        "result_limitations": [
+          "First attempt failed before app execution because ignored web/dist compile asset absent. Sole repair reuses prior embed placeholder; UI not validated.",
+          "Prepare-stage UPDATE has SQL text and real error, but no executed/bound UPDATE args. Project IDs are independently observed in preceding real SELECTs.",
+          "Zero SELECT for err.Error derives from actual concrete mysql.MySQLError formatter source, with original callsite execution corroborated; no healthy deployment claim."
+        ]
+      }
+    },
+    {
+      "packet_id": "RV-088",
+      "unit_id": "V149-2",
+      "previous_final": "아님",
+      "followup_final": "아님",
+      "label_changed": false,
+      "previous_how": "재심 검증 보류(기존 유지): AI 3개 일치",
+      "followup_how": "후속 실행 검증(과거결과 열람·AI보조): RV-088",
+      "result_sha256": "967c2f52dd7843218cbe5b789f8287fdffa2b090a8f136f3a76a7e123d9e9bfd",
+      "quality_approval_and_scope": {
+        "packet_id": "RV-088",
+        "accepted": true,
+        "recommended_label": "음성",
+        "result_file": "answer/RV-088.json",
+        "result_sha256": "967c2f52dd7843218cbe5b789f8287fdffa2b090a8f136f3a76a7e123d9e9bfd",
+        "strict_protocol_success": true,
+        "reviewer": "root; separate from executing author; unblinded AI artifact review",
+        "human_expert_review": false,
+        "reason": "Six real historical initialization-to-current Migrate paths reach original Description N times. All fixed registry entries use concrete migration; Description returns a string field only. Callback SQL/DDL at line181 is not attributed to Description at180.",
+        "instrumentation_review": "One NewDB observer-hook line and added test observer files are disclosed. Removing the hook makes data.go byte-identical to the fixed Git blob; target migrations.go and all other tracked files are unchanged.",
+        "source_integrity_checks": [
+          {
+            "copy": "copy088",
+            "files_checked": 1154,
+            "differences": [
+              "internal/base/data/data.go"
+            ]
+          },
+          {
+            "copy": "historical_copies/N20",
+            "files_checked": 818,
+            "differences": []
+          },
+          {
+            "copy": "historical_copies/N5",
+            "files_checked": 1084,
+            "differences": []
+          },
+          {
+            "copy": "historical_copies/N1",
+            "files_checked": 1131,
+            "differences": []
+          }
+        ],
+        "runs": [
+          {
+            "name": "N1_repeat1_repair1",
+            "N": 1,
+            "coverage": 1,
+            "readonly_fixture_version": 35,
+            "readonly_final_version": 36,
+            "evidence_hashes_verified": 11
+          },
+          {
+            "name": "N1_repeat2_repair1",
+            "N": 1,
+            "coverage": 1,
+            "readonly_fixture_version": 35,
+            "readonly_final_version": 36,
+            "evidence_hashes_verified": 11
+          },
+          {
+            "name": "N20_repeat1",
+            "N": 20,
+            "coverage": 20,
+            "readonly_fixture_version": 16,
+            "readonly_final_version": 36,
+            "evidence_hashes_verified": 11
+          },
+          {
+            "name": "N20_repeat2",
+            "N": 20,
+            "coverage": 20,
+            "readonly_fixture_version": 16,
+            "readonly_final_version": 36,
+            "evidence_hashes_verified": 11
+          },
+          {
+            "name": "N5_repeat1",
+            "N": 5,
+            "coverage": 5,
+            "readonly_fixture_version": 31,
+            "readonly_final_version": 36,
+            "evidence_hashes_verified": 11
+          },
+          {
+            "name": "N5_repeat2",
+            "N": 5,
+            "coverage": 5,
+            "readonly_fixture_version": 31,
+            "readonly_final_version": 36,
+            "evidence_hashes_verified": 11
+          }
+        ],
+        "repair_scope": "One historical N1 initialization timeout; one Linux-native temporary-path repair with the same binary and timeout, no DB version or key editing.",
+        "limits": [
+          "Historical initialization is supporting fixture preparation, not extra audit units.",
+          "Migration callbacks do execute SQL; only the designated Description call has no database activity.",
+          "No blind or human expert review claim."
+        ],
+        "quality_review_file": "quality_review\\RV-088.json",
+        "quality_review_sha256": "7b03fba8183db14a205a45d53b8c4ff4b0296ce500d45d3a0e8c54965f88ee29",
+        "execution_round": "document_followup_20261210",
+        "counts_as_new_execution_in_document_round": true,
+        "application_executions_during_approval_review": 0,
+        "executor_proposed_label": "음성",
+        "evidence_kind": "new_followup_execution",
+        "reuse_verification": null,
+        "result_protocol_success": true,
+        "result_execution_scope_exception": null,
+        "result_limitations": [
+          "실행은 로컬 SQLite, Go1.27.1에 한정한다. 역사 코드별 자체 go.mod/go.sum 버전과 바이너리 모듈 메타데이터를 보존했다.",
+          "Go 컴파일용 UI placeholder는 서비스되지 않았고 원 소스 파일에 포함되지 않는다.",
+          "N1 InitDB 실패를 원 대상 실행 실패로 세지 않으며 N1의 부분 DB를 성공 fixture로 재사용하지 않는다.",
+          "historical InitDB는 성공6회·실패1회, 원 target은 성공6회·실패0회다. 양자를 새 원대상 실험13회로 합산하지 않는다."
+        ]
+      }
+    }
+  ],
+  "source_only_or_incomplete_not_applied": [],
+  "round_counts": {
+    "prior_round_accepted_units": 9,
+    "current_round_accepted_units": 5,
+    "cumulative_accepted_units": 14,
+    "prior_round_new_execution_units": 7,
+    "prior_round_existing_execution_reuse_units": 2,
+    "current_round_new_execution_units": 5,
+    "cumulative_new_execution_units": 12,
+    "cumulative_existing_execution_reuse_units": 2,
+    "current_round_accepted_packets": [
+      "RV-012",
+      "RV-020",
+      "RV-022",
+      "RV-063",
+      "RV-088"
+    ],
+    "prior_round_accepted_packets": [
+      "RV-003",
+      "RV-011",
+      "RV-018",
+      "RV-041",
+      "RV-044",
+      "RV-046",
+      "RV-066",
+      "RV-109",
+      "RV-127"
+    ],
+    "execution_unit_count_is_not_process_count": true,
+    "excluded_current_packets": [
+      "RV-015",
+      "RV-054",
+      "RV-076",
+      "RV-084",
+      "RV-086",
+      "RV-113",
+      "RV-117",
+      "RV-119"
+    ]
+  },
+  "original_unresolved_unit_ids": [
+    "V024-1",
+    "V024-4",
+    "V024-5",
+    "V047-2",
+    "V062-1",
+    "V119-1",
+    "V119-13",
+    "V119-18",
+    "V119-19",
+    "V119-20",
+    "V119-3",
+    "V119-6",
+    "V125-2",
+    "V142-1",
+    "V148-1",
+    "V149-2",
+    "V161-2",
+    "V161-4",
+    "V172-10",
+    "V172-3",
+    "V173-1",
+    "V185-3",
+    "V198-2",
+    "V214-4",
+    "V236-1",
+    "V258-2",
+    "V258-3",
+    "V259-3",
+    "V259-4"
+  ],
+  "remaining_unresolved_unit_ids": [
+    "V062-1",
+    "V119-1",
+    "V119-13",
+    "V119-18",
+    "V119-19",
+    "V119-20",
+    "V119-6",
+    "V148-1",
+    "V161-2",
+    "V161-4",
+    "V185-3",
+    "V198-2",
+    "V214-4",
+    "V258-2",
+    "V259-3"
+  ]
+}

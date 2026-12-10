@@ -1,0 +1,30 @@
+{
+  "different_row_facts": "The mixed-write Regenerate callee has at least two varying read routes on tables it does not update. Do not infer whole-callee RMW solely from duration replacement.",
+  "evidence_refs": [
+    "executor_b/RV-082/repair.json",
+    "executor_b/RV-082/sql_templates.json",
+    "quality_review/per_template_read_checks.json"
+  ],
+  "failure_record": "Initial sentinel did not prove actual regeneration completion. Sole repaired attempt waited for N real duration DELETE completions and absence of Regenerate goroutine frames before window close; original failed artifacts retained.",
+  "iteration_dependency": "Original queue dispatch and per-user pending guard remain; distinct users are observed. Each job selects a current upper time bound and streams its heartbeat result. Any proposed batching must preserve job/time boundaries and streaming behavior; no formal universal equivalence claimed.",
+  "packet_id": "RV-082",
+  "read_templates": [
+    {
+      "same_iteration_write": "forceAll=true subsequently deletes all duration rows for that same user, including any latest row read, then inserts regenerated durations. Observed latest lookup is empty, but the present-row branch is same-key RMW.",
+      "table_key": "durations: latest row for user_id"
+    },
+    {
+      "same_iteration_write": "No heartbeat rows are written by this regeneration path. Later duration DELETE/INSERT targets a different table. Observed empty heartbeat streams still issue one varying-key query per user.",
+      "table_key": "heartbeats: user_id plus time interval and exclusions"
+    },
+    {
+      "same_iteration_write": "ResolveByUser is read-only on these mapping rows in the designated path; duration writes target a different table. Observed empty mapping results still satisfy per-template q/d growth.",
+      "table_key": "language_mappings: user_id"
+    }
+  ],
+  "source_refs": [
+    "muety__wakapi/services/duration.go:76-83,118-168,188-194",
+    "muety__wakapi/repositories/duration.go:84-89",
+    "muety__wakapi/repositories/heartbeat.go:89-120"
+  ]
+}

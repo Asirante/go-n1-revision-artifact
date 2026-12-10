@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-096",
+  "repository": "usememos/memos",
+  "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+  "file": "store/db/postgres/memo_relation_policy.go",
+  "loop_line": 90,
+  "call_line": 92,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "65: \tvar spaceID sql.NullInt64\n66: \tif err := tx.QueryRowContext(ctx, `SELECT id, creator_id, row_status, visibility, space_id FROM memo WHERE id = $1`, memoID).Scan(\n67: \t\t&state.id, &state.creatorID, &state.rowStatus, &state.visibility, &spaceID,\n68: \t); err != nil {\n69: \t\treturn nil, err\n70: \t}\n71: \tstate.spaceID = store.NullInt32Pointer(spaceID)\n72: \treturn state, nil\n73: }\n74: \n75: func postgresRelationAuthorizationEndpointIDs(mutation *store.MemoMutation) []int32 {\n76: \tids := make([]int32, 0, len(mutation.ReferenceRelations)+1)\n77: \tseen := make(map[int32]struct{}, len(mutation.ReferenceRelations)+1)\n78: \tadd := func(id int32) {\n79: \t\tif _, ok := seen[id]; ok {\n80: \t\t\treturn\n81: \t\t}\n82: \t\tseen[id] = struct{}{}\n83: \t\tids = append(ids, id)\n84: \t}\n85: \tif mutation.MemoCreate == nil && mutation.MemoID > 0 {\n86: \t\tadd(mutation.MemoID)\n87: \t} else if mutation.CommentContextMemoID != nil {\n88: \t\tadd(*mutation.CommentContextMemoID)\n89: \t}\n90: \tfor _, relation := range mutation.ReferenceRelations {\n91: \t\tif relation != nil {\n92: \t\t\tadd(relation.RelatedMemoID)\n93: \t\t}\n94: \t}\n95: \treturn ids\n96: }",
+  "full_source_sha256": "28f7374fe1f46ee78ac9dda4a3619ea66f5c82589b1accdc731429743bf8e62e",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

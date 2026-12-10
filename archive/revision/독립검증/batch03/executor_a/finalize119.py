@@ -1,0 +1,17 @@
+import pathlib,json,re,datetime
+b=pathlib.Path(__file__).resolve().parent;o=b/'RV-119';runs=[];attr=[]
+for n in [1,5,20]:
+ for rep in [1,2]:
+  log=o/f'n{n}_r{rep}.log';txt=log.read_text();assert '--- PASS:' in txt;blocks=[];rawi=None
+  for line in (o/f'n{n}_r{rep}.cover').read_text().splitlines():
+   if '/recurring.go:138.' in line:rawi=int(line.split()[-1])
+   if '/recurring.go:160.' in line:blocks.append({'raw':line,'count':int(line.split()[-1])})
+  assert blocks and blocks[0]['count']==n
+  queries=[];writes=[]
+  for ch in re.split(r'(?=    rv[^\s]*\.go:\d+: (?:SQL |WRITE ))',txt)[1:]:
+   if '.CreateThumbnail(' not in ch:continue
+   head=ch.splitlines()[0];m=re.search(r'args=\[(.*?)\]',head.split('STACK',1)[0]);e={'sql_log':head.strip(),'arguments':m[1] if m else None,'attribution':'actual original CreateThumbnail runtime subtree'}
+   (writes if 'WRITE query=' in head else queries).append(e)
+  runs.append({'N':n,'repetition':rep,'pass':True,'target_calls':n,'loop_iterations':rawi,'q_target':len(queries),'d_argument_vectors':len({q['arguments'] for q in queries}),'writes_in_target':len(writes),'target_callsite_coverage_blocks':blocks,'observed_assertions':[x.strip() for x in txt.splitlines() if 'OBS ' in x],'evidence':[log.name,f'n{n}_r{rep}.cover']});attr.append({'N':n,'repetition':rep,'selected_SQL':queries,'selected_writes':writes})
+(o/'sql_attribution.json').write_text(json.dumps(attr,ensure_ascii=False,indent=2))
+j={'packet_id':o.name,'status':'execution_complete','C1':'Actual CreateThumbnail subtree reads group and updated attachment per message; q=2N, with3N SQL writes (thumbnail INSERT and two association UPDATEs).','C2':'N distinct attachment IDs plus one repeated group ID, d=N+1.','C3':'Original persistent pubsub receive stream; N denotes produced messages, not closed collection.','C4':'Image/file upload and transaction side effects per message. Original producer and registered subscription used; cancellation/error receive probes add loop iterations. Read-after-update attachment hydration cannot simply be moved before mutation.','observations':['Original registerRecurringTasks callback160 reached through real mempubsub and original CreateMissingThumbnails producer.','Raw loop138 measured from coverage: normallyN+2, N20 repetition2 N+1 depending cancellation scheduling; targetC=N in allruns.','Real PNG inputs, real fileblob storage, original Ent SQLite and persisted associations. Sole repair supplied required same-group entity type after initial seed failure.'],'runs':runs,'proposed_label':'반복쓰기','execution_type':'actual_original_caller','limitations':['AI-assisted evidence, not human expert review or final study label.','One group, valid PNG photos; other formats/groups and stream failures not inferred.','Whole runner starts immediate housekeeping tasks; their queries plus producer/polling queries excluded by target runtime stack.'],'source_hashes':json.loads((o/'source_hash.json').read_text()),'command_log':['runs.json','../homebox119/build_command.json'],'model_identity':'unknown','created_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()};j['evidence_files']=sorted(p.name for p in o.iterdir() if p.is_file() and p.name!='result.json');(o/'result.json').write_text(json.dumps(j,ensure_ascii=False,indent=2));print([(r['N'],r['loop_iterations'],r['q_target'],r['d_argument_vectors'],r['writes_in_target']) for r in runs])

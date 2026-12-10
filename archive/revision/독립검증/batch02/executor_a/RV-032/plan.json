@@ -1,0 +1,29 @@
+{
+  "packet_id": "RV-032",
+  "created_utc": "2026-12-10T08:51:03.559265+00:00",
+  "call_identity": {
+    "packet_id": "RV-032",
+    "file": "db/Event.go",
+    "loop_line": 78,
+    "call_line": 80,
+    "column": 18,
+    "callee": "db.getEventObjectName",
+    "expression": "getEventObjectName(d, evt)",
+    "call_kind": "static",
+    "purpose": "syntax identity only; no prior judgment or detector result"
+  },
+  "fixture": "N real tasks via CreateTask under valid project/repository/template; EventTask records contain each ProjectID,ObjectID and nil UserID. Call unchanged FillEvents, assert each task playbook filled.",
+  "db": "Real modernc SQLite fully migrated in memory by production helper InitConfigCreateTestStore (db/sql/SqlDb.go), fresh process each run.",
+  "runs": "N1,5,20 twice independent processes",
+  "instrumentation": "gorp TraceOn only around actual caller; SQL+argument vectors+runtime stack; count coverage ./db and ./db/sql for exact callsite. Neighboring reads excluded from target counts.",
+  "observations": [
+    "caller result",
+    "loop/target coverage",
+    "target SQL count",
+    "distinct SQL argument vectors",
+    "error paths",
+    "source bounds and state dependence"
+  ],
+  "retry_policy": "one justified environment/harness repair maximum",
+  "model_identity": "unknown"
+}

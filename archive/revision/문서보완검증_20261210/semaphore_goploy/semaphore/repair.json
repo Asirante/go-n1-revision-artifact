@@ -1,0 +1,10 @@
+{
+  "number": 1,
+  "maximum": 1,
+  "before_next_attempt": true,
+  "reason": "Initial migration used public SQLite DSN based on Hostname while observer opened raw DbName as a different empty database. Original BackupDB.load failed before target with no such table.",
+  "action": "Set supported SQLite Hostname to native temporary file; obtain observer DSN using same GetDBConfig/GetConnectionString(true) as original connector.",
+  "pinned_source_basis": "util/config.go:2186-2188 and db/sql/SqlDb.go:511-526",
+  "before_harness_sha256": "101557cab19c98a41be517d50a139824d4e71e2b1bf496628f5cfdc7a0128eb3",
+  "scope": "Connection setup repair only; target SQL/loop/driver/migrations unchanged; no fake rows or query result replacement."
+}

@@ -1,0 +1,135 @@
+{
+  "summaries": [
+    {
+      "file": "n1_r1.log",
+      "N": 1,
+      "distinct_target_read_args": 2,
+      "event": "summary",
+      "queue_completion": "N real per-user DELETE completions and no original Regenerate goroutine frame; original lazy-init single-worker queue",
+      "scope": "persisted users without heartbeat history; original regeneration deletes old durations",
+      "target_read_queries": 3,
+      "target_write_operations": 1
+    },
+    {
+      "file": "n1_r2.log",
+      "N": 1,
+      "distinct_target_read_args": 2,
+      "event": "summary",
+      "queue_completion": "N real per-user DELETE completions and no original Regenerate goroutine frame; original lazy-init single-worker queue",
+      "scope": "persisted users without heartbeat history; original regeneration deletes old durations",
+      "target_read_queries": 3,
+      "target_write_operations": 1
+    },
+    {
+      "file": "n20_r1.log",
+      "N": 20,
+      "distinct_target_read_args": 40,
+      "event": "summary",
+      "queue_completion": "N real per-user DELETE completions and no original Regenerate goroutine frame; original lazy-init single-worker queue",
+      "scope": "persisted users without heartbeat history; original regeneration deletes old durations",
+      "target_read_queries": 60,
+      "target_write_operations": 20
+    },
+    {
+      "file": "n20_r2.log",
+      "N": 20,
+      "distinct_target_read_args": 40,
+      "event": "summary",
+      "queue_completion": "N real per-user DELETE completions and no original Regenerate goroutine frame; original lazy-init single-worker queue",
+      "scope": "persisted users without heartbeat history; original regeneration deletes old durations",
+      "target_read_queries": 60,
+      "target_write_operations": 20
+    },
+    {
+      "file": "n5_r1.log",
+      "N": 5,
+      "distinct_target_read_args": 10,
+      "event": "summary",
+      "queue_completion": "N real per-user DELETE completions and no original Regenerate goroutine frame; original lazy-init single-worker queue",
+      "scope": "persisted users without heartbeat history; original regeneration deletes old durations",
+      "target_read_queries": 15,
+      "target_write_operations": 5
+    },
+    {
+      "file": "n5_r2.log",
+      "N": 5,
+      "distinct_target_read_args": 10,
+      "event": "summary",
+      "queue_completion": "N real per-user DELETE completions and no original Regenerate goroutine frame; original lazy-init single-worker queue",
+      "scope": "persisted users without heartbeat history; original regeneration deletes old durations",
+      "target_read_queries": 15,
+      "target_write_operations": 5
+    }
+  ],
+  "coverage": [
+    {
+      "file": "n1_r1.cover",
+      "designated_call_containing_blocks": [
+        "github.com/muety/wakapi/services/duration.go:167.4,168.1 1 1"
+      ]
+    },
+    {
+      "file": "n1_r2.cover",
+      "designated_call_containing_blocks": [
+        "github.com/muety/wakapi/services/duration.go:167.4,168.1 1 1"
+      ]
+    },
+    {
+      "file": "n20_r1.cover",
+      "designated_call_containing_blocks": [
+        "github.com/muety/wakapi/services/duration.go:167.4,168.1 1 20"
+      ]
+    },
+    {
+      "file": "n20_r2.cover",
+      "designated_call_containing_blocks": [
+        "github.com/muety/wakapi/services/duration.go:167.4,168.1 1 20"
+      ]
+    },
+    {
+      "file": "n5_r1.cover",
+      "designated_call_containing_blocks": [
+        "github.com/muety/wakapi/services/duration.go:167.4,168.1 1 5"
+      ]
+    },
+    {
+      "file": "n5_r2.cover",
+      "designated_call_containing_blocks": [
+        "github.com/muety/wakapi/services/duration.go:167.4,168.1 1 5"
+      ]
+    }
+  ],
+  "growth_checks": [
+    {
+      "rep": 1,
+      "q": {
+        "1": 3,
+        "5": 15,
+        "20": 60
+      },
+      "d_bound_argument_vectors": {
+        "1": 2,
+        "5": 10,
+        "20": 40
+      },
+      "read_growth_predicate": true,
+      "distinct_bound_argument_growth_predicate": true
+    },
+    {
+      "rep": 2,
+      "q": {
+        "1": 3,
+        "5": 15,
+        "20": 60
+      },
+      "d_bound_argument_vectors": {
+        "1": 2,
+        "5": 10,
+        "20": 40
+      },
+      "read_growth_predicate": true,
+      "distinct_bound_argument_growth_predicate": true
+    }
+  ],
+  "loop_accounting": "I=C=N original queue jobs; completion uses N actual DELETE observations and no Regenerate goroutine frame."
+}

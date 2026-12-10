@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-017",
+  "repository": "AlistGo/alist",
+  "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "drivers/139/driver.go",
+  "loop_line": 719,
+  "call_line": 723,
+  "column": 31,
+  "kind": "iface",
+  "callee": "(model.Obj).GetName",
+  "expression": "stream.GetName()",
+  "source_sha256": "7cb761ba395dffdf968ca0f71d670910a21bb700f215a250692bfc1c982e8e96",
+  "code_excerpt": "704: \t\t\t\t\tbreak\n705: \t\t\t\t}\n706: \t\t\t}\n707: \t\t}\n708: \t\treturn nil\n709: \tcase MetaPersonal:\n710: \t\tfallthrough\n711: \tcase MetaFamily:\n712: \t\t// 处理冲突\n713: \t\t// 获取文件列表\n714: \t\tfiles, err := d.List(ctx, dstDir, model.ListArgs{})\n715: \t\tif err != nil {\n716: \t\t\treturn err\n717: \t\t}\n718: \t\t// 删除旧文件\n719: \t\tfor _, file := range files {\n720: \t\t\tif file.GetName() == stream.GetName() {\n721: \t\t\t\tlog.Debugf(\"[139] conflict: removing old: %s\", file.GetName())\n722: \t\t\t\t// 删除前重命名旧文件，避免仍旧冲突\n723: \t\t\t\terr = d.Rename(ctx, file, stream.GetName()+random.String(4))\n724: \t\t\t\tif err != nil {\n725: \t\t\t\t\treturn err\n726: \t\t\t\t}\n727: \t\t\t\terr = d.Remove(ctx, file)\n728: \t\t\t\tif err != nil {\n729: \t\t\t\t\treturn err\n730: \t\t\t\t}\n731: \t\t\t\tbreak\n732: \t\t\t}\n733: \t\t}\n734: \t\tvar reportSize int64\n735: \t\tif d.ReportRealSize {\n736: \t\t\treportSize = stream.GetSize()\n737: \t\t} else {\n738: \t\t\treportSize = 0\n739: \t\t}\n740: \t\tdata := base.Json{\n741: \t\t\t\"manualRename\": 2,\n742: \t\t\t\"operation\":    0,\n743: \t\t\t\"fileCount\":    1,\n744: \t\t\t\"totalSize\":    reportSize,\n745: \t\t\t\"uploadContentList\": []base.Json{{\n746: \t\t\t\t\"contentName\": stream.GetName(),\n747: \t\t\t\t\"contentSize\": reportSize,\n748: \t\t\t\t// \"digest\": \"5a3231986ce7a6b46e408612d385bafa\"\n749: \t\t\t}},\n750: \t\t\t\"parentCatalogID\": dstDir.GetID(),\n751: \t\t\t\"newCatalogName\":  \"\",\n752: \t\t\t\"commonAccountInfo\": base.Json{\n753: \t\t\t\t\"account\":     d.getAccount(),\n754: \t\t\t\t\"accountType\": 1,"
+}

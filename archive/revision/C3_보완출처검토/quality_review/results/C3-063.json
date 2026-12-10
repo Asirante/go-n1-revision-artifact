@@ -1,0 +1,100 @@
+{
+  "packet_id": "C3-063",
+  "C3": "X",
+  "exclusion_kind": "empty_normal_application_registry",
+  "proven_bound": 0,
+  "variable_source": "Normal app constructs Router with empty common middleware slice and has no production Router.Middleware registration call.",
+  "operating_entrypoints": [
+    "internal/server/router.go:31,40,195",
+    "cmd/server/main.go:119"
+  ],
+  "evidence_files": [
+    {
+      "repository": "zhenorzz/goploy",
+      "commit": "436d5e3f34718eb53e123e58d46e35857709a9dd",
+      "path": "internal/server/router.go",
+      "loop_line": 195,
+      "call_line": 196,
+      "sha256": "75ba22c0f5becfd3f6e7db6b58bb3d7e8b5638668b7c3272ee6938db9cd9dbd2",
+      "packet_hash_match": true
+    }
+  ],
+  "checked_alternative_paths": [
+    "Route.Middleware registrations populate separate per-route slice processed203, not target common slice195.",
+    "All NewRouter and middleware-field references checked. Exported registration API can extend modified/embedded programs; zero applies only present app."
+  ],
+  "assumptions": [
+    "Scope is this designated loop in the pinned commit; repeated invocations or nested callback work do not change its per-invocation bound."
+  ],
+  "C1_structural_observation": "No target reach claimed; structural empty registry is not execution completion.",
+  "limitations": [
+    "Source-only; no runtime test and no final reference label.",
+    "Not an added execution sample or AI-error-rate denominator."
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "supporting_path_evidence": [
+    {
+      "repository": "zhenorzz/goploy",
+      "commit": "436d5e3f34718eb53e123e58d46e35857709a9dd",
+      "path": "cmd/server/api/agent/handler.go",
+      "sha256": "4052b52238ed9532d53f88e5e5e69b3fac49ce870f827d66c0318ad4a3777acb",
+      "matching_lines": [
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "repository": "zhenorzz/goploy",
+      "commit": "436d5e3f34718eb53e123e58d46e35857709a9dd",
+      "path": "cmd/server/api/deploy/handler.go",
+      "sha256": "c515677f77c23d3888ef6fb6b69d7985b2980390a892f685d0ef7d0fe3bea90a",
+      "matching_lines": [
+        53,
+        54,
+        55,
+        56
+      ]
+    },
+    {
+      "repository": "zhenorzz/goploy",
+      "commit": "436d5e3f34718eb53e123e58d46e35857709a9dd",
+      "path": "cmd/server/main.go",
+      "sha256": "5fbb1d4e72459820b911372582c9a7b0f5cdd59b540c0c9d2cab857a931deefd",
+      "matching_lines": [
+        119
+      ]
+    },
+    {
+      "repository": "zhenorzz/goploy",
+      "commit": "436d5e3f34718eb53e123e58d46e35857709a9dd",
+      "path": "internal/server/route.go",
+      "sha256": "1be491bb443826fc1fac2aad23f5341f14d0a216e0fd6e7ab7992662c3f39c86",
+      "matching_lines": [
+        14,
+        50
+      ]
+    },
+    {
+      "repository": "zhenorzz/goploy",
+      "commit": "436d5e3f34718eb53e123e58d46e35857709a9dd",
+      "path": "internal/server/router.go",
+      "sha256": "75ba22c0f5becfd3f6e7db6b58bb3d7e8b5638668b7c3272ee6938db9cd9dbd2",
+      "matching_lines": [
+        25,
+        28,
+        31,
+        34,
+        41,
+        194,
+        195,
+        202,
+        203
+      ]
+    }
+  ],
+  "supporting_path_artifact": "quality_review/path_traces.json"
+}

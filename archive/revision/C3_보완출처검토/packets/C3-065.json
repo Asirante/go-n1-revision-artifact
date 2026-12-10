@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-065",
+  "repository": "writefreely/writefreely",
+  "commit": "5d1bc057e86aafb6888bf301376b46ea5e0620e7",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "migrations/v8.go",
+  "loop_line": 34,
+  "call_line": 35,
+  "column": 18,
+  "kind": "iface",
+  "callee": "(db.SQLBuilder).ToSQL",
+  "expression": "builder.ToSQL()",
+  "source_sha256": "c1d057dfb407d53ae22199aa64ca7f3f12cb5a762fb6edfbc5febb792b0d5f8a",
+  "code_excerpt": "19: \n20: func oauthInvites(db *datastore) error {\n21: \tdialect := wf_db.DialectMySQL\n22: \tif db.driverName == driverSQLite {\n23: \t\tdialect = wf_db.DialectSQLite\n24: \t}\n25: \treturn wf_db.RunTransactionWithOptions(context.Background(), db.DB, &sql.TxOptions{}, func(ctx context.Context, tx *sql.Tx) error {\n26: \t\tbuilders := []wf_db.SQLBuilder{\n27: \t\t\tdialect.\n28: \t\t\t\tAlterTable(\"oauth_client_states\").\n29: \t\t\t\tAddColumn(dialect.Column(\"invite_code\", wf_db.ColumnTypeChar, wf_db.OptionalInt{\n30: \t\t\t\t\tSet:   true,\n31: \t\t\t\t\tValue: 6,\n32: \t\t\t\t}).SetNullable(true)),\n33: \t\t}\n34: \t\tfor _, builder := range builders {\n35: \t\t\tquery, err := builder.ToSQL()\n36: \t\t\tif err != nil {\n37: \t\t\t\treturn err\n38: \t\t\t}\n39: \t\t\tif _, err := tx.ExecContext(ctx, query); err != nil {\n40: \t\t\t\treturn err\n41: \t\t\t}\n42: \t\t}\n43: \t\treturn nil\n44: \t})\n45: }"
+}

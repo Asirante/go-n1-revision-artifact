@@ -1,0 +1,91 @@
+{
+  "packet_id": "C3-017",
+  "C3": "O",
+  "exclusion_kind": null,
+  "proven_bound": null,
+  "bound_scope": "고정 커밋의 확인된 정상 앱 경로에서 해당 반복문 1회 진입의 목록 길이. 다른 커밋·외부 라이브러리 호출·직접 소스 변조로 일반화하지 않음.",
+  "variable_source": "MetaPersonal/MetaFamily 업로드 충돌 처리에서 d.List로 얻은 원격 디렉터리 목록.",
+  "operating_entrypoints": [
+    "Yun139 업로드 충돌 처리 → List(dstDir) → getFiles/familyGetFiles → files 반복"
+  ],
+  "checked_alternative_paths": [
+    "List의 타입별 dispatch를 확인. familyGetFiles는 API 페이지를 누적하고 결과가 끝날 때까지 진행한다.",
+    "일치 분기에서 Rename/Remove의 오류는 return, 성공은 break. 따라서 지정 줄 723의 stream.GetName 또는 Rename은 1회 이하. 줄 720의 다른 GetName 호출과 구분한다."
+  ],
+  "evidence_files": [
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "drivers/139/driver.go",
+      "lines": [
+        716,
+        728
+      ],
+      "sha256": "7cb761ba395dffdf968ca0f71d670910a21bb700f215a250692bfc1c982e8e96",
+      "local_copy": "sources\\AlistGo__alist\\drivers\\139\\driver.go",
+      "supports": "패킷 지정 반복문 및 지정 호출"
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "drivers/139/driver.go",
+      "lines": [
+        107,
+        122
+      ],
+      "sha256": "7cb761ba395dffdf968ca0f71d670910a21bb700f215a250692bfc1c982e8e96",
+      "local_copy": "sources\\AlistGo__alist\\drivers\\139\\driver.go",
+      "supports": "원격 목록 생성 dispatch"
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "drivers/139/driver.go",
+      "lines": [
+        709,
+        733
+      ],
+      "sha256": "7cb761ba395dffdf968ca0f71d670910a21bb700f215a250692bfc1c982e8e96",
+      "local_copy": "sources\\AlistGo__alist\\drivers\\139\\driver.go",
+      "supports": "가변 목록과 지정 호출의 별도 1회 상한"
+    },
+    {
+      "repository": "AlistGo/alist",
+      "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+      "path": "drivers/139/util.go",
+      "lines": [
+        405,
+        455
+      ],
+      "sha256": "ea792e008c3e363bc4c2f9579ef41f5cd2bfcf91be6c3f9a5e88cf60b9629798",
+      "local_copy": "sources\\AlistGo__alist\\drivers\\139\\util.go",
+      "supports": "원격 페이지 누적"
+    }
+  ],
+  "assumptions": [
+    "정상 운영 코드와 패킷의 고정 커밋만 사용; 테스트/mock은 출처·상한 근거에서 제외.",
+    "C3는 반복 목록 출처/길이에 적용하고, 지정 호출의 return/break 상한은 target_call_bound에 별도 기록."
+  ],
+  "target_call_bound": 1,
+  "C1_structural_observation": null,
+  "limitations": [
+    "구조 분석만 수행했으며 앱·DB·테스트를 실행하지 않음. 실제 SQL 횟수나 최종 라벨은 판정하지 않음.",
+    "호출 1회 상한은 전체 반복 길이/출처의 상한이 아니다. 외부 서비스의 문서화되지 않은 파일 수 제한은 가정하지 않음."
+  ],
+  "target": {
+    "file": "drivers/139/driver.go",
+    "loop_line": 719,
+    "call_line": 723,
+    "callee": "(model.Obj).GetName",
+    "expression": "stream.GetName()",
+    "column": 31
+  },
+  "search_evidence": [
+    "searches.jsonl",
+    "continuation_searches.jsonl"
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "model_identity": "unknown",
+  "review_session": "continuation_session.json"
+}

@@ -1,0 +1,542 @@
+{
+  "packet_id": "RV-083",
+  "method": "Group actual target READ events by whitespace-normalized emitted SQL, preserving placeholders and SQL literal offsets. Distinctness uses actual serialized argument vectors separately within each template/run. No reruns or synthetic queries.",
+  "runs": [
+    {
+      "N": 1,
+      "rep": 1,
+      "file": "n1_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `COLUMN_NAME`, `IS_NULLABLE`, `COLUMN_DEFAULT`, `COLUMN_TYPE`, `COLUMN_KEY`, `EXTRA`, `COLUMN_COMMENT`, (INSTR(VERSION(), 'maria') > 0 && (SUBSTRING_INDEX(VERSION(), '.', 1) > 10 || (SUBSTRING_INDEX(VERSION(), '.', 1) = 10 && (SUBSTRING_INDEX(SUBSTRING(VERSION(), 4), '.', 1) > 2 || (SUBSTRING_INDEX(SUBSTRING(VERSION(), 4), '.', 1) = 2 && SUBSTRING_INDEX(SUBSTRING(VERSION(), 6), '-', 1) >= 7))))) AS NEEDS_QUOTE FROM `INFORMATION_SCHEMA`.`COLUMNS` WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = ? ORDER BY `COLUMNS`.ORDINAL_POSITION",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[\"rv83_18974\",\"permission_rule\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `INDEX_NAME`, `NON_UNIQUE`, `COLUMN_NAME` FROM `INFORMATION_SCHEMA`.`STATISTICS` WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = ?",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[\"rv83_18974\",\"permission_rule\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `TABLE_NAME`, `ENGINE`, `AUTO_INCREMENT`, `TABLE_COMMENT` from `INFORMATION_SCHEMA`.`TABLES` WHERE `TABLE_SCHEMA`=? AND (`ENGINE`='MyISAM' OR `ENGINE` = 'InnoDB' OR `ENGINE` = 'TokuDB')",
+          "q": 2,
+          "d": 1,
+          "argument_vectors": [
+            "[\"rv83_18974\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `id`, `ptype`, `v0`, `v1`, `v2`, `v3`, `v4`, `v5` FROM `permission_rule` WHERE (ptype = ?) AND (v5 = ?)",
+          "q": 2,
+          "d": 1,
+          "argument_vectors": [
+            "[\"p\",\"blind/perm0\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `owner`, `name`, `created_time`, `display_name`, `description`, `users`, `groups`, `roles`, `domains`, `model`, `adapter`, `resource_type`, `resources`, `actions`, `effect`, `is_enabled`, `expire_time`, `submitter`, `approver`, `approve_time`, `state` FROM `permission` WHERE `owner`=? AND `name`=? LIMIT 1",
+          "q": 2,
+          "d": 1,
+          "argument_vectors": [
+            "[\"blind\",\"perm0\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 1,
+      "rep": 2,
+      "file": "n1_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `COLUMN_NAME`, `IS_NULLABLE`, `COLUMN_DEFAULT`, `COLUMN_TYPE`, `COLUMN_KEY`, `EXTRA`, `COLUMN_COMMENT`, (INSTR(VERSION(), 'maria') > 0 && (SUBSTRING_INDEX(VERSION(), '.', 1) > 10 || (SUBSTRING_INDEX(VERSION(), '.', 1) = 10 && (SUBSTRING_INDEX(SUBSTRING(VERSION(), 4), '.', 1) > 2 || (SUBSTRING_INDEX(SUBSTRING(VERSION(), 4), '.', 1) = 2 && SUBSTRING_INDEX(SUBSTRING(VERSION(), 6), '-', 1) >= 7))))) AS NEEDS_QUOTE FROM `INFORMATION_SCHEMA`.`COLUMNS` WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = ? ORDER BY `COLUMNS`.ORDINAL_POSITION",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[\"rv83_19092\",\"permission_rule\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `INDEX_NAME`, `NON_UNIQUE`, `COLUMN_NAME` FROM `INFORMATION_SCHEMA`.`STATISTICS` WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = ?",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[\"rv83_19092\",\"permission_rule\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `TABLE_NAME`, `ENGINE`, `AUTO_INCREMENT`, `TABLE_COMMENT` from `INFORMATION_SCHEMA`.`TABLES` WHERE `TABLE_SCHEMA`=? AND (`ENGINE`='MyISAM' OR `ENGINE` = 'InnoDB' OR `ENGINE` = 'TokuDB')",
+          "q": 2,
+          "d": 1,
+          "argument_vectors": [
+            "[\"rv83_19092\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `id`, `ptype`, `v0`, `v1`, `v2`, `v3`, `v4`, `v5` FROM `permission_rule` WHERE (ptype = ?) AND (v5 = ?)",
+          "q": 2,
+          "d": 1,
+          "argument_vectors": [
+            "[\"p\",\"blind/perm0\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `owner`, `name`, `created_time`, `display_name`, `description`, `users`, `groups`, `roles`, `domains`, `model`, `adapter`, `resource_type`, `resources`, `actions`, `effect`, `is_enabled`, `expire_time`, `submitter`, `approver`, `approve_time`, `state` FROM `permission` WHERE `owner`=? AND `name`=? LIMIT 1",
+          "q": 2,
+          "d": 1,
+          "argument_vectors": [
+            "[\"blind\",\"perm0\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "rep": 1,
+      "file": "n20_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `COLUMN_NAME`, `IS_NULLABLE`, `COLUMN_DEFAULT`, `COLUMN_TYPE`, `COLUMN_KEY`, `EXTRA`, `COLUMN_COMMENT`, (INSTR(VERSION(), 'maria') > 0 && (SUBSTRING_INDEX(VERSION(), '.', 1) > 10 || (SUBSTRING_INDEX(VERSION(), '.', 1) = 10 && (SUBSTRING_INDEX(SUBSTRING(VERSION(), 4), '.', 1) > 2 || (SUBSTRING_INDEX(SUBSTRING(VERSION(), 4), '.', 1) = 2 && SUBSTRING_INDEX(SUBSTRING(VERSION(), 6), '-', 1) >= 7))))) AS NEEDS_QUOTE FROM `INFORMATION_SCHEMA`.`COLUMNS` WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = ? ORDER BY `COLUMNS`.ORDINAL_POSITION",
+          "q": 39,
+          "d": 1,
+          "argument_vectors": [
+            "[\"rv83_19166\",\"permission_rule\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `INDEX_NAME`, `NON_UNIQUE`, `COLUMN_NAME` FROM `INFORMATION_SCHEMA`.`STATISTICS` WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = ?",
+          "q": 39,
+          "d": 1,
+          "argument_vectors": [
+            "[\"rv83_19166\",\"permission_rule\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `TABLE_NAME`, `ENGINE`, `AUTO_INCREMENT`, `TABLE_COMMENT` from `INFORMATION_SCHEMA`.`TABLES` WHERE `TABLE_SCHEMA`=? AND (`ENGINE`='MyISAM' OR `ENGINE` = 'InnoDB' OR `ENGINE` = 'TokuDB')",
+          "q": 40,
+          "d": 1,
+          "argument_vectors": [
+            "[\"rv83_19166\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `id`, `ptype`, `v0`, `v1`, `v2`, `v3`, `v4`, `v5` FROM `permission_rule` WHERE (ptype = ?) AND (v5 = ?)",
+          "q": 40,
+          "d": 20,
+          "argument_vectors": [
+            "[\"p\",\"blind/perm0\"]",
+            "[\"p\",\"blind/perm1\"]",
+            "[\"p\",\"blind/perm10\"]",
+            "[\"p\",\"blind/perm11\"]",
+            "[\"p\",\"blind/perm12\"]",
+            "[\"p\",\"blind/perm13\"]",
+            "[\"p\",\"blind/perm14\"]",
+            "[\"p\",\"blind/perm15\"]",
+            "[\"p\",\"blind/perm16\"]",
+            "[\"p\",\"blind/perm17\"]",
+            "[\"p\",\"blind/perm18\"]",
+            "[\"p\",\"blind/perm19\"]",
+            "[\"p\",\"blind/perm2\"]",
+            "[\"p\",\"blind/perm3\"]",
+            "[\"p\",\"blind/perm4\"]",
+            "[\"p\",\"blind/perm5\"]",
+            "[\"p\",\"blind/perm6\"]",
+            "[\"p\",\"blind/perm7\"]",
+            "[\"p\",\"blind/perm8\"]",
+            "[\"p\",\"blind/perm9\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `owner`, `name`, `created_time`, `display_name`, `description`, `users`, `groups`, `roles`, `domains`, `model`, `adapter`, `resource_type`, `resources`, `actions`, `effect`, `is_enabled`, `expire_time`, `submitter`, `approver`, `approve_time`, `state` FROM `permission` WHERE `owner`=? AND `name`=? LIMIT 1",
+          "q": 40,
+          "d": 20,
+          "argument_vectors": [
+            "[\"blind\",\"perm0\"]",
+            "[\"blind\",\"perm1\"]",
+            "[\"blind\",\"perm10\"]",
+            "[\"blind\",\"perm11\"]",
+            "[\"blind\",\"perm12\"]",
+            "[\"blind\",\"perm13\"]",
+            "[\"blind\",\"perm14\"]",
+            "[\"blind\",\"perm15\"]",
+            "[\"blind\",\"perm16\"]",
+            "[\"blind\",\"perm17\"]",
+            "[\"blind\",\"perm18\"]",
+            "[\"blind\",\"perm19\"]",
+            "[\"blind\",\"perm2\"]",
+            "[\"blind\",\"perm3\"]",
+            "[\"blind\",\"perm4\"]",
+            "[\"blind\",\"perm5\"]",
+            "[\"blind\",\"perm6\"]",
+            "[\"blind\",\"perm7\"]",
+            "[\"blind\",\"perm8\"]",
+            "[\"blind\",\"perm9\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "rep": 2,
+      "file": "n20_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `COLUMN_NAME`, `IS_NULLABLE`, `COLUMN_DEFAULT`, `COLUMN_TYPE`, `COLUMN_KEY`, `EXTRA`, `COLUMN_COMMENT`, (INSTR(VERSION(), 'maria') > 0 && (SUBSTRING_INDEX(VERSION(), '.', 1) > 10 || (SUBSTRING_INDEX(VERSION(), '.', 1) = 10 && (SUBSTRING_INDEX(SUBSTRING(VERSION(), 4), '.', 1) > 2 || (SUBSTRING_INDEX(SUBSTRING(VERSION(), 4), '.', 1) = 2 && SUBSTRING_INDEX(SUBSTRING(VERSION(), 6), '-', 1) >= 7))))) AS NEEDS_QUOTE FROM `INFORMATION_SCHEMA`.`COLUMNS` WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = ? ORDER BY `COLUMNS`.ORDINAL_POSITION",
+          "q": 39,
+          "d": 1,
+          "argument_vectors": [
+            "[\"rv83_19186\",\"permission_rule\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `INDEX_NAME`, `NON_UNIQUE`, `COLUMN_NAME` FROM `INFORMATION_SCHEMA`.`STATISTICS` WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = ?",
+          "q": 39,
+          "d": 1,
+          "argument_vectors": [
+            "[\"rv83_19186\",\"permission_rule\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `TABLE_NAME`, `ENGINE`, `AUTO_INCREMENT`, `TABLE_COMMENT` from `INFORMATION_SCHEMA`.`TABLES` WHERE `TABLE_SCHEMA`=? AND (`ENGINE`='MyISAM' OR `ENGINE` = 'InnoDB' OR `ENGINE` = 'TokuDB')",
+          "q": 40,
+          "d": 1,
+          "argument_vectors": [
+            "[\"rv83_19186\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `id`, `ptype`, `v0`, `v1`, `v2`, `v3`, `v4`, `v5` FROM `permission_rule` WHERE (ptype = ?) AND (v5 = ?)",
+          "q": 40,
+          "d": 20,
+          "argument_vectors": [
+            "[\"p\",\"blind/perm0\"]",
+            "[\"p\",\"blind/perm1\"]",
+            "[\"p\",\"blind/perm10\"]",
+            "[\"p\",\"blind/perm11\"]",
+            "[\"p\",\"blind/perm12\"]",
+            "[\"p\",\"blind/perm13\"]",
+            "[\"p\",\"blind/perm14\"]",
+            "[\"p\",\"blind/perm15\"]",
+            "[\"p\",\"blind/perm16\"]",
+            "[\"p\",\"blind/perm17\"]",
+            "[\"p\",\"blind/perm18\"]",
+            "[\"p\",\"blind/perm19\"]",
+            "[\"p\",\"blind/perm2\"]",
+            "[\"p\",\"blind/perm3\"]",
+            "[\"p\",\"blind/perm4\"]",
+            "[\"p\",\"blind/perm5\"]",
+            "[\"p\",\"blind/perm6\"]",
+            "[\"p\",\"blind/perm7\"]",
+            "[\"p\",\"blind/perm8\"]",
+            "[\"p\",\"blind/perm9\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `owner`, `name`, `created_time`, `display_name`, `description`, `users`, `groups`, `roles`, `domains`, `model`, `adapter`, `resource_type`, `resources`, `actions`, `effect`, `is_enabled`, `expire_time`, `submitter`, `approver`, `approve_time`, `state` FROM `permission` WHERE `owner`=? AND `name`=? LIMIT 1",
+          "q": 40,
+          "d": 20,
+          "argument_vectors": [
+            "[\"blind\",\"perm0\"]",
+            "[\"blind\",\"perm1\"]",
+            "[\"blind\",\"perm10\"]",
+            "[\"blind\",\"perm11\"]",
+            "[\"blind\",\"perm12\"]",
+            "[\"blind\",\"perm13\"]",
+            "[\"blind\",\"perm14\"]",
+            "[\"blind\",\"perm15\"]",
+            "[\"blind\",\"perm16\"]",
+            "[\"blind\",\"perm17\"]",
+            "[\"blind\",\"perm18\"]",
+            "[\"blind\",\"perm19\"]",
+            "[\"blind\",\"perm2\"]",
+            "[\"blind\",\"perm3\"]",
+            "[\"blind\",\"perm4\"]",
+            "[\"blind\",\"perm5\"]",
+            "[\"blind\",\"perm6\"]",
+            "[\"blind\",\"perm7\"]",
+            "[\"blind\",\"perm8\"]",
+            "[\"blind\",\"perm9\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 5,
+      "rep": 1,
+      "file": "n5_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `COLUMN_NAME`, `IS_NULLABLE`, `COLUMN_DEFAULT`, `COLUMN_TYPE`, `COLUMN_KEY`, `EXTRA`, `COLUMN_COMMENT`, (INSTR(VERSION(), 'maria') > 0 && (SUBSTRING_INDEX(VERSION(), '.', 1) > 10 || (SUBSTRING_INDEX(VERSION(), '.', 1) = 10 && (SUBSTRING_INDEX(SUBSTRING(VERSION(), 4), '.', 1) > 2 || (SUBSTRING_INDEX(SUBSTRING(VERSION(), 4), '.', 1) = 2 && SUBSTRING_INDEX(SUBSTRING(VERSION(), 6), '-', 1) >= 7))))) AS NEEDS_QUOTE FROM `INFORMATION_SCHEMA`.`COLUMNS` WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = ? ORDER BY `COLUMNS`.ORDINAL_POSITION",
+          "q": 9,
+          "d": 1,
+          "argument_vectors": [
+            "[\"rv83_19111\",\"permission_rule\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `INDEX_NAME`, `NON_UNIQUE`, `COLUMN_NAME` FROM `INFORMATION_SCHEMA`.`STATISTICS` WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = ?",
+          "q": 9,
+          "d": 1,
+          "argument_vectors": [
+            "[\"rv83_19111\",\"permission_rule\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `TABLE_NAME`, `ENGINE`, `AUTO_INCREMENT`, `TABLE_COMMENT` from `INFORMATION_SCHEMA`.`TABLES` WHERE `TABLE_SCHEMA`=? AND (`ENGINE`='MyISAM' OR `ENGINE` = 'InnoDB' OR `ENGINE` = 'TokuDB')",
+          "q": 10,
+          "d": 1,
+          "argument_vectors": [
+            "[\"rv83_19111\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `id`, `ptype`, `v0`, `v1`, `v2`, `v3`, `v4`, `v5` FROM `permission_rule` WHERE (ptype = ?) AND (v5 = ?)",
+          "q": 10,
+          "d": 5,
+          "argument_vectors": [
+            "[\"p\",\"blind/perm0\"]",
+            "[\"p\",\"blind/perm1\"]",
+            "[\"p\",\"blind/perm2\"]",
+            "[\"p\",\"blind/perm3\"]",
+            "[\"p\",\"blind/perm4\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `owner`, `name`, `created_time`, `display_name`, `description`, `users`, `groups`, `roles`, `domains`, `model`, `adapter`, `resource_type`, `resources`, `actions`, `effect`, `is_enabled`, `expire_time`, `submitter`, `approver`, `approve_time`, `state` FROM `permission` WHERE `owner`=? AND `name`=? LIMIT 1",
+          "q": 10,
+          "d": 5,
+          "argument_vectors": [
+            "[\"blind\",\"perm0\"]",
+            "[\"blind\",\"perm1\"]",
+            "[\"blind\",\"perm2\"]",
+            "[\"blind\",\"perm3\"]",
+            "[\"blind\",\"perm4\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 5,
+      "rep": 2,
+      "file": "n5_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `COLUMN_NAME`, `IS_NULLABLE`, `COLUMN_DEFAULT`, `COLUMN_TYPE`, `COLUMN_KEY`, `EXTRA`, `COLUMN_COMMENT`, (INSTR(VERSION(), 'maria') > 0 && (SUBSTRING_INDEX(VERSION(), '.', 1) > 10 || (SUBSTRING_INDEX(VERSION(), '.', 1) = 10 && (SUBSTRING_INDEX(SUBSTRING(VERSION(), 4), '.', 1) > 2 || (SUBSTRING_INDEX(SUBSTRING(VERSION(), 4), '.', 1) = 2 && SUBSTRING_INDEX(SUBSTRING(VERSION(), 6), '-', 1) >= 7))))) AS NEEDS_QUOTE FROM `INFORMATION_SCHEMA`.`COLUMNS` WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = ? ORDER BY `COLUMNS`.ORDINAL_POSITION",
+          "q": 9,
+          "d": 1,
+          "argument_vectors": [
+            "[\"rv83_19130\",\"permission_rule\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `INDEX_NAME`, `NON_UNIQUE`, `COLUMN_NAME` FROM `INFORMATION_SCHEMA`.`STATISTICS` WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = ?",
+          "q": 9,
+          "d": 1,
+          "argument_vectors": [
+            "[\"rv83_19130\",\"permission_rule\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `TABLE_NAME`, `ENGINE`, `AUTO_INCREMENT`, `TABLE_COMMENT` from `INFORMATION_SCHEMA`.`TABLES` WHERE `TABLE_SCHEMA`=? AND (`ENGINE`='MyISAM' OR `ENGINE` = 'InnoDB' OR `ENGINE` = 'TokuDB')",
+          "q": 10,
+          "d": 1,
+          "argument_vectors": [
+            "[\"rv83_19130\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `id`, `ptype`, `v0`, `v1`, `v2`, `v3`, `v4`, `v5` FROM `permission_rule` WHERE (ptype = ?) AND (v5 = ?)",
+          "q": 10,
+          "d": 5,
+          "argument_vectors": [
+            "[\"p\",\"blind/perm0\"]",
+            "[\"p\",\"blind/perm1\"]",
+            "[\"p\",\"blind/perm2\"]",
+            "[\"p\",\"blind/perm3\"]",
+            "[\"p\",\"blind/perm4\"]"
+          ]
+        },
+        {
+          "sql_template": "SELECT `owner`, `name`, `created_time`, `display_name`, `description`, `users`, `groups`, `roles`, `domains`, `model`, `adapter`, `resource_type`, `resources`, `actions`, `effect`, `is_enabled`, `expire_time`, `submitter`, `approver`, `approve_time`, `state` FROM `permission` WHERE `owner`=? AND `name`=? LIMIT 1",
+          "q": 10,
+          "d": 5,
+          "argument_vectors": [
+            "[\"blind\",\"perm0\"]",
+            "[\"blind\",\"perm1\"]",
+            "[\"blind\",\"perm2\"]",
+            "[\"blind\",\"perm3\"]",
+            "[\"blind\",\"perm4\"]"
+          ]
+        }
+      ]
+    }
+  ],
+  "per_template_growth": [
+    {
+      "sql_template": "SELECT `COLUMN_NAME`, `IS_NULLABLE`, `COLUMN_DEFAULT`, `COLUMN_TYPE`, `COLUMN_KEY`, `EXTRA`, `COLUMN_COMMENT`, (INSTR(VERSION(), 'maria') > 0 && (SUBSTRING_INDEX(VERSION(), '.', 1) > 10 || (SUBSTRING_INDEX(VERSION(), '.', 1) = 10 && (SUBSTRING_INDEX(SUBSTRING(VERSION(), 4), '.', 1) > 2 || (SUBSTRING_INDEX(SUBSTRING(VERSION(), 4), '.', 1) = 2 && SUBSTRING_INDEX(SUBSTRING(VERSION(), 6), '-', 1) >= 7))))) AS NEEDS_QUOTE FROM `INFORMATION_SCHEMA`.`COLUMNS` WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = ? ORDER BY `COLUMNS`.ORDINAL_POSITION",
+      "rep": 1,
+      "q": {
+        "1": 1,
+        "5": 9,
+        "20": 39
+      },
+      "d": {
+        "1": 1,
+        "5": 1,
+        "20": 1
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": false
+    },
+    {
+      "sql_template": "SELECT `COLUMN_NAME`, `IS_NULLABLE`, `COLUMN_DEFAULT`, `COLUMN_TYPE`, `COLUMN_KEY`, `EXTRA`, `COLUMN_COMMENT`, (INSTR(VERSION(), 'maria') > 0 && (SUBSTRING_INDEX(VERSION(), '.', 1) > 10 || (SUBSTRING_INDEX(VERSION(), '.', 1) = 10 && (SUBSTRING_INDEX(SUBSTRING(VERSION(), 4), '.', 1) > 2 || (SUBSTRING_INDEX(SUBSTRING(VERSION(), 4), '.', 1) = 2 && SUBSTRING_INDEX(SUBSTRING(VERSION(), 6), '-', 1) >= 7))))) AS NEEDS_QUOTE FROM `INFORMATION_SCHEMA`.`COLUMNS` WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = ? ORDER BY `COLUMNS`.ORDINAL_POSITION",
+      "rep": 2,
+      "q": {
+        "1": 1,
+        "5": 9,
+        "20": 39
+      },
+      "d": {
+        "1": 1,
+        "5": 1,
+        "20": 1
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": false
+    },
+    {
+      "sql_template": "SELECT `INDEX_NAME`, `NON_UNIQUE`, `COLUMN_NAME` FROM `INFORMATION_SCHEMA`.`STATISTICS` WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = ?",
+      "rep": 1,
+      "q": {
+        "1": 1,
+        "5": 9,
+        "20": 39
+      },
+      "d": {
+        "1": 1,
+        "5": 1,
+        "20": 1
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": false
+    },
+    {
+      "sql_template": "SELECT `INDEX_NAME`, `NON_UNIQUE`, `COLUMN_NAME` FROM `INFORMATION_SCHEMA`.`STATISTICS` WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = ?",
+      "rep": 2,
+      "q": {
+        "1": 1,
+        "5": 9,
+        "20": 39
+      },
+      "d": {
+        "1": 1,
+        "5": 1,
+        "20": 1
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": false
+    },
+    {
+      "sql_template": "SELECT `TABLE_NAME`, `ENGINE`, `AUTO_INCREMENT`, `TABLE_COMMENT` from `INFORMATION_SCHEMA`.`TABLES` WHERE `TABLE_SCHEMA`=? AND (`ENGINE`='MyISAM' OR `ENGINE` = 'InnoDB' OR `ENGINE` = 'TokuDB')",
+      "rep": 1,
+      "q": {
+        "1": 2,
+        "5": 10,
+        "20": 40
+      },
+      "d": {
+        "1": 1,
+        "5": 1,
+        "20": 1
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": false
+    },
+    {
+      "sql_template": "SELECT `TABLE_NAME`, `ENGINE`, `AUTO_INCREMENT`, `TABLE_COMMENT` from `INFORMATION_SCHEMA`.`TABLES` WHERE `TABLE_SCHEMA`=? AND (`ENGINE`='MyISAM' OR `ENGINE` = 'InnoDB' OR `ENGINE` = 'TokuDB')",
+      "rep": 2,
+      "q": {
+        "1": 2,
+        "5": 10,
+        "20": 40
+      },
+      "d": {
+        "1": 1,
+        "5": 1,
+        "20": 1
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": false
+    },
+    {
+      "sql_template": "SELECT `id`, `ptype`, `v0`, `v1`, `v2`, `v3`, `v4`, `v5` FROM `permission_rule` WHERE (ptype = ?) AND (v5 = ?)",
+      "rep": 1,
+      "q": {
+        "1": 2,
+        "5": 10,
+        "20": 40
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `id`, `ptype`, `v0`, `v1`, `v2`, `v3`, `v4`, `v5` FROM `permission_rule` WHERE (ptype = ?) AND (v5 = ?)",
+      "rep": 2,
+      "q": {
+        "1": 2,
+        "5": 10,
+        "20": 40
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `owner`, `name`, `created_time`, `display_name`, `description`, `users`, `groups`, `roles`, `domains`, `model`, `adapter`, `resource_type`, `resources`, `actions`, `effect`, `is_enabled`, `expire_time`, `submitter`, `approver`, `approve_time`, `state` FROM `permission` WHERE `owner`=? AND `name`=? LIMIT 1",
+      "rep": 1,
+      "q": {
+        "1": 2,
+        "5": 10,
+        "20": 40
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `owner`, `name`, `created_time`, `display_name`, `description`, `users`, `groups`, `roles`, `domains`, `model`, `adapter`, `resource_type`, `resources`, `actions`, `effect`, `is_enabled`, `expire_time`, `submitter`, `approver`, `approve_time`, `state` FROM `permission` WHERE `owner`=? AND `name`=? LIMIT 1",
+      "rep": 2,
+      "q": {
+        "1": 2,
+        "5": 10,
+        "20": 40
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    }
+  ]
+}

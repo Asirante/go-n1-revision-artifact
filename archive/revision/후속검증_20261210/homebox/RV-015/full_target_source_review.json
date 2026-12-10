@@ -1,0 +1,114 @@
+{
+  "designated_target": "AttachmentRepo.Delete at EntityRepository.DeleteByGroup:1563",
+  "source_context_candidate": "write_operation_with_reads",
+  "branch_inventory": [
+    {
+      "branch": "ownership/missing-or-wrong-group",
+      "source": [
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:538-551"
+      ],
+      "reads": "Attachment ID+owning group Only(ctx), mandatory first DB read. Error returns before mutation.",
+      "writes": "none if lookup errors",
+      "read_purpose": "Validate attachment selected for deletion; not a separate result-assembly operation."
+    },
+    {
+      "branch": "external-link normal success",
+      "source": [
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:553-555"
+      ],
+      "reads": "mandatory owner lookup only at application layer",
+      "writes": "Attachment.DeleteOneID(id).Exec",
+      "old_runtime_scope": "This is the previously executed URL-link fixture only; old q=N does not cover remaining branches."
+    },
+    {
+      "branch": "non-link/shared path",
+      "source": [
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:557-562",
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:602"
+      ],
+      "reads": "Additional Attachment.Where(Path(doc.Path)).All, using mutable current reference set",
+      "writes": "Delete current attachment; retain physical file while path has other references",
+      "state_dependency": "Earlier per-item deletes alter the path reference count seen by later iterations. Preloading all path counts cannot be substituted without maintaining deletion state."
+    },
+    {
+      "branch": "non-link/final reference/no thumbnail",
+      "source": [
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:562-567",
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:585-602"
+      ],
+      "reads": "Additional doc.QueryThumbnail().First; NotFound accepted, other errors abort",
+      "writes": "Blob/file deletion then attachment-row DELETE",
+      "limits": "Local and configured cloud blob operations are side effects; no external branch executed in followup."
+    },
+    {
+      "branch": "non-link/final reference/thumbnail present",
+      "source": [
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:568-583",
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:585-602",
+        "source_closure/homebox/backend/internal/data/ent/attachment_update.go:420-425",
+        "source_closure/homebox/backend/internal/data/ent/attachment_update.go:462-475",
+        "source_closure/homebox/backend/internal/data/ent/attachment_update.go:491-495",
+        "source_closure/homebox/backend/internal/data/ent/attachment_update.go:613-616",
+        "source_closure/ent_v0.14.6/dialect/sql/sqlgraph/graph.go:1106-1184"
+      ],
+      "reads": "Owner+path+thumbnail reads plus generated updated-object hydration for each successful SaveX. Ent UpdateNode writes then SELECTs the same ID when ScanValues is nonnil.",
+      "writes": "Thumbnail blob delete; two SaveX operations; thumbnail row DELETE; original blob delete; original row DELETE",
+      "semantic_caution": "SetNillableThumbnailID(nil) does not clear the edge: generated setter is conditional on nonnil. Do not describe these calls as proven association clearing. Save defaults UpdatedAt and hydrates updated row. SaveX errors panic. Successful local cleanup for this branch was not executed here."
+    },
+    {
+      "branch": "error/cleanup exit paths",
+      "source": [
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:549-551",
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:558-560",
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:564-567",
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:569-583",
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:585-600",
+        "source_closure/homebox/backend/internal/data/ent/attachment_update.go:469-475"
+      ],
+      "reads": "An error may cut execution before later reads",
+      "writes": "Earlier effects may already have occurred; SaveX can panic; source does not establish atomic multi-resource deletion",
+      "limits": "No fault injection or rollback correctness claim."
+    }
+  ],
+  "read_inventory": [
+    {
+      "name": "owner authorization",
+      "site": "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:543-548",
+      "arg_origin": "loop attachment ID and group ID",
+      "write_relation": "Input validation of deletion operation"
+    },
+    {
+      "name": "current path references",
+      "site": "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:557",
+      "arg_origin": "path from current attachment record",
+      "write_relation": "Selects final-reference file deletion based on state changed by prior iteration row deletes"
+    },
+    {
+      "name": "thumbnail relationship",
+      "site": "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:563",
+      "arg_origin": "current attachment identity",
+      "write_relation": "Selects associated blob/row cleanup"
+    },
+    {
+      "name": "post-save hydration",
+      "site": "source_closure/ent_v0.14.6/dialect/sql/sqlgraph/graph.go:1173-1184",
+      "arg_origin": "updated attachment/thumbnail primary keys",
+      "write_relation": "Generated UPDATE/edge operation completes before querying updated node"
+    }
+  ],
+  "unexecuted_branches": [
+    "non-link shared path with multiple attachment references",
+    "last path reference without thumbnail",
+    "last path reference with thumbnail and SaveX effects",
+    "storage open/delete/close failures",
+    "DB lookup/write failure and SaveX panic"
+  ],
+  "C4_basis": "The entire normal target is deletion with owner/path/thumbnail reads and optional post-write hydration. The additional local-path read route is explicitly retained, including cross-iteration reference-count dependence. This is not justified solely by the old URL-link branch.",
+  "packet_id": "RV-015",
+  "created_utc": "2026-12-10T12:17:13.816724+00:00",
+  "source_only": true,
+  "application_executions_this_followup": 0,
+  "all_normal_application_target_branches_reviewed": true,
+  "third_party_ent_update_path_reviewed": true,
+  "not_exhaustive_formal_verification_of_all_blob_codec_dependencies": true
+}

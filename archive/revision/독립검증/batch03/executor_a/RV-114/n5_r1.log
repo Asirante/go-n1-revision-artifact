@@ -1,0 +1,235 @@
+=== RUN   TestRV114
+    rv_114_test.go:3: SQL query="SELECT * FROM `sys_apis` WHERE (path = ? AND method = ? AND api_group = ? ) AND `sys_apis`.`deleted_at` IS NULL ORDER BY `sys_apis`.`id` LIMIT 1" args=[/review/0 GET review] err=<nil> STACK=goroutine 3 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.rvDB.func2(0x21c078d4d2f0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x21c07896abe0, 0x21c078d4d2f0?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x21c078d4d2c0?, {0x158c0f0, 0x21c078d2ce60}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:172 +0x107
+        gorm.io/gorm.(*DB).FirstOrCreate(0x21c078d4d1d0, {0x158c0f0, 0x21c078d2ce60}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:354 +0xd2
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis.func1(0x21c078d4d140)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:50 +0x30d
+        gorm.io/gorm.(*DB).Transaction(0x21c078d25470, 0x21c078d3fdc8, {0x0?, 0x0?, 0x0?})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:654 +0x29a
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis({0x21c078d1aa08, 0x5, 0x8})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:48 +0x1b3
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.TestRV114(0x21c0789eab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:4 +0x365
+        testing.tRunner(0x21c0789eab48, 0x16ccb50)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_114_test.go:3: SQL query="INSERT INTO `sys_apis` (`created_at`,`updated_at`,`deleted_at`,`path`,`description`,`api_group`,`method`) VALUES (?,?,?,?,?,?,?) RETURNING `id`" args=[2026-12-10 18:33:21.120192056 +0900 KST 2026-12-10 18:33:21.120192056 +0900 KST {0001-01-01 00:00:00 +0000 UTC false} /review/0 local validation review GET] err=<nil> STACK=goroutine 3 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.rvDB.func2(0x21c078d4d1d0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x21c07896ab90, 0x21c078d4a2d0?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Create(0x21c078d4d2f0?, {0x158c0f0, 0x21c078d2ce60})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:26 +0xac
+        gorm.io/gorm.(*DB).FirstOrCreate(0x21c078d4d1d0, {0x158c0f0, 0x21c078d2ce60}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:377 +0x36a
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis.func1(0x21c078d4d140)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:50 +0x30d
+        gorm.io/gorm.(*DB).Transaction(0x21c078d25470, 0x21c078d3fdc8, {0x0?, 0x0?, 0x0?})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:654 +0x29a
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis({0x21c078d1aa08, 0x5, 0x8})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:48 +0x1b3
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.TestRV114(0x21c0789eab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:4 +0x365
+        testing.tRunner(0x21c0789eab48, 0x16ccb50)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_114_test.go:3: SQL query="SELECT * FROM `sys_apis` WHERE (path = ? AND method = ? AND api_group = ? ) AND `sys_apis`.`deleted_at` IS NULL ORDER BY `sys_apis`.`id` LIMIT 1" args=[/review/1 GET review] err=<nil> STACK=goroutine 3 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.rvDB.func2(0x21c078d4d7d0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x21c07896abe0, 0x21c078d4d7d0?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x21c078d4d7a0?, {0x158c0f0, 0x21c078d2d040}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:172 +0x107
+        gorm.io/gorm.(*DB).FirstOrCreate(0x21c078d4d6b0, {0x158c0f0, 0x21c078d2d040}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:354 +0xd2
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis.func1(0x21c078d4d140)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:50 +0x30d
+        gorm.io/gorm.(*DB).Transaction(0x21c078d25470, 0x21c078d3fdc8, {0x0?, 0x0?, 0x0?})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:654 +0x29a
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis({0x21c078d1aa08, 0x5, 0x8})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:48 +0x1b3
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.TestRV114(0x21c0789eab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:4 +0x365
+        testing.tRunner(0x21c0789eab48, 0x16ccb50)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_114_test.go:3: SQL query="INSERT INTO `sys_apis` (`created_at`,`updated_at`,`deleted_at`,`path`,`description`,`api_group`,`method`) VALUES (?,?,?,?,?,?,?) RETURNING `id`" args=[2026-12-10 18:33:21.120669852 +0900 KST 2026-12-10 18:33:21.120669852 +0900 KST {0001-01-01 00:00:00 +0000 UTC false} /review/1 local validation review GET] err=<nil> STACK=goroutine 3 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.rvDB.func2(0x21c078d4d6b0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x21c07896ab90, 0x21c078d4a370?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Create(0x21c078d4d7d0?, {0x158c0f0, 0x21c078d2d040})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:26 +0xac
+        gorm.io/gorm.(*DB).FirstOrCreate(0x21c078d4d6b0, {0x158c0f0, 0x21c078d2d040}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:377 +0x36a
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis.func1(0x21c078d4d140)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:50 +0x30d
+        gorm.io/gorm.(*DB).Transaction(0x21c078d25470, 0x21c078d3fdc8, {0x0?, 0x0?, 0x0?})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:654 +0x29a
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis({0x21c078d1aa08, 0x5, 0x8})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:48 +0x1b3
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.TestRV114(0x21c0789eab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:4 +0x365
+        testing.tRunner(0x21c0789eab48, 0x16ccb50)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_114_test.go:3: SQL query="SELECT * FROM `sys_apis` WHERE (path = ? AND method = ? AND api_group = ? ) AND `sys_apis`.`deleted_at` IS NULL ORDER BY `sys_apis`.`id` LIMIT 1" args=[/review/2 GET review] err=<nil> STACK=goroutine 3 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.rvDB.func2(0x21c078d4dc50)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x21c07896abe0, 0x21c078d4dc50?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x21c078d4dc20?, {0x158c0f0, 0x21c078d2d220}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:172 +0x107
+        gorm.io/gorm.(*DB).FirstOrCreate(0x21c078d4db30, {0x158c0f0, 0x21c078d2d220}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:354 +0xd2
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis.func1(0x21c078d4d140)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:50 +0x30d
+        gorm.io/gorm.(*DB).Transaction(0x21c078d25470, 0x21c078d3fdc8, {0x0?, 0x0?, 0x0?})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:654 +0x29a
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis({0x21c078d1aa08, 0x5, 0x8})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:48 +0x1b3
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.TestRV114(0x21c0789eab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:4 +0x365
+        testing.tRunner(0x21c0789eab48, 0x16ccb50)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_114_test.go:3: SQL query="INSERT INTO `sys_apis` (`created_at`,`updated_at`,`deleted_at`,`path`,`description`,`api_group`,`method`) VALUES (?,?,?,?,?,?,?) RETURNING `id`" args=[2026-12-10 18:33:21.121084542 +0900 KST 2026-12-10 18:33:21.121084542 +0900 KST {0001-01-01 00:00:00 +0000 UTC false} /review/2 local validation review GET] err=<nil> STACK=goroutine 3 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.rvDB.func2(0x21c078d4db30)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x21c07896ab90, 0x21c078d4a3f0?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Create(0x21c078d4dc50?, {0x158c0f0, 0x21c078d2d220})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:26 +0xac
+        gorm.io/gorm.(*DB).FirstOrCreate(0x21c078d4db30, {0x158c0f0, 0x21c078d2d220}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:377 +0x36a
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis.func1(0x21c078d4d140)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:50 +0x30d
+        gorm.io/gorm.(*DB).Transaction(0x21c078d25470, 0x21c078d3fdc8, {0x0?, 0x0?, 0x0?})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:654 +0x29a
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis({0x21c078d1aa08, 0x5, 0x8})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:48 +0x1b3
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.TestRV114(0x21c0789eab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:4 +0x365
+        testing.tRunner(0x21c0789eab48, 0x16ccb50)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_114_test.go:3: SQL query="SELECT * FROM `sys_apis` WHERE (path = ? AND method = ? AND api_group = ? ) AND `sys_apis`.`deleted_at` IS NULL ORDER BY `sys_apis`.`id` LIMIT 1" args=[/review/3 GET review] err=<nil> STACK=goroutine 3 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.rvDB.func2(0x21c078d7e1e0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x21c07896abe0, 0x21c078d7e1e0?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x21c078d7e1b0?, {0x158c0f0, 0x21c078d2d400}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:172 +0x107
+        gorm.io/gorm.(*DB).FirstOrCreate(0x21c078d7e0c0, {0x158c0f0, 0x21c078d2d400}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:354 +0xd2
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis.func1(0x21c078d4d140)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:50 +0x30d
+        gorm.io/gorm.(*DB).Transaction(0x21c078d25470, 0x21c078d3fdc8, {0x0?, 0x0?, 0x0?})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:654 +0x29a
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis({0x21c078d1aa08, 0x5, 0x8})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:48 +0x1b3
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.TestRV114(0x21c0789eab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:4 +0x365
+        testing.tRunner(0x21c0789eab48, 0x16ccb50)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_114_test.go:3: SQL query="INSERT INTO `sys_apis` (`created_at`,`updated_at`,`deleted_at`,`path`,`description`,`api_group`,`method`) VALUES (?,?,?,?,?,?,?) RETURNING `id`" args=[2026-12-10 18:33:21.121323156 +0900 KST 2026-12-10 18:33:21.121323156 +0900 KST {0001-01-01 00:00:00 +0000 UTC false} /review/3 local validation review GET] err=<nil> STACK=goroutine 3 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.rvDB.func2(0x21c078d7e0c0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x21c07896ab90, 0x21c078d4a470?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Create(0x21c078d7e1e0?, {0x158c0f0, 0x21c078d2d400})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:26 +0xac
+        gorm.io/gorm.(*DB).FirstOrCreate(0x21c078d7e0c0, {0x158c0f0, 0x21c078d2d400}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:377 +0x36a
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis.func1(0x21c078d4d140)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:50 +0x30d
+        gorm.io/gorm.(*DB).Transaction(0x21c078d25470, 0x21c078d3fdc8, {0x0?, 0x0?, 0x0?})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:654 +0x29a
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis({0x21c078d1aa08, 0x5, 0x8})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:48 +0x1b3
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.TestRV114(0x21c0789eab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:4 +0x365
+        testing.tRunner(0x21c0789eab48, 0x16ccb50)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_114_test.go:3: SQL query="SELECT * FROM `sys_apis` WHERE (path = ? AND method = ? AND api_group = ? ) AND `sys_apis`.`deleted_at` IS NULL ORDER BY `sys_apis`.`id` LIMIT 1" args=[/review/4 GET review] err=<nil> STACK=goroutine 3 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.rvDB.func2(0x21c078d7e660)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x21c07896abe0, 0x21c078d7e660?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x21c078d7e630?, {0x158c0f0, 0x21c078d2d5e0}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:172 +0x107
+        gorm.io/gorm.(*DB).FirstOrCreate(0x21c078d7e540, {0x158c0f0, 0x21c078d2d5e0}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:354 +0xd2
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis.func1(0x21c078d4d140)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:50 +0x30d
+        gorm.io/gorm.(*DB).Transaction(0x21c078d25470, 0x21c078d3fdc8, {0x0?, 0x0?, 0x0?})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:654 +0x29a
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis({0x21c078d1aa08, 0x5, 0x8})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:48 +0x1b3
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.TestRV114(0x21c0789eab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:4 +0x365
+        testing.tRunner(0x21c0789eab48, 0x16ccb50)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_114_test.go:3: SQL query="INSERT INTO `sys_apis` (`created_at`,`updated_at`,`deleted_at`,`path`,`description`,`api_group`,`method`) VALUES (?,?,?,?,?,?,?) RETURNING `id`" args=[2026-12-10 18:33:21.121521997 +0900 KST 2026-12-10 18:33:21.121521997 +0900 KST {0001-01-01 00:00:00 +0000 UTC false} /review/4 local validation review GET] err=<nil> STACK=goroutine 3 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.rvDB.func2(0x21c078d7e540)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x21c07896ab90, 0x21c078d4a4f0?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Create(0x21c078d7e660?, {0x158c0f0, 0x21c078d2d5e0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:26 +0xac
+        gorm.io/gorm.(*DB).FirstOrCreate(0x21c078d7e540, {0x158c0f0, 0x21c078d2d5e0}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:377 +0x36a
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis.func1(0x21c078d4d140)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:50 +0x30d
+        gorm.io/gorm.(*DB).Transaction(0x21c078d25470, 0x21c078d3fdc8, {0x0?, 0x0?, 0x0?})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:654 +0x29a
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.RegisterApis({0x21c078d1aa08, 0x5, 0x8})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/check.go:48 +0x1b3
+        github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils.TestRV114(0x21c0789eab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/plugin/plugin-tool/utils/rv_114_test.go:4 +0x365
+        testing.tRunner(0x21c0789eab48, 0x16ccb50)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_114_test.go:4: OBS N=5 persisted_apis=5
+--- PASS: TestRV114 (0.01s)
+PASS
+coverage: 30.1% of statements in github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils

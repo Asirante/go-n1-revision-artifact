@@ -1,0 +1,601 @@
+=== RUN   TestRV036043045
+    rv_blind_test.go:9: SQL query="SELECT row_status, role FROM user WHERE id = ?" args=[1] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x20fa320, 0x1320fce80570}, {0x10db07a, 0x2e}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fce1ecd0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fcd00140}, {0x1320fce805a0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fcd00180, {0x1320fcc99c10, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x20fa010?, {0x20f9ef8, 0x21dd060}, {0x20fa010, 0x1320fcdc3c70}, 0x1320fceba180, 0x1320fce1ecc0, {0x10db07a, 0x2e}, {0x1320fcc99c10, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10db07a, 0x2e}, {0x1320fcc99c10, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.readMySQLMemoActor({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/memo_policy.go:16 +0xf5
+        github.com/usememos/memos/store/db/mysql.requireMySQLActiveMemoActor({0x20f9ef8?, 0x21dd060?}, 0x21dd060?, 0x5fec74?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/memo_policy.go:29 +0x47
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:22 +0x128
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT id, uid, creator_id, memo_id, storage_type, reference, payload\n\t\t\tFROM attachment WHERE id IN (?, ?, ?, ?, ?) ORDER BY id" args=[1 2 3 4 5] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x20fa320, 0x1320fce80630}, {0x1320fcc92300, 0x80}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fcdc3e00, 0x5, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fcd00200}, {0x1320fcc7e8f0, 0x5, 0x5?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fcd00240, {0x1320fcdc3db0, 0x5, 0x5})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1?, {0x20f9ef8, 0x21dd060}, {0x20fa010, 0x1320fcdc3c70}, 0x1320fceba180, 0x1320fce1ed30, {0x1320fcc92300, 0x80}, {0x1320fcdc3db0, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x1320fcc92300, 0x80}, {0x1320fcdc3db0, 0x5, 0x5})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        github.com/usememos/memos/store/db/mysql.appendDeleteUserAttachments({0x20f9ef8?, 0x21dd060?}, 0x1320fcd9c950?, {0x1320fcc92300?, 0x10ad3a0?}, {0x1320fcdc3db0?, 0x0?, 0x0?}, 0x1320fcc99c50, 0x1320fcc99c28)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/user_delete.go:208 +0x94
+        github.com/usememos/memos/store/db/mysql.listMySQLAttachmentsByIDs({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment.go:341 +0x206
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:26 +0x16d
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT creator_id, row_status, space_id, visibility, content\n\t\t\tFROM memo WHERE id = ?" args=[1] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x20fa320, 0x1320fce81260}, {0x10ee158, 0x56}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fd1a6020, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fcdc1140}, {0x1320fd1386c0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fcdc1180, {0x1320fcc99c10, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x0?, {0x20f9ef8, 0x21dd060}, {0x20fa010, 0x1320fcdc3c70}, 0x1320fceba180, 0x1320fce1efa0, {0x10ee158, 0x56}, {0x1320fcc99c10, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10ee158, 0x56}, {0x1320fcc99c10, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.authorizeMySQLAttachmentMutation({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x1, 0x0, {0x1320fd0502d0, 0x5, 0x14?}, 0x1320fce80540)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:71 +0x1e6
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:37 +0x390
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT EXISTS(SELECT 1 FROM space WHERE id = ?)" args=[1] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x20fa320, 0x1320fd1386f0}, {0x10dbe9d, 0x2f}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fce1efb0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fcd00340}, {0x1320fce817d0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fcd00380, {0x1320fcc99b30, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1320fcdee0e8?, {0x20f9ef8, 0x21dd060}, {0x20fa010, 0x1320fcdc3c70}, 0x1320fceba180, 0x1320fd1a6080, {0x10dbe9d, 0x2f}, {0x1320fcc99b30, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10dbe9d, 0x2f}, {0x1320fcc99b30, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.mysqlSpaceExists({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/memo_policy.go:106 +0xc7
+        github.com/usememos/memos/store/db/mysql.authorizeMySQLAttachmentMutation({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x1, 0x0, {0x1320fd0502d0, 0x5, 0x14?}, 0x1320fce80540)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:83 +0x385
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:37 +0x390
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT role FROM space_member\n\t\tWHERE space_id = ? AND user_id = ? AND status = 'ACTIVE' AND role IN ('ADMIN', 'USER')" args=[1 1] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x20fa320, 0x1320fce818f0}, {0x10f0d51, 0x76}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fceb28c0, 0x2, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fcd00400}, {0x1320fcca6b40, 0x2, 0x2?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fcd00440, {0x1320fcc99b20, 0x2, 0x2})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xd6da28?, {0x20f9ef8, 0x21dd060}, {0x20fa010, 0x1320fcdc3c70}, 0x1320fceba180, 0x1320fce1f040, {0x10f0d51, 0x76}, {0x1320fcc99b20, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10f0d51, 0x76}, {0x1320fcc99b20, 0x2, 0x2})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.mysqlSpaceMemberActive({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x1, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/reaction_policy.go:43 +0x106
+        github.com/usememos/memos/store/db/mysql.authorizeMySQLAttachmentMutation({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x1, 0x0, {0x1320fd0502d0, 0x5, 0x14?}, 0x1320fce80540)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:88 +0x3e5
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:37 +0x390
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT creator_id, row_status, space_id, visibility, content\n\t\t\tFROM memo WHERE id = ?" args=[2] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x20fa320, 0x1320fcd12120}, {0x10ee158, 0x56}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fd1a60b0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fce68040}, {0x1320fd1387b0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fce68080, {0x1320fcc99c10, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x0?, {0x20f9ef8, 0x21dd060}, {0x20fa010, 0x1320fcdc3c70}, 0x1320fceba180, 0x1320fce1f0d0, {0x10ee158, 0x56}, {0x1320fcc99c10, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10ee158, 0x56}, {0x1320fcc99c10, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.authorizeMySQLAttachmentMutation({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x1, 0x0, {0x1320fd0502d0, 0x5, 0x14?}, 0x1320fce80540)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:71 +0x1e6
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:37 +0x390
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT EXISTS(SELECT 1 FROM space WHERE id = ?)" args=[2] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x20fa320, 0x1320fd138870}, {0x10dbe9d, 0x2f}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fce1f0f0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fcd00500}, {0x1320fcd12150, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fcd00540, {0x1320fcc99b30, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1320fcdee198?, {0x20f9ef8, 0x21dd060}, {0x20fa010, 0x1320fcdc3c70}, 0x1320fceba180, 0x1320fd1a6110, {0x10dbe9d, 0x2f}, {0x1320fcc99b30, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10dbe9d, 0x2f}, {0x1320fcc99b30, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.mysqlSpaceExists({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x2)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/memo_policy.go:106 +0xc7
+        github.com/usememos/memos/store/db/mysql.authorizeMySQLAttachmentMutation({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x1, 0x0, {0x1320fd0502d0, 0x5, 0x14?}, 0x1320fce80540)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:83 +0x385
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:37 +0x390
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT role FROM space_member\n\t\tWHERE space_id = ? AND user_id = ? AND status = 'ACTIVE' AND role IN ('ADMIN', 'USER')" args=[2 1] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x20fa320, 0x1320fcd12240}, {0x10f0d51, 0x76}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fccc00c0, 0x2, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fd11c0c0}, {0x1320fce36050, 0x2, 0x2?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fd11c100, {0x1320fcc99b20, 0x2, 0x2})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xd6da28?, {0x20f9ef8, 0x21dd060}, {0x20fa010, 0x1320fcdc3c70}, 0x1320fceba180, 0x1320fce1f180, {0x10f0d51, 0x76}, {0x1320fcc99b20, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10f0d51, 0x76}, {0x1320fcc99b20, 0x2, 0x2})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.mysqlSpaceMemberActive({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x2, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/reaction_policy.go:43 +0x106
+        github.com/usememos/memos/store/db/mysql.authorizeMySQLAttachmentMutation({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x1, 0x0, {0x1320fd0502d0, 0x5, 0x14?}, 0x1320fce80540)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:88 +0x3e5
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:37 +0x390
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT creator_id, row_status, space_id, visibility, content\n\t\t\tFROM memo WHERE id = ?" args=[3] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x20fa320, 0x1320fcfe54a0}, {0x10ee158, 0x56}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fd1a6140, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fce68100}, {0x1320fd138960, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fce68140, {0x1320fcc99c10, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x0?, {0x20f9ef8, 0x21dd060}, {0x20fa010, 0x1320fcdc3c70}, 0x1320fceba180, 0x1320fcda8990, {0x10ee158, 0x56}, {0x1320fcc99c10, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10ee158, 0x56}, {0x1320fcc99c10, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.authorizeMySQLAttachmentMutation({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x1, 0x0, {0x1320fd0502d0, 0x5, 0x14?}, 0x1320fce80540)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:71 +0x1e6
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:37 +0x390
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT EXISTS(SELECT 1 FROM space WHERE id = ?)" args=[3] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x20fa320, 0x1320fd138ae0}, {0x10dbe9d, 0x2f}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fcda89a0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fd11c480}, {0x1320fcfe54d0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fd11c7c0, {0x1320fcc99b30, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1320fcdee248?, {0x20f9ef8, 0x21dd060}, {0x20fa010, 0x1320fcdc3c70}, 0x1320fceba180, 0x1320fd1a61a0, {0x10dbe9d, 0x2f}, {0x1320fcc99b30, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10dbe9d, 0x2f}, {0x1320fcc99b30, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.mysqlSpaceExists({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x3)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/memo_policy.go:106 +0xc7
+        github.com/usememos/memos/store/db/mysql.authorizeMySQLAttachmentMutation({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x1, 0x0, {0x1320fd0502d0, 0x5, 0x14?}, 0x1320fce80540)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:83 +0x385
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:37 +0x390
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT role FROM space_member\n\t\tWHERE space_id = ? AND user_id = ? AND status = 'ACTIVE' AND role IN ('ADMIN', 'USER')" args=[3 1] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x20fa320, 0x1320fcfe5530}, {0x10f0d51, 0x76}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fceb28e0, 0x2, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fcd00640}, {0x1320fcca6cd0, 0x2, 0x2?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fcd00680, {0x1320fcc99b20, 0x2, 0x2})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xd6da28?, {0x20f9ef8, 0x21dd060}, {0x20fa010, 0x1320fcdc3c70}, 0x1320fceba180, 0x1320fcda8a70, {0x10f0d51, 0x76}, {0x1320fcc99b20, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10f0d51, 0x76}, {0x1320fcc99b20, 0x2, 0x2})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.mysqlSpaceMemberActive({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x3, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/reaction_policy.go:43 +0x106
+        github.com/usememos/memos/store/db/mysql.authorizeMySQLAttachmentMutation({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x1, 0x0, {0x1320fd0502d0, 0x5, 0x14?}, 0x1320fce80540)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:88 +0x3e5
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:37 +0x390
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT creator_id, row_status, space_id, visibility, content\n\t\t\tFROM memo WHERE id = ?" args=[4] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x20fa320, 0x1320fcd12360}, {0x10ee158, 0x56}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fcda8aa0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fd11cac0}, {0x1320fcfe5560, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fd11cb00, {0x1320fcc99c10, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x0?, {0x20f9ef8, 0x21dd060}, {0x20fa010, 0x1320fcdc3c70}, 0x1320fceba180, 0x1320fce1f220, {0x10ee158, 0x56}, {0x1320fcc99c10, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10ee158, 0x56}, {0x1320fcc99c10, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.authorizeMySQLAttachmentMutation({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x1, 0x0, {0x1320fd0502d0, 0x5, 0x14?}, 0x1320fce80540)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:71 +0x1e6
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:37 +0x390
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT EXISTS(SELECT 1 FROM space WHERE id = ?)" args=[4] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x20fa320, 0x1320fcfe5590}, {0x10dbe9d, 0x2f}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fcda8b20, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fd11cb80}, {0x1320fcfe55c0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fd11cbc0, {0x1320fcc99b30, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1320fd092c98?, {0x20f9ef8, 0x21dd060}, {0x20fa010, 0x1320fcdc3c70}, 0x1320fceba180, 0x1320fcda8b10, {0x10dbe9d, 0x2f}, {0x1320fcc99b30, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10dbe9d, 0x2f}, {0x1320fcc99b30, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.mysqlSpaceExists({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x4)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/memo_policy.go:106 +0xc7
+        github.com/usememos/memos/store/db/mysql.authorizeMySQLAttachmentMutation({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x1, 0x0, {0x1320fd0502d0, 0x5, 0x14?}, 0x1320fce80540)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:83 +0x385
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:37 +0x390
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT role FROM space_member\n\t\tWHERE space_id = ? AND user_id = ? AND status = 'ACTIVE' AND role IN ('ADMIN', 'USER')" args=[4 1] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x20fa320, 0x1320fcfe5620}, {0x10f0d51, 0x76}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fceb2900, 0x2, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fcd007c0}, {0x1320fcca6dc0, 0x2, 0x2?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fcd00800, {0x1320fcc99b20, 0x2, 0x2})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xd6da28?, {0x20f9ef8, 0x21dd060}, {0x20fa010, 0x1320fcdc3c70}, 0x1320fceba180, 0x1320fcda8c50, {0x10f0d51, 0x76}, {0x1320fcc99b20, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10f0d51, 0x76}, {0x1320fcc99b20, 0x2, 0x2})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.mysqlSpaceMemberActive({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x4, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/reaction_policy.go:43 +0x106
+        github.com/usememos/memos/store/db/mysql.authorizeMySQLAttachmentMutation({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x1, 0x0, {0x1320fd0502d0, 0x5, 0x14?}, 0x1320fce80540)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:88 +0x3e5
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:37 +0x390
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT creator_id, row_status, space_id, visibility, content\n\t\t\tFROM memo WHERE id = ?" args=[5] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x20fa320, 0x1320fcd12480}, {0x10ee158, 0x56}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fd1a61e0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fce68240}, {0x1320fd138b70, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fce68280, {0x1320fcc99c10, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x0?, {0x20f9ef8, 0x21dd060}, {0x20fa010, 0x1320fcdc3c70}, 0x1320fceba180, 0x1320fce1f2c0, {0x10ee158, 0x56}, {0x1320fcc99c10, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10ee158, 0x56}, {0x1320fcc99c10, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.authorizeMySQLAttachmentMutation({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x1, 0x0, {0x1320fd0502d0, 0x5, 0x14?}, 0x1320fce80540)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:71 +0x1e6
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:37 +0x390
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT EXISTS(SELECT 1 FROM space WHERE id = ?)" args=[5] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x20fa320, 0x1320fd138c00}, {0x10dbe9d, 0x2f}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fcda8c60, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fd11cec0}, {0x1320fcfe5650, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fd11cf00, {0x1320fcc99b30, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1320fcdee2f8?, {0x20f9ef8, 0x21dd060}, {0x20fa010, 0x1320fcdc3c70}, 0x1320fceba180, 0x1320fd1a6250, {0x10dbe9d, 0x2f}, {0x1320fcc99b30, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10dbe9d, 0x2f}, {0x1320fcc99b30, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.mysqlSpaceExists({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x5)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/memo_policy.go:106 +0xc7
+        github.com/usememos/memos/store/db/mysql.authorizeMySQLAttachmentMutation({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x1, 0x0, {0x1320fd0502d0, 0x5, 0x14?}, 0x1320fce80540)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:83 +0x385
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:37 +0x390
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:9: SQL query="SELECT role FROM space_member\n\t\tWHERE space_id = ? AND user_id = ? AND status = 'ACTIVE' AND role IN ('ADMIN', 'USER')" args=[5 1] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x20fa320, 0x1320fcfe56b0}, {0x10f0d51, 0x76}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fce84060, 0x2, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fce683c0}, {0x1320fd182780, 0x2, 0x2?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fce68400, {0x1320fcc99b20, 0x2, 0x2})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xd6da28?, {0x20f9ef8, 0x21dd060}, {0x20fa010, 0x1320fcdc3c70}, 0x1320fceba180, 0x1320fcda8d40, {0x10f0d51, 0x76}, {0x1320fcc99b20, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10f0d51, 0x76}, {0x1320fcc99b20, 0x2, 0x2})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.mysqlSpaceMemberActive({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x5, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/reaction_policy.go:43 +0x106
+        github.com/usememos/memos/store/db/mysql.authorizeMySQLAttachmentMutation({0x20f9ef8, 0x21dd060}, 0x1320fd0f8750, 0x1, 0x0, {0x1320fd0502d0, 0x5, 0x14?}, 0x1320fce80540)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:88 +0x3e5
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:37 +0x390
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:10: WRITE query="DELETE FROM attachment WHERE id = ?" args=[1] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Exec({{0x20fa320, 0x1320fd1392f0}, {0x10ccad4, 0x23}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fce1f2f0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:10 +0x65
+        database/sql.ctxDriverStmtExec({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fcd00bc0}, {0x1320fcd12510, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:77 +0x18a
+        database/sql.resultFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fcc99ae0, {0x1320fcc99d28, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2685 +0x125
+        database/sql.(*DB).execDC(0x1320fcd9cb00?, {0x20f9ef8, 0x21dd060}, 0x1320fceba180, 0x1320fce1f2b0?, {0x10ccad4, 0x23}, {0x1320fcc99d28, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1737 +0x3c5
+        database/sql.(*Tx).ExecContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10ccad4, 0x23}, {0x1320fcc99d28, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2521 +0xad
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:42 +0x49b
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:10: WRITE query="DELETE FROM attachment WHERE id = ?" args=[2] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Exec({{0x20fa320, 0x1320fcd12810}, {0x10ccad4, 0x23}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fce1f330, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:10 +0x65
+        database/sql.ctxDriverStmtExec({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fcd00c00}, {0x1320fcd12870, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:77 +0x18a
+        database/sql.resultFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fcc99ae0, {0x1320fcc99d28, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2685 +0x125
+        database/sql.(*DB).execDC(0x1320fcc99c20?, {0x20f9ef8, 0x21dd060}, 0x1320fceba180, 0x1320fceba180?, {0x10ccad4, 0x23}, {0x1320fcc99d28, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1737 +0x3c5
+        database/sql.(*Tx).ExecContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10ccad4, 0x23}, {0x1320fcc99d28, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2521 +0xad
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:42 +0x49b
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:10: WRITE query="DELETE FROM attachment WHERE id = ?" args=[3] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Exec({{0x20fa320, 0x1320fcd12990}, {0x10ccad4, 0x23}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fce1f380, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:10 +0x65
+        database/sql.ctxDriverStmtExec({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fcd00c40}, {0x1320fcd12a20, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:77 +0x18a
+        database/sql.resultFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fcc99ae0, {0x1320fcc99d28, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2685 +0x125
+        database/sql.(*DB).execDC(0x1320fcc99c20?, {0x20f9ef8, 0x21dd060}, 0x1320fceba180, 0x1320fceba180?, {0x10ccad4, 0x23}, {0x1320fcc99d28, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1737 +0x3c5
+        database/sql.(*Tx).ExecContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10ccad4, 0x23}, {0x1320fcc99d28, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2521 +0xad
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:42 +0x49b
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:10: WRITE query="DELETE FROM attachment WHERE id = ?" args=[4] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Exec({{0x20fa320, 0x1320fcd12b40}, {0x10ccad4, 0x23}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fce1f3c0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:10 +0x65
+        database/sql.ctxDriverStmtExec({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fcd00c80}, {0x1320fcd12bd0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:77 +0x18a
+        database/sql.resultFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fcc99ae0, {0x1320fcc99d28, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2685 +0x125
+        database/sql.(*DB).execDC(0x1320fcc99c20?, {0x20f9ef8, 0x21dd060}, 0x1320fceba180, 0x1320fceba180?, {0x10ccad4, 0x23}, {0x1320fcc99d28, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1737 +0x3c5
+        database/sql.(*Tx).ExecContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10ccad4, 0x23}, {0x1320fcc99d28, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2521 +0xad
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:42 +0x49b
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:10: WRITE query="DELETE FROM attachment WHERE id = ?" args=[5] STACK=goroutine 43 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Exec({{0x20fa320, 0x1320fcd137d0}, {0x10ccad4, 0x23}, {{0x20ec290, 0x21dd060}, 0x1320fcd97b08, 0x1320fcd9c3d8}}, {0x1320fce1f400, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:10 +0x65
+        database/sql.ctxDriverStmtExec({0x20f9ef8, 0x21dd060}, {0x20f9f68, 0x1320fcd00cc0}, {0x1320fcd13860, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:77 +0x18a
+        database/sql.resultFromStatement({0x20f9ef8, 0x21dd060}, {0x20f7370, 0x1320fcf648a0}, 0x1320fcc99ae0, {0x1320fcc99d28, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2685 +0x125
+        database/sql.(*DB).execDC(0x1320fcc99c20?, {0x20f9ef8, 0x21dd060}, 0x1320fceba180, 0x1320fceba180?, {0x10ccad4, 0x23}, {0x1320fcc99d28, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1737 +0x3c5
+        database/sql.(*Tx).ExecContext(0x1320fd0f8750, {0x20f9ef8, 0x21dd060}, {0x10ccad4, 0x23}, {0x1320fcc99d28, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2521 +0xad
+        github.com/usememos/memos/store/db/mysql.(*DB).DeleteAttachmentsWithPolicy(0x1320fcc99e48?, {0x20f9ef8, 0x21dd060}, 0x1320fce1ec60, {0x1320fd050228, 0x5, 0x6})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/db/mysql/attachment_delete.go:42 +0x49b
+        github.com/usememos/memos/store.(*Store).DeleteAttachmentsWithPolicy(0x1320fd092a50, {0x20f9ef8, 0x21dd060}, 0x10ee71b?, {0x1320fcc99df0?, 0x1320fcc99e58?, 0x18a2478?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/store/attachment_delete.go:27 +0xad
+        github.com/usememos/memos/server/api/v1.TestRV036043045(0x1320fcd97b08)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_a/copies/usememos__memos/server/api/v1/rv_blind_test.go:18 +0x537
+        testing.tRunner(0x1320fcd97b08, 0x210b1c0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:18: OBS N=5 authorized_and_deleted=5 actor_is_admin=false distinct_spaces=5
+--- PASS: TestRV036043045 (0.11s)
+PASS
+coverage: 1.5% of statements in ./server/api/v1, ./store, ./store/db/mysql

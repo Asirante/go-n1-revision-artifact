@@ -1,0 +1,79 @@
+{
+  "packet_id": "C3-029",
+  "C3": "X",
+  "exclusion_kind": "closed_fixed_registration",
+  "proven_bound": 1,
+  "bound_scope": "고정 커밋의 확인된 정상 앱 경로에서 해당 반복문 1회 진입의 목록 길이. 다른 커밋·외부 라이브러리 호출·직접 소스 변조로 일반화하지 않음.",
+  "variable_source": "router 구성에서 새 UserChangeNotifier에 InitializeForUserID를 정확히 1회 등록한 callback 목록.",
+  "operating_entrypoints": [
+    "router 구성 → OnUserAdded(pluginManager.InitializeForUserID) → user 생성 fireUserAdded"
+  ],
+  "checked_alternative_paths": [
+    "OnUserAdded/userAddedCallbacks 전체 운영 참조 검색; router의 한 등록문 외 writer는 등록 메서드뿐.",
+    "OIDC에도 같은 notifier를 전달하지만 추가 callback을 등록하지 않는다.",
+    "공개 OnUserAdded API를 외부 프로그램에서 반복 호출하는 라이브러리 사용은 현재 앱 상한 범위 밖."
+  ],
+  "evidence_files": [
+    {
+      "repository": "gotify/server",
+      "commit": "d02796bd084af7fb6d81168ec0f79d9d496d1dd8",
+      "path": "api/user.go",
+      "lines": [
+        49,
+        58
+      ],
+      "sha256": "aa0c42954532d9e34a061bd90c23321f61c7b18f07ca8b80ffa05dcce9c7981e",
+      "local_copy": "sources\\gotify__server\\api\\user.go",
+      "supports": "패킷 지정 반복문 및 지정 호출"
+    },
+    {
+      "repository": "gotify/server",
+      "commit": "d02796bd084af7fb6d81168ec0f79d9d496d1dd8",
+      "path": "api/user.go",
+      "lines": [
+        25,
+        57
+      ],
+      "sha256": "aa0c42954532d9e34a061bd90c23321f61c7b18f07ca8b80ffa05dcce9c7981e",
+      "local_copy": "sources\\gotify__server\\api\\user.go",
+      "supports": "등록 및 실행 배열"
+    },
+    {
+      "repository": "gotify/server",
+      "commit": "d02796bd084af7fb6d81168ec0f79d9d496d1dd8",
+      "path": "router/router.go",
+      "lines": [
+        106,
+        129
+      ],
+      "sha256": "cbd629dd08fd913032e9d7376917966579a6841d89f5bc788e742a555b271b03",
+      "local_copy": "sources\\gotify__server\\router\\router.go",
+      "supports": "새 인스턴스 및 유일한 정상 등록"
+    }
+  ],
+  "assumptions": [
+    "정상 운영 코드와 패킷의 고정 커밋만 사용; 테스트/mock은 출처·상한 근거에서 제외.",
+    "C3는 반복 목록 출처/길이에 적용하고, 지정 호출의 return/break 상한은 target_call_bound에 별도 기록."
+  ],
+  "target_call_bound": 1,
+  "C1_structural_observation": null,
+  "limitations": [
+    "구조 분석만 수행했으며 앱·DB·테스트를 실행하지 않음. 실제 SQL 횟수나 최종 라벨은 판정하지 않음."
+  ],
+  "target": {
+    "file": "api/user.go",
+    "loop_line": 52,
+    "call_line": 53,
+    "callee": "(함수 값)",
+    "expression": "cb(uid)",
+    "column": 13
+  },
+  "search_evidence": [
+    "searches.jsonl",
+    "continuation_searches.jsonl"
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "model_identity": "unknown",
+  "review_session": "continuation_session.json"
+}

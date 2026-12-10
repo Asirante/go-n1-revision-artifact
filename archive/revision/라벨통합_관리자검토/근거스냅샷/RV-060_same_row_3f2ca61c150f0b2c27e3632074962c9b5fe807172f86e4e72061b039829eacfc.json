@@ -1,0 +1,17 @@
+{
+  "different_row_facts": "User topic counter, topic-tag/attachment status, feed and operation log writes target other rows/tables.",
+  "observed_route": "N persisted topics deleted asynchronously; original event handlers and completion retained. Pre/post-update occurrences sharing SQL template are semantically distinct.",
+  "packet_id": "RV-060",
+  "read_templates": [
+    {
+      "branches": "Missing topic exits; observed valid distinct topics, self-owner causes message suppression after second read.",
+      "same_iteration_write": "First Get in TopicService.Delete87 precedes same topic status UPDATE99; second registered event-handler Get35 follows that UPDATE and sees changed status. No further topic row write in observed self-owner event branch.",
+      "table_key": "t_topic(id=topicID), identical SELECT template twice"
+    }
+  ],
+  "source_refs": [
+    "bbs-go/internal/services/topic_service.go:86-126",
+    "internal/services/eventhandler/topic_delete_handler.go:19-40",
+    "quality_review/per_template_read_checks.json RV-060"
+  ]
+}

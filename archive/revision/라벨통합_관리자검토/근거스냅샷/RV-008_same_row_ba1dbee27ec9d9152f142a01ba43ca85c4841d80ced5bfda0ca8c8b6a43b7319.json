@@ -1,0 +1,21 @@
+{
+  "different_row_facts": "DelComment also deletes notifications/votes keyed by child comment; those are different tables/rows from comment lookup. Recursive discovery and cache handling remain separate constraints.",
+  "observed_route": "Disjoint root plus one child; child existence/full-row reads precede child deletion. Leaf probes empty.",
+  "packet_id": "RV-008",
+  "read_templates": [
+    {
+      "branches": "Recursive leaf probe can return no children; that empty rid predicate has no matching row later created/deleted. Root probe returns existing child subsequently deleted. The fixture includes both probe types under the same SQL template.",
+      "same_iteration_write": "For each returned child/descendant, DelComment later deletes that same comment row within this DelCommentChildren invocation. The root's parent row was deleted by caller before this invocation and is a different row from returned children.",
+      "table_key": "comments, rid=parentID, selecting child IDs"
+    },
+    {
+      "branches": "Missing/empty lookup is omitted from children; no corresponding deletion is proven for it.",
+      "same_iteration_write": "Present child row is subsequently deleted by DelComment within the same target invocation.",
+      "table_key": "comments, id=childID, full child lookup"
+    }
+  ],
+  "source_refs": [
+    "batch01 Artalk internal/dao/query_del.go:40,103",
+    "internal/dao/query_find.go:65,84,90"
+  ]
+}

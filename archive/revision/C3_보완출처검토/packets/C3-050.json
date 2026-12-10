@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-050",
+  "repository": "cloudreve/Cloudreve",
+  "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "pkg/filemanager/fs/dbfs/manage.go",
+  "loop_line": 830,
+  "call_line": 841,
+  "column": 13,
+  "kind": "iface",
+  "callee": "(dbfs.Navigator).Walk",
+  "expression": "n.Walk(ctx, files, intsets.MaxInt, intsets.MaxInt, func(targets []*File, level int) error { toBeDele…",
+  "source_sha256": "f6858736ef5634772f276fb75be455b7a0c8d0faafe3fb842a6242e310caa41a",
+  "code_excerpt": "815: \tif err := inventory.CommitWithStorageDiff(ctx, tx, f.l, f.userClient); err != nil {\n816: \t\treturn serializer.NewError(serializer.CodeDBError, \"Failed to commit set current version\", err)\n817: \t}\n818: \n819: \tf.emitFileModified(ctx, target)\n820: \treturn nil\n821: }\n822: \n823: func (f *DBFS) deleteFiles(ctx context.Context, targets map[Navigator][]*File, fc inventory.FileClient, opt *types.EntityProps) ([]fs.Entity, inventory.StorageDiff, []int, error) {\n824: \tif f.user.Edges.Group == nil {\n825: \t\treturn nil, nil, nil, fmt.Errorf(\"user group not loaded\")\n826: \t}\n827: \tallStaleEntities := make([]fs.Entity, 0, len(targets))\n828: \tstorageDiff := make(inventory.StorageDiff)\n829: \tindexToDelete := make([]int, 0)\n830: \tfor n, files := range targets {\n831: \t\t// Let navigator use tx\n832: \t\treset, err := n.FollowTx(ctx)\n833: \t\tif err != nil {\n834: \t\t\treturn nil, nil, nil, err\n835: \t\t}\n836: \n837: \t\tdefer reset()\n838: \n839: \t\t// List all files to be deleted\n840: \t\ttoBeDeletedFiles := make([]*File, 0, len(files))\n841: \t\tif err := n.Walk(ctx, files, intsets.MaxInt, intsets.MaxInt, func(targets []*File, level int) error {\n842: \t\t\ttoBeDeletedFiles = append(toBeDeletedFiles, targets...)\n843: \t\t\tindexToDelete = append(indexToDelete, lo.Map(targets, func(item *File, index int) int {\n844: \t\t\t\treturn item.ID()\n845: \t\t\t})...)\n846: \t\t\treturn nil\n847: \t\t}); err != nil {\n848: \t\t\treturn nil, nil, nil, fmt.Errorf(\"failed to walk files: %w\", err)\n849: \t\t}\n850: \n851: \t\t// Delete files\n852: \t\tstaleEntities, diff, err := fc.Delete(ctx, lo.Map(toBeDeletedFiles, func(item *File, index int) *ent.File {\n853: \t\t\treturn item.Model\n854: \t\t}), opt)\n855: \t\tif err != nil {\n856: \t\t\treturn nil, nil, nil, fmt.Errorf(\"failed to delete files: %w\", err)\n857: \t\t}\n858: \t\tstorageDiff.Merge(diff)\n859: \t\tallStaleEntities = append(allStaleEntities, lo.Map(staleEntities, func(item *ent.Entity, index int) fs.Entity {\n860: \t\t\treturn fs.NewEntity(item)\n861: \t\t})...)\n862: \t}\n863: \n864: \treturn allStaleEntities, storageDiff, indexToDelete, nil\n865: }"
+}

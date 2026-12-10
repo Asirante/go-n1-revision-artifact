@@ -1,0 +1,11 @@
+import pathlib,json,os,subprocess,datetime
+b=pathlib.Path(__file__).resolve().parent
+repo=b/'copies/semaphoreui__semaphore'
+h=(b/'semaphore_harness.go.txt').read_text(encoding='utf-8-sig'); (repo/'services/export/rv_blind_test.go').write_text(h)
+for p,details in [('RV-001',{'caller':'ScheduleExporter.load','callee':'getSchedules(vals)','fixture':'N persisted projects via CreateProject; ProjectExporter contains these exact DB projects. Zero schedules per project is a valid export input. Actual SqlDb store and exporter chain.','branch':'Successful GetProjectSchedules at line21 reaches getSchedules at25 each iteration.','attribution':'gorp trace SQL+args+runtime stack; go count coverage Schedule.go blocks proves line25 and pure helper entry. SQL at line21 is separate and excluded from target SQL.'}),('RV-005',{'caller':'db.FillEvents','callee':'getEventUsername(d,evt)','fixture':'N external users created via CreateUserWithoutPassword, unique nonempty usernames and IDs; event array contains those UserIDs, nil object fields.','branch':'All UserIDs nonnil, username cache empty at start and distinct keys; object-name helper returns without reads.','attribution':'gorp trace SQL+args+runtime stack must include db.FillEvents and getEventUsername. Coverage block at Event.go99 supplies calls. Real modernc SQLite store, fully migrated in memory.'})]:
+ path=b/p/'plan.json';plan=json.loads(path.read_text());plan['concrete_plan']=details;plan['refined_before_execution_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat();path.write_text(json.dumps(plan,indent=2))
+for f in ['gocache','gotmp']:(b/f).mkdir(exist_ok=True)
+env=os.environ|{'GOTOOLCHAIN':'local','GOPROXY':'off','GOSUMDB':'off','GOCACHE':str(b/'gocache'),'GOTMPDIR':str(b/'gotmp'),'GOMODCACHE':'/home/researcher/go/pkg/mod'}
+args=['/home/researcher/.local/go/bin/go','test','-c','-vet=off','-covermode=count','-coverpkg=./services/export,./db','-o',str(b/'semaphore.test'),'./services/export']
+(b/'semaphore_build_command.json').write_text(json.dumps({'args':args,'env':{k:env[k] for k in ['GOTOOLCHAIN','GOPROXY','GOSUMDB','GOCACHE','GOTMPDIR','GOMODCACHE']}}))
+r=subprocess.run(args,cwd=repo,env=env,capture_output=True,text=True);(b/'semaphore_build.log').write_text(r.stdout+r.stderr);print(r.returncode,r.stdout[-3000:]+r.stderr[-3000:])

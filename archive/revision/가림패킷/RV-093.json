@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-093",
+  "repository": "go-shiori/shiori",
+  "commit": "9a9a426acaca0e57e205bf20266a44954aaa8264",
+  "file": "internal/database/pg.go",
+  "loop_line": 411,
+  "call_line": 413,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "386: \tquery, args, _ := sqlx.Named(query, arg)\n387: \tquery, args, err = sqlx.In(query, args...)\n388: \tif err != nil {\n389: \t\treturn nil, fmt.Errorf(\"failed to expand query: %v\", err)\n390: \t}\n391: \tquery = db.ReaderDB().Rebind(query)\n392: \n393: \t// Fetch bookmarks\n394: \tbookmarks := []model.BookmarkDTO{}\n395: \terr = db.SelectContext(ctx, &bookmarks, query, args...)\n396: \tif err != nil && err != sql.ErrNoRows {\n397: \t\treturn nil, fmt.Errorf(\"failed to fetch data: %v\", err)\n398: \t}\n399: \n400: \t// Fetch tags for each bookmarks\n401: \tstmtGetTags, err := db.ReaderDB().PreparexContext(ctx, `SELECT t.id, t.name\n402: \t\tFROM bookmark_tag bt\n403: \t\tLEFT JOIN tag t ON bt.tag_id = t.id\n404: \t\tWHERE bt.bookmark_id = $1\n405: \t\tORDER BY t.name`)\n406: \tif err != nil {\n407: \t\treturn nil, fmt.Errorf(\"failed to prepare tag query: %v\", err)\n408: \t}\n409: \tdefer stmtGetTags.Close()\n410: \n411: \tfor i, book := range bookmarks {\n412: \t\tbook.Tags = []model.TagDTO{}\n413: \t\terr = stmtGetTags.SelectContext(ctx, &book.Tags, book.ID)\n414: \t\tif err != nil && err != sql.ErrNoRows {\n415: \t\t\treturn nil, fmt.Errorf(\"failed to fetch tags: %v\", err)\n416: \t\t}\n417: \n418: \t\tbookmarks[i] = book\n419: \t}\n420: \n421: \treturn bookmarks, nil\n422: }\n423: \n424: // GetBookmarksCount fetch count of bookmarks based on submitted options.\n425: func (db *PGDatabase) GetBookmarksCount(ctx context.Context, opts model.DBGetBookmarksOptions) (int, error) {\n426: \t// Create initial query\n427: \tquery := `SELECT COUNT(id) FROM bookmark WHERE TRUE`\n428: \n429: \targ := map[string]interface{}{}\n430: \n431: \t// Add where clause for IDs\n432: \tif len(opts.IDs) > 0 {\n433: \t\tquery += ` AND id IN (:ids)`\n434: \t\targ[\"ids\"] = opts.IDs\n435: \t}\n436: \n437: \t// Add where clause for search keyword\n438: \tif opts.Keyword != \"\" {\n439: \t\tquery += ` AND (\n440: \t\t\turl LIKE '%' || :kw || '%' OR\n441: \t\t\ttitle LIKE '%' || :kw || '%' OR\n442: \t\t\texcerpt LIKE '%' || :kw || '%' OR\n443: \t\t\tcontent LIKE '%' || :kw || '%'\n444: \t\t)`\n445: \n446: \t\targ[\"lurl\"] = \"%\" + opts.Keyword + \"%\"\n447: \t\targ[\"kw\"] = opts.Keyword\n448: \t}",
+  "full_source_sha256": "d51bd1e10725cf788e44ebabc23c3b7443d5d922b5a359f24ae4d68336695c7d",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

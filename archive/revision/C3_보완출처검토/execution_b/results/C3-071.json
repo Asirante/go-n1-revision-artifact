@@ -1,0 +1,115 @@
+{
+  "packet_id": "C3-071",
+  "C3": "X",
+  "exclusion_kind": "closed_fixed_list",
+  "proven_bound": 2,
+  "bound_scope": "고정 커밋의 확인된 정상 앱 경로에서 해당 반복문 1회 진입의 목록 길이. 다른 커밋·외부 라이브러리 호출·직접 소스 변조로 일반화하지 않음.",
+  "variable_source": "VoteService.getActivities가 question/answer의 두 action 또는 comment의 한 action 리터럴에서 생성한 Activities.",
+  "operating_entrypoints": [
+    "VoteUp/VoteDown → createVoteOperationInfo → getActivities → VoteRepo.Vote/CancelVote → getExistActivity"
+  ],
+  "checked_alternative_paths": [
+    "VoteOperationInfo 생성/Activities 대입 및 voteRepo 호출 참조 전체 검색; 같은 이름의 AnswerActivityRepo는 다른 타입/경로로 구분.",
+    "설정 DB 값은 각 action의 Rank/ActivityType을 채울 뿐 목록 길이를 늘리지 않음; 실패는 continue로 원소 수를 줄인다.",
+    "DB 기존 activity 수와 지정 op.Activities 길이를 구분."
+  ],
+  "evidence_files": [
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/repo/activity/vote_repo.go",
+      "lines": [
+        390,
+        400
+      ],
+      "sha256": "bdf1c25c519c00ed41249b5b8470b93e99fe483b1ecc42cdf67319013d187626",
+      "local_copy": "sources\\apache__answer\\internal\\repo\\activity\\vote_repo.go",
+      "supports": "패킷 지정 반복문 및 지정 호출"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/service/content/vote_service.go",
+      "lines": [
+        108,
+        120
+      ],
+      "sha256": "7b9e275b33981f510f5ff36d185e4193dd292f4a907b46b869b861ab43e0d3e1",
+      "local_copy": "sources\\apache__answer\\internal\\service\\content\\vote_service.go",
+      "supports": "vote up 전달"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/service/content/vote_service.go",
+      "lines": [
+        163,
+        175
+      ],
+      "sha256": "7b9e275b33981f510f5ff36d185e4193dd292f4a907b46b869b861ab43e0d3e1",
+      "local_copy": "sources\\apache__answer\\internal\\service\\content\\vote_service.go",
+      "supports": "vote down/cancel 전달"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/service/content/vote_service.go",
+      "lines": [
+        249,
+        304
+      ],
+      "sha256": "7b9e275b33981f510f5ff36d185e4193dd292f4a907b46b869b861ab43e0d3e1",
+      "local_copy": "sources\\apache__answer\\internal\\service\\content\\vote_service.go",
+      "supports": "고정 action으로부터 최대 2개 생성"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/repo/activity/vote_repo.go",
+      "lines": [
+        131,
+        140
+      ],
+      "sha256": "bdf1c25c519c00ed41249b5b8470b93e99fe483b1ecc42cdf67319013d187626",
+      "local_copy": "sources\\apache__answer\\internal\\repo\\activity\\vote_repo.go",
+      "supports": "CancelVote 연결"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/repo/activity/vote_repo.go",
+      "lines": [
+        210,
+        214
+      ],
+      "sha256": "bdf1c25c519c00ed41249b5b8470b93e99fe483b1ecc42cdf67319013d187626",
+      "local_copy": "sources\\apache__answer\\internal\\repo\\activity\\vote_repo.go",
+      "supports": "Vote precheck 연결"
+    }
+  ],
+  "assumptions": [
+    "정상 운영 코드와 패킷의 고정 커밋만 사용; 테스트/mock은 출처·상한 근거에서 제외.",
+    "C3는 반복 목록 출처/길이에 적용하고, 지정 호출의 return/break 상한은 target_call_bound에 별도 기록."
+  ],
+  "target_call_bound": 2,
+  "C1_structural_observation": null,
+  "limitations": [
+    "구조 분석만 수행했으며 앱·DB·테스트를 실행하지 않음. 실제 SQL 횟수나 최종 라벨은 판정하지 않음."
+  ],
+  "target": {
+    "file": "internal/repo/activity/vote_repo.go",
+    "loop_line": 393,
+    "call_line": 395,
+    "callee": "(xorm.Session).Get",
+    "expression": "vr.data.DB.Context(ctx). Where(builder.Eq{\"user_id\": action.ActivityUserID}). And(builder.Eq{\"trigge…",
+    "column": 17
+  },
+  "search_evidence": [
+    "searches.jsonl",
+    "continuation_searches.jsonl"
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "model_identity": "unknown",
+  "review_session": "continuation_session.json"
+}

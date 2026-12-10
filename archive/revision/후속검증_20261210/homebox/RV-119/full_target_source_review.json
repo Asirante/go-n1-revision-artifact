@@ -1,0 +1,110 @@
+{
+  "designated_target": "AttachmentRepo.CreateThumbnail at recurring subscription loop:160",
+  "source_context_candidate": "stream_consumed_file_and_database_mutation",
+  "branch_inventory": [
+    {
+      "branch": "consumer receive/cancel/error/nil",
+      "source": [
+        "source_closure/homebox/backend/app/api/recurring.go:125-166"
+      ],
+      "reads": "Subscription Receive is stream ingress; it is not the target DB query",
+      "writes": "Acknowledgement after target attempt; UUID parse errors are logged but no continue is present before target",
+      "limits": "Raw select-loop iterations need not equal delivered message count. Invalid metadata/failure streams not newly executed."
+    },
+    {
+      "branch": "transaction and input file setup",
+      "source": [
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:621-740"
+      ],
+      "reads": "Local/blob file open/stat/read and metadata parsing; transaction creation is not app DB row SELECT",
+      "writes": "Transaction setup/rollback; later mutations not reached on early failures",
+      "limits": "Original transaction-begin and commit failure branches can return nil; several error handlers shadow err. Do not infer successful completion from nil alone or claim error/rollback correctness."
+    },
+    {
+      "branch": "jpeg/png/gif",
+      "source": [
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:742-763",
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:990-993",
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:1028-1074"
+      ],
+      "reads": "Decode data in memory; then common processThumbnailFromImage Group.Get(groupId)",
+      "writes": "Common image transformation and UploadFile writes thumbnail blob; then shared DB tail",
+      "old_runtime_scope": "Prior execution covered valid PNG/fileblob/one-group stream only."
+    },
+    {
+      "branch": "webp, avif, heic/heif, jpegxl",
+      "source": [
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:764-843",
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:1028-1074"
+      ],
+      "reads": "Format-specific decode converges on same Group.Get; no alternative application-level independent point-read result aggregation",
+      "writes": "Same UploadFile and shared DB mutation tail; decode/encoding failure returns earlier",
+      "limits": "Source control-flow inspected; those formats not executed."
+    },
+    {
+      "branch": "shared transformation/upload",
+      "source": [
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:1028-1074",
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:927-988"
+      ],
+      "reads": "Group.Get at1059 for file-key group identity; supplied image bytes and metadata. UploadFile itself does not query app DB",
+      "writes": "Hash/encode result then blob.WriteAll at978, possibly local or cloud",
+      "limits": "Group lookup precedes upload and is separately listed; do not incorrectly call every read post-write. Repeated group IDs need not be distinct."
+    },
+    {
+      "branch": "shared successful DB tail",
+      "source": [
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:848-866",
+        "source_closure/homebox/backend/internal/data/ent/attachment_create.go:275-286",
+        "source_closure/homebox/backend/internal/data/ent/attachment_update.go:508-625",
+        "source_closure/ent_v0.14.6/dialect/sql/sqlgraph/graph.go:842-852",
+        "source_closure/ent_v0.14.6/dialect/sql/sqlgraph/graph.go:1106-1184"
+      ],
+      "reads": "Attachment UpdateOne Save supplies ScanValues; generated SQLgraph hydration SELECT occurs after update and edge mutations",
+      "writes": "Thumbnail attachment INSERT; original attachment thumbnail edge update (bidirectional relation metadata); transaction commit",
+      "state_dependency": "Updated attachment hydration is not equivalent to a pre-mutation read. File output and DB transaction semantics must be preserved."
+    },
+    {
+      "branch": "unsupported/large image/codec/storage/DB failures",
+      "source": [
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:627-638",
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:648-714",
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:746-845",
+        "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:851-866"
+      ],
+      "reads": "Some invocations abort before Group.Get; others read a group or partially mutate before an error",
+      "writes": "Subset of transaction/blob/row effects; rollback behavior is not uniformly proven by source",
+      "limits": "No failure branch was newly executed; unsuccessful operation does not establish a normal read-only branch."
+    }
+  ],
+  "read_inventory": [
+    {
+      "name": "group lookup before upload",
+      "site": "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:1059",
+      "arg_origin": "group ID from stream message",
+      "write_relation": "Provides group identity used in thumbnail file-key generation; may repeat for many attachments"
+    },
+    {
+      "name": "updated attachment hydration",
+      "site": "source_closure/homebox/backend/internal/data/repo/repo_item_attachments.go:856 -> source_closure/homebox/backend/internal/data/ent/attachment_update.go:613-616 -> source_closure/ent_v0.14.6/dialect/sql/sqlgraph/graph.go:1173-1184",
+      "arg_origin": "attachment ID from stream message",
+      "write_relation": "Reads the node after association UPDATE; cannot be represented as the same pre-write state"
+    }
+  ],
+  "unexecuted_branches": [
+    "JPEG/GIF/WebP/AVIF/HEIC/HEIF/JXL formats",
+    "oversized or malformed input",
+    "missing group or attachment",
+    "blob backend other than prior local fileblob",
+    "subscription receive/nil/invalid-metadata failure behavior",
+    "transaction begin/commit failure and rollback correctness"
+  ],
+  "C4_basis": "Whole target consumes a persistent message stream and performs file creation plus DB insert/update. Common supported image branches converge on group lookup before upload and post-update attachment hydration; both are retained, rather than selecting only the known PNG branch or only mutation-adjacent SQL.",
+  "packet_id": "RV-119",
+  "created_utc": "2026-12-10T12:17:13.827860+00:00",
+  "source_only": true,
+  "application_executions_this_followup": 0,
+  "all_normal_application_target_branches_reviewed": true,
+  "third_party_ent_update_path_reviewed": true,
+  "not_exhaustive_formal_verification_of_all_blob_codec_dependencies": true
+}

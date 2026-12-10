@@ -1,0 +1,205 @@
+{
+  "packet_id": "RV-070",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "Original addPost asynchronously invokes federatePost; existing actor-key and follower SELECTs execute per distinct claimed collection."
+  },
+  "C2": {
+    "value": true,
+    "basis": "See per-template sql_templates.json and raw SQL/arguments; exact bound/effective query distinction retained."
+  },
+  "C3": {
+    "value": true,
+    "proven_bound": null,
+    "basis": "Variable input/DB/timer source. No enforced normal B<20 established; missing numeric bound is not by itself uncertainty."
+  },
+  "C4": {
+    "basis": "Default supported MySQL, original addPost authentication/session and claim path. Existing actor keys, no mentions, empty follower lists; no outbound delivery. No generalization to arbitrary async delivery branches.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "scope": "Original addPost launches federation; existing real actor keys, empty followers and no mentions, hence no outbound endpoint. Waited expected reads and absence of original federatePost goroutines before closing window.",
+        "target_read_queries": 2
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "scope": "Original addPost launches federation; existing real actor keys, empty followers and no mentions, hence no outbound endpoint. Waited expected reads and absence of original federatePost goroutines before closing window.",
+        "target_read_queries": 2
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "scope": "Original addPost launches federation; existing real actor keys, empty followers and no mentions, hence no outbound endpoint. Waited expected reads and absence of original federatePost goroutines before closing window.",
+        "target_read_queries": 40
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "scope": "Original addPost launches federation; existing real actor keys, empty followers and no mentions, hence no outbound endpoint. Waited expected reads and absence of original federatePost goroutines before closing window.",
+        "target_read_queries": 40
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "scope": "Original addPost launches federation; existing real actor keys, empty followers and no mentions, hence no outbound endpoint. Waited expected reads and absence of original federatePost goroutines before closing window.",
+        "target_read_queries": 10
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "scope": "Original addPost launches federation; existing real actor keys, empty followers and no mentions, hence no outbound endpoint. Waited expected reads and absence of original federatePost goroutines before closing window.",
+        "target_read_queries": 10
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/writefreely/writefreely/posts.go:1013.5,1015.1 2 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/writefreely/writefreely/posts.go:1013.5,1015.1 2 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/writefreely/writefreely/posts.go:1013.5,1015.1 2 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/writefreely/writefreely/posts.go:1013.5,1015.1 2 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/writefreely/writefreely/posts.go:1013.5,1015.1 2 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/writefreely/writefreely/posts.go:1013.5,1015.1 2 5"
+        ]
+      }
+    ],
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 2,
+          "5": 10,
+          "20": 40
+        },
+        "d_bound_argument_vectors": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_bound_argument_growth_predicate": true
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 2,
+          "5": 10,
+          "20": 40
+        },
+        "d_bound_argument_vectors": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_bound_argument_growth_predicate": true
+      }
+    ],
+    "loop_accounting": "I=C=N; await expected real reads and absence of original federatePost goroutines before closing window."
+  },
+  "proposed_label": "양성",
+  "not_final_study_label": true,
+  "repair_count": 0,
+  "limitations": [
+    "I=C=N; await expected real reads and absence of original federatePost goroutines before closing window.",
+    "Default supported MySQL, original addPost authentication/session and claim path. Existing actor keys, no mentions, empty follower lists; no outbound delivery. No generalization to arbitrary async delivery branches."
+  ],
+  "source_hashes": {
+    "target_sha256": "2c0df3e887e96c4fdb8ae3c8daba23317a0065653bb74de9637971d17454f7fc",
+    "expected": "2c0df3e887e96c4fdb8ae3c8daba23317a0065653bb74de9637971d17454f7fc",
+    "matches": true,
+    "harness_sha256": "8d3a416b2c1cf1857ec34be1c2c73df40ad061d231e968ccc850eaf9e032ffd8"
+  },
+  "command_log": {
+    "build": "RV-070/build_command.json",
+    "runs": [
+      "RV-070/n1_r1.command.json",
+      "RV-070/n1_r2.command.json",
+      "RV-070/n20_r1.command.json",
+      "RV-070/n20_r2.command.json",
+      "RV-070/n5_r1.command.json",
+      "RV-070/n5_r2.command.json"
+    ]
+  },
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "denominator_retained": true,
+  "blinding_log": "blinding_log.json",
+  "review_status": "pending independent evidence audit",
+  "evidence_files": [
+    "RV-070/build.log",
+    "RV-070/build_command.json",
+    "RV-070/callsite.json",
+    "RV-070/executed_harness.go",
+    "RV-070/harness_design.json",
+    "RV-070/n1_r1.command.json",
+    "RV-070/n1_r1.cover",
+    "RV-070/n1_r1.log",
+    "RV-070/n1_r2.command.json",
+    "RV-070/n1_r2.cover",
+    "RV-070/n1_r2.log",
+    "RV-070/n20_r1.command.json",
+    "RV-070/n20_r1.cover",
+    "RV-070/n20_r1.log",
+    "RV-070/n20_r2.command.json",
+    "RV-070/n20_r2.cover",
+    "RV-070/n20_r2.log",
+    "RV-070/n5_r1.command.json",
+    "RV-070/n5_r1.cover",
+    "RV-070/n5_r1.log",
+    "RV-070/n5_r2.command.json",
+    "RV-070/n5_r2.cover",
+    "RV-070/n5_r2.log",
+    "RV-070/observations.json",
+    "RV-070/orchestration.log",
+    "RV-070/packet.json",
+    "RV-070/plan.json",
+    "RV-070/preflight.log",
+    "RV-070/preflight_command.json",
+    "RV-070/target_source.go"
+  ]
+}

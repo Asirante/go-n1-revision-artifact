@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-027",
+  "repository": "AlistGo/alist",
+  "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "server/s3/backend.go",
+  "loop_line": 54,
+  "call_line": 55,
+  "column": 14,
+  "kind": "static",
+  "callee": "fs.Get",
+  "expression": "fs.Get(ctx, b.Path, &fs.GetArgs{})",
+  "source_sha256": "6aa67cb12f200f11cbb5754f5ebfa09fecff63764e30a0c82424f5c1522f63f1",
+  "code_excerpt": "39: \n40: // newBackend creates a new SimpleBucketBackend.\n41: func newBackend() gofakes3.Backend {\n42: \treturn &s3Backend{\n43: \t\tmeta: new(sync.Map),\n44: \t}\n45: }\n46: \n47: // ListBuckets always returns the default bucket.\n48: func (b *s3Backend) ListBuckets(ctx context.Context) ([]gofakes3.BucketInfo, error) {\n49: \tbuckets, err := getAndParseBuckets()\n50: \tif err != nil {\n51: \t\treturn nil, err\n52: \t}\n53: \tvar response []gofakes3.BucketInfo\n54: \tfor _, b := range buckets {\n55: \t\tnode, _ := fs.Get(ctx, b.Path, &fs.GetArgs{})\n56: \t\tresponse = append(response, gofakes3.BucketInfo{\n57: \t\t\t// Name:         gofakes3.URLEncode(b.Name),\n58: \t\t\tName:         b.Name,\n59: \t\t\tCreationDate: gofakes3.NewContentTime(node.ModTime()),\n60: \t\t})\n61: \t}\n62: \treturn response, nil\n63: }\n64: \n65: // ListBucket lists the objects in the given bucket.\n66: func (b *s3Backend) ListBucket(ctx context.Context, bucketName string, prefix *gofakes3.Prefix, page gofakes3.ListBucketPage) (*gofakes3.ObjectList, error) {\n67: \tbucket, err := getBucketByName(bucketName)\n68: \tif err != nil {\n69: \t\treturn nil, err\n70: \t}\n71: \tbucketPath := bucket.Path\n72: \n73: \tif prefix == nil {\n74: \t\tprefix = emptyPrefix\n75: \t}\n76: \n77: \t// workaround\n78: \tif strings.TrimSpace(prefix.Prefix) == \"\" {\n79: \t\tprefix.HasPrefix = false\n80: \t}\n81: \tif strings.TrimSpace(prefix.Delimiter) == \"\" {\n82: \t\tprefix.HasDelimiter = false\n83: \t}\n84: \n85: \tresponse := gofakes3.NewObjectList()\n86: \tpath, remaining := prefixParser(prefix)\n87: \n88: \terr = b.entryListR(bucketPath, path, remaining, prefix.HasDelimiter, response)\n89: \tif err == gofakes3.ErrNoSuchKey {"
+}

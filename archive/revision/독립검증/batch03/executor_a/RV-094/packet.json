@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-094",
+  "repository": "mlogclub/bbs-go",
+  "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+  "file": "internal/services/attachment_service.go",
+  "loop_line": 270,
+  "call_line": 274,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "245: \t}\n246: \n247: \t// 新列表中的：校验归属且未绑其他帖，再绑定\n248: \tfor _, aid := range attachmentIds {\n249: \t\tif strs.IsBlank(aid) {\n250: \t\t\tcontinue\n251: \t\t}\n252: \t\tatt := repositories.AttachmentRepository.Get(ctx.Tx, aid)\n253: \t\tif att == nil || att.UserId != userId {\n254: \t\t\treturn errors.New(locales.Get(\"attachment.no_permission\"))\n255: \t\t}\n256: \t\tif att.TopicId != 0 && att.TopicId != topicId {\n257: \t\t\treturn errors.New(locales.Get(\"attachment.already_bound\"))\n258: \t\t}\n259: \t\tif err := repositories.AttachmentRepository.Updates(ctx.Tx, aid, map[string]interface{}{\n260: \t\t\t\"topic_id\": topicId, \"status\": constants.StatusOk, \"update_time\": dates.NowTimestamp(),\n261: \t\t}); err != nil {\n262: \t\t\treturn err\n263: \t\t}\n264: \t}\n265: \treturn nil\n266: }\n267: \n268: // CheckAttachmentsExistAndOwned 检查 attachmentIds 是否存在且均属于 userId，且未绑定其他帖子（或仅绑定 topicId）\n269: func (s *attachmentService) CheckAttachmentsExistAndOwned(ctx *sqls.TxContext, userId int64, attachmentIds []string, topicId int64) error {\n270: \tfor _, aid := range attachmentIds {\n271: \t\tif strs.IsBlank(aid) {\n272: \t\t\tcontinue\n273: \t\t}\n274: \t\tatt := repositories.AttachmentRepository.Get(ctx.Tx, aid)\n275: \t\tif att == nil || att.UserId != userId {\n276: \t\t\treturn errors.New(locales.Get(\"attachment.no_permission\"))\n277: \t\t}\n278: \t\tif att.TopicId != 0 && att.TopicId != topicId {\n279: \t\t\treturn errors.New(locales.Get(\"attachment.already_bound\"))\n280: \t\t}\n281: \t}\n282: \treturn nil\n283: }",
+  "full_source_sha256": "958abf930bd52760436fb11acaaaa4adffac56265494afe0d7b5bd8a9ddd2c6f",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-053",
+  "repository": "cloudreve/Cloudreve",
+  "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "pkg/filemanager/manager/upload.go",
+  "loop_line": 420,
+  "call_line": 421,
+  "column": 3,
+  "kind": "iface",
+  "callee": "(fs.Option).Apply",
+  "expression": "opt.Apply(o)",
+  "source_sha256": "bb7dbe374054266e9ebbb20f7ce581f5a6fab57512f63e04fd84db51d75b7f07",
+  "code_excerpt": "405: \t\tm.l.Debug(\"Cancel upload sentinel check task [%d].\", session.SentinelTaskID)\n406: \t\tif err := m.dep.TaskClient().SetCompleteByID(ctx, session.SentinelTaskID); err != nil {\n407: \t\t\tm.l.Warning(\"Failed to set upload sentinel check task [%d] to complete: %s\", session.SentinelTaskID, err)\n408: \t\t}\n409: \t}\n410: \n411: \tm.onNewEntityUploaded(ctx, session, d, ownerId)\n412: \t// Remove upload session\n413: \t_ = m.kv.Delete(UploadSessionCachePrefix, session.Props.UploadSessionID)\n414: \treleaseUploadSessionLock(session.Props.UploadSessionID)\n415: \treturn file, nil\n416: }\n417: \n418: func (m *manager) Update(ctx context.Context, req *fs.UploadRequest, opts ...fs.Option) (fs.File, error) {\n419: \to := newOption()\n420: \tfor _, opt := range opts {\n421: \t\topt.Apply(o)\n422: \t}\n423: \tentityType := types.EntityTypeVersion\n424: \tif o.EntityType != nil {\n425: \t\tentityType = *o.EntityType\n426: \t}\n427: \n428: \treq.Props.EntityType = &entityType\n429: \tif o.EntityTypeNil {\n430: \t\treq.Props.EntityType = nil\n431: \t}\n432: \n433: \treq.Props.UploadSessionID = uuid.Must(uuid.NewV4()).String()\n434: \t// Sever side supported encryption algorithms\n435: \treq.Props.EncryptionSupported = []types.Cipher{types.CipherAES256CTR}\n436: \n437: \tif m.stateless {\n438: \t\treturn m.updateStateless(ctx, req, o)\n439: \t}\n440: \n441: \t// Prepare for upload\n442: \tuploadSession, err := m.fs.PrepareUpload(ctx, req)\n443: \tif err != nil {\n444: \t\treturn nil, fmt.Errorf(\"faield to prepare uplaod: %w\", err)\n445: \t}\n446: \n447: \tif err := m.Upload(ctx, req, uploadSession.Policy, uploadSession); err != nil {\n448: \t\tm.OnUploadFailed(ctx, uploadSession)\n449: \t\treturn nil, fmt.Errorf(\"failed to upload new entity: %w\", err)\n450: \t}\n451: \n452: \tfile, err := m.CompleteUpload(ctx, uploadSession)\n453: \tif err != nil {\n454: \t\tm.OnUploadFailed(ctx, uploadSession)\n455: \t\treturn nil, fmt.Errorf(\"failed to complete update: %w\", err)"
+}

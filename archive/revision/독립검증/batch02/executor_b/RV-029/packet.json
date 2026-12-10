@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-029",
+  "repository": "ArtalkJS/Artalk",
+  "commit": "d25beede911d59a571382c6821cb8e7a7c27850a",
+  "file": "internal/notify_pusher/email.go",
+  "loop_line": 30,
+  "call_line": 42,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "5: \t\"github.com/artalkjs/artalk/v2/internal/log\"\n6: \t\"golang.org/x/exp/slices\"\n7: )\n8: \n9: func (pusher *NotifyPusher) sendEmail(notify *entity.Notify) {\n10: \tif pusher.conf.EmailPush != nil {\n11: \t\tpusher.conf.EmailPush(notify)\n12: \t}\n13: }\n14: \n15: func (pusher *NotifyPusher) emailToUser(comment *entity.Comment, pComment *entity.Comment) {\n16: \tif !pusher.checkNeedSendEmailToUser(comment, pComment) {\n17: \t\tlog.Debug(\"ignore email notify by pusher.checkNeedSendEmailToUser\")\n18: \t\treturn\n19: \t}\n20: \n21: \tnotify := pusher.dao.FindCreateNotify(pComment.UserID, comment.ID)\n22: \tpusher.dao.NotifySetInitial(&notify)\n23: \n24: \t// 邮件通知\n25: \tpusher.sendEmail(&notify)\n26: }\n27: \n28: func (pusher *NotifyPusher) emailToAdmins(comment *entity.Comment, pComment *entity.Comment) {\n29: \ttoAddrSent := []string{} // 记录已发送的收件人地址（避免重复发送）\n30: \tfor _, admin := range pusher.dao.GetAllAdmins() {\n31: \t\t// 该管理员地址已曾发送，避免重复发送\n32: \t\tif slices.Contains(toAddrSent, admin.Email) {\n33: \t\t\tcontinue\n34: \t\t}\n35: \t\ttoAddrSent = append(toAddrSent, admin.Email)\n36: \n37: \t\tif !pusher.checkNeedSendEmailToAdmin(comment, pComment, &admin) {\n38: \t\t\tlog.Debug(\"ignore email notify by pusher.checkNeedSendEmailToAdmin\")\n39: \t\t\tcontinue\n40: \t\t}\n41: \n42: \t\tnotify := pusher.dao.FindCreateNotify(admin.ID, comment.ID)\n43: \t\tpusher.dao.NotifySetInitial(&notify)\n44: \n45: \t\t// 发送邮件给管理员\n46: \t\tpusher.sendEmail(&notify)\n47: \t}\n48: }",
+  "full_source_sha256": "5161bf120763c0e3d3faab23d959bfc6a15999afc8e1ba6d616c30e18ac4f143",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

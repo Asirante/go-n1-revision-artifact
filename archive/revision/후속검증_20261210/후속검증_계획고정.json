@@ -1,0 +1,301 @@
+{
+  "created_at": "2026-12-10T21:06:25+09:00",
+  "authorization": "REDACTED_f202698711f3",
+  "type": "결과 확인 후 시행하는 후속 검증; 기존 가림 검증과 별도 보고",
+  "blinded": false,
+  "human_expert_review": false,
+  "scope": {
+    "환경·테스트 구성": [
+      11,
+      12,
+      18,
+      20,
+      22,
+      41,
+      44,
+      46,
+      63,
+      66,
+      88,
+      109
+    ],
+    "원 호출과 보조 함수 연결": [
+      3,
+      35,
+      103
+    ],
+    "미확인 분기·설정": [
+      2,
+      15,
+      50,
+      84,
+      119,
+      127
+    ],
+    "실제 구현·플러그인 부재": [
+      98,
+      120,
+      128
+    ],
+    "실행 제한 보류": [
+      54,
+      76,
+      86,
+      113,
+      117
+    ]
+  },
+  "original_sample_size": 129,
+  "followup_size": 29,
+  "rules": [
+    "기존 표본·라벨·관측·원고·통계·ZIP은 보존한다. 후속 자료는 이 폴더에 추가한다.",
+    "결과를 보기 전에 각 건의 실패 원인, 변경할 테스트/환경, 입력·분기·관측·판정 기준을 기록한다.",
+    "고정 커밋의 운영 코드와 분석 도구를 변경하지 않는다. 테스트·계측만 새 사본에 추가한다.",
+    "실행 검증은 기존 N=1,5,20 각2회 독립 프로세스 및 C1~C4 기준을 유지한다.",
+    "실제 호출 도달, 정상 입력, SQL·인자 귀속, 소스 동일성, 호출/반복 횟수를 확인한다.",
+    "후속 실행은 계획된 첫 시도와 원인이 확인된 환경/하네스 수정 1회까지. 모든 실패도 보존한다.",
+    "기존 자동실행 보류 5건은 재실행·우회하지 않는다. 소스 검토 가능성과 미검증 상태를 구분한다.",
+    "원래 판정 단위를 축소하거나 부재한 플러그인 결과를 임의 생성해 성공으로 계산하지 않는다.",
+    "구조 근거로 확정할 때 구체 호출 대상·완전한 관련 경로를 입증한다. 실행 성공으로 세지 않는다.",
+    "부분 분기만 실행했거나 정상 경로·SQL 귀속이 불명확하면 미확정을 유지한다.",
+    "라벨 변경은 근거 검토 이후 새 버전으로 적용하며 모든 도구·가중 지표·민감도 분석을 함께 재계산한다.",
+    "표본 129와 합의층·가중치·도구 예측을 유지한다. 후속 검토를 새 독립 표본이나 독립 전문가 검증으로 부르지 않는다."
+  ],
+  "baseline": {
+    "ledger_sha256": "ad576143e4c85197d4c42b77fdcde1ec11ab810b8e7fd158539c060885a44a21"
+  },
+  "entries": [
+    {
+      "packet_id": "RV-002",
+      "category": "미확인 분기·설정",
+      "previous_result": "독립검증\\batch01\\executor_a\\RV-002\\result.json",
+      "previous_result_sha256": "87956b672d79f4da39296762feb8e653fda131721d6fdd1c472488cb48d6bb3e",
+      "previous_reason": "고정된 활동 유형의 캐시 경로만 관측하여 d=1이다. 다른 유효한 유형 경로의 C2를 검증하지 못했다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-003",
+      "category": "원 호출과 보조 함수 연결",
+      "previous_result": "독립검증\\batch01\\executor_a\\RV-003\\result.json",
+      "previous_result_sha256": "b201d2a31b4d014fe797a1cb52d4b023f233ee614cc66bb643d5a6253166531a",
+      "previous_reason": "보조 옵션 생성 함수의 직접 실행과 원 지정 호출의 도달을 구분한다. 원 호출 실행 검증은 미확정이다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-011",
+      "category": "환경·테스트 구성",
+      "previous_result": "독립검증\\batch01\\executor_b\\RV-011\\result.json",
+      "previous_result_sha256": "d6135bb46afe372c621a4a8f0c0c26fd514f6f456c051ee7ff8dda2818326a77",
+      "previous_reason": "환경·하네스·귀속·도달 근거가 부족하여 미확정으로 남긴다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-012",
+      "category": "환경·테스트 구성",
+      "previous_result": "독립검증\\batch01\\executor_b\\RV-012\\result.json",
+      "previous_result_sha256": "8c1b25189bf46d60e30c6df94f26355bc631bdf7953853b91196eb6833501b12",
+      "previous_reason": "대체 SQLite 의존성과 기본 지원 환경의 차이 때문에 보조 관측으로만 보존한다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-015",
+      "category": "미확인 분기·설정",
+      "previous_result": "독립검증\\batch02\\executor_b\\RV-015\\result.json",
+      "previous_result_sha256": "290e26de3da1945b08dade66351a664592ec621980f47087ccf6436ba8fa3529",
+      "previous_reason": "실행된 external-link 경로의 조회는 같은 attachment 삭제에 연결된다. 미실행 local-path/thumbnail 경로의 다른 읽기 및 상태 의존이 남아 전체 호출의 읽기/쓰기 범주를 확정하지 않는다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-018",
+      "category": "환경·테스트 구성",
+      "previous_result": "독립검증\\batch02\\executor_b\\RV-018\\result.json",
+      "previous_result_sha256": "924fdb0e6d27f31604652db27a4a74a722e34b3d32156c3c98fc5ac71a544538",
+      "previous_reason": "환경·하네스·귀속·도달 근거가 부족하여 미확정으로 남긴다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-020",
+      "category": "환경·테스트 구성",
+      "previous_result": "독립검증\\batch02\\executor_b\\RV-020\\result.json",
+      "previous_result_sha256": "3cb8281f19f29c5f3d37b9ffe9abe7365dac50532add80a3a142caef86f45b78",
+      "previous_reason": "환경·하네스·귀속·도달 근거가 부족하여 미확정으로 남긴다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-022",
+      "category": "환경·테스트 구성",
+      "previous_result": "독립검증\\batch02\\executor_b\\RV-022\\result.json",
+      "previous_result_sha256": "27d58287249c0cd89f3decc0a13b8b500d01c38f371d9f25491bb200b8c77837",
+      "previous_reason": "환경·하네스·귀속·도달 근거가 부족하여 미확정으로 남긴다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-035",
+      "category": "원 호출과 보조 함수 연결",
+      "previous_result": "독립검증\\batch02\\executor_a\\RV-035\\result.json",
+      "previous_result_sha256": "9bfa84300466b69957eb90955051e0b4d343d541e95ea3509d278bffda1b4084",
+      "previous_reason": "URI.String의 보조 직접 실행은 원 지정 GetDirectLink 경로 실행과 구분한다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-041",
+      "category": "환경·테스트 구성",
+      "previous_result": "독립검증\\batch02\\executor_a\\RV-041\\result.json",
+      "previous_result_sha256": "486f02fadecff1589fc084807b9aa1e11e577521b6e5e4b81095bef9cf4a97a8",
+      "previous_reason": "환경·하네스·귀속·도달 근거가 부족하여 미확정으로 남긴다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-044",
+      "category": "환경·테스트 구성",
+      "previous_result": "독립검증\\batch02\\executor_a\\RV-044\\result.json",
+      "previous_result_sha256": "6356bea7f541a5db399279a7d53f7843de938e101241422d94234cef29155c3b",
+      "previous_reason": "환경·하네스·귀속·도달 근거가 부족하여 미확정으로 남긴다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-046",
+      "category": "환경·테스트 구성",
+      "previous_result": "독립검증\\batch02\\executor_a\\RV-046\\result.json",
+      "previous_result_sha256": "4ff9d5656ad58844076ae644adeaa7f4d4fb671602ef558e231433c924676611",
+      "previous_reason": "환경·하네스·귀속·도달 근거가 부족하여 미확정으로 남긴다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-050",
+      "category": "미확인 분기·설정",
+      "previous_result": "독립검증\\batch03\\executor_b\\RV-050\\result.json",
+      "previous_result_sha256": "70c787140bdcb4160a221fa259f06318c783169f15ce5a0b36f0e545b41e76c7",
+      "previous_reason": "제공 entity/policy의 slave 경로에서는 SQL0이지만 모든 설정 제공자·클라우드 생성자 경로의 폐쇄성은 입증하지 못했다. 전체 호출 음성으로 확정하지 않는다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-054",
+      "category": "실행 제한 보류",
+      "previous_result": "독립검증\\batch03\\executor_b\\RV-054\\result.json",
+      "previous_result_sha256": "623e810d29b816b7609b45f19c47205c96338912b921d1524aee221589caf1a0",
+      "previous_reason": "제어 중단/동일 경로 보류로 미검증 유지. 실행 실패나 음성으로 해석하지 않는다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-063",
+      "category": "환경·테스트 구성",
+      "previous_result": "독립검증\\batch03\\executor_b\\RV-063\\result.json",
+      "previous_result_sha256": "d66928127eee6461581e9a4b568574106ac5b188ee14af377d4aac9362fb06e2",
+      "previous_reason": "환경·하네스·귀속·도달 근거가 부족하여 미확정으로 남긴다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-066",
+      "category": "환경·테스트 구성",
+      "previous_result": "독립검증\\batch03\\executor_b\\RV-066\\result.json",
+      "previous_result_sha256": "19956c1582a8e285fda937abd9df2fdf5f34561c3814b4ebf740a1aa1206cfce",
+      "previous_reason": "환경·하네스·귀속·도달 근거가 부족하여 미확정으로 남긴다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-076",
+      "category": "실행 제한 보류",
+      "previous_result": "독립검증\\batch03\\executor_b\\RV-076\\result.json",
+      "previous_result_sha256": "4e425cbc67187a73d374b282ed077df00875b30c99fcc5e1a04160b7de339a5b",
+      "previous_reason": "제어 중단/동일 경로 보류로 미검증 유지. 실행 실패나 음성으로 해석하지 않는다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-084",
+      "category": "미확인 분기·설정",
+      "previous_result": "독립검증\\batch03\\executor_b\\RV-084\\result.json",
+      "previous_result_sha256": "c72e68dcdc3cbfed438b7ed8510a29998615b052289a9b4239750c5752717d6e",
+      "previous_reason": "MakeTranslator의 누락 번역 경로만 실행했다. 외부 UserConfig/Translator.Fn 및 초기화된 GlobalTrans 경로를 완전히 닫지 못했으므로 전체 호출 음성은 미확정이다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-086",
+      "category": "실행 제한 보류",
+      "previous_result": "독립검증\\batch03\\executor_b\\RV-086\\result.json",
+      "previous_result_sha256": "afdc30c01be42ecdf1211f14a85e55c7c06bd51d133133b61b8d0c0c82875339",
+      "previous_reason": "제어 중단/동일 경로 보류로 미검증 유지. 실행 실패나 음성으로 해석하지 않는다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-088",
+      "category": "환경·테스트 구성",
+      "previous_result": "독립검증\\batch03\\executor_b\\RV-088\\result.json",
+      "previous_result_sha256": "6899efaca1acc507396b4147838d7ed70f1d08f9d8acfaf9bab3070fda109fb4",
+      "previous_reason": "환경·하네스·귀속·도달 근거가 부족하여 미확정으로 남긴다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-098",
+      "category": "실제 구현·플러그인 부재",
+      "previous_result": "독립검증\\batch03\\executor_a\\RV-098\\result.json",
+      "previous_result_sha256": "65aa1922589a01918c2c7317ee9bb84ee0bd43bbac481a7b2f65379059a99c21",
+      "previous_reason": "환경·하네스·귀속·도달 근거가 부족하여 미확정으로 남긴다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-103",
+      "category": "원 호출과 보조 함수 연결",
+      "previous_result": "독립검증\\batch03\\executor_a\\RV-103\\result.json",
+      "previous_result_sha256": "96d9a349491e5ec9f4ea49ccd4d604827a3230dc0a29816411fbf7cdc5c94ef2",
+      "previous_reason": "환경·하네스·귀속·도달 근거가 부족하여 미확정으로 남긴다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-109",
+      "category": "환경·테스트 구성",
+      "previous_result": "독립검증\\batch03\\executor_a\\RV-109\\result.json",
+      "previous_result_sha256": "ef74f770ad67565e241c6790d04d8c2cd3bf43f69c845f3dcbcc115ce9f11df2",
+      "previous_reason": "환경·하네스·귀속·도달 근거가 부족하여 미확정으로 남긴다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-113",
+      "category": "실행 제한 보류",
+      "previous_result": "독립검증\\batch03\\executor_a\\RV-113\\result.json",
+      "previous_result_sha256": "05358605046febe325760b5b4f7e11586078ddfd279cee906fee7ff89dc33c74",
+      "previous_reason": "제어 중단/동일 경로 보류로 미검증 유지. 실행 실패나 음성으로 해석하지 않는다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-117",
+      "category": "실행 제한 보류",
+      "previous_result": "독립검증\\batch03\\executor_a\\RV-117\\result.json",
+      "previous_result_sha256": "becbef1a7ddd05a4a6b2d8bb39fcb35c2027d13ab30044f11e55299b971767a2",
+      "previous_reason": "제어 중단/동일 경로 보류로 미검증 유지. 실행 실패나 음성으로 해석하지 않는다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-119",
+      "category": "미확인 분기·설정",
+      "previous_result": "독립검증\\batch03\\executor_a\\RV-119\\result.json",
+      "previous_result_sha256": "a5f56f0b4490da9c0d3ac2a00c1acfbb8e0025b2c4d8cd16c7e53c5fa43beb27",
+      "previous_reason": "원 구독자 호출과 실제 썸네일 생성은 관측했다. 반복의 취소/수신 probe로 I 선형 조건이 맞지 않으며, 고정 그룹 조회·같은 attachment 갱신 후 읽기 외의 경로는 닫지 못했다. 현재 실행만으로 전체 호출의 양성/음성/반복 쓰기를 확정하지 않는다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-120",
+      "category": "실제 구현·플러그인 부재",
+      "previous_result": "독립검증\\batch03\\executor_a\\RV-120\\result.json",
+      "previous_result_sha256": "c1ee8dfc5431656176922de056e7709be679462fb4c5254cb5f9c96fb40c9b55",
+      "previous_reason": "환경·하네스·귀속·도달 근거가 부족하여 미확정으로 남긴다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-127",
+      "category": "미확인 분기·설정",
+      "previous_result": "독립검증\\batch03\\executor_a\\RV-127\\result.json",
+      "previous_result_sha256": "56312d64c3557c1d09eb1fe1989291b05c874dde78db8b8c2e13cb364b26880d",
+      "previous_reason": "신규 memo 경로는 INSERT 뒤 같은 memo를 읽어 생성 전 일괄 조회로 옮길 수 없다. 다른 replacement/parent/space/attachment 경로를 닫지 못하여 전체 호출을 반복 쓰기나 음성으로 확정하지 않는다.",
+      "status": "후속 검토 대기"
+    },
+    {
+      "packet_id": "RV-128",
+      "category": "실제 구현·플러그인 부재",
+      "previous_result": "독립검증\\batch03\\executor_a\\RV-128\\result.json",
+      "previous_result_sha256": "75014ec0bae0217d84a301305677ae91fe1c1fb76368c423071c888a61aff49d",
+      "previous_reason": "환경·하네스·귀속·도달 근거가 부족하여 미확정으로 남긴다.",
+      "status": "후속 검토 대기"
+    }
+  ]
+}

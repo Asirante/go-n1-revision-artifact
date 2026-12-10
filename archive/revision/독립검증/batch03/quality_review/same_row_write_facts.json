@@ -1,0 +1,515 @@
+{
+  "review_type": "source_only_same_row_write_supplement",
+  "scope": "Requested mixed read/write units across batches01-03, incrementally extended. No reruns or frozen-result edits. Same-row/key writes within a designated iteration are separate from dependence between iterations; neither fact alone is a final label.",
+  "model_snapshot": "unknown",
+  "packets": [
+    {
+      "packet_id": "RV-008",
+      "read_templates": [
+        {
+          "table_key": "comments, rid=parentID, selecting child IDs",
+          "same_iteration_write": "For each returned child/descendant, DelComment later deletes that same comment row within this DelCommentChildren invocation. The root's parent row was deleted by caller before this invocation and is a different row from returned children.",
+          "branches": "Recursive leaf probe can return no children; that empty rid predicate has no matching row later created/deleted. Root probe returns existing child subsequently deleted. The fixture includes both probe types under the same SQL template."
+        },
+        {
+          "table_key": "comments, id=childID, full child lookup",
+          "same_iteration_write": "Present child row is subsequently deleted by DelComment within the same target invocation.",
+          "branches": "Missing/empty lookup is omitted from children; no corresponding deletion is proven for it."
+        }
+      ],
+      "different_row_facts": "DelComment also deletes notifications/votes keyed by child comment; those are different tables/rows from comment lookup. Recursive discovery and cache handling remain separate constraints.",
+      "observed_route": "Disjoint root plus one child; child existence/full-row reads precede child deletion. Leaf probes empty.",
+      "source_refs": [
+        "batch01 Artalk internal/dao/query_del.go:40,103",
+        "internal/dao/query_find.go:65,84,90"
+      ]
+    },
+    {
+      "packet_id": "RV-014",
+      "read_templates": [
+        {
+          "table_key": "attachment, uid from archive entry",
+          "same_iteration_write": "Designated Store.GetAttachment is read-only, but discardAttachments caller deletes the returned attachment in the same loop iteration after ownership/unbound checks.",
+          "branches": "Absent attachment skips deletion; invalid owner/binding fails. Existing valid EXTERNAL attachment is the observed same-row delete branch."
+        }
+      ],
+      "different_row_facts": "Owner validation checks fields of the attachment; no separate varying owner-row read was attributed to the selected call.",
+      "source_refs": [
+        "batch02 memos server/api/v1/user_service_memo_import.go:573-583",
+        "store/attachment.go:165"
+      ]
+    },
+    {
+      "packet_id": "RV-015",
+      "read_templates": [
+        {
+          "table_key": "attachments, id plus entity->group membership predicate",
+          "same_iteration_write": "The selected attachment row is deleted by the same AttachmentRepo.Delete call, on both external and successful local branches.",
+          "branches": "Absent/unauthorized query errors before delete. External-link branch deletes immediately554. Group/entity existence is validation of related rows within this SQL predicate; it is not a separate parent-only read template."
+        },
+        {
+          "table_key": "attachments, path=doc.Path",
+          "same_iteration_write": "Returned set includes current doc; current doc is later deleted. Other same-path attachments remain except possible thumbnail handling.",
+          "branches": "Local-file branch only; len(all)==1 controls physical-file/thumbnail deletion. Earlier iterations can change this set, a separate inter-iteration fact."
+        },
+        {
+          "table_key": "attachments, thumbnail relationship of doc",
+          "same_iteration_write": "If thumbnail exists, both doc and thumbnail relationship fields are cleared and thumbnail row is deleted580; doc then deleted602.",
+          "branches": "Only local last-path branch; absent thumbnail does not trigger thumbnail deletion."
+        }
+      ],
+      "observed_route": "External-link branch only; first template is measured. Local-path/thumbnail templates are source facts, not runtime observations.",
+      "source_refs": [
+        "batch02 homebox backend/internal/data/repo/repo_item_attachments.go:538-602"
+      ]
+    },
+    {
+      "packet_id": "RV-016",
+      "read_templates": [
+        {
+          "table_key": "sys_base_menus, name AND path, recursive existing-parent child call111",
+          "same_iteration_write": "Present matched menu is reused and not updated by this helper. Absent child key leads to INSERT of a new menu with that same name/path within target recursion.",
+          "branches": "Observed tree has existing roots and children, so selected child lookups are present/no-menu-write. Broader missing-child branch creates the looked-up key."
+        }
+      ],
+      "different_row_facts": "Parent's existing-menu lookup occurs outside selected recursive call; parameter/button writes are different rows referencing a newly created menu.",
+      "source_refs": [
+        "batch02 gin-vue-admin server/service/system/sys_version.go:104-174"
+      ]
+    },
+    {
+      "packet_id": "RV-029",
+      "read_templates": [
+        {
+          "table_key": "notifies, user_id AND comment_id",
+          "same_iteration_write": "Absent key creates same notification identity inside FindCreateNotify. Present key returns existing row without target insertion; caller then NotifySetInitial updates that same notification's status in the same admin iteration.",
+          "branches": "Find-or-create lock/cache semantics preserved. Observed distinct admin IDs with one comment use absent/create path; downstream initial status processing retained."
+        }
+      ],
+      "different_row_facts": "Admin/comment rows are separate entities and are not the row returned by this target query.",
+      "source_refs": [
+        "batch02 Artalk internal/dao/query_find.go:184",
+        "internal/dao/query_find_create.go:86",
+        "internal/dao/query_new.go:109",
+        "internal/notify_pusher/email.go:30"
+      ]
+    },
+    {
+      "packet_id": "RV-030",
+      "read_templates": [
+        {
+          "table_key": "sys_base_menus, name AND path, exact First108",
+          "same_iteration_write": "First itself is read-only. If absent, caller creates the menu under the same name/path at134. If present, caller reuses ID and does not update the matched menu.",
+          "branches": "Observed existing-menu branch is present/no-write to that menu. Child recursion may independently read/create different menu rows."
+        }
+      ],
+      "different_row_facts": "Parameters/buttons and child menus are different rows; generated parent IDs affect insertion order but not identity of the present menu read.",
+      "source_refs": [
+        "batch02 gin-vue-admin server/service/system/sys_version.go:104-174"
+      ]
+    },
+    {
+      "packet_id": "RV-034",
+      "read_templates": [
+        {
+          "table_key": "user, external SCIM/Casdoor user id via GetUserByUserIdOnly",
+          "same_iteration_write": "getGroupMember itself reads/checks owner only. For a valid user missing the requested group, caller appends group and UpdateUser updates that SAME user row's groups during the same selected iteration.",
+          "branches": "Absent user, owner mismatch or already-contained group leads to no current-user update. Observed distinct valid users lack group initially and take same-row update branch."
+        }
+      ],
+      "different_row_facts": "Owner check compares returned user's Owner to parsed group owner; it is not a separate owner-table lookup. Casbin/group-policy and syncer work belongs to subsequent UpdateUser, not target read.",
+      "source_refs": [
+        "batch02 casdoor scim/group_handler.go:387-396,417-458"
+      ]
+    },
+    {
+      "packet_id": "RV-037",
+      "read_templates": [
+        {
+          "table_key": "pages, site_name AND key",
+          "same_iteration_write": "FirstOrCreate inserts same site/page identity when absent. Present row returns unchanged from target; import caller can later update same page's AdminOnly if different.",
+          "branches": "Observed absent page creates within target. Existing unchanged AdminOnly branch has no same-page write; different AdminOnly branch writes same page outside target in same comment iteration."
+        }
+      ],
+      "different_row_facts": "User and comment writes are different rows/tables.",
+      "source_refs": [
+        "batch02 Artalk internal/artransfer/importer_query.go:24-32",
+        "internal/artransfer/importer.go:124-134"
+      ]
+    },
+    {
+      "packet_id": "RV-039",
+      "read_templates": [
+        {
+          "table_key": "users, LOWER(name) AND LOWER(email)",
+          "same_iteration_write": "FirstOrCreate inserts same normalized identity when absent. Present row is unchanged inside target; caller may update badge fields of that same non-admin user if nonempty supplied badge differs.",
+          "branches": "Observed absent identity creates. Existing unchanged user branch is read-only; case-fold-equivalent keys must be treated as same identity."
+        }
+      ],
+      "different_row_facts": "Page/comment writes are different rows; Link is an insertion Attr and not an unconditional update of existing user in this helper.",
+      "source_refs": [
+        "batch02 Artalk internal/artransfer/importer_query.go:11-21",
+        "internal/artransfer/importer.go:141-159"
+      ]
+    },
+    {
+      "packet_id": "RV-049",
+      "read_templates": [
+        {
+          "table_key": "sys_config, config_key",
+          "same_iteration_write": "Designated First is read-only; if found, Generate changes ConfigValue and Save writes the SAME config row during that iteration.",
+          "branches": "Missing row has model.Id0 and no Save. Observed existing distinct keys all take same-row Save branch."
+        }
+      ],
+      "different_row_facts": "No separate varying owner/parent validation read in selected First.",
+      "source_refs": [
+        "batch03 go-admin app/admin/service/sys_config.go:85-103"
+      ]
+    },
+    {
+      "packet_id": "RV-058",
+      "read_templates": [
+        {
+          "table_key": "entities(import_ref, group predicate)",
+          "same_iteration_write": "GetByRef itself only reads. Caller UpdateByGroup later updates that same entity ID, including name, quantity and location relationships.",
+          "branches": "Observed existing-reference branch; absent reference follows different creation branch before selected390."
+        },
+        {
+          "table_key": "entities(entity_children=returned itemID)",
+          "same_iteration_write": "Related child rows differ from matched item. CSV EntityUpdate leaves SyncChildEntityLocations false, so conditional clearChildLocationOverrides is not entered; no child-row update from that branch.",
+          "branches": "Observed child result empty; cannot claim a same-row update for this qualifying varying-key read."
+        },
+        {
+          "table_key": "tags JOIN tag_entities(entity_id=itemID)",
+          "same_iteration_write": "Tag rows are not updated; later tag-set reconciliation can remove/add relation rows for that item. Fixture empty tags and input preserves empty set.",
+          "branches": "No observed returned tag row written; distinguish tag master row from join-table edge."
+        },
+        {
+          "table_key": "entity_fields(entity_fields=itemID)",
+          "same_iteration_write": "Later field synchronization can update, delete or create fields for same item; CSV field IDs/absent fields determine branch.",
+          "branches": "Observed empty field result/input, so no observed field row mutated."
+        },
+        {
+          "table_key": "attachments(entity_attachments=itemID)",
+          "same_iteration_write": "CSV UpdateByGroup does not update attachment rows in inspected update path.",
+          "branches": "Observed empty result; varying read remains distinct from same-entity update."
+        },
+        {
+          "table_key": "groups(id), entity_types(id)",
+          "same_iteration_write": "Different referenced rows, not updated by CSV item update.",
+          "branches": "Constant arguments in observed fixture; fail per-template distinct growth."
+        }
+      ],
+      "different_row_facts": "Five varying READ templates qualify q/d, but only root entity read necessarily returns same row later written. Surrounding update does not automatically exclude all child/attachment read routes.",
+      "observed_route": "N distinct existing import refs with shared valid Room/group/type and empty child/tag/field/attachment edges.",
+      "source_refs": [
+        "homebox internal/core/services/service_entities.go:390,457",
+        "internal/data/repo/repo_entities.go:563,1710,1772,1815,1871,1885",
+        "quality_review/per_template_read_checks.json RV-058"
+      ]
+    },
+    {
+      "packet_id": "RV-060",
+      "read_templates": [
+        {
+          "table_key": "t_topic(id=topicID), identical SELECT template twice",
+          "same_iteration_write": "First Get in TopicService.Delete87 precedes same topic status UPDATE99; second registered event-handler Get35 follows that UPDATE and sees changed status. No further topic row write in observed self-owner event branch.",
+          "branches": "Missing topic exits; observed valid distinct topics, self-owner causes message suppression after second read."
+        }
+      ],
+      "different_row_facts": "User topic counter, topic-tag/attachment status, feed and operation log writes target other rows/tables.",
+      "observed_route": "N persisted topics deleted asynchronously; original event handlers and completion retained. Pre/post-update occurrences sharing SQL template are semantically distinct.",
+      "source_refs": [
+        "bbs-go/internal/services/topic_service.go:86-126",
+        "internal/services/eventhandler/topic_delete_handler.go:19-40",
+        "quality_review/per_template_read_checks.json RV-060"
+      ]
+    },
+    {
+      "packet_id": "RV-064",
+      "read_templates": [
+        {
+          "table_key": "files: owner/no-parent/name=unique trash name; files.id IN(source, destination root)",
+          "same_iteration_write": "The source folder is subsequently updated by SetParent and Rename in this designated MoveOrCopy invocation. The destination root is a different row and is not updated by this move branch.",
+          "branches": "The observed restored source exists. Missing source/destination returns error; successful moves do not imply absent-row creation."
+        },
+        {
+          "table_key": "metadata: public rows for source file_id, or source and destination root file_ids",
+          "same_iteration_write": "Source sys:restore_uri and sys:expected_collect_time metadata are subsequently deleted by RemoveMetadata. Other metadata and destination root metadata are not thereby deleted. UpsertMetadata with nil privateMask sets is_public=true, so the restoration metadata is within these read predicates."
+        },
+        {
+          "table_key": "entities JOIN file_entities: file_id IN(source), and file_id IN(source, destination root)",
+          "same_iteration_write": "Neither entity rows nor file_entities edges are changed by the observed move branch. File parent/name UPDATE and restoration metadata DELETE affect different tables.",
+          "branches": "Observed folders have no entities, but each SQL template still varies its source file key and independently satisfies q/d thresholds in both repetitions. Nonempty entity relationships are not asserted to have been tested."
+        },
+        {
+          "table_key": "files: id=source, hydration after Rename UPDATE",
+          "same_iteration_write": "Read occurs AFTER the same source row has been updated; it observes post-update state and cannot simply be moved before that update."
+        },
+        {
+          "table_key": "users.id, groups.id, destination root path",
+          "same_iteration_write": "Constant cold-setup descendant reads in the target window; no same-row write in this observed move branch. These constant templates do not independently satisfy distinct-key growth."
+        }
+      ],
+      "different_row_facts": "At least the varying entity/edge read routes are separate from the file/metadata writes. A mixed-write callee alone does not classify every read as same-row RMW. Locks, source/destination resolution, metadata-derived destination and error ordering remain constraints; no universal batching equivalence asserted.",
+      "source_refs": [
+        "Cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/manage.go:525,637,969-1006",
+        "Cloudreve__Cloudreve/inventory/file.go:707-731,745,989,1023,1106,1141"
+      ],
+      "evidence_refs": [
+        "executor_b/RV-064/n1_r1.log",
+        "quality_review/per_template_read_checks.json"
+      ],
+      "unchanged_entity_template_thresholds": {
+        "both_repetitions_qualify": true,
+        "template_ids": [
+          "7fcabff432e3355b",
+          "107d80fa8112864c"
+        ],
+        "each_template_each_repetition": {
+          "N": [
+            1,
+            5,
+            20
+          ],
+          "q": [
+            1,
+            5,
+            20
+          ],
+          "d": [
+            1,
+            5,
+            20
+          ]
+        },
+        "source": "quality_review/per_template_read_checks.json"
+      }
+    },
+    {
+      "packet_id": "RV-070",
+      "read_templates": [
+        {
+          "table_key": "collectionkeys: collection_id",
+          "same_iteration_write": "Observed existing-key branch performs SELECT only. If absent, getCollectionKeys generates and INSERTs the same collection_id key within the designated federatePost invocation.",
+          "branches": "Existing keys were persisted before measurement. Absent-key branch is structurally read-or-create, not represented by these observations."
+        },
+        {
+          "table_key": "remotefollows JOIN remoteusers: collection_id",
+          "same_iteration_write": "No write to these follower/user rows occurs in federatePost. The observed result is empty; delivery errors on populated paths are logged, not used here as evidence of row mutation."
+        }
+      ],
+      "different_row_facts": "ClaimPosts changes post/collection associations before the entire designated federation loop. It does not mutate collectionkeys/remotefollows/remoteusers. Mentions can add another remote-user lookup, but none were present or measured in this fixture.",
+      "iteration_dependency": "Distinct collections have independent existing key/follower lookups in the observed route. Asynchronous completion was awaited; no claim about every external delivery or concurrent-state equivalence.",
+      "source_refs": [
+        "writefreely__writefreely/posts.go:1002-1014",
+        "writefreely__writefreely/activitypub.go:949-1040",
+        "writefreely__writefreely/database.go:1570,2741-2758"
+      ],
+      "evidence_refs": [
+        "executor_b/RV-070/sql_templates.json",
+        "quality_review/per_template_read_checks.json"
+      ]
+    },
+    {
+      "packet_id": "RV-073",
+      "read_templates": [
+        {
+          "table_key": "comments: user_id=old user",
+          "same_iteration_write": "DelUser first deletes the users row, a DIFFERENT table. If the subsequent comment query returns rows, DelComment and DelCommentChildren delete those same comment rows/descendants. Observed comments are empty, so no returned comment row is deleted."
+        },
+        {
+          "table_key": "auth_identities: user_id=old user",
+          "same_iteration_write": "The preceding users DELETE affects a different table. If identities remain, DelAuthIdentity later deletes those same rows; observed identities are empty."
+        }
+      ],
+      "different_row_facts": "The normal merge transaction transfers comments, notifications, votes and identities to the target user and completes before the entire designated DelUser loop. Pre-loop reads need not be moved before that already-completed merge. Within the selected loop, deletion of one old users row does not by itself update another old user's comment/identity rows.",
+      "iteration_dependency": "Observed disjoint old users with empty histories support varying read predicates without same-row read-result writes. Leftover or concurrently created rows invoke cleanup branches; exhaustive closure of such states is not claimed.",
+      "source_refs": [
+        "ArtalkJS__Artalk/server/handler/auth_merge_apply.go:101-144",
+        "ArtalkJS__Artalk/internal/dao/query_del.go:103-129"
+      ],
+      "evidence_refs": [
+        "executor_b/RV-073/sql_templates.json",
+        "quality_review/per_template_read_checks.json"
+      ]
+    },
+    {
+      "packet_id": "RV-074",
+      "read_templates": [
+        {
+          "table_key": "sys_apis, path AND method AND api_group",
+          "same_iteration_write": "Terminal FirstOrCreate inserts SAME tuple if absent, no insert if present.",
+          "branches": "Observed absent distinct API tuples all create. Plugin map changes are in-memory and separate."
+        }
+      ],
+      "source_refs": [
+        "batch03 gin-vue-admin server/plugin/plugin-tool/utils/check.go:40-60"
+      ]
+    },
+    {
+      "packet_id": "RV-081",
+      "read_templates": [
+        {
+          "table_key": "space(id=spaceID) and space_member(space_id=spaceID,user_id=actorID,status ACTIVE,role ADMIN/USER), one EXISTS SELECT",
+          "same_iteration_write": "No space or space_member row modification in designated authorizePostgresAttachmentMutation loop or its enclosing public deletion path.",
+          "branches": "Observed N distinct existing spaces and active author memberships. Missing/deactivated space/member branches return different authorization outcomes without writing them."
+        }
+      ],
+      "different_row_facts": "Public DeleteAttachmentsWithPolicy completes authorization helper38 before DELETE attachment43 onward. Attachment rows differ from space/member rows. That path does not update memo rows either.",
+      "observed_route": "Actual original authorization helper only, valid owned memos and expected contents, q=d=N. Full public deletion not executed for this packet; source caller ordering inspected.",
+      "source_refs": [
+        "usememos__memos/store/db/postgres/memo_policy.go:112-121",
+        "store/db/postgres/attachment_delete.go:38-55,80-113",
+        "quality_review/per_template_read_checks.json RV-081"
+      ]
+    },
+    {
+      "packet_id": "RV-082",
+      "read_templates": [
+        {
+          "table_key": "durations: latest row for user_id",
+          "same_iteration_write": "forceAll=true subsequently deletes all duration rows for that same user, including any latest row read, then inserts regenerated durations. Observed latest lookup is empty, but the present-row branch is same-key RMW."
+        },
+        {
+          "table_key": "heartbeats: user_id plus time interval and exclusions",
+          "same_iteration_write": "No heartbeat rows are written by this regeneration path. Later duration DELETE/INSERT targets a different table. Observed empty heartbeat streams still issue one varying-key query per user."
+        },
+        {
+          "table_key": "language_mappings: user_id",
+          "same_iteration_write": "ResolveByUser is read-only on these mapping rows in the designated path; duration writes target a different table. Observed empty mapping results still satisfy per-template q/d growth."
+        }
+      ],
+      "different_row_facts": "The mixed-write Regenerate callee has at least two varying read routes on tables it does not update. Do not infer whole-callee RMW solely from duration replacement.",
+      "iteration_dependency": "Original queue dispatch and per-user pending guard remain; distinct users are observed. Each job selects a current upper time bound and streams its heartbeat result. Any proposed batching must preserve job/time boundaries and streaming behavior; no formal universal equivalence claimed.",
+      "failure_record": "Initial sentinel did not prove actual regeneration completion. Sole repaired attempt waited for N real duration DELETE completions and absence of Regenerate goroutine frames before window close; original failed artifacts retained.",
+      "source_refs": [
+        "muety__wakapi/services/duration.go:76-83,118-168,188-194",
+        "muety__wakapi/repositories/duration.go:84-89",
+        "muety__wakapi/repositories/heartbeat.go:89-120"
+      ],
+      "evidence_refs": [
+        "executor_b/RV-082/repair.json",
+        "executor_b/RV-082/sql_templates.json",
+        "quality_review/per_template_read_checks.json"
+      ]
+    },
+    {
+      "packet_id": "RV-083",
+      "read_templates": [
+        {
+          "table_key": "permission, owner AND name",
+          "same_iteration_write": "getPermission retrieves oldPermission, then UpdatePermission writes SAME permission at179 after role removed.",
+          "branches": "Absent old permission returns without update. Observed referencing permissions exist and role removal updates each."
+        },
+        {
+          "table_key": "permission_rule, ptype=p AND v5=permission identity",
+          "same_iteration_write": "Target policy validation/refresh reads this permission's policy-key subset; updatePermissionsPolicies can remove/add policy rows for SAME permission identity according to role/policy diff.",
+          "branches": "Fixture seeds permission records directly, so actual policy-rule reads may initially be empty. A source possibility of policy mutation is not an assertion that every empty read returned a row subsequently changed. Exact logs must distinguish actual writes."
+        },
+        {
+          "table_key": "INFORMATION_SCHEMA TABLES/COLUMNS/STATISTICS by database/table",
+          "same_iteration_write": "These are adapter schema-discovery reads, not the permission row. Adapter construction can initialize its policy table; they are not varying business-row lookups by permission key.",
+          "branches": "Repeated table metadata reads have low distinctness and must not be combined with permission reads to meet per-template d thresholds."
+        }
+      ],
+      "different_row_facts": "Parent role deletion occurs after the permission loop; role row is different from permission and policy-rule rows.",
+      "source_refs": [
+        "batch03 casdoor object/role.go:211-226",
+        "object/permission.go:114-201",
+        "object/permission_enforcer.go:30-100,531-608"
+      ]
+    },
+    {
+      "packet_id": "RV-097",
+      "read_templates": [
+        {
+          "table_key": "attachment, id AND memo_id, SELECT1 FOR UPDATE",
+          "same_iteration_write": "No attachment update/delete occurs inside nearest RequiredAttachmentIDs loop121-129. Earlier binding/deletion phases are complete before this loop; later memo/reference writes target different tables.",
+          "branches": "Observed required attachments already bound. An attachment may have been bound earlier in the transaction, but that is not a per-selected-iteration write after this read."
+        }
+      ],
+      "different_row_facts": "Later memo row/reference relation updates are different rows/tables; transaction locks remain material.",
+      "source_refs": [
+        "batch03 memos store/db/mysql/memo_attachment.go:89-142"
+      ]
+    },
+    {
+      "packet_id": "RV-099",
+      "read_templates": [
+        {
+          "table_key": "sys_base_menus, child name AND path inside selected recursive169",
+          "same_iteration_write": "Absent child lookup creates SAME child name/path key inside selected subtree. Present child reuses row without menu update.",
+          "branches": "Observed new parents and new children: selected child lookup is absent and followed by same-key child INSERT. Parent INSERT precedes selected invocation and is a different row."
+        }
+      ],
+      "different_row_facts": "Generated parentID is needed by child insertion. Parameter/button rows are separate associated rows. Raw enclosing recursive loop has2N iterations, target169 N calls.",
+      "source_refs": [
+        "batch03 gin-vue-admin server/service/system/sys_version.go:104-174"
+      ]
+    },
+    {
+      "packet_id": "RV-104",
+      "read_templates": [
+        {
+          "table_key": "memo, id; authorization/content snapshot",
+          "same_iteration_write": "No memo write inside authorization loop. Later attachment deletion removes attachment rows, not the memo row read.",
+          "branches": "Expected-content and authorization failures abort; observed private owned memo snapshots pass."
+        }
+      ],
+      "different_row_facts": "Space/membership validation and attachments are distinct rows. Same transaction does not imply same-row mutation.",
+      "source_refs": [
+        "batch03 memos store/db/postgres/attachment_delete.go:71-111"
+      ]
+    },
+    {
+      "packet_id": "RV-116",
+      "read_templates": [
+        {
+          "table_key": "sites, name",
+          "same_iteration_write": "prepareSite creates SAME site-name key if absent. If present and new URLs exist, it updates SAME site's Urls; otherwise returns row without site write.",
+          "branches": "Observed N distinct absent sites create; repeated names or changing URLs can take present/update branch."
+        }
+      ],
+      "different_row_facts": "Later page/user/comment writes are different rows/tables and should not be used as the same-site fact.",
+      "source_refs": [
+        "batch03 Artalk internal/artransfer/importer.go:305-357"
+      ]
+    },
+    {
+      "packet_id": "RV-119",
+      "read_templates": [
+        {
+          "table_key": "groups(id=message groupID)",
+          "same_iteration_write": "No group row update in CreateThumbnail subtree; group info supports upload path. Fixture same group gives d1.",
+          "branches": "Subscriber can accept metadata groupID per message; varied groups not executed or closed by this fixture."
+        },
+        {
+          "table_key": "attachments(id=original attachmentID), hydration after association update",
+          "same_iteration_write": "Original attachment is UPDATED with newly inserted thumbnail association before returned hydration SELECT. No later original attachment update in observed target; new thumbnail INSERT is a different row.",
+          "branches": "Successful PNG branch observed; different file formats and failures unverified."
+        }
+      ],
+      "different_row_facts": "New thumbnail row and original photo row are different IDs; three SQL writes retained. Actual blob writes and transaction state precede returned hydration.",
+      "observed_route": "One shared group and N photos; only varying qualified read is post-update original attachment hydration. Temporal subscription loop also has cancellation probes.",
+      "source_refs": [
+        "homebox/backend/app/api/recurring.go:137-160",
+        "backend/internal/data/repo/repo_item_attachments.go:621,851-865",
+        "quality_review/per_template_read_checks.json RV-119"
+      ]
+    },
+    {
+      "packet_id": "RV-127",
+      "read_templates": [],
+      "supplement": "quality_review/RV-127_read_route_addendum.json",
+      "different_row_facts": "Observed qualifying reads follow same memo INSERT. Source-supported unobserved parent-UID read can target unchanged pre-existing different memo before child INSERT; do not infer all-route exclusion.",
+      "source_refs": [
+        "usememos__memos/server/api/v1/user_service_memo_import.go:227,419",
+        "store/db/mysql/memo_attachment.go:34,67"
+      ]
+    }
+  ],
+  "source_provenance": "Pinned original production sources, existing independent source/callee extracts and copied-source integrity manifests. Observed route descriptions refer only to NEW retained harness/evidence.",
+  "final_reference_labels": null,
+  "updated_utc": "2026-12-10T10:47:48.925738+00:00"
+}

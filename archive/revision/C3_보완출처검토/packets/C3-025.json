@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-025",
+  "repository": "ArtalkJS/Artalk",
+  "commit": "d25beede911d59a571382c6821cb8e7a7c27850a",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "server/handler/comments_get/lite_db.go",
+  "loop_line": 34,
+  "call_line": 35,
+  "column": 7,
+  "kind": "dynamic",
+  "callee": "(함수 값)",
+  "expression": "fn(l)",
+  "source_sha256": "2793ac17940048bc2fbbe35c2d73b02d01ea419157c8cf9a0fa9aecef9c8a56a",
+  "code_excerpt": "19: \t\t})\n20: \t}\n21: \treturn ret\n22: }\n23: \n24: type liteDbImpl struct {\n25: \tdb *gorm.DB\n26: }\n27: \n28: func (l *liteDbImpl) Where(query interface{}, args ...interface{}) liteDB {\n29: \tl.db = l.db.Where(query, args...)\n30: \treturn l\n31: }\n32: \n33: func (l *liteDbImpl) Scopes(funcs ...func(liteDB) liteDB) liteDB {\n34: \tfor _, fn := range funcs {\n35: \t\tl = fn(l).(*liteDbImpl)\n36: \t}\n37: \treturn l\n38: }"
+}

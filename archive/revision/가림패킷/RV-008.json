@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-008",
+  "repository": "ArtalkJS/Artalk",
+  "commit": "d25beede911d59a571382c6821cb8e7a7c27850a",
+  "file": "internal/dao/query_del.go",
+  "loop_line": 112,
+  "call_line": 114,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "87: \n88: \t// 删除所有相关内容\n89: \tvar pages []entity.Page\n90: \tdao.DB().Where(\"site_name = ?\", site.Name).Find(&pages)\n91: \tfor _, p := range pages {\n92: \t\tdao.DelPage(&p)\n93: \t}\n94: \n95: \t// 删除缓存\n96: \tdao.CacheAction(func(cache *DaoCache) {\n97: \t\tcache.SiteCacheDel(site)\n98: \t})\n99: \n100: \treturn nil\n101: }\n102: \n103: func (dao *Dao) DelUser(user *entity.User) error {\n104: \terr := dao.DB().Unscoped().Delete(&user).Error\n105: \tif err != nil {\n106: \t\treturn err\n107: \t}\n108: \n109: \t// Delete user comments\n110: \tvar comments []entity.Comment\n111: \tdao.DB().Where(\"user_id = ?\", user.ID).Find(&comments)\n112: \tfor _, c := range comments {\n113: \t\tdao.DelComment(&c)           // Delete parent comment\n114: \t\tdao.DelCommentChildren(c.ID) // Delete all child comments\n115: \t}\n116: \n117: \t// Delete user auth identities\n118: \tvar authIdentity []entity.AuthIdentity\n119: \tdao.DB().Where(\"user_id = ?\", user.ID).Find(&authIdentity)\n120: \tfor _, a := range authIdentity {\n121: \t\tdao.DelAuthIdentity(&a)\n122: \t}\n123: \n124: \t// Clear cache\n125: \tdao.CacheAction(func(cache *DaoCache) {\n126: \t\tcache.UserCacheDel(user)\n127: \t})\n128: \n129: \treturn nil\n130: }\n131: \n132: func (dao *Dao) DelAuthIdentity(authIdentity *entity.AuthIdentity) error {\n133: \terr := dao.DB().Unscoped().Delete(&authIdentity).Error\n134: \tif err != nil {\n135: \t\treturn err\n136: \t}\n137: \n138: \t// TODO 删除缓存\n139: \t// dao.CacheAction(func(cache *DaoCache) {\n140: \t// \tcache.AuthIdentityCacheDel(authIdentity)\n141: \t// })\n142: \n143: \treturn nil\n144: }",
+  "full_source_sha256": "958a78cdee28cb8ba508200bf7f2bb25dcdb80eed020377d12658d6615007042",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

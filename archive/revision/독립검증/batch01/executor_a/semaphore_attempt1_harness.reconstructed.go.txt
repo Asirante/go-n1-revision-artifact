@@ -1,0 +1,31 @@
+package export
+import (
+ "fmt"
+ "os"
+ "strconv"
+ "runtime/debug"
+ "testing"
+ "github.com/semaphoreui/semaphore/db"
+ sqlstore "github.com/semaphoreui/semaphore/db/sql"
+ "github.com/stretchr/testify/require"
+)
+type rvTrace struct{t *testing.T}
+func (r rvTrace) Printf(f string, a ...interface{}) {r.t.Logf("SQL "+f,a...);r.t.Logf("STACK %s",debug.Stack())}
+func rvN(t *testing.T) int {n,e:=strconv.Atoi(os.Getenv("RV_N"));require.NoError(t,e);return n}
+func TestRV001(t *testing.T) {
+ n:=rvN(t); s:=sqlstore.InitConfigCreateTestStore(); defer s.Close("")
+ p:=&ProjectExporter{}; for i:=0;i<n;i++ {v,e:=s.CreateProject(db.Project{Name:fmt.Sprintf("rv%d",i)});require.NoError(t,e);require.NoError(t,p.appendValues([]db.Project{v},GlobalScope))}
+ chain:=&ExporterChain{exporters:map[string]TypeExporter{Project:p}}
+ s.Sql().TraceOn("",rvTrace{t});e:=&ScheduleExporter{};require.NoError(t,e.load(s,chain,nil));s.Sql().TraceOff()
+ t.Logf("OBS packet=RV-001 N=%d projects=%d completed=true",n,len(p.values))
+}
+func TestRV005(t *testing.T) {
+ n:=rvN(t);s:=sqlstore.InitConfigCreateTestStore();defer s.Close("")
+ events:=make([]db.Event,n)
+ for i:=0;i<n;i++ {u,e:=s.CreateUserWithoutPassword(db.User{Username:fmt.Sprintf("rv%d",i),Name:fmt.Sprintf("RV %d",i),Email:fmt.Sprintf("anon-dc50c7833f2e@example.invalid",i),External:true});require.NoError(t,e);uid:=u.ID;events[i]=db.Event{UserID:&uid}}
+ s.Sql().TraceOn("",rvTrace{t});require.NoError(t,db.FillEvents(s,events));s.Sql().TraceOff()
+ for _,e:=range events {require.NotNil(t,e.Username);require.NotEmpty(t,*e.Username)}
+ t.Logf("OBS packet=RV-005 N=%d events=%d completed=true",n,len(events))
+}
+
+

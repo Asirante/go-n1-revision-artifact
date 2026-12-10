@@ -1,0 +1,18 @@
+{
+  "review_type": "source_only_exact_call_scope",
+  "model_snapshot": "unknown",
+  "packets": [
+    {
+      "packet_id": "RV-107",
+      "source": "apache__answer/internal/service/notification/invite_answer_notification.go:43-49,55-84",
+      "fact": "channel controls Enable and EmailChannel tests only. Exact49 arguments ctx, msg.ReceiverUserID, msg.ReceiverEmail, msg.ReceiverLang and msg.NewInviteAnswerTemplateRawData are invariant with respect to channel. Enclosing loop does not assign msg fields. Status lookup receives same userID. Template/rawData downstream state is separate from loop-variable argument provenance.",
+      "limit": "Natural singleton producer observation and suspended-user execution do not alone close active-email execution; exact argument provenance is a separate source fact. No final label assigned."
+    },
+    {
+      "packet_id": "RV-110",
+      "source": "semaphoreui__semaphore/services/server/secret_storage_sync_scheduler.go:11,53-99",
+      "fact": "run samples original 60-second ticker and calls tick per event. tick reads current enabled-sync rows, then current time and last attempt timestamps; synchronization and timestamp writes can affect later ticks. Pre-stream hoisting changes observation time/freshness. Actual empty-row fixture does not create this temporal dependency; source does.",
+      "limit": "Raw I=N+1 final stop probe; C=N. Observed same-query args d1. Temporal observation semantics are not equivalent to iterating a fixed pre-existing data collection. No formal concurrency equivalence or final label assigned."
+    }
+  ]
+}

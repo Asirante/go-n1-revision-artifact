@@ -1,0 +1,22 @@
+{
+  "args": [
+    "git",
+    "-C",
+    "/home/researcher/projects/go-n1/repos/apache__answer",
+    "grep",
+    "-n",
+    "-E",
+    "GetUser.*Question|GetUser.*Answer|GetUserTop|GetUserProfile",
+    "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+    "--",
+    "*.go",
+    ":(exclude)**/*_test.go",
+    ":(exclude)**/test/**",
+    ":(exclude)**/tests/**",
+    ":(exclude)**/testdata/**",
+    ":(exclude)**/eval/**",
+    ":(exclude)**/dyn/**"
+  ],
+  "exit": 0,
+  "output": "internal/repo/question/question_repo.go:335:func (qr *questionRepo) GetUserQuestionCount(ctx context.Context, userID string, show int) (count int64, err error) {\ninternal/service/content/question_service.go:432:\tuserQuestionCount, err := qs.questioncommon.GetUserQuestionCount(ctx, question.UserID)\ninternal/service/content/question_service.go:601:\tuserQuestionCount, err := qs.questioncommon.GetUserQuestionCount(ctx, questionInfo.UserID)\ninternal/service/content/question_service.go:603:\t\tlog.Error(\"user GetUserQuestionCount error\", err.Error())\ninternal/service/content/question_service.go:750:\tuserQuestionCount, err := qs.questioncommon.GetUserQuestionCount(ctx, questionInfo.UserID)\ninternal/service/content/question_service.go:752:\t\tlog.Error(\"user GetUserQuestionCount error\", err.Error())\ninternal/service/question_common/question.go:81:\tGetUserQuestionCount(ctx context.Context, userID string, show int) (count int64, err error)\ninternal/service/question_common/question.go:145:func (qs *QuestionCommon) GetUserQuestionCount(ctx context.Context, userID string) (count int64, err error) {\ninternal/service/question_common/question.go:146:\treturn qs.questionRepo.GetUserQuestionCount(ctx, userID, 0)\ninternal/service/question_common/question.go:154:\treturn qs.questionRepo.GetUserQuestionCount(ctx, userID, show)\ninternal/service/question_common/question.go:528:\tuserQuestionCount, err := qs.GetUserQuestionCount(ctx, questionInfo.UserID)\ninternal/service/question_common/question.go:530:\t\tlog.Error(\"user GetUserQuestionCount error\", err.Error())\ninternal/service/review/review_service.go:200:\tauthor.ApprovedQuestionAmount, _ = cs.questionRepo.GetUserQuestionCount(ctx, userID, 0)\ninternal/service/review/review_service.go:301:\t\tuserQuestionCount, err := cs.questionRepo.GetUserQuestionCount(ctx, questionInfo.UserID, 0)\n"
+}

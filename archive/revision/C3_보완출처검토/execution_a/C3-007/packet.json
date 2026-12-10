@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-007",
+  "repository": "cloudreve/Cloudreve",
+  "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "pkg/filemanager/fs/dbfs/dbfs.go",
+  "loop_line": 511,
+  "call_line": 512,
+  "column": 3,
+  "kind": "static",
+  "callee": "(dbfs.dbfsOption).apply",
+  "expression": "o.apply(opt)",
+  "source_sha256": "38be446269da9e375f72ff8ca35937240f4d0049c389eaa58e1253470560d7eb",
+  "code_excerpt": "496: \t\t\tnewSummary.CalculatedAt = time.Now()\n497: \t\t\tf.cache.Set(fmt.Sprintf(\"%s%d\", folderSummaryCachePrefix, target.ID()), *newSummary, f.settingClient.FolderPropsCacheTTL(ctx))\n498: \t\t\ttarget.FileFolderSummary = newSummary\n499: \t\t}\n500: \t}\n501: \n502: \tif target == nil {\n503: \t\treturn nil, fmt.Errorf(\"cannot get root file with nil root\")\n504: \t}\n505: \n506: \treturn target, nil\n507: }\n508: \n509: func (f *DBFS) CheckCapability(ctx context.Context, uri *fs.URI, opts ...fs.Option) error {\n510: \to := newDbfsOption()\n511: \tfor _, opt := range opts {\n512: \t\to.apply(opt)\n513: \t}\n514: \n515: \t// Get navigator\n516: \t_, err := f.getNavigator(ctx, uri, o.requiredCapabilities...)\n517: \tif err != nil {\n518: \t\treturn err\n519: \t}\n520: \n521: \treturn nil\n522: }\n523: \n524: func (f *DBFS) Walk(ctx context.Context, path *fs.URI, depth int, walk fs.WalkFunc, opts ...fs.Option) error {\n525: \to := newDbfsOption()\n526: \tfor _, opt := range opts {\n527: \t\to.apply(opt)\n528: \t}\n529: \n530: \tif o.loadFilePublicMetadata {\n531: \t\tctx = context.WithValue(ctx, inventory.LoadFilePublicMetadata{}, true)\n532: \t}\n533: \n534: \tif o.loadFileEntities {\n535: \t\tctx = context.WithValue(ctx, inventory.LoadFileEntity{}, true)\n536: \t}\n537: \n538: \t// Get navigator\n539: \tnavigator, err := f.getNavigator(ctx, path, o.requiredCapabilities...)\n540: \tif err != nil {\n541: \t\treturn err\n542: \t}\n543: \n544: \ttarget, err := f.getFileByPath(ctx, navigator, path)\n545: \tif err != nil {\n546: \t\treturn err"
+}

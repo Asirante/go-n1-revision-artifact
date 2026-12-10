@@ -1,0 +1,24 @@
+package migrations
+import("context";"encoding/json";"fmt";"os";"path/filepath";"runtime/debug";"strings";"sync";"testing";"github.com/apache/answer/internal/base/data";"xorm.io/xorm";"xorm.io/xorm/contexts")
+type docEvent struct{SQL string `json:"sql"`;Args []any `json:"args"`;Stack string `json:"stack"`;Error string `json:"error"`}
+type docHook struct{mu sync.Mutex;events []docEvent}
+func(h *docHook)BeforeProcess(c *contexts.ContextHook)(context.Context,error){return c.Ctx,nil}
+func(h *docHook)AfterProcess(c *contexts.ContextHook)error{h.mu.Lock();defer h.mu.Unlock();e:=docEvent{SQL:c.SQL,Args:c.Args,Stack:string(debug.Stack())};if c.Err!=nil{e.Error=c.Err.Error()};h.events=append(h.events,e);return nil}
+func TestDocumentRV088(t *testing.T){
+ out:=os.Getenv("ANSWER_OUT");if out==""{t.Fatal("ANSWER_OUT required")};h:=&docHook{}
+ data.DocumentFollowupObserver=func(db *xorm.Engine){db.AddHook(h)}
+ defer func(){h.mu.Lock();defer h.mu.Unlock();b,_:=json.MarshalIndent(h.events,"","  ");_=os.WriteFile(filepath.Join(out,"sql.json"),b,0600)}()
+ var n int;if _,err:=fmt.Sscan(os.Getenv("ANSWER_N"),&n);err!=nil{t.Fatal(err)}
+ dbconf:=&data.Database{Driver:"sqlite3",Connection:filepath.Join(out,"fixture.sqlite")}
+ db,err:=data.NewDB(false,dbconf);if err!=nil{t.Fatal(err)}
+ before,err:=GetCurrentDBVersion(db);_ = db.Close();if err!=nil || before!=int64(36-n){t.Fatalf("before=%d expected=%d error=%v",before,36-n,err)}
+ // No forced-from flag, version rewriting, or callback substitution.
+ if err=Migrate(false,&data.Database{Driver:"sqlite3",Connection:filepath.Join(out,"fixture.sqlite")},&data.CacheConf{FilePath:filepath.Join(out,"cache.json")},"");err!=nil{t.Fatal(err)}
+ db,err=data.NewDB(false,&data.Database{Driver:"sqlite3",Connection:filepath.Join(out,"fixture.sqlite")});if err!=nil{t.Fatal(err)}
+ after,err:=GetCurrentDBVersion(db);_=db.Close();if err!=nil || after!=36{t.Fatalf("after=%d error=%v",after,err)}
+ h.mu.Lock();descSQL:=0;reads,writes:=0,0
+ for _,e:=range h.events{if strings.Contains(e.Stack,".(*migration).Description"){descSQL++};s:=strings.ToUpper(strings.TrimSpace(e.SQL));if strings.HasPrefix(s,"SELECT"){reads++}else{writes++}}
+ h.mu.Unlock();if descSQL!=0{t.Fatalf("Description SQL=%d",descSQL)}
+ b,_:=json.MarshalIndent(map[string]any{"before_version":before,"after_version":after,"expected_target_count":n,"description_sql_count":descSQL,"observed_all_selects":reads,"observed_non_select_statements":writes,"normal_historical_initialization":true,"forced_from_version":"","version_or_site_key_rewriting":false},"","  ")
+ if err=os.WriteFile(filepath.Join(out,"observation.json"),b,0600);err!=nil{t.Fatal(err)};t.Log(string(b))
+}

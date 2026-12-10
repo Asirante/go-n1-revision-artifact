@@ -1,0 +1,421 @@
+{
+  "recorded_at": "2026-12-10T13:23:03.655313+00:00",
+  "review_type": "post_result_document_assisted_followup",
+  "blinded": false,
+  "human_expert_review": false,
+  "exact_model_identity": "unknown",
+  "core_commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+  "original_label_changed": false,
+  "statistics_or_manuscript_changed": false,
+  "independent_validation_claim": false,
+  "packet_id": "RV-084",
+  "status": "bounded_official_provider_execution_completed_original_scope_uncertain",
+  "proposed_label": "미확정",
+  "final_reference_label": null,
+  "strict_protocol_success": false,
+  "new_target_execution_count": 4,
+  "conditional_provider_structural_label": "음성",
+  "original_scope_closed": false,
+  "plugin_commit": "27f129f9ef49d2e49b0fae20292ab36963cd016a",
+  "plugin_declared_version": "1.0.5",
+  "scope": "고정 코어 + 공식 앱 시점 notification-slack 한 개가 등록·활성화된 보완 빌드. 원 script/plugin_list와 다른 조건 확장이다. 원 코어의 모든 UserConfig 또는 사용자 지정 Translator.Fn 집합을 닫지 않는다.",
+  "source_findings": [
+    "실제 init 등록된 *slack_notification.Notification을 CallUserConfig가 전달하고 원 controller96이 원 schema66에 도달했다.",
+    "UserConfigFields는 notification=true일 때 webhook 1개+switch 7개, false일 때 tip 1개를 추가한다. 입력 행 수에 비례한 필드 복제는 없다.",
+    "7개 switch Label은 MakeTranslator로 생성된 번역 함수이고 나머지 Label은 nil 함수의 빈 문자열 반환이다. 실제 원 변환에 귀속된 SQL은 0이다.",
+    "controller100 이후 저장 설정 조회 SELECT 1회는 사용자 ID와 플러그인 slug 실제 인수로 기록되며 schema 반복 SQL로 귀속하지 않았다.",
+    "공식 플러그인 추가가 원 평가 빌드의 폐쇄 집합을 입증하지 못하므로 원 감사 미확정을 유지한다."
+  ],
+  "limitations": [
+    "N=1,5,20 일반 프로토콜을 수행하지 않았다. 8/9 필드 구조 예외의 한정된 실측이다.",
+    "인증 컨텍스트는 실제 middleware와 같은 entity.UserCacheInfo 형식의 로컬 fixture이며 전체 HTTP 인증을 시험하지 않았다.",
+    "SQLite에는 실제 config/plugin_config/plugin_user_config 테이블을 만들었다. 전체 설치·웹 UI·Slack 알림을 검증하지 않았다.",
+    "Go 1.27.1로 빌드했다. 플러그인은 core v1.7.0을 선언하지만 주 모듈은 지정한 고정 코어이며 실제 바이너리 모듈·체크섬을 별도 보존했다.",
+    "전체 go list -m all은 사용하지 않는 모듈의 오프라인 메타데이터 누락으로 실패했다. 빌드된 바이너리의 go version -m 정보로 실제 포함 의존성을 기록했다."
+  ],
+  "repair": {
+    "recorded_at": "2026-12-10T13:16:40.996076+00:00",
+    "initial_failure": "official plugin dependency graph metadata missing; GOPROXY=off rejected Azure/go-ansiterm exact-version lookup",
+    "simple_repair_number": 1,
+    "change": "allow checksum-verified official Go module proxy downloads at already selected versions during build; no production or harness logic changed",
+    "further_repair_allowed": false
+  },
+  "production_file_changes": [
+    {
+      "path": "go.mod",
+      "original_sha256": "d8729ad6b4ae5e26b2699436d6b262df35628652cdc17f55f8f1eb9dd1ce93dd",
+      "current_sha256": "d8fc960946a2070e960da26fee04edf9e4ae99451073729de0005decd95c872b"
+    },
+    {
+      "path": "go.sum",
+      "original_sha256": "32b059d402989cdf5dde1cd9cc1f27481d5d6f083d6e150382f755fb5d79c9dd",
+      "current_sha256": "73b5a55fdff472fdebe2ca6cf7c34fd006aef26780003db3b06f6ac36c6d6052"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "문서보완검증_20261210/answer/copy/internal/schema/plugin_user_schema.go",
+      "sha256": "9ad9e142522348a970421b6be6874ce7d6542b6e80a7a368b5ec8487d1702529",
+      "line_start": 48,
+      "line_end": 96
+    },
+    {
+      "path": "문서보완검증_20261210/answer/copy/internal/controller/user_plugin_controller.go",
+      "sha256": "528a78ab8eb6d349cf23d26701e46704d4f813b0f04738c85a86a5d043482d69",
+      "line_start": 80,
+      "line_end": 115
+    },
+    {
+      "path": "문서보완검증_20261210/answer/copy/plugin/plugin.go",
+      "sha256": "c267391389473b9a3cf672213bcae7599c7a54ba2ca784ebfab5156545bad0f1",
+      "line_start": 152,
+      "line_end": 178
+    },
+    {
+      "path": "문서보완검증_20261210/answer/copy/plugin/plugin.go",
+      "sha256": "c267391389473b9a3cf672213bcae7599c7a54ba2ca784ebfab5156545bad0f1",
+      "line_start": 240,
+      "line_end": 254
+    },
+    {
+      "path": "문서보완검증_20261210/answer/copy/internal/service/plugin_common/plugin_common_service.go",
+      "sha256": "031d447fb2919c6c54789707953e7e6c62059dae37758add46653ba7d9bb5982",
+      "line_start": 143,
+      "line_end": 230
+    },
+    {
+      "path": "문서보완검증_20261210/answer/copy/internal/repo/plugin_config/plugin_user_config_repo.go",
+      "sha256": "90e67927679ee731183d73322693b95a17adbe40f1427918f19b234a1086fb7a",
+      "line_start": 79,
+      "line_end": 90
+    },
+    {
+      "path": "문서보완검증_20261210/answer/plugins/notification-slack/user_config.go",
+      "sha256": "68842c66973093d562dcc26b781ca4c4f25d68fce96e8c49b5652a5415cf8d08",
+      "line_start": 62,
+      "line_end": 141
+    },
+    {
+      "path": "문서보완검증_20261210/answer/plugins/notification-slack/slack_notification.go",
+      "sha256": "be55b3d770c1f317a743754ba2429604706fe5469ca0cf6f6567856d288a7d37",
+      "line_start": 37,
+      "line_end": 61
+    },
+    {
+      "path": "문서보완검증_20261210/answer/plugins/notification-slack/config.go",
+      "sha256": "da9f9e5e68effda581d3689ce6a7eaf73097568f46b426536cabff9144ce5802",
+      "line_start": 29,
+      "line_end": 53
+    }
+  ],
+  "runs": [
+    {
+      "name": "notification_false_repeat1",
+      "auth_context_fixture": true,
+      "controller_sql_count": 1,
+      "external_notification_invoked": false,
+      "field_count": 9,
+      "field_names": [
+        "tip",
+        "webhook_url",
+        "inbox_notifications",
+        "all_new_questions",
+        "new_questions_for_following_tags",
+        "upvoted_answers",
+        "downvoted_answers",
+        "updated_questions",
+        "updated_answers"
+      ],
+      "full_http_auth_test": false,
+      "nonempty_label_count": 7,
+      "notification": false,
+      "provider_types": [
+        "*slack_notification.Notification"
+      ],
+      "target_sql_count": 0,
+      "target_coverage": {
+        "block": "github.com/apache/answer/internal/schema/plugin_user_schema.go:65.3,68.36 5 9",
+        "count": 9
+      },
+      "controller_coverage": {
+        "block": "github.com/apache/answer/internal/controller/user_plugin_controller.go:93.3,97.13 5 1",
+        "count": 1
+      },
+      "external_post_coverage": {
+        "block": "github.com/apache/answer-plugins/notification-slack/slack_notification.go:146.2,151.1 3 0",
+        "count": 0
+      },
+      "caller_sql": [
+        {
+          "sql": "SELECT `id`, `user_id`, `plugin_slug_name`, `value` FROM `plugin_user_config` WHERE `user_id`=? AND `plugin_slug_name`=? LIMIT 1",
+          "args": [
+            "10000000000000001",
+            "slack_notification"
+          ],
+          "error": ""
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_false_repeat1/coverage.out",
+          "sha256": "5ab3f3aa43896949de9143c1379df027618b3f3012f7108a0acd96fd8ac5d4fc"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_false_repeat1/execution.command.json",
+          "sha256": "1d65444288a0a9858b80a5e0c3f2b61280ab711c571d4033760e92bab8f5621f"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_false_repeat1/execution.log",
+          "sha256": "7e78b1b9a873255f5f8111d1b1de02ddaadd55b0a6895a25aaac776ab538d0f7"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_false_repeat1/fixture.sqlite",
+          "sha256": "06b1053516c1580719670e61a9e2be0571f071ddc473827a55ab7b1ce92c41d6"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_false_repeat1/observation.json",
+          "sha256": "210611a5557d00601934eb997d4660efb2128b93089cf4513560d2e70433fd6e"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_false_repeat1/response.json",
+          "sha256": "b8a605ac5466b482d1b25023669c8a01361d538d235f9531e8b90f09d8771414"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_false_repeat1/sql.json",
+          "sha256": "66344c6f4d884ce9f13aef6b2f94e185edefdcc2a3f72257a06e0da1c3bd3fb5"
+        }
+      ]
+    },
+    {
+      "name": "notification_false_repeat2",
+      "auth_context_fixture": true,
+      "controller_sql_count": 1,
+      "external_notification_invoked": false,
+      "field_count": 9,
+      "field_names": [
+        "tip",
+        "webhook_url",
+        "inbox_notifications",
+        "all_new_questions",
+        "new_questions_for_following_tags",
+        "upvoted_answers",
+        "downvoted_answers",
+        "updated_questions",
+        "updated_answers"
+      ],
+      "full_http_auth_test": false,
+      "nonempty_label_count": 7,
+      "notification": false,
+      "provider_types": [
+        "*slack_notification.Notification"
+      ],
+      "target_sql_count": 0,
+      "target_coverage": {
+        "block": "github.com/apache/answer/internal/schema/plugin_user_schema.go:65.3,68.36 5 9",
+        "count": 9
+      },
+      "controller_coverage": {
+        "block": "github.com/apache/answer/internal/controller/user_plugin_controller.go:93.3,97.13 5 1",
+        "count": 1
+      },
+      "external_post_coverage": {
+        "block": "github.com/apache/answer-plugins/notification-slack/slack_notification.go:146.2,151.1 3 0",
+        "count": 0
+      },
+      "caller_sql": [
+        {
+          "sql": "SELECT `id`, `user_id`, `plugin_slug_name`, `value` FROM `plugin_user_config` WHERE `user_id`=? AND `plugin_slug_name`=? LIMIT 1",
+          "args": [
+            "10000000000000001",
+            "slack_notification"
+          ],
+          "error": ""
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_false_repeat2/coverage.out",
+          "sha256": "5ab3f3aa43896949de9143c1379df027618b3f3012f7108a0acd96fd8ac5d4fc"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_false_repeat2/execution.command.json",
+          "sha256": "520d6bbe9aa222f6b38b9d3497dfd4787fd4a047498efbfb65b6fe340f4b4373"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_false_repeat2/execution.log",
+          "sha256": "8dcd452d61ac15589d8adbd61b55895745724c5954b4a61a166dcaa6ae2b8e62"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_false_repeat2/fixture.sqlite",
+          "sha256": "06b1053516c1580719670e61a9e2be0571f071ddc473827a55ab7b1ce92c41d6"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_false_repeat2/observation.json",
+          "sha256": "210611a5557d00601934eb997d4660efb2128b93089cf4513560d2e70433fd6e"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_false_repeat2/response.json",
+          "sha256": "b8a605ac5466b482d1b25023669c8a01361d538d235f9531e8b90f09d8771414"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_false_repeat2/sql.json",
+          "sha256": "08d03ea2d8026917047573f18c638886f5ac2847ec8a7e6e069097108fa74043"
+        }
+      ]
+    },
+    {
+      "name": "notification_true_repeat1",
+      "auth_context_fixture": true,
+      "controller_sql_count": 1,
+      "external_notification_invoked": false,
+      "field_count": 8,
+      "field_names": [
+        "webhook_url",
+        "inbox_notifications",
+        "all_new_questions",
+        "new_questions_for_following_tags",
+        "upvoted_answers",
+        "downvoted_answers",
+        "updated_questions",
+        "updated_answers"
+      ],
+      "full_http_auth_test": false,
+      "nonempty_label_count": 7,
+      "notification": true,
+      "provider_types": [
+        "*slack_notification.Notification"
+      ],
+      "target_sql_count": 0,
+      "target_coverage": {
+        "block": "github.com/apache/answer/internal/schema/plugin_user_schema.go:65.3,68.36 5 8",
+        "count": 8
+      },
+      "controller_coverage": {
+        "block": "github.com/apache/answer/internal/controller/user_plugin_controller.go:93.3,97.13 5 1",
+        "count": 1
+      },
+      "external_post_coverage": {
+        "block": "github.com/apache/answer-plugins/notification-slack/slack_notification.go:146.2,151.1 3 0",
+        "count": 0
+      },
+      "caller_sql": [
+        {
+          "sql": "SELECT `id`, `user_id`, `plugin_slug_name`, `value` FROM `plugin_user_config` WHERE `user_id`=? AND `plugin_slug_name`=? LIMIT 1",
+          "args": [
+            "10000000000000001",
+            "slack_notification"
+          ],
+          "error": ""
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_true_repeat1/coverage.out",
+          "sha256": "98a99b94f37c809eb9e00314944276fa8cb747c20dc299fa0b9cee5b60ca1b03"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_true_repeat1/execution.command.json",
+          "sha256": "317c7846cf8178ddbe92c00edeb858d35a4f31f0e551eedf86601b5041093c41"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_true_repeat1/execution.log",
+          "sha256": "8c09179955477e793ddf9c0b99c7e19253a2980296bf8d787eb04f6626b95e8b"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_true_repeat1/fixture.sqlite",
+          "sha256": "7910f7b53f0f84fdc60225efbdf443188dac8c6702d008fb93f616c9aac241f5"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_true_repeat1/observation.json",
+          "sha256": "a0002bc35379c6b10ac68e53a850abcd57748e2aa5e5a6b227acaac588854bd7"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_true_repeat1/response.json",
+          "sha256": "56849c844170cff9710681886faaa6a3ed0e56b17e45fc35b521f517da570309"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_true_repeat1/sql.json",
+          "sha256": "15205fa2871728274acea81181f653a6081c83385172a8a715e2af9241cc925a"
+        }
+      ]
+    },
+    {
+      "name": "notification_true_repeat2",
+      "auth_context_fixture": true,
+      "controller_sql_count": 1,
+      "external_notification_invoked": false,
+      "field_count": 8,
+      "field_names": [
+        "webhook_url",
+        "inbox_notifications",
+        "all_new_questions",
+        "new_questions_for_following_tags",
+        "upvoted_answers",
+        "downvoted_answers",
+        "updated_questions",
+        "updated_answers"
+      ],
+      "full_http_auth_test": false,
+      "nonempty_label_count": 7,
+      "notification": true,
+      "provider_types": [
+        "*slack_notification.Notification"
+      ],
+      "target_sql_count": 0,
+      "target_coverage": {
+        "block": "github.com/apache/answer/internal/schema/plugin_user_schema.go:65.3,68.36 5 8",
+        "count": 8
+      },
+      "controller_coverage": {
+        "block": "github.com/apache/answer/internal/controller/user_plugin_controller.go:93.3,97.13 5 1",
+        "count": 1
+      },
+      "external_post_coverage": {
+        "block": "github.com/apache/answer-plugins/notification-slack/slack_notification.go:146.2,151.1 3 0",
+        "count": 0
+      },
+      "caller_sql": [
+        {
+          "sql": "SELECT `id`, `user_id`, `plugin_slug_name`, `value` FROM `plugin_user_config` WHERE `user_id`=? AND `plugin_slug_name`=? LIMIT 1",
+          "args": [
+            "10000000000000001",
+            "slack_notification"
+          ],
+          "error": ""
+        }
+      ],
+      "artifacts": [
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_true_repeat2/coverage.out",
+          "sha256": "98a99b94f37c809eb9e00314944276fa8cb747c20dc299fa0b9cee5b60ca1b03"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_true_repeat2/execution.command.json",
+          "sha256": "4868d01ecdefdbdceab120a68b8f767828338fb947b5298935e80b35781c7208"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_true_repeat2/execution.log",
+          "sha256": "37cf2140794f22b727478fe365fdf707a2c8d438736f5d5e12cbdc0553b7d99d"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_true_repeat2/fixture.sqlite",
+          "sha256": "7910f7b53f0f84fdc60225efbdf443188dac8c6702d008fb93f616c9aac241f5"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_true_repeat2/observation.json",
+          "sha256": "a0002bc35379c6b10ac68e53a850abcd57748e2aa5e5a6b227acaac588854bd7"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_true_repeat2/response.json",
+          "sha256": "56849c844170cff9710681886faaa6a3ed0e56b17e45fc35b521f517da570309"
+        },
+        {
+          "path": "문서보완검증_20261210/answer/runs/notification_true_repeat2/sql.json",
+          "sha256": "81bd6510b2e91ebfdd1d7c802bf77df708f2a1a07bea2c783e4c81cc46275a88"
+        }
+      ]
+    }
+  ],
+  "administrative_acceptance_requested": false,
+  "next_action": "원 평가 빌드의 허용 플러그인 범위가 별도로 확정되지 않는 한 감사 미확정 유지. 다른 공급자 전체로 일반화 금지."
+}

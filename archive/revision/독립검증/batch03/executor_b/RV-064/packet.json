@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-064",
+  "repository": "cloudreve/Cloudreve",
+  "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+  "file": "pkg/filemanager/fs/dbfs/manage.go",
+  "loop_line": 524,
+  "call_line": 525,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "499: \t\t}\n500: \n501: \t\ttargets = append(targets, target)\n502: \t}\n503: \n504: \tif len(targets) == 0 {\n505: \t\treturn ae.Aggregate()\n506: \t}\n507: \n508: \tallTrashUriStr := lo.FilterMap(targets, func(t *File, key int) ([]*fs.URI, bool) {\n509: \t\tif restoreUri, ok := t.Metadata()[MetadataRestoreUri]; ok {\n510: \t\t\tsrcUrl, err := fs.NewUriFromString(restoreUri)\n511: \t\t\tif err != nil {\n512: \t\t\t\tae.Add(t.Uri(false).String(), fs.ErrNotSupportedAction.WithError(fmt.Errorf(\"invalid restore uri: %w\", err)))\n513: \t\t\t\treturn nil, false\n514: \t\t\t}\n515: \n516: \t\t\treturn []*fs.URI{t.Uri(false), srcUrl.DirUri()}, true\n517: \t\t}\n518: \n519: \t\tae.Add(t.Uri(false).String(), fs.ErrNotSupportedAction.WithError(fmt.Errorf(\"cannot restore file without required metadata mark\")))\n520: \t\treturn nil, false\n521: \t})\n522: \n523: \t// Copy each file to its original location\n524: \tfor _, uris := range allTrashUriStr {\n525: \t\tif _, err := f.MoveOrCopy(ctx, []*fs.URI{uris[0]}, uris[1], false); err != nil {\n526: \t\t\tif !ae.Merge(err) {\n527: \t\t\t\tae.Add(uris[0].String(), err)\n528: \t\t\t}\n529: \t\t}\n530: \t}\n531: \n532: \treturn ae.Aggregate()\n533: \n534: }\n535: \n536: func (f *DBFS) MoveOrCopy(ctx context.Context, path []*fs.URI, dst *fs.URI, isCopy bool) (*fs.IndexDiff, error) {\n537: \ttargets := make([]*File, 0, len(path))\n538: \tdstNavigator, err := f.getNavigator(ctx, dst, NavigatorCapabilityLockFile)\n539: \tif err != nil {\n540: \t\treturn nil, err\n541: \t}\n542: \n543: \t// Get destination file\n544: \tdestination, err := f.getFileByPath(ctx, dstNavigator, dst)\n545: \tif err != nil {\n546: \t\treturn nil, fmt.Errorf(\"faield to get destination folder: %w\", err)\n547: \t}\n548: \n549: \tif _, ok := ctx.Value(ByPassOwnerCheckCtxKey{}).(bool); !ok && destination.Owner().ID != f.user.ID {\n550: \t\treturn nil, fs.ErrOwnerOnly\n551: \t}\n552: \n553: \t// Target must be a folder\n554: \tif !destination.CanHaveChildren() {\n555: \t\treturn nil, fs.ErrNotSupportedAction.WithError(fmt.Errorf(\"destination must be a valid folder\"))\n556: \t}\n557: \n558: \tae := serializer.NewAggregateError()\n559: \tfileNavGroup := make(map[Navigator][]*File)\n560: \tdstRootPath := destination.Uri(true)",
+  "full_source_sha256": "f6858736ef5634772f276fb75be455b7a0c8d0faafe3fb842a6242e310caa41a",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

@@ -1,0 +1,81 @@
+{
+  "C3": "uncertain",
+  "proven_bound": null,
+  "exclusion_kind": null,
+  "bound_scope": "Concrete operational plugin producer not established",
+  "variable_source": "Only the external UserConfigFields() []ConfigField producer interface and its controller consumer are established. No concrete implementation or installed-plugin registration was found in pinned production code.",
+  "operating_entrypoints": [
+    "UserPluginController.GetUserPluginConfig -> CallUserConfig -> matching plugin.UserConfigFields -> GetUserPluginConfigResp.SetConfigFields"
+  ],
+  "checked_alternative_paths": [
+    "Pinned production search found the UserConfig interface and controller consumer, but no in-repository concrete UserConfigFields implementation that closes the plugin-provided list.",
+    "Admin SetConfigFields is a different receiver method and was not used as this target's bound."
+  ],
+  "assumptions": [
+    "If an external implementation returns a variable field collection, C3 would use that source; if it defines a closed fixed schema, that schema must be inspected. Neither concrete producer is established here."
+  ],
+  "C1_structural_observation": "No C1 classification assigned; this source review establishes the producer interface, not runtime translation behavior.",
+  "limitations": [
+    "Open interface alone does not establish the size behavior or normal reachability of an actual deployed plugin producer. No closed-list bound and no runtime execution claim.",
+    "C3 supplement only: not a new execution sample, not an AI-error-rate denominator addition, and not a final N+1/reference label."
+  ],
+  "packet_id": "C3-001",
+  "repository": "apache/answer",
+  "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+  "target": {
+    "file": "internal/schema/plugin_user_schema.go",
+    "loop_line": 49,
+    "call_line": 75,
+    "callee": "(plugin.Translator).Translate",
+    "expression": "field.UIOptions.Action.Loading.Text.Translate(ctx)"
+  },
+  "evidence_files": [
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/schema/plugin_user_schema.go",
+      "line_start": 49,
+      "line_end": 75,
+      "sha256": "9ad9e142522348a970421b6be6874ce7d6542b6e80a7a368b5ec8487d1702529",
+      "snapshot": "sources/C3-001/internal/schema/plugin_user_schema.go"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/controller/user_plugin_controller.go",
+      "line_start": 80,
+      "line_end": 100,
+      "sha256": "528a78ab8eb6d349cf23d26701e46704d4f813b0f04738c85a86a5d043482d69",
+      "snapshot": "sources/C3-001/internal/controller/user_plugin_controller.go"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "plugin/user_config.go",
+      "line_start": 22,
+      "line_end": 38,
+      "sha256": "8e111fe338c16513a3bfc63cb1bd49b6ac45c6b15c247cd8181f9660108d4838",
+      "snapshot": "sources/C3-001/plugin/user_config.go"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "plugin/plugin.go",
+      "line_start": 45,
+      "line_end": 70,
+      "sha256": "c267391389473b9a3cf672213bcae7599c7a54ba2ca784ebfab5156545bad0f1",
+      "snapshot": "sources/C3-001/plugin/plugin.go"
+    }
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "execution_performed": false,
+  "model_identity": "unknown",
+  "created_at": "2026-12-10T10:46:30.126563+00:00",
+  "search_evidence": [
+    "C3-001/search_193254037618.json",
+    "C3-001/search_193315822655.json",
+    "C3-001/search_193510534059.json",
+    "C3-001/search_194549974745.json"
+  ]
+}

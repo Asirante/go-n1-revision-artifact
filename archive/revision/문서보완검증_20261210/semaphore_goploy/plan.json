@@ -1,0 +1,57 @@
+{
+  "time": "2026-12-10T13:10:49.811647+00:00",
+  "authorization": "REDACTED_888ac2a0a8a5",
+  "scope": "new copies and evidence only; original followup, labels, manuscripts, statistics and dashboards preserved",
+  "blinded": false,
+  "human_expert": false,
+  "prior_results_seen": true,
+  "cases": {
+    "RV-020": {
+      "project": "semaphore",
+      "repo": "semaphoreui__semaphore",
+      "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+      "package": "./services/project",
+      "test": "TestBlindRV020",
+      "target": "services/project/backup.go",
+      "line": 258
+    },
+    "RV-063": {
+      "project": "goploy",
+      "repo": "zhenorzz__goploy",
+      "commit": "436d5e3f34718eb53e123e58d46e35857709a9dd",
+      "package": "./cmd/server/task/deploy",
+      "test": "TestBlindRV063",
+      "target": "cmd/server/task/deploy/deploy.go",
+      "line": 118
+    }
+  },
+  "sequence": {
+    "N": [
+      1,
+      5,
+      20
+    ],
+    "repetitions": 2,
+    "fresh_process_per_measurement": true,
+    "stop_on_first_failed_measurement": true,
+    "max_attempts_per_case": 2,
+    "repair_limit": 1
+  },
+  "changes_before_first_attempt": {
+    "RV-020": "Sql().Db is already *sql.DB; observe converted driver args on actual query; SQLite native temp directory; original BackupDB.load and N real integration/alias fixtures.",
+    "RV-063": "Retain valid {} Project.Script fixture; capture real MySQL failure at Prepare in addition to Exec/Query; log hook and coverage establish original err.Error() at deploy.go:118."
+  },
+  "predeclared_scope_exception_RV063": "Supported MySQL session READ ONLY creates real operational error1792, after successful project lookup. This is conditional error-path execution, not healthy deployment success. Prepare failure occurs before driver execution/binding, so bound update args unavailable and must remain null; project IDs are observed in actual preceding SELECTs. Formatter concrete implementation plus original call coverage support structural no-read conclusion.",
+  "networks": "GOPROXY=off GOSUMDB=off; only owned local mysql container 127.0.0.1:58306; no remote or production service; no deployment worker or integration job started",
+  "acceptance": "all six process exits success, original callsite count N, observed real values for RV020 q=d=N; RV063 N real1792 errors plus N original error log calls, zero enqueue, concrete error formatter source closure; all tracked source hashes unchanged",
+  "deferred": [
+    "RV-098/RV-128 Pro implementation required",
+    "RV-103 no deterministic supported queue-full recipe, no queue mutation",
+    "RV-054/RV-076/RV-086/RV-113/RV-117 excluded, no retry"
+  ],
+  "instructions_read": [
+    "semaphore AGENTS.md and .claude/CLAUDE.md",
+    "goploy AGENTS.md"
+  ],
+  "instruction_scope": "User specifically requests external evidence folder; plan stored here. No production change or generated-doc update. Semaphore harness uses require and no added global variables."
+}

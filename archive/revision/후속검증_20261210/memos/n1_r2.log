@@ -1,0 +1,532 @@
+=== RUN   TestRV127
+    rv_followup_test.go:9: SQL query="SELECT `name`, `value`, `description` FROM `system_setting` WHERE 1 = 1 AND `name` = ?" args=[STORAGE] STACK=goroutine 4 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x29aafd8, 0x1f81a8513290}, {0x1f81a83c6120, 0x56}, {{0x2994ed0, 0x2a9d3e0}, 0x1f81a86b6008, 0x1f81a855ab18}}, {0x1f81a829f410, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x29aab78, 0x2a9d3e0}, {0x29aabe8, 0x1f81a86af100}, {0x1f81a8513320, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x29aab78, 0x2a9d3e0}, {0x29a7e10, 0x1f81a83668d0}, 0x1f81a86af140, {0x1f81a8253710, 0x1, 0x2})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1?, {0x29aab78, 0x2a9d3e0}, {0x0, 0x0}, 0x1f81a850fb80, 0x1f81a829f3d0, {0x1f81a83c6120, 0x56}, {0x1f81a8253710, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0x1f81a849eea0, {0x29aab78, 0x2a9d3e0}, {0x1f81a83c6120, 0x56}, {0x1f81a8253710, 0x1, 0x2}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x14?, 0x1f81a82535b0)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0x1f81a855e960?, {0x29aab78?, 0x2a9d3e0?}, {0x1f81a83c6120?, 0x5?}, {0x1f81a8253710?, 0x8080808080808075?, 0x1f81a855add0?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        github.com/usememos/memos/store/db/mysql.(*DB).ListInstanceSettings(0x1f81a82d48b8, {0x29aab78, 0x2a9d3e0}, 0x1f81a829f340?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/instance_setting.go:51 +0x205
+        github.com/usememos/memos/store.(*Store).listStoredInstanceSettings(0x1f81a84133f0, {0x29aab78, 0x2a9d3e0}, 0x490c05?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/instance_setting.go:122 +0x43
+        github.com/usememos/memos/store.(*Store).ListInstanceSettings(0x1f81a84133f0, {0x29aab78?, 0x2a9d3e0?}, 0x1f81a829f340)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/instance_setting.go:90 +0x45
+        github.com/usememos/memos/store.(*Store).GetInstanceSetting(0x1f81a84133f0, {0x29aab78, 0x2a9d3e0}, 0x1f81a829f340)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/instance_setting.go:174 +0xbb
+        github.com/usememos/memos/store.(*Store).GetInstanceStorageSetting(0x1f81a84133f0, {0x29aab78, 0x2a9d3e0})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/instance_setting.go:366 +0x8b
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).ImportMemoExport(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a83eb7c0, 0x1f81a86af080, 0x1ab54e8?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:139 +0xbd
+        github.com/usememos/memos/server/api/v1.TestRV127(0x1f81a86b6008)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:15 +0x727
+        testing.tRunner(0x1f81a86b6008, 0x29bd428)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:9: SQL query="SELECT `name`, `value`, `description` FROM `system_setting` WHERE 1 = 1 AND `name` = ?" args=[MEMO_RELATED] STACK=goroutine 4 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x29aafd8, 0x1f81a858f4a0}, {0x1f81a83c6660, 0x56}, {{0x2994ed0, 0x2a9d3e0}, 0x1f81a86b6008, 0x1f81a855ab18}}, {0x1f81a829fd30, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x29aab78, 0x2a9d3e0}, {0x29aabe8, 0x1f81a86af400}, {0x1f81a858f4d0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x29aab78, 0x2a9d3e0}, {0x29a7e10, 0x1f81a83668d0}, 0x1f81a86af440, {0x1f81a82536b8, 0x1, 0x2})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1f81a858f001?, {0x29aab78, 0x2a9d3e0}, {0x0, 0x0}, 0x1f81a850fb80, 0x1f81a829fd20, {0x1f81a83c6660, 0x56}, {0x1f81a82536b8, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0x1f81a849eea0, {0x29aab78, 0x2a9d3e0}, {0x1f81a83c6660, 0x56}, {0x1f81a82536b8, 0x1, 0x2}, 0xc0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x14?, 0x1f81a8253558)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0x1f81a855ebc0?, {0x29aab78?, 0x2a9d3e0?}, {0x1f81a83c6660?, 0x5?}, {0x1f81a82536b8?, 0x1f81a8253650?, 0x426e94?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        github.com/usememos/memos/store/db/mysql.(*DB).ListInstanceSettings(0x1f81a82d48b8, {0x29aab78, 0x2a9d3e0}, 0x1f81a829fd00?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/instance_setting.go:51 +0x205
+        github.com/usememos/memos/store.(*Store).listStoredInstanceSettings(0x1f81a84133f0, {0x29aab78, 0x2a9d3e0}, 0x1f81a8253878?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/instance_setting.go:122 +0x43
+        github.com/usememos/memos/store.(*Store).ListInstanceSettings(0x1f81a84133f0, {0x29aab78?, 0x2a9d3e0?}, 0x1f81a829fd00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/instance_setting.go:90 +0x45
+        github.com/usememos/memos/store.(*Store).GetInstanceSetting(0x1f81a84133f0, {0x29aab78, 0x2a9d3e0}, 0x1f81a829fd00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/instance_setting.go:174 +0xbb
+        github.com/usememos/memos/store.(*Store).GetInstanceMemoRelatedSetting(0x1f81a84133f0, {0x29aab78, 0x2a9d3e0})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/instance_setting.go:271 +0x93
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).getContentLengthLimit(0x1f81a84133f0?, {0x29aab78?, 0x2a9d3e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/memo_service.go:564 +0x4b
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).ImportMemoExport(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a83eb7c0, 0x1f81a86af080, 0x1ab54e8?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:143 +0xf4
+        github.com/usememos/memos/server/api/v1.TestRV127(0x1f81a86b6008)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:15 +0x727
+        testing.tRunner(0x1f81a86b6008, 0x29bd428)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:9: SQL query="SELECT `memo`.`id` AS `id`, `memo`.`uid` AS `uid`, `memo`.`creator_id` AS `creator_id`, UNIX_TIMESTAMP(`memo`.`created_ts`) AS `created_ts`, UNIX_TIMESTAMP(`memo`.`updated_ts`) AS `updated_ts`, `memo`.`row_status` AS `row_status`, `memo`.`visibility` AS `visibility`, `memo`.`pinned` AS `pinned`, `memo`.`payload` AS `payload`, `memo`.`space_id` AS `space_id`, (SELECT parent_memo.uid\n\t\t\tFROM memo_relation AS parent_relation\n\t\t\tJOIN memo AS parent_memo ON parent_memo.id = parent_relation.related_memo_id\n\t\t\tWHERE parent_relation.memo_id = memo.id AND parent_relation.type = 'COMMENT'\n\t\t\tORDER BY parent_memo.id LIMIT 1) AS parent_uid, `memo`.`content` AS `content` FROM `memo` LEFT JOIN `user` AS `memo_creator` ON `memo`.`creator_id` = `memo_creator`.`id` LEFT JOIN `space` AS `memo_space` ON `memo`.`space_id` = `memo_space`.`id` WHERE 1 = 1 AND `memo`.`uid` IN (?) HAVING 1 = 1 ORDER BY `created_ts` DESC, `id` DESC" args=[rvmemo0000] STACK=goroutine 4 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x29aafd8, 0x1f81a85347e0}, {0x1f81a8480800, 0x398}, {{0x2994ed0, 0x2a9d3e0}, 0x1f81a86b6008, 0x1f81a855ab18}}, {0x1f81a86641d0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x29aab78, 0x2a9d3e0}, {0x29aabe8, 0x1f81a86afa40}, {0x1f81a8534810, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x29aab78, 0x2a9d3e0}, {0x29a7e10, 0x1f81a83668d0}, 0x1f81a86afa80, {0x1f81a86641a0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x743c6e49a301?, {0x29aab78, 0x2a9d3e0}, {0x0, 0x0}, 0x1f81a850fb80, 0x1f81a86641c0, {0x1f81a8480800, 0x398}, {0x1f81a86641a0, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0x1f81a849eea0, {0x29aab78, 0x2a9d3e0}, {0x1f81a8480800, 0x398}, {0x1f81a86641a0, 0x1, 0x1}, 0x80?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x8?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x0?, 0x1f81a8253448)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0x1f81a855f020?, {0x29aab78?, 0x2a9d3e0?}, {0x1f81a8480800?, 0x2?}, {0x1f81a86641a0?, 0x11e2604?, 0x1587925?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        github.com/usememos/memos/store/db/mysql.(*DB).ListMemos(0x1f81a82d48b8, {0x29aab78, 0x2a9d3e0}, 0x1f81a8526160)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo.go:251 +0x136e
+        github.com/usememos/memos/store.(*Store).ListMemos(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/memo.go:229
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).findMemosByUID-range1(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:78
+        slices.Chunk[...].func1(...)
+        	/home/researcher/.local/go/src/slices/iter.go:109
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).findMemosByUID(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a86af080, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:77 +0x2f3
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).ImportMemoExport(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a83eb7c0, 0x1f81a86af080, 0x1ab54e8?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:147 +0x12f
+        github.com/usememos/memos/server/api/v1.TestRV127(0x1f81a86b6008)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:15 +0x727
+        testing.tRunner(0x1f81a86b6008, 0x29bd428)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:9: SQL query="SELECT `memo`.`id` AS `id`, `memo`.`uid` AS `uid`, `memo`.`creator_id` AS `creator_id`, UNIX_TIMESTAMP(`memo`.`created_ts`) AS `created_ts`, UNIX_TIMESTAMP(`memo`.`updated_ts`) AS `updated_ts`, `memo`.`row_status` AS `row_status`, `memo`.`visibility` AS `visibility`, `memo`.`pinned` AS `pinned`, `memo`.`payload` AS `payload`, `memo`.`space_id` AS `space_id`, (SELECT parent_memo.uid\n\t\t\tFROM memo_relation AS parent_relation\n\t\t\tJOIN memo AS parent_memo ON parent_memo.id = parent_relation.related_memo_id\n\t\t\tWHERE parent_relation.memo_id = memo.id AND parent_relation.type = 'COMMENT'\n\t\t\tORDER BY parent_memo.id LIMIT 1) AS parent_uid, `memo`.`content` AS `content` FROM `memo` LEFT JOIN `user` AS `memo_creator` ON `memo`.`creator_id` = `memo_creator`.`id` LEFT JOIN `space` AS `memo_space` ON `memo`.`space_id` = `memo_space`.`id` WHERE 1 = 1 AND `memo`.`uid` = ? AND (`memo`.`visibility` = 'PUBLIC' OR (EXISTS (SELECT 1 FROM `user` AS `access_user` WHERE `access_user`.`id` = ? AND `access_user`.`row_status` = 'NORMAL') AND ((`memo`.`visibility` = 'PRIVATE' AND `memo`.`creator_id` = ?) OR `memo`.`visibility` = 'PROTECTED' OR (`memo`.`visibility` = 'SPACE' AND EXISTS (SELECT 1 FROM `space_member` AS `access_member` WHERE `access_member`.`space_id` = `memo`.`space_id` AND `access_member`.`user_id` = ? AND `access_member`.`status` = 'ACTIVE' AND `access_member`.`role` IN ('ADMIN', 'USER')))))) AND (`memo`.`visibility` IN ('PUBLIC', 'PROTECTED', 'PRIVATE', 'SPACE') AND EXISTS (SELECT 1 FROM `user` AS `valid_creator` WHERE `valid_creator`.`id` = `memo`.`creator_id` AND `valid_creator`.`row_status` IN ('NORMAL', 'ARCHIVED')) AND (`memo`.`visibility` <> 'SPACE' OR (`memo`.`space_id` IS NOT NULL AND EXISTS (SELECT 1 FROM `space` AS `valid_space` WHERE `valid_space`.`id` = `memo`.`space_id`)))) AND (`memo`.`row_status` = 'NORMAL' OR (`memo`.`row_status` = 'ARCHIVED' AND `memo`.`creator_id` = ?)) HAVING 1 = 1 ORDER BY `created_ts` DESC, `id` DESC" args=[rvparent0000 1 1 1 1] STACK=goroutine 4 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x29aafd8, 0x1f81a8534d50}, {0x1f81a8247800, 0x7a7}, {{0x2994ed0, 0x2a9d3e0}, 0x1f81a86b6008, 0x1f81a855ab18}}, {0x1f81a849d680, 0x5, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x29aab78, 0x2a9d3e0}, {0x29aabe8, 0x1f81a8588480}, {0x1f81a8554270, 0x5, 0x5?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x29aab78, 0x2a9d3e0}, {0x29a7e10, 0x1f81a83668d0}, 0x1f81a85884c0, {0x1f81a8594100, 0x5, 0x8})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x743c6e52c401?, {0x29aab78, 0x2a9d3e0}, {0x0, 0x0}, 0x1f81a850fb80, 0x1f81a8664560, {0x1f81a8247800, 0x7a7}, {0x1f81a8594100, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0x1f81a849eea0, {0x29aab78, 0x2a9d3e0}, {0x1f81a8247800, 0x7a7}, {0x1f81a8594100, 0x5, 0x8}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x0?, 0x1f81a8253340)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0x1f81a855f340?, {0x29aab78?, 0x2a9d3e0?}, {0x1f81a8247800?, 0x2?}, {0x1f81a8594100?, 0x8080808080808080?, 0x1587925?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        github.com/usememos/memos/store/db/mysql.(*DB).ListMemos(0x1f81a82d48b8, {0x29aab78, 0x2a9d3e0}, 0x1f81a8526790)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo.go:251 +0x136e
+        github.com/usememos/memos/store.(*Store).ListMemos(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/memo.go:229
+        github.com/usememos/memos/store.(*Store).GetMemo(0x10?, {0x29aab78?, 0x2a9d3e0?}, 0x1f81a82d5c68?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/memo.go:233 +0x2a
+        github.com/usememos/memos/server/api/v1.(*memoImporter).resolveMemo(0x1f81a8253bb0, {0x1f81a855adf0, 0xc})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:423 +0x1a5
+        github.com/usememos/memos/server/api/v1.(*memoImporter).createMemo(0x1f81a8253bb0, 0x1f81a8604c00, {0x1f81a855add0, 0xa}, {0x1f81a85baa00?, 0x490c05?, 0x68?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:227 +0xc5
+        github.com/usememos/memos/server/api/v1.(*memoImporter).importMemo(0x1f81a8253bb0, 0x1f81a8604c00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:217 +0x1ec
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).ImportMemoExport(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a83eb7c0, 0x1f81a86af080, 0x1ab54e8?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:168 +0x605
+        github.com/usememos/memos/server/api/v1.TestRV127(0x1f81a86b6008)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:15 +0x727
+        testing.tRunner(0x1f81a86b6008, 0x29bd428)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:9: SQL query="SELECT row_status, role FROM user WHERE id = ?" args=[1] STACK=goroutine 4 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x29aafd8, 0x1f81a8534f60}, {0x15d4f28, 0x2e}, {{0x2994ed0, 0x2a9d3e0}, 0x1f81a86b6008, 0x1f81a855ab18}}, {0x1f81a8664680, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x29aab78, 0x2a9d3e0}, {0x29aabe8, 0x1f81a8588680}, {0x1f81a8534f90, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x29aab78, 0x2a9d3e0}, {0x29a7e10, 0x1f81a83668d0}, 0x1f81a85888c0, {0x1f81a82532c8, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1f81a82aa888?, {0x29aab78, 0x2a9d3e0}, {0x29aacc8, 0x1f81a849d7c0}, 0x1f81a850fb80, 0x1f81a8664670, {0x15d4f28, 0x2e}, {0x1f81a82532c8, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1f81a843fd40, {0x29aab78, 0x2a9d3e0}, {0x15d4f28, 0x2e}, {0x1f81a82532c8, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.readMySQLMemoActor({0x29aab78, 0x2a9d3e0}, 0x1f81a843fd40, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_policy.go:16 +0xcf
+        github.com/usememos/memos/store/db/mysql.validateMySQLMemoRelationEndpoints({0x29aab78, 0x2a9d3e0}, 0x1f81a843fd40, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_relation_policy.go:25 +0x8f
+        github.com/usememos/memos/store/db/mysql.(*DB).ApplyMemoMutation(0x1645680?, {0x29aab78, 0x2a9d3e0}, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_attachment.go:23 +0xcf
+        github.com/usememos/memos/store.(*Store).ApplyMemoMutation(0x1f81a84133f0, {0x29aab78, 0x2a9d3e0}, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/memo_attachment.go:165 +0x8e7
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).createMemoWithMutation(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a82537d8?, 0x1f81a8319c00, 0x1f81a8594180, 0x0?, {0x2a9d3e0, 0x0, 0x0}, ...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/memo_attachment_service.go:179 +0x345
+        github.com/usememos/memos/server/api/v1.(*memoImporter).createMemo.func1(0x1f81a8253920?, {0x2a9d3e0?, 0x2a9d3e0?, 0x2a9d3e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:245 +0x7e
+        github.com/usememos/memos/server/api/v1.(*memoImporter).bindAttachments.func1(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:329
+        github.com/usememos/memos/server/api/v1.(*memoImporter).bindAttachments(0x1f81a8253bb0, 0x1f81a8319c00, {0x2a9d3e0?, 0x0?, 0x1f81a85baa00?}, {0x2a9d3e0, 0x0, 0x0}, 0x1f81a82539f8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:330 +0x10e
+        github.com/usememos/memos/server/api/v1.(*memoImporter).createMemo(0x1f81a8253bb0, 0x1f81a8604c00, {0x1f81a855add0, 0xa}, {0x1f81a85baa00?, 0x490c05?, 0x68?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:244 +0x3d3
+        github.com/usememos/memos/server/api/v1.(*memoImporter).importMemo(0x1f81a8253bb0, 0x1f81a8604c00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:217 +0x1ec
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).ImportMemoExport(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a83eb7c0, 0x1f81a86af080, 0x1ab54e8?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:168 +0x605
+        github.com/usememos/memos/server/api/v1.TestRV127(0x1f81a86b6008)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:15 +0x727
+        testing.tRunner(0x1f81a86b6008, 0x29bd428)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:9: SQL query="SELECT id, creator_id, row_status, visibility, space_id FROM memo WHERE id = ?" args=[1] STACK=goroutine 4 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x29aafd8, 0x1f81a8534ff0}, {0x15e9e68, 0x4e}, {{0x2994ed0, 0x2a9d3e0}, 0x1f81a86b6008, 0x1f81a855ab18}}, {0x1f81a85184a0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x29aab78, 0x2a9d3e0}, {0x29aabe8, 0x1f81a8452200}, {0x1f81a853e120, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x29aab78, 0x2a9d3e0}, {0x29a7e10, 0x1f81a83668d0}, 0x1f81a8452240, {0x1f81a82532a0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x26f6040?, {0x29aab78, 0x2a9d3e0}, {0x29aacc8, 0x1f81a849d7c0}, 0x1f81a850fb80, 0x1f81a86646e0, {0x15e9e68, 0x4e}, {0x1f81a82532a0, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1f81a843fd40, {0x29aab78, 0x2a9d3e0}, {0x15e9e68, 0x4e}, {0x1f81a82532a0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.getMySQLRelationMemoState({0x29aab78, 0x2a9d3e0}, 0x1f81a843fd40, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_relation_policy.go:70 +0xf8
+        github.com/usememos/memos/store/db/mysql.validateMySQLMemoRelationEndpoints({0x29aab78, 0x2a9d3e0}, 0x1f81a843fd40, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_relation_policy.go:32 +0x113
+        github.com/usememos/memos/store/db/mysql.(*DB).ApplyMemoMutation(0x1645680?, {0x29aab78, 0x2a9d3e0}, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_attachment.go:23 +0xcf
+        github.com/usememos/memos/store.(*Store).ApplyMemoMutation(0x1f81a84133f0, {0x29aab78, 0x2a9d3e0}, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/memo_attachment.go:165 +0x8e7
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).createMemoWithMutation(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a82537d8?, 0x1f81a8319c00, 0x1f81a8594180, 0x0?, {0x2a9d3e0, 0x0, 0x0}, ...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/memo_attachment_service.go:179 +0x345
+        github.com/usememos/memos/server/api/v1.(*memoImporter).createMemo.func1(0x1f81a8253920?, {0x2a9d3e0?, 0x2a9d3e0?, 0x2a9d3e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:245 +0x7e
+        github.com/usememos/memos/server/api/v1.(*memoImporter).bindAttachments.func1(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:329
+        github.com/usememos/memos/server/api/v1.(*memoImporter).bindAttachments(0x1f81a8253bb0, 0x1f81a8319c00, {0x2a9d3e0?, 0x0?, 0x1f81a85baa00?}, {0x2a9d3e0, 0x0, 0x0}, 0x1f81a82539f8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:330 +0x10e
+        github.com/usememos/memos/server/api/v1.(*memoImporter).createMemo(0x1f81a8253bb0, 0x1f81a8604c00, {0x1f81a855add0, 0xa}, {0x1f81a85baa00?, 0x490c05?, 0x68?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:244 +0x3d3
+        github.com/usememos/memos/server/api/v1.(*memoImporter).importMemo(0x1f81a8253bb0, 0x1f81a8604c00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:217 +0x1ec
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).ImportMemoExport(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a83eb7c0, 0x1f81a86af080, 0x1ab54e8?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:168 +0x605
+        github.com/usememos/memos/server/api/v1.TestRV127(0x1f81a86b6008)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:15 +0x727
+        testing.tRunner(0x1f81a86b6008, 0x29bd428)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:9: SQL query="SELECT row_status, role FROM user WHERE id = ?" args=[1] STACK=goroutine 4 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x29aafd8, 0x1f81a853e150}, {0x15d4f28, 0x2e}, {{0x2994ed0, 0x2a9d3e0}, 0x1f81a86b6008, 0x1f81a855ab18}}, {0x1f81a8664700, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x29aab78, 0x2a9d3e0}, {0x29aabe8, 0x1f81a8588940}, {0x1f81a8535020, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x29aab78, 0x2a9d3e0}, {0x29a7e10, 0x1f81a83668d0}, 0x1f81a8588980, {0x1f81a8253340, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1f81a8534fc4?, {0x29aab78, 0x2a9d3e0}, {0x29aacc8, 0x1f81a849d7c0}, 0x1f81a850fb80, 0x1f81a8518550, {0x15d4f28, 0x2e}, {0x1f81a8253340, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1f81a843fd40, {0x29aab78, 0x2a9d3e0}, {0x15d4f28, 0x2e}, {0x1f81a8253340, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.readMySQLMemoActor({0x29aab78, 0x2a9d3e0}, 0x1f81a843fd40, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_policy.go:16 +0xcf
+        github.com/usememos/memos/store/db/mysql.validateMySQLMemoCreate({0x29aab78, 0x2a9d3e0}, 0x1f81a843fd40, 0x1f81a8319c00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo.go:89 +0x2e
+        github.com/usememos/memos/store/db/mysql.(*DB).ApplyMemoMutation(0x1645680?, {0x29aab78, 0x2a9d3e0}, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_attachment.go:27 +0x111
+        github.com/usememos/memos/store.(*Store).ApplyMemoMutation(0x1f81a84133f0, {0x29aab78, 0x2a9d3e0}, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/memo_attachment.go:165 +0x8e7
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).createMemoWithMutation(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a82537d8?, 0x1f81a8319c00, 0x1f81a8594180, 0x0?, {0x2a9d3e0, 0x0, 0x0}, ...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/memo_attachment_service.go:179 +0x345
+        github.com/usememos/memos/server/api/v1.(*memoImporter).createMemo.func1(0x1f81a8253920?, {0x2a9d3e0?, 0x2a9d3e0?, 0x2a9d3e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:245 +0x7e
+        github.com/usememos/memos/server/api/v1.(*memoImporter).bindAttachments.func1(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:329
+        github.com/usememos/memos/server/api/v1.(*memoImporter).bindAttachments(0x1f81a8253bb0, 0x1f81a8319c00, {0x2a9d3e0?, 0x0?, 0x1f81a85baa00?}, {0x2a9d3e0, 0x0, 0x0}, 0x1f81a82539f8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:330 +0x10e
+        github.com/usememos/memos/server/api/v1.(*memoImporter).createMemo(0x1f81a8253bb0, 0x1f81a8604c00, {0x1f81a855add0, 0xa}, {0x1f81a85baa00?, 0x490c05?, 0x68?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:244 +0x3d3
+        github.com/usememos/memos/server/api/v1.(*memoImporter).importMemo(0x1f81a8253bb0, 0x1f81a8604c00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:217 +0x1ec
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).ImportMemoExport(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a83eb7c0, 0x1f81a86af080, 0x1ab54e8?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:168 +0x605
+        github.com/usememos/memos/server/api/v1.TestRV127(0x1f81a86b6008)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:15 +0x727
+        testing.tRunner(0x1f81a86b6008, 0x29bd428)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:9: SQL query="SELECT row_status, role FROM user WHERE id = ?" args=[1] STACK=goroutine 4 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x29aafd8, 0x1f81a8535050}, {0x15d4f28, 0x2e}, {{0x2994ed0, 0x2a9d3e0}, 0x1f81a86b6008, 0x1f81a855ab18}}, {0x1f81a8664790, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x29aab78, 0x2a9d3e0}, {0x29aabe8, 0x1f81a8588a40}, {0x1f81a8535080, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x29aab78, 0x2a9d3e0}, {0x29a7e10, 0x1f81a83668d0}, 0x1f81a8588a80, {0x1f81a8253240, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1f81a8253218?, {0x29aab78, 0x2a9d3e0}, {0x29aacc8, 0x1f81a849d7c0}, 0x1f81a850fb80, 0x1f81a8664780, {0x15d4f28, 0x2e}, {0x1f81a8253240, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1f81a843fd40, {0x29aab78, 0x2a9d3e0}, {0x15d4f28, 0x2e}, {0x1f81a8253240, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.readMySQLMemoActor({0x29aab78, 0x2a9d3e0}, 0x1f81a843fd40, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_policy.go:16 +0xcf
+        github.com/usememos/memos/store/db/mysql.loadMySQLMemoParticipation({0x29aab78, 0x2a9d3e0}, 0x1f81a843fd40, 0x1, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_comment.go:25 +0x47
+        github.com/usememos/memos/store/db/mysql.authorizeMySQLMemoComment({0x29aab78?, 0x2a9d3e0?}, 0x1f81a843fd40?, 0xa8319c00?, 0x1f81?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_comment.go:12 +0x25
+        github.com/usememos/memos/store/db/mysql.(*DB).ApplyMemoMutation(0x1645680?, {0x29aab78, 0x2a9d3e0}, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_attachment.go:31 +0x156
+        github.com/usememos/memos/store.(*Store).ApplyMemoMutation(0x1f81a84133f0, {0x29aab78, 0x2a9d3e0}, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/memo_attachment.go:165 +0x8e7
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).createMemoWithMutation(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a82537d8?, 0x1f81a8319c00, 0x1f81a8594180, 0x0?, {0x2a9d3e0, 0x0, 0x0}, ...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/memo_attachment_service.go:179 +0x345
+        github.com/usememos/memos/server/api/v1.(*memoImporter).createMemo.func1(0x1f81a8253920?, {0x2a9d3e0?, 0x2a9d3e0?, 0x2a9d3e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:245 +0x7e
+        github.com/usememos/memos/server/api/v1.(*memoImporter).bindAttachments.func1(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:329
+        github.com/usememos/memos/server/api/v1.(*memoImporter).bindAttachments(0x1f81a8253bb0, 0x1f81a8319c00, {0x2a9d3e0?, 0x0?, 0x1f81a85baa00?}, {0x2a9d3e0, 0x0, 0x0}, 0x1f81a82539f8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:330 +0x10e
+        github.com/usememos/memos/server/api/v1.(*memoImporter).createMemo(0x1f81a8253bb0, 0x1f81a8604c00, {0x1f81a855add0, 0xa}, {0x1f81a85baa00?, 0x490c05?, 0x68?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:244 +0x3d3
+        github.com/usememos/memos/server/api/v1.(*memoImporter).importMemo(0x1f81a8253bb0, 0x1f81a8604c00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:217 +0x1ec
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).ImportMemoExport(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a83eb7c0, 0x1f81a86af080, 0x1ab54e8?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:168 +0x605
+        github.com/usememos/memos/server/api/v1.TestRV127(0x1f81a86b6008)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:15 +0x727
+        testing.tRunner(0x1f81a86b6008, 0x29bd428)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:9: SQL query="SELECT creator_id, row_status, visibility, space_id\n\t\tFROM memo WHERE id = ?" args=[1] STACK=goroutine 4 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x29aafd8, 0x1f81a85350b0}, {0x15e939d, 0x4c}, {{0x2994ed0, 0x2a9d3e0}, 0x1f81a86b6008, 0x1f81a855ab18}}, {0x1f81a8664800, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x29aab78, 0x2a9d3e0}, {0x29aabe8, 0x1f81a8588b40}, {0x1f81a85350e0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x29aab78, 0x2a9d3e0}, {0x29a7e10, 0x1f81a83668d0}, 0x1f81a8588b80, {0x1f81a8253318, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1f81a8526f20?, {0x29aab78, 0x2a9d3e0}, {0x29aacc8, 0x1f81a849d7c0}, 0x1f81a850fb80, 0x1f81a86647f0, {0x15e939d, 0x4c}, {0x1f81a8253318, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1f81a843fd40, {0x29aab78, 0x2a9d3e0}, {0x15e939d, 0x4c}, {0x1f81a8253318, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.loadMySQLMemoParticipation({0x29aab78, 0x2a9d3e0}, 0x1f81a843fd40, 0x1, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_comment.go:35 +0x13a
+        github.com/usememos/memos/store/db/mysql.authorizeMySQLMemoComment({0x29aab78?, 0x2a9d3e0?}, 0x1f81a843fd40?, 0xa8319c00?, 0x1f81?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_comment.go:12 +0x25
+        github.com/usememos/memos/store/db/mysql.(*DB).ApplyMemoMutation(0x1645680?, {0x29aab78, 0x2a9d3e0}, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_attachment.go:31 +0x156
+        github.com/usememos/memos/store.(*Store).ApplyMemoMutation(0x1f81a84133f0, {0x29aab78, 0x2a9d3e0}, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/memo_attachment.go:165 +0x8e7
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).createMemoWithMutation(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a82537d8?, 0x1f81a8319c00, 0x1f81a8594180, 0x0?, {0x2a9d3e0, 0x0, 0x0}, ...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/memo_attachment_service.go:179 +0x345
+        github.com/usememos/memos/server/api/v1.(*memoImporter).createMemo.func1(0x1f81a8253920?, {0x2a9d3e0?, 0x2a9d3e0?, 0x2a9d3e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:245 +0x7e
+        github.com/usememos/memos/server/api/v1.(*memoImporter).bindAttachments.func1(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:329
+        github.com/usememos/memos/server/api/v1.(*memoImporter).bindAttachments(0x1f81a8253bb0, 0x1f81a8319c00, {0x2a9d3e0?, 0x0?, 0x1f81a85baa00?}, {0x2a9d3e0, 0x0, 0x0}, 0x1f81a82539f8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:330 +0x10e
+        github.com/usememos/memos/server/api/v1.(*memoImporter).createMemo(0x1f81a8253bb0, 0x1f81a8604c00, {0x1f81a855add0, 0xa}, {0x1f81a85baa00?, 0x490c05?, 0x68?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:244 +0x3d3
+        github.com/usememos/memos/server/api/v1.(*memoImporter).importMemo(0x1f81a8253bb0, 0x1f81a8604c00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:217 +0x1ec
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).ImportMemoExport(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a83eb7c0, 0x1f81a86af080, 0x1ab54e8?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:168 +0x605
+        github.com/usememos/memos/server/api/v1.TestRV127(0x1f81a86b6008)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:15 +0x727
+        testing.tRunner(0x1f81a86b6008, 0x29bd428)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:10: WRITE query="INSERT INTO `memo` (`uid`, `creator_id`, `content`, `visibility`, `payload`, `space_id`, `created_ts`, `updated_ts`) VALUES (?, ?, ?, ?, ?, ?, FROM_UNIXTIME(?), FROM_UNIXTIME(?))" args=[rvmemo0000 1 Review memo 0 PRIVATE {"property":{}} <nil> 1767225600 1767225600] STACK=goroutine 4 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Exec({{0x29aafd8, 0x1f81a85358c0}, {0x1f81a8608180, 0xb2}, {{0x2994ed0, 0x2a9d3e0}, 0x1f81a86b6008, 0x1f81a855ab18}}, {0x1f81a8594980, 0x8, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:10 +0x65
+        database/sql.ctxDriverStmtExec({0x29aab78, 0x2a9d3e0}, {0x29aabe8, 0x1f81a8588e40}, {0x1f81a8696280, 0x8, 0x8?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:77 +0x18a
+        database/sql.resultFromStatement({0x29aab78, 0x2a9d3e0}, {0x29a7e10, 0x1f81a83668d0}, 0x1f81a8252ed8, {0x1f81a842acc0, 0x8, 0xc})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2685 +0x125
+        database/sql.(*DB).execDC(0x5f?, {0x29aab78, 0x2a9d3e0}, 0x1f81a850fb80, 0x34?, {0x1f81a8608180, 0xb2}, {0x1f81a842acc0, 0x8, 0xc})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1737 +0x3c5
+        database/sql.(*Tx).ExecContext(0x1f81a843fd40, {0x29aab78, 0x2a9d3e0}, {0x1f81a8608180, 0xb2}, {0x1f81a842acc0, 0x8, 0xc})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2521 +0xad
+        github.com/usememos/memos/store/db/mysql.insertMySQLMemo({0x29aab78, 0x2a9d3e0}, 0x1f81a843fd40, 0x1f81a8319c00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo.go:62 +0x7a5
+        github.com/usememos/memos/store/db/mysql.(*DB).ApplyMemoMutation(0x1645680?, {0x29aab78, 0x2a9d3e0}, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_attachment.go:35 +0x185
+        github.com/usememos/memos/store.(*Store).ApplyMemoMutation(0x1f81a84133f0, {0x29aab78, 0x2a9d3e0}, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/memo_attachment.go:165 +0x8e7
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).createMemoWithMutation(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a82537d8?, 0x1f81a8319c00, 0x1f81a8594180, 0x0?, {0x2a9d3e0, 0x0, 0x0}, ...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/memo_attachment_service.go:179 +0x345
+        github.com/usememos/memos/server/api/v1.(*memoImporter).createMemo.func1(0x1f81a8253920?, {0x2a9d3e0?, 0x2a9d3e0?, 0x2a9d3e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:245 +0x7e
+        github.com/usememos/memos/server/api/v1.(*memoImporter).bindAttachments.func1(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:329
+        github.com/usememos/memos/server/api/v1.(*memoImporter).bindAttachments(0x1f81a8253bb0, 0x1f81a8319c00, {0x2a9d3e0?, 0x0?, 0x1f81a85baa00?}, {0x2a9d3e0, 0x0, 0x0}, 0x1f81a82539f8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:330 +0x10e
+        github.com/usememos/memos/server/api/v1.(*memoImporter).createMemo(0x1f81a8253bb0, 0x1f81a8604c00, {0x1f81a855add0, 0xa}, {0x1f81a85baa00?, 0x490c05?, 0x68?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:244 +0x3d3
+        github.com/usememos/memos/server/api/v1.(*memoImporter).importMemo(0x1f81a8253bb0, 0x1f81a8604c00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:217 +0x1ec
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).ImportMemoExport(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a83eb7c0, 0x1f81a86af080, 0x1ab54e8?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:168 +0x605
+        github.com/usememos/memos/server/api/v1.TestRV127(0x1f81a86b6008)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:15 +0x727
+        testing.tRunner(0x1f81a86b6008, 0x29bd428)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:9: SQL query="SELECT id, uid, creator_id, UNIX_TIMESTAMP(created_ts), UNIX_TIMESTAMP(updated_ts), row_status,\n\t\tcontent, visibility, pinned, payload, space_id\n\t\tFROM memo WHERE id = ?" args=[2] STACK=goroutine 4 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x29aafd8, 0x1f81a8535920}, {0x15f0a85, 0xa9}, {{0x2994ed0, 0x2a9d3e0}, 0x1f81a86b6008, 0x1f81a855ab18}}, {0x1f81a8664ad0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x29aab78, 0x2a9d3e0}, {0x29aabe8, 0x1f81a8588e80}, {0x1f81a8535950, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x29aab78, 0x2a9d3e0}, {0x29a7e10, 0x1f81a83668d0}, 0x1f81a8588ec0, {0x1f81a8253170, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x80?, {0x29aab78, 0x2a9d3e0}, {0x29aacc8, 0x1f81a849d7c0}, 0x1f81a850fb80, 0x1f81a8664ac0, {0x15f0a85, 0xa9}, {0x1f81a8253170, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1f81a843fd40, {0x29aab78, 0x2a9d3e0}, {0x15f0a85, 0xa9}, {0x1f81a8253170, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.insertMySQLMemo({0x29aab78, 0x2a9d3e0}, 0x1f81a843fd40, 0x1f81a8319c00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo.go:74 +0x8d8
+        github.com/usememos/memos/store/db/mysql.(*DB).ApplyMemoMutation(0x1645680?, {0x29aab78, 0x2a9d3e0}, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_attachment.go:35 +0x185
+        github.com/usememos/memos/store.(*Store).ApplyMemoMutation(0x1f81a84133f0, {0x29aab78, 0x2a9d3e0}, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/memo_attachment.go:165 +0x8e7
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).createMemoWithMutation(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a82537d8?, 0x1f81a8319c00, 0x1f81a8594180, 0x0?, {0x2a9d3e0, 0x0, 0x0}, ...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/memo_attachment_service.go:179 +0x345
+        github.com/usememos/memos/server/api/v1.(*memoImporter).createMemo.func1(0x1f81a8253920?, {0x2a9d3e0?, 0x2a9d3e0?, 0x2a9d3e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:245 +0x7e
+        github.com/usememos/memos/server/api/v1.(*memoImporter).bindAttachments.func1(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:329
+        github.com/usememos/memos/server/api/v1.(*memoImporter).bindAttachments(0x1f81a8253bb0, 0x1f81a8319c00, {0x2a9d3e0?, 0x0?, 0x1f81a85baa00?}, {0x2a9d3e0, 0x0, 0x0}, 0x1f81a82539f8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:330 +0x10e
+        github.com/usememos/memos/server/api/v1.(*memoImporter).createMemo(0x1f81a8253bb0, 0x1f81a8604c00, {0x1f81a855add0, 0xa}, {0x1f81a85baa00?, 0x490c05?, 0x68?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:244 +0x3d3
+        github.com/usememos/memos/server/api/v1.(*memoImporter).importMemo(0x1f81a8253bb0, 0x1f81a8604c00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:217 +0x1ec
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).ImportMemoExport(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a83eb7c0, 0x1f81a86af080, 0x1ab54e8?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:168 +0x605
+        github.com/usememos/memos/server/api/v1.TestRV127(0x1f81a86b6008)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:15 +0x727
+        testing.tRunner(0x1f81a86b6008, 0x29bd428)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:10: WRITE query="INSERT INTO memo_relation (memo_id, related_memo_id, type) VALUES (?, ?, ?)" args=[2 1 COMMENT] STACK=goroutine 4 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Exec({{0x29aafd8, 0x1f81a8535a40}, {0x15e8e55, 0x4b}, {{0x2994ed0, 0x2a9d3e0}, 0x1f81a86b6008, 0x1f81a855ab18}}, {0x1f81a853e180, 0x3, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:10 +0x65
+        database/sql.ctxDriverStmtExec({0x29aab78, 0x2a9d3e0}, {0x29aabe8, 0x1f81a84523c0}, {0x1f81a850e100, 0x3, 0x3?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:77 +0x18a
+        database/sql.resultFromStatement({0x29aab78, 0x2a9d3e0}, {0x29a7e10, 0x1f81a83668d0}, 0x1f81a8253188, {0x1f81a8253380, 0x3, 0x3})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2685 +0x125
+        database/sql.(*DB).execDC(0x266aad8?, {0x29aab78, 0x2a9d3e0}, 0x1f81a850fb80, 0x266c3d0?, {0x15e8e55, 0x4b}, {0x1f81a8253380, 0x3, 0x3})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1737 +0x3c5
+        database/sql.(*Tx).ExecContext(0x1f81a843fd40, {0x29aab78, 0x2a9d3e0}, {0x15e8e55, 0x4b}, {0x1f81a8253380, 0x3, 0x3})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2521 +0xad
+        github.com/usememos/memos/store/db/mysql.insertMySQLMemoCommentRelation({0x29aab78, 0x2a9d3e0}, 0x1f81a843fd40, 0xa8319c00?, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_attachment.go:154 +0x147
+        github.com/usememos/memos/store/db/mysql.(*DB).ApplyMemoMutation(0x1645680?, {0x29aab78, 0x2a9d3e0}, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_attachment.go:49 +0x3d9
+        github.com/usememos/memos/store.(*Store).ApplyMemoMutation(0x1f81a84133f0, {0x29aab78, 0x2a9d3e0}, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/memo_attachment.go:165 +0x8e7
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).createMemoWithMutation(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a82537d8?, 0x1f81a8319c00, 0x1f81a8594180, 0x0?, {0x2a9d3e0, 0x0, 0x0}, ...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/memo_attachment_service.go:179 +0x345
+        github.com/usememos/memos/server/api/v1.(*memoImporter).createMemo.func1(0x1f81a8253920?, {0x2a9d3e0?, 0x2a9d3e0?, 0x2a9d3e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:245 +0x7e
+        github.com/usememos/memos/server/api/v1.(*memoImporter).bindAttachments.func1(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:329
+        github.com/usememos/memos/server/api/v1.(*memoImporter).bindAttachments(0x1f81a8253bb0, 0x1f81a8319c00, {0x2a9d3e0?, 0x0?, 0x1f81a85baa00?}, {0x2a9d3e0, 0x0, 0x0}, 0x1f81a82539f8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:330 +0x10e
+        github.com/usememos/memos/server/api/v1.(*memoImporter).createMemo(0x1f81a8253bb0, 0x1f81a8604c00, {0x1f81a855add0, 0xa}, {0x1f81a85baa00?, 0x490c05?, 0x68?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:244 +0x3d3
+        github.com/usememos/memos/server/api/v1.(*memoImporter).importMemo(0x1f81a8253bb0, 0x1f81a8604c00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:217 +0x1ec
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).ImportMemoExport(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a83eb7c0, 0x1f81a86af080, 0x1ab54e8?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:168 +0x605
+        github.com/usememos/memos/server/api/v1.TestRV127(0x1f81a86b6008)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:15 +0x727
+        testing.tRunner(0x1f81a86b6008, 0x29bd428)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:9: SQL query="SELECT `creator_id`, `content` FROM `memo` WHERE `id` = ? FOR UPDATE" args=[2] STACK=goroutine 4 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/usememos/memos/server/api/v1.rvStmt.Query({{0x29aafd8, 0x1f81a853e2a0}, {0x15e6231, 0x44}, {{0x2994ed0, 0x2a9d3e0}, 0x1f81a86b6008, 0x1f81a855ab18}}, {0x1f81a8518920, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0x29aab78, 0x2a9d3e0}, {0x29aabe8, 0x1f81a8452400}, {0x1f81a853e2d0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x29aab78, 0x2a9d3e0}, {0x29a7e10, 0x1f81a83668d0}, 0x1f81a8452440, {0x1f81a8253568, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x3?, {0x29aab78, 0x2a9d3e0}, {0x29aacc8, 0x1f81a849d7c0}, 0x1f81a850fb80, 0x1f81a8518910, {0x15e6231, 0x44}, {0x1f81a8253568, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*Tx).QueryContext(0x1f81a843fd40, {0x29aab78, 0x2a9d3e0}, {0x15e6231, 0x44}, {0x1f81a8253568, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2540 +0xc8
+        database/sql.(*Tx).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:2558
+        github.com/usememos/memos/store/db/mysql.(*DB).ApplyMemoMutation(0x1645680?, {0x29aab78, 0x2a9d3e0}, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/db/mysql/memo_attachment.go:67 +0x537
+        github.com/usememos/memos/store.(*Store).ApplyMemoMutation(0x1f81a84133f0, {0x29aab78, 0x2a9d3e0}, 0x1f81a869b4a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/store/memo_attachment.go:165 +0x8e7
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).createMemoWithMutation(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a82537d8?, 0x1f81a8319c00, 0x1f81a8594180, 0x0?, {0x2a9d3e0, 0x0, 0x0}, ...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/memo_attachment_service.go:179 +0x345
+        github.com/usememos/memos/server/api/v1.(*memoImporter).createMemo.func1(0x1f81a8253920?, {0x2a9d3e0?, 0x2a9d3e0?, 0x2a9d3e0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:245 +0x7e
+        github.com/usememos/memos/server/api/v1.(*memoImporter).bindAttachments.func1(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:329
+        github.com/usememos/memos/server/api/v1.(*memoImporter).bindAttachments(0x1f81a8253bb0, 0x1f81a8319c00, {0x2a9d3e0?, 0x0?, 0x1f81a85baa00?}, {0x2a9d3e0, 0x0, 0x0}, 0x1f81a82539f8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:330 +0x10e
+        github.com/usememos/memos/server/api/v1.(*memoImporter).createMemo(0x1f81a8253bb0, 0x1f81a8604c00, {0x1f81a855add0, 0xa}, {0x1f81a85baa00?, 0x490c05?, 0x68?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:244 +0x3d3
+        github.com/usememos/memos/server/api/v1.(*memoImporter).importMemo(0x1f81a8253bb0, 0x1f81a8604c00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:217 +0x1ec
+        github.com/usememos/memos/server/api/v1.(*APIV1Service).ImportMemoExport(0x1f81a83ecf00, {0x29aab78, 0x2a9d3e0}, 0x1f81a83eb7c0, 0x1f81a86af080, 0x1ab54e8?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/user_service_memo_import.go:168 +0x605
+        github.com/usememos/memos/server/api/v1.TestRV127(0x1f81a86b6008)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/memos/copy/server/api/v1/rv_followup_test.go:15 +0x727
+        testing.tRunner(0x1f81a86b6008, 0x29bd428)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:15: OBS N=1 created=1 failed=0 valid_archive=true
+--- PASS: TestRV127 (0.12s)
+PASS
+coverage: 2.4% of statements

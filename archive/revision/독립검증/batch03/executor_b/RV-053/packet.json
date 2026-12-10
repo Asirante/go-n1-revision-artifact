@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-053",
+  "repository": "usememos/memos",
+  "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+  "file": "store/db/sqlite/user_delete.go",
+  "loop_line": 150,
+  "call_line": 152,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "125: \t\treturn err\n126: \t}\n127: \tif err := deleteUserIdentitiesTx(ctx, tx, userID); err != nil {\n128: \t\treturn err\n129: \t}\n130: \tif err := deleteUserSettingsTx(ctx, tx, userID); err != nil {\n131: \t\treturn err\n132: \t}\n133: \tif err := deleteMemoRelationsTx(ctx, tx, memoIDs); err != nil {\n134: \t\treturn err\n135: \t}\n136: \tif err := deleteUserRowTx(ctx, tx, userID); err != nil {\n137: \t\treturn err\n138: \t}\n139: \treturn nil\n140: }\n141: \n142: func listDeleteUserMemos(ctx context.Context, tx dbExecutor, userID int32) ([]int32, error) {\n143: \trows, err := tx.QueryContext(ctx, `SELECT id FROM memo WHERE creator_id = ? ORDER BY id`, userID)\n144: \tif err != nil {\n145: \t\treturn nil, err\n146: \t}\n147: \tdefer rows.Close()\n148: \n149: \tmemoIDs := make([]int32, 0)\n150: \tfor rows.Next() {\n151: \t\tvar id int32\n152: \t\tif err := rows.Scan(&id); err != nil {\n153: \t\t\treturn nil, err\n154: \t\t}\n155: \t\tmemoIDs = append(memoIDs, id)\n156: \t}\n157: \tif err := rows.Err(); err != nil {\n158: \t\treturn nil, err\n159: \t}\n160: \n161: \treturn memoIDs, nil\n162: }\n163: \n164: func listDeleteUserAttachments(ctx context.Context, tx dbExecutor, userID int32, memoIDs []int32) ([]*store.Attachment, error) {\n165: \tattachments := make([]*store.Attachment, 0)\n166: \tseen := make(map[int32]struct{})\n167: \tif err := appendDeleteUserAttachments(ctx, tx, `\n168: \t\tSELECT\n169: \t\t\tid,\n170: \t\t\tuid,\n171: \t\t\tcreator_id,\n172: \t\t\tmemo_id,\n173: \t\t\tstorage_type,\n174: \t\t\treference,\n175: \t\t\tpayload\n176: \t\tFROM attachment\n177: \t\tWHERE creator_id = `+deleteUserPlaceholder(1), []any{userID}, seen, &attachments); err != nil {\n178: \t\treturn nil, err\n179: \t}\n180: \n181: \tfor _, batch := range deleteUserBatches(memoIDs, deleteUserBatchSize) {\n182: \t\tclause, args := deleteUserInClause(1, batch)\n183: \t\tif err := appendDeleteUserAttachments(ctx, tx, `\n184: \t\t\tSELECT\n185: \t\t\t\tid,\n186: \t\t\t\tuid,\n187: \t\t\t\tcreator_id,",
+  "full_source_sha256": "9ff9eb135df0bd3a896ceedf974d22aa7b86dbb205f0414d8d36e35525548d8f",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

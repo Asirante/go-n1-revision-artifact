@@ -1,0 +1,15 @@
+{
+  "timing": "before harness runtime",
+  "entry": "original cronTask",
+  "fixture": "original MySQL goploy.sql; N valid due tasks and projects; dedicate one connection then SET SESSION TRANSACTION READ ONLY",
+  "fault_scope": "real operational read-only database failure at original ProjectTask.SetRun after successful GetData; concrete mysql.MySQLError type/code retained; no invented error or query mock",
+  "identity": "exact err.Error118 pure concrete MySQLError.Error; preceding failed UPDATE excluded",
+  "session_proof": "same CONNECTION_ID before/after and @@session.transaction_read_only=1; actual failed SetRun count=N",
+  "guard": "no deploy enqueues; no server/deploy/script operations",
+  "sizes": [
+    1,
+    5,
+    20
+  ],
+  "repetitions": 2
+}

@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-105",
+  "repository": "semaphoreui/semaphore",
+  "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+  "file": "db_lib/HostConfigLoader.go",
+  "loop_line": 36,
+  "call_line": 37,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "11: type SecretDeserializer interface {\n12: \tDeserializeSecret(key *db.AccessKey) error\n13: }\n14: \n15: // InstallProjectHostConfigs loads the credential mappings of a project and\n16: // generates the ssh config and git rewrites they describe.\n17: //\n18: // Every git operation of a project has to go through the same mappings, not only\n19: // the ones a task runs, so the callers outside the task pipeline — listing the\n20: // branches of a repository, polling a schedule for new commits — load them here.\n21: //\n22: // The returned installation is nil when the project has no mappings, and\n23: // Destroy is safe to call on it either way.\n24: func InstallProjectHostConfigs(\n25: \tstore db.Store,\n26: \tdeserializer SecretDeserializer,\n27: \tprojectID int,\n28: \tlogger task_logger.Logger,\n29: ) (*ssh.HostConfigInstallation, error) {\n30: \n31: \thostConfigs, err := store.GetHostConfigs(projectID, db.RetrieveQueryParams{})\n32: \tif err != nil {\n33: \t\treturn nil, err\n34: \t}\n35: \n36: \tfor i := range hostConfigs {\n37: \t\thostConfigs[i].SSHKey, err = store.GetAccessKey(projectID, hostConfigs[i].SSHKeyID)\n38: \t\tif err != nil {\n39: \t\t\treturn nil, err\n40: \t\t}\n41: \n42: \t\tif err = deserializer.DeserializeSecret(&hostConfigs[i].SSHKey); err != nil {\n43: \t\t\treturn nil, err\n44: \t\t}\n45: \t}\n46: \n47: \treturn ssh.InstallHostConfigs(projectID, hostConfigs, logger)\n48: }",
+  "full_source_sha256": "f337287bb99f34463e6423333555843e7d8bc02f330b0d75a8ba84094b014fa8",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

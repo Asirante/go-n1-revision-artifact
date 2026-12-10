@@ -1,0 +1,27 @@
+{
+  "reviewer_model_snapshot": "unknown",
+  "entries": [
+    {
+      "recorded_utc": "2026-12-10T09:18:42Z",
+      "event_time": "Immediately preceding recording; exact tool-dispatch timestamp unavailable",
+      "source": "/home/researcher/projects/go-n1/repos/muety__wakapi/mocks/duration_service.go:18",
+      "packet": "RV-082",
+      "recipient": "reviewer only; no mock content sent to executors",
+      "mechanism": "Pinned-callee extractor excluded test directories but initially omitted mocks directory exclusion. This one matching mock definition was extracted and displayed in source-read tool output.",
+      "exposed_content": "func (m *DurationServiceMock) Regenerate(u *models.User, b bool) { m.Called(u, b) }",
+      "scope": "Original repository test-support mock implementation; no assertions, execution output, prior labels, study results or administrator mapping.",
+      "impact": "Reviewer has seen the mock method signature/forwarding stub. No evidence interpretation relies on it; actual production services/duration.go definition independently inspected. Cannot claim strict absence of all original test-support exposure.",
+      "remediation": "Reported immediately to root; excluded mock/mocks directories and mock-named files, regenerated production-only extraction. No executor fixture guidance based on mock. Preserve this incident rather than asserting flawless scope adherence."
+    },
+    {
+      "recorded_utc": "2026-12-10T10:14:16.637740+00:00",
+      "source": "executor_a/source_search_incidental_exposure.json",
+      "recipient": "Executor A; reviewer read disclosure record only",
+      "mechanism": "Executor A broad production search also returned original test helper signature and testdata ZIP filenames",
+      "exposed_content": "server/api/v1/test/test_helper.go:26 func NewTestService(t *testing.T) *TestService signature; memoexport/testdata ZIP filenames",
+      "scope": "No body, assertion, result, old study label or administrator mapping reported",
+      "impact": "Executor reports discarded and no fixture derivation; original NewAPIV1Service independently used. Cannot claim no test-support exposure.",
+      "remediation": "Executor excludes test/testdata in later scans. Root notified. No content shared with executor B."
+    }
+  ]
+}

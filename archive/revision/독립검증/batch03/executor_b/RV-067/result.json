@@ -1,0 +1,217 @@
+{
+  "packet_id": "RV-067",
+  "status": "execution_complete",
+  "C1": {
+    "value": false,
+    "basis": "Exact GetLangByCtx301 reads context only. Original error producer has two separate append-one then immediate-return branches, yielding at most one field."
+  },
+  "C2": {
+    "value": false,
+    "basis": "No accepted target read sequence; source-only facts separated from reach."
+  },
+  "C3": {
+    "value": false,
+    "proven_bound": 1,
+    "basis": "I=C=1 for duplicate-email branch; source-enforced B=1."
+  },
+  "C4": {
+    "basis": "Real site/user service and duplicate-email lookup, persisted admin role and normal skip-captcha branch; outer auth middleware excluded. Sibling translator and earlier GetLangByCtx excluded.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "raw_loop_iterations": 1,
+        "scope": "original controller plus real site/user services and DB; legitimate existing-email error branch; persisted admin context skips captcha by source; outer auth middleware outside observation; service returns at most one error field",
+        "target_calls": 1,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "raw_loop_iterations": 1,
+        "scope": "original controller plus real site/user services and DB; legitimate existing-email error branch; persisted admin context skips captcha by source; outer auth middleware outside observation; service returns at most one error field",
+        "target_calls": 1,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "raw_loop_iterations": 1,
+        "scope": "original controller plus real site/user services and DB; legitimate existing-email error branch; persisted admin context skips captcha by source; outer auth middleware outside observation; service returns at most one error field",
+        "target_calls": 1,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "raw_loop_iterations": 1,
+        "scope": "original controller plus real site/user services and DB; legitimate existing-email error branch; persisted admin context skips captcha by source; outer auth middleware outside observation; service returns at most one error field",
+        "target_calls": 1,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "raw_loop_iterations": 1,
+        "scope": "original controller plus real site/user services and DB; legitimate existing-email error branch; persisted admin context skips captcha by source; outer auth middleware outside observation; service returns at most one error field",
+        "target_calls": 1,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "raw_loop_iterations": 1,
+        "scope": "original controller plus real site/user services and DB; legitimate existing-email error branch; persisted admin context skips captcha by source; outer auth middleware outside observation; service returns at most one error field",
+        "target_calls": 1,
+        "target_read_queries": 0
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/apache/answer/internal/controller/user_controller.go:300.4,302.1 1 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/apache/answer/internal/controller/user_controller.go:300.4,302.1 1 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/apache/answer/internal/controller/user_controller.go:300.4,302.1 1 1"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/apache/answer/internal/controller/user_controller.go:300.4,302.1 1 1"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/apache/answer/internal/controller/user_controller.go:300.4,302.1 1 1"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/apache/answer/internal/controller/user_controller.go:300.4,302.1 1 1"
+        ]
+      }
+    ],
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "d_bound_argument_vectors": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "read_growth_predicate": false,
+        "distinct_bound_argument_growth_predicate": false
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "d_bound_argument_vectors": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "read_growth_predicate": false,
+        "distinct_bound_argument_growth_predicate": false
+      }
+    ],
+    "loop_accounting": "I=C=1 for duplicate-email branch; source-enforced B=1."
+  },
+  "proposed_label": "음성",
+  "not_final_study_label": true,
+  "repair_count": 0,
+  "limitations": [
+    "I=C=1 for duplicate-email branch; source-enforced B=1.",
+    "Real site/user service and duplicate-email lookup, persisted admin role and normal skip-captcha branch; outer auth middleware excluded. Sibling translator and earlier GetLangByCtx excluded."
+  ],
+  "source_hashes": {
+    "target_sha256": "8e5adfae5b60d90c7391b54be3ca2e065eb2fb1adc9d6ec717618f8da7af8913",
+    "expected": "8e5adfae5b60d90c7391b54be3ca2e065eb2fb1adc9d6ec717618f8da7af8913",
+    "matches": true,
+    "harness_sha256": "5c9031a69682acb5a95d2dbf531431a7941904efed1187a8a7d5d8b6b78af9ef"
+  },
+  "command_log": {
+    "build": "RV-067/build_command.json",
+    "runs": [
+      "RV-067/n1_r1.command.json",
+      "RV-067/n1_r2.command.json",
+      "RV-067/n20_r1.command.json",
+      "RV-067/n20_r2.command.json",
+      "RV-067/n5_r1.command.json",
+      "RV-067/n5_r2.command.json"
+    ]
+  },
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "denominator_retained": true,
+  "blinding_log": "blinding_log.json",
+  "review_status": "pending independent evidence audit",
+  "evidence_files": [
+    "RV-067/build.log",
+    "RV-067/build_command.json",
+    "RV-067/callsite.json",
+    "RV-067/executed_harness.go",
+    "RV-067/harness_design.json",
+    "RV-067/n1_r1.command.json",
+    "RV-067/n1_r1.cover",
+    "RV-067/n1_r1.log",
+    "RV-067/n1_r2.command.json",
+    "RV-067/n1_r2.cover",
+    "RV-067/n1_r2.log",
+    "RV-067/n20_r1.command.json",
+    "RV-067/n20_r1.cover",
+    "RV-067/n20_r1.log",
+    "RV-067/n20_r2.command.json",
+    "RV-067/n20_r2.cover",
+    "RV-067/n20_r2.log",
+    "RV-067/n5_r1.command.json",
+    "RV-067/n5_r1.cover",
+    "RV-067/n5_r1.log",
+    "RV-067/n5_r2.command.json",
+    "RV-067/n5_r2.cover",
+    "RV-067/n5_r2.log",
+    "RV-067/observations.json",
+    "RV-067/orchestration.log",
+    "RV-067/packet.json",
+    "RV-067/plan.json",
+    "RV-067/preflight.log",
+    "RV-067/preflight_command.json",
+    "RV-067/target_source.go"
+  ]
+}

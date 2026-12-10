@@ -1,0 +1,3 @@
+package notification
+import("context";"github.com/apache/answer/internal/base/data";"github.com/apache/answer/internal/schema";uc "github.com/apache/answer/internal/service/user_common";nc "github.com/apache/answer/internal/service/user_notification_config")
+func RVInvite(ctx context.Context,d *data.Data,c nc.UserNotificationConfigRepo,u uc.UserRepo,msg *schema.ExternalNotificationMsg)error{return (&ExternalNotificationService{data:d,userNotificationConfigRepo:c,userRepo:u}).handleInviteAnswerNotification(ctx,msg)}

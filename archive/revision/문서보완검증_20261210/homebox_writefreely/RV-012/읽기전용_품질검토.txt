@@ -1,0 +1,18 @@
+RV-012 저장 실행 증거 읽기 전용 검토
+
+판정 제안: 양성 수용 가능. 추가 앱 실행·빌드·다운로드·재시작은 0회다. 자동 분류 중단 전에 완료된 6개 실행의 저장 자료만 검토했다. 실행 담당과 다른 AI가 검토했지만 사람 전문가 검증이나 가림 검증은 아니다.
+
+N=1/5/20 각 2회에서 명령 exit0, 원 posts.go:1017 coverage=N, 실제 CollectionHasAttribute SELECT 수 q=N 및 서로 다른 collection_id 수 d=N을 확인했다. 인수는 collection_id=1..N, attribute=email_subs다. 모든 target SQL 스택에 원 addPost:1017→EmailSubsEnabled→CollectionHasAttribute가 함께 있다. 단순 summary 카운터에만 의존하지 않고 원 로그의 SQL·인수·스택을 다시 세었다.
+
+작업 원형: 이전 하네스에서 바뀐 것은 테스트명/입력 환경변수명, HTTP200·N개 claim 사후조건 확인, prepared statement 계측 보완이다. 실제 addPost 호출·인증 fixture·collection/post 구성·메일 설정 조건·federation=false는 유지되었다. 그 차이는 retained_harness_difference.txt에 보존했다. 생산 소스가 아닌 계측 경계 변경이며 실측 target는 QueryContext 경로다.
+
+원본 무결성: 준비 시 보존한 WriteFreely Go/module 파일 96개 해시가 현재 사본과 일치한다. posts.go, collections.go, database.go, config/config.go, sqlite.sql, migrations/v3.go/v10.go, go.mod/go.sum은 로컬 git의 고정 커밋 5d1bc057e86aafb6888bf301376b46ea5e0620e7와 바이트 비교했다. 지정 posts.go 해시도 frozen packet과 일치한다. 실행 하네스 snapshot·현재 하네스·기록된 하네스 해시, 실행 바이너리와 빌드/실행 해시를 각각 대조했다. SQLite v1.14.28 저장 체크섬은 고정 go.sum과 일치한다. 검토 중 외부 체크섬 서비스를 다시 요청하지 않았다.
+
+쓰기 범위: 측정창의 N개 UPDATE는 ClaimPosts에서 posts 소유권/collection을 갱신한 앞선 쓰기다. 지정 1017 호출은 collectionattributes의 별도 속성 조회이므로 그 쓰기를 동일 행 RMW 확인 읽기로 섞지 않았다. 지정 호출의 쓰기는 0이다. 메모리 SQLite에 fixture와 claim 쓰기가 한정되고, 구독 속성 부재로 email job 분기가 실행되지 않는다. Federation도 비활성이다. 실제 메일 발송·job scheduler·federation 성공을 주장하지 않는다.
+
+한계: schema는 sqlite.sql과 고정 v3/v10의 필요한 두 열 보완이며 전체 migration pipeline 검증은 아니다. 독립 프로세스는 저장된 개별 subprocess 명령·시간과 run.py 구조로 확인했고 PID는 저장되지 않았다. 중단 이후 실행을 재개한 것이 아니라 중단 이전 완료 증거를 정리했다. RV-015/RV-119는 이 검토에서 실행하거나 수용하지 않았다.
+
+결과와 승인은 분리했다:
+- result.json: 저장 실행의 결과 제안.
+- ../../quality_review/RV-012_읽기전용검토.json: 읽기 전용 품질검토 근거/해시.
+- ../../quality_review/RV-012_승인.json: result와 검토 해시를 고정한 단건 승인 entry. 누적 승인은 root가 별도로 통합한다.

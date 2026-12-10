@@ -1,0 +1,197 @@
+{
+  "packet_id": "RV-089",
+  "status": "execution_complete",
+  "C1": {
+    "value": false,
+    "basis": "isResourceHit loops over in-memory resource strings."
+  },
+  "C2": {
+    "value": "not_applicable",
+    "basis": "No target DB reads."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Variable input list/group source; no enforced normal B<20 established. N20 test is not a bound proof."
+  },
+  "C4": {
+    "basis": "Original CheckLoginPermission loads a valid non-admin user and approved permissions first. Surrounding reads excluded; resources intentionally do not match.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "target_read_queries": 0
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "target_read_queries": 0
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "target_read_queries": 0
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "target_read_queries": 0
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "target_read_queries": 0
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "target_read_queries": 0
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/casdoor/casdoor/object/check.go:735.3,735.153 1 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/casdoor/casdoor/object/check.go:735.3,735.153 1 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/casdoor/casdoor/object/check.go:735.3,735.153 1 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/casdoor/casdoor/object/check.go:735.3,735.153 1 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/casdoor/casdoor/object/check.go:735.3,735.153 1 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/casdoor/casdoor/object/check.go:735.3,735.153 1 5"
+        ]
+      }
+    ],
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "d": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "read_growth_predicate": false,
+        "distinct_growth_predicate": false
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "d": {
+          "1": 0,
+          "5": 0,
+          "20": 0
+        },
+        "read_growth_predicate": false,
+        "distinct_growth_predicate": false
+      }
+    ],
+    "loop_accounting": "For the selected nonrecursive/leaf/distinct-item fixture, raw designated loop body iterations I=N and designated calls C=N; original source blocks retained above. Loop header entry count is not substituted for body iterations. Async completion/other nested loops noted separately when applicable."
+  },
+  "proposed_label": "음성",
+  "not_final_study_label": true,
+  "repair_count": 0,
+  "limitations": [
+    "Original CheckLoginPermission loads a valid non-admin user and approved permissions first. Surrounding reads excluded; resources intentionally do not match."
+  ],
+  "source_hashes": {
+    "target_sha256": "51a9b9468cc1c621e2f7b41f91042eec461a9086e0937c880628a851cc3a8b79",
+    "expected": "51a9b9468cc1c621e2f7b41f91042eec461a9086e0937c880628a851cc3a8b79",
+    "matches": true,
+    "harness_sha256": "f9cd166481c5b4d8bc29e009b3b867d4e6ec3fd3ce46e33f368a184e9f242d90"
+  },
+  "evidence_files": [
+    "RV-089/build.log",
+    "RV-089/build_command.json",
+    "RV-089/callsite.json",
+    "RV-089/executed_harness.go",
+    "RV-089/harness_design.json",
+    "RV-089/n1_r1.command.json",
+    "RV-089/n1_r1.cover",
+    "RV-089/n1_r1.log",
+    "RV-089/n1_r2.command.json",
+    "RV-089/n1_r2.cover",
+    "RV-089/n1_r2.log",
+    "RV-089/n20_r1.command.json",
+    "RV-089/n20_r1.cover",
+    "RV-089/n20_r1.log",
+    "RV-089/n20_r2.command.json",
+    "RV-089/n20_r2.cover",
+    "RV-089/n20_r2.log",
+    "RV-089/n5_r1.command.json",
+    "RV-089/n5_r1.cover",
+    "RV-089/n5_r1.log",
+    "RV-089/n5_r2.command.json",
+    "RV-089/n5_r2.cover",
+    "RV-089/n5_r2.log",
+    "RV-089/observations.json",
+    "RV-089/orchestration.log",
+    "RV-089/packet.json",
+    "RV-089/plan.json",
+    "RV-089/preflight.log",
+    "RV-089/preflight_command.json",
+    "RV-089/target_source.go"
+  ],
+  "command_log": {
+    "build": "RV-089/build_command.json",
+    "runs": [
+      "RV-089/n1_r1.command.json",
+      "RV-089/n1_r2.command.json",
+      "RV-089/n20_r1.command.json",
+      "RV-089/n20_r2.command.json",
+      "RV-089/n5_r1.command.json",
+      "RV-089/n5_r2.command.json"
+    ]
+  },
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "denominator_retained": true,
+  "blinding_log": "blinding_log.json",
+  "review_status": "pending independent evidence audit"
+}

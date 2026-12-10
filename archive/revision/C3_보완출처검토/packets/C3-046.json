@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-046",
+  "repository": "knadh/listmonk",
+  "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "cmd/init.go",
+  "loop_line": 675,
+  "call_line": 692,
+  "column": 17,
+  "kind": "static",
+  "callee": "email.New",
+  "expression": "email.New(s.Name, s)",
+  "source_sha256": "fabdaa4afa847e62eaacdfa35ce73d4d5e637cfd7be75d19a67d3cd2d23db706",
+  "code_excerpt": "660: \t\t\t\t// Send admin notification.\n661: \t\t\t\tnotifs.NotifySystem(subject, notifs.TplImport, data, nil)\n662: \t\t\t\treturn nil\n663: \t\t\t},\n664: \t\t}, db.DB, i)\n665: }\n666: \n667: // initSMTPMessenger initializes the combined and individual SMTP messengers.\n668: func initSMTPMessengers() []manager.Messenger {\n669: \tvar (\n670: \t\tservers = []email.Server{}\n671: \t\tout     = []manager.Messenger{}\n672: \t)\n673: \n674: \t// Load the config for multiple SMTP servers.\n675: \tfor _, item := range ko.Slices(\"smtp\") {\n676: \t\tif !item.Bool(\"enabled\") {\n677: \t\t\tcontinue\n678: \t\t}\n679: \n680: \t\t// Read the SMTP config.\n681: \t\tvar s email.Server\n682: \t\tif err := item.UnmarshalWithConf(\"\", &s, koanf.UnmarshalConf{Tag: \"json\"}); err != nil {\n683: \t\t\tlo.Fatalf(\"error reading SMTP config: %v\", err)\n684: \t\t}\n685: \n686: \t\tservers = append(servers, s)\n687: \t\tlo.Printf(\"initialized email (SMTP) messenger: %s@%s\", item.String(\"username\"), item.String(\"host\"))\n688: \n689: \t\t// If the server has a name, initialize it as a standalone e-mail messenger\n690: \t\t// allowing campaigns to select individual SMTPs. In the UI and config, it'll appear as `email / $name`.\n691: \t\tif s.Name != \"\" {\n692: \t\t\tmsgr, err := email.New(s.Name, s)\n693: \t\t\tif err != nil {\n694: \t\t\t\tlo.Fatalf(\"error initializing e-mail messenger: %v\", err)\n695: \t\t\t}\n696: \t\t\tout = append(out, msgr)\n697: \t\t}\n698: \t}\n699: \n700: \t// Initialize the 'email' messenger with all SMTP servers.\n701: \tmsgr, err := email.New(email.MessengerName, servers...)\n702: \tif err != nil {\n703: \t\tlo.Fatalf(\"error initializing e-mail messenger: %v\", err)\n704: \t}\n705: \n706: \t// If it's just one server, return the default \"email\" messenger.\n707: \tif len(servers) == 1 {\n708: \t\treturn []manager.Messenger{msgr}\n709: \t}\n710: "
+}

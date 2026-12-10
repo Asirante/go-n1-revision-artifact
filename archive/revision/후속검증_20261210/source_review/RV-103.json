@@ -1,0 +1,223 @@
+{
+  "review_type": "post_result_source_only_followup",
+  "review_date": "2026-12-10",
+  "blinded": false,
+  "human_expert_review": false,
+  "model_identity": "unknown",
+  "prior_results_accessed": true,
+  "application_execution_performed": false,
+  "external_calls_performed": false,
+  "runtime_tests_created": false,
+  "count_as_successful_execution": false,
+  "original_callsite_runtime_reach": "not_observed_in_this_followup",
+  "satisfies_additional_execution_validation_request": false,
+  "count_in_primary_validation_success_denominator": false,
+  "statistical_role": "후속 소스 보조근거만; 주 검증성공 분모·통계·기존 라벨 변경 없음",
+  "final_reference_label": null,
+  "previous_results_modified": false,
+  "recommendation_scope": "고정 커밋의 원 지정 호출 단위에 대한 소스 기반 추천; 행정상 최종 라벨 변경이나 실행 검증 성공 처리 아님",
+  "C2": "not_applicable_no_DB_query_from_target",
+  "C3": "not_reassessed; no loop cardinality inference used",
+  "C4": "not_required_for_C1_exclusion",
+  "target_call_bound": null,
+  "runtime_limitation": "기존 보조 helper 실행은 원 호출 도달 증거가 아니며 그 한계는 그대로 남는다. 이번 검토는 원 호출과 구체 구현을 정적으로 연결하여 C1 판단 근거를 보완한다.",
+  "packet_id": "RV-103",
+  "target": {
+    "repository": "knadh/listmonk",
+    "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+    "file": "internal/manager/manager.go",
+    "loop_line": 463,
+    "call_line": 481
+  },
+  "callsite": {
+    "packet_id": "RV-103",
+    "file": "internal/manager/manager.go",
+    "loop_line": 463,
+    "call_line": 481,
+    "column": 5,
+    "callee": "(manager.pipe).Stop",
+    "expression": "p.Stop(false)",
+    "call_kind": "static",
+    "purpose": "syntax identity only; no prior judgment or detector result"
+  },
+  "prior_result": {
+    "status": "structure_only",
+    "proposed_label": "미확정",
+    "path": "독립검증\\batch03\\executor_a\\RV-103\\result.json",
+    "sha256": "96d9a349491e5ec9f4ea49ccd4d604827a3230dc0a29816411fbf7cdc5c94ef2"
+  },
+  "prior_administrative_row": {
+    "packet_id": "RV-103",
+    "unit_id": "V198-2",
+    "source": "primary_validation",
+    "original_label": "아님",
+    "original_how": "AI 3개 일치",
+    "final_label": "아님",
+    "final_how": "재심 검증 보류(기존 유지): AI 3개 일치",
+    "label_changed": "False",
+    "verification_status": "추가 검증 미확정·원 참조 유지",
+    "change_cause": "새 근거 불충분",
+    "criterion": "unresolved",
+    "reason": "환경·하네스·귀속·도달 근거가 부족하여 미확정으로 남긴다.",
+    "administrator_blinded": "False",
+    "human_expert_verification": "False",
+    "primary_candidate_unresolved": "True"
+  },
+  "packet_sha256": "37cce9f252a3e30c18a7765eb7e0b6eb72be15796d1c5359b37e4faa4e86839f",
+  "callsite_identity_sha256": "bfabcd9e0b9ef61426a494efdf06a471e82656962fed0bf8b767b4e0c5f532fa",
+  "concrete_types": [
+    "m.newPipe returns *manager.pipe allocated as &pipe",
+    "pipe.stopped and pipe.withErrors: sync/atomic.Bool",
+    "pipe.wg: *sync.WaitGroup"
+  ],
+  "call_propagation": [
+    "scanCampaigns:465 receives p from newPipe:27,50-74; error exits that iteration. Queue default branch481 calls concrete (*pipe).Stop(false).",
+    "Stop:161-172 reads p.stopped.Load; returns if already true; false argument skips withErrors.Store; otherwise p.stopped.Store(true). atomic.Bool methods operate on uint32 memory.",
+    "Stop does not invoke cleanup or start a goroutine. newPipe earlier starts a goroutine waiting on wg, and the distinct subsequent call482 p.wg.Done releases it.",
+    "cleanup:192-244 can perform DB work independently. It updates counts, checks stopped, and its ordinary GetCampaign read is after the stopped-return branch. This surrounding lifecycle is not a transitive function call of Stop(false)."
+  ],
+  "C1": "X",
+  "DB_access_from_designated_call": "none; only atomic memory load/store; no SQL, store interface, callback, goroutine start or cleanup call",
+  "pure_conversion": false,
+  "other_effects": "mutates an in-memory stop flag; may influence later worker/cleanup behavior",
+  "recommended_label": "아님",
+  "recommendation_basis": "호출 수신자를 newPipe의 구체 *pipe까지 연결하고 Stop 본문 전체를 확인하여 지정 호출의 C1 불충족을 소스로 입증한다.",
+  "source_closure_status": "closed_to_atomic_memory_operations_for_designated_call",
+  "limitations": [
+    "원 queue-full 분기의 실행 성공·빈도는 입증하지 않았다.",
+    "상태 변경은 후속 처리에 영향을 주므로 순수 함수 또는 앱 전체 DB 무접근이라고 표현하지 않는다. 비동기 cleanup 및 다른 store 호출의 효과를 지정 Stop 호출의 직접·전이 호출과 구분한다.",
+    "listmonk go.mod는 go1.26.1이며 확인한 표준 라이브러리는 go1.27.1이다. 실제 배포 바이너리의 도구체인은 확인하지 않았다."
+  ],
+  "evidence": [
+    {
+      "repository": "knadh__listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "internal/manager/manager.go",
+      "sha256": "45ac01dbed4b1198cbf39e3063d8b2db69560dd3159ee2f87c105904dd1901c2",
+      "line_count": 875,
+      "local_copy": "sources\\listmonk\\internal\\manager\\manager.go",
+      "read_command": [
+        "wsl",
+        "-e",
+        "git",
+        "-C",
+        "/home/researcher/projects/go-n1/repos/knadh__listmonk",
+        "show",
+        "c13bba4e2f840b3d2628eb636202a878fd91e984:internal/manager/manager.go"
+      ],
+      "line_ranges": [
+        [
+          450,
+          486
+        ]
+      ],
+      "observation": "지정481 Stop과 별도482 Done, 외부 주기 루프 및 내부 campaigns 루프."
+    },
+    {
+      "repository": "knadh__listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "internal/manager/pipe.go",
+      "sha256": "2364e68bb4883e3805e5dafe7d9949f3d7f99ca2911c28476a9e31af6c5e6af3",
+      "line_count": 244,
+      "local_copy": "sources\\listmonk\\internal\\manager\\pipe.go",
+      "read_command": [
+        "wsl",
+        "-e",
+        "git",
+        "-C",
+        "/home/researcher/projects/go-n1/repos/knadh__listmonk",
+        "show",
+        "c13bba4e2f840b3d2628eb636202a878fd91e984:internal/manager/pipe.go"
+      ],
+      "line_ranges": [
+        [
+          13,
+          24
+        ],
+        [
+          27,
+          75
+        ],
+        [
+          158,
+          172
+        ],
+        [
+          189,
+          244
+        ]
+      ],
+      "observation": "구체 생성자, Stop 전체, 별도 goroutine/cleanup DB 작업."
+    },
+    {
+      "repository": "installed-Go",
+      "commit": null,
+      "path": "src/sync/atomic/type.go",
+      "sha256": "448abbf2d0dfe655fc8d096d2aed2fa37e43b10558c2132f1d0b17c8e4de69b9",
+      "line_count": 254,
+      "local_copy": "sources\\stdlib\\src\\sync\\atomic\\type.go",
+      "read_command": [
+        "wsl",
+        "-e",
+        "cat",
+        "/home/researcher/.local/go/src/sync/atomic/type.go"
+      ],
+      "line_ranges": [
+        [
+          9,
+          22
+        ],
+        [
+          32,
+          38
+        ]
+      ],
+      "observation": "atomic.Bool은 uint32 메모리 값의 LoadUint32/StoreUint32 wrapper."
+    },
+    {
+      "repository": "knadh__listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "go.mod",
+      "sha256": "f99e88768b881a7849dca2a55d3c322ed58d6dd7da4fc12a173ecb6b9a140015",
+      "line_count": 71,
+      "local_copy": "sources\\listmonk\\go.mod",
+      "read_command": [
+        "wsl",
+        "-e",
+        "git",
+        "-C",
+        "/home/researcher/projects/go-n1/repos/knadh__listmonk",
+        "show",
+        "c13bba4e2f840b3d2628eb636202a878fd91e984:go.mod"
+      ],
+      "line_ranges": [
+        [
+          1,
+          3
+        ]
+      ],
+      "observation": "앱 Go 지시문."
+    },
+    {
+      "repository": "installed-Go",
+      "commit": null,
+      "path": "VERSION",
+      "sha256": "25eb74b09036e1ad894fb63b86cb0f0ee53342df8d2e2e860da4ff5079607758",
+      "line_count": 2,
+      "local_copy": "sources\\stdlib\\VERSION",
+      "read_command": [
+        "wsl",
+        "-e",
+        "cat",
+        "/home/researcher/.local/go/VERSION"
+      ],
+      "line_ranges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "observation": "확인한 표준 라이브러리 버전."
+    }
+  ]
+}

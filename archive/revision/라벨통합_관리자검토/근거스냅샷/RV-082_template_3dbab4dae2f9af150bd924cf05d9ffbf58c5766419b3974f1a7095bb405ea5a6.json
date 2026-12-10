@@ -1,0 +1,268 @@
+{
+  "limits": [
+    "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+    "Same-row writes and cross-iteration independence are separate source facts.",
+    "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+    "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+  ],
+  "logs": [
+    {
+      "N": 1,
+      "attributed_reads": 3,
+      "file": "executor_b/RV-082/n1_r1.log",
+      "rep": 1,
+      "sha256": "d3cc7da9d20a734a94fa01f972ccf57bc53b95a5ec5cc8fba195024df3132d9e"
+    },
+    {
+      "N": 1,
+      "attributed_reads": 3,
+      "file": "executor_b/RV-082/n1_r2.log",
+      "rep": 2,
+      "sha256": "b060b507f569d3fac9d39838ce54dd1fa6d74971e873b64fb2e9b611c6c11f90"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 60,
+      "file": "executor_b/RV-082/n20_r1.log",
+      "rep": 1,
+      "sha256": "f19de8a365049620a532ad4b9b6425675a1cfa78a34c285b072d94e8a1017374"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 60,
+      "file": "executor_b/RV-082/n20_r2.log",
+      "rep": 2,
+      "sha256": "a395a213f4e3b7fbfb33c254f8278cb9e46f42545ce2e783119c7d5be774b978"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 15,
+      "file": "executor_b/RV-082/n5_r1.log",
+      "rep": 1,
+      "sha256": "816145e76ca33891e9f3df372bf5d72c8e1cb6a71716a7f51de08f593f0dc676"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 15,
+      "file": "executor_b/RV-082/n5_r2.log",
+      "rep": 2,
+      "sha256": "df08101ae24fc84c7226e20426b3f075ead0bb31094f494994912dcb7ad9dcda"
+    }
+  ],
+  "no_parsed_reads_logs": [],
+  "packet_id": "RV-082",
+  "qualified_template_ids": [
+    "be50d3aba68e30a9",
+    "5669bb99c9efd7f3",
+    "0f83f03606e741da"
+  ],
+  "same_read_template_qualifies": true,
+  "same_row_write_review_needed": true,
+  "status": "per_template_verified",
+  "templates": [
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT * FROM `durations` WHERE `durations`.`user_id` = ? ORDER BY time desc,`durations`.`id` LIMIT 1",
+      "template_id": "be50d3aba68e30a9"
+    },
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT * FROM `heartbeats` WHERE `heartbeats`.`user_id` = ? AND time >= ? AND time < ? AND (type != ? OR category != ?) ORDER BY time asc",
+      "template_id": "5669bb99c9efd7f3"
+    },
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT * FROM `language_mappings` WHERE `language_mappings`.`user_id` = ?",
+      "template_id": "0f83f03606e741da"
+    }
+  ]
+}

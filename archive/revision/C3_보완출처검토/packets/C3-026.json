@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-026",
+  "repository": "usememos/memos",
+  "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "store/db/sqlite/memo_relation_policy.go",
+  "loop_line": 32,
+  "call_line": 54,
+  "column": 20,
+  "kind": "static",
+  "callee": "sqlite.sqliteSpaceMemberActive",
+  "expression": "sqliteSpaceMemberActive(ctx, executor, *state.spaceID, actorUserID)",
+  "source_sha256": "4ca15100e6a2499a9cf43388538186a050f2452d10d2bb813347b2483ebafa72",
+  "code_excerpt": "17: \tspaceID    *int32\n18: }\n19: \n20: func validateSQLiteMemoRelationEndpoints(ctx context.Context, executor dbExecutor, mutation *store.MemoMutation) error {\n21: \tif !mutation.ReplaceReferenceRelations && mutation.CommentContextMemoID == nil {\n22: \t\treturn nil\n23: \t}\n24: \n25: \tactorUserID := mutation.ActorUserID()\n26: \tactor, err := readSQLiteMemoActor(ctx, executor, actorUserID)\n27: \tif err != nil {\n28: \t\treturn err\n29: \t}\n30: \n31: \tendpointIDs := sqliteRelationAuthorizationEndpointIDs(mutation)\n32: \tfor _, endpointID := range endpointIDs {\n33: \t\tstate, err := getSQLiteRelationMemoState(ctx, executor, endpointID)\n34: \t\tif err != nil {\n35: \t\t\tif stderrors.Is(err, sql.ErrNoRows) {\n36: \t\t\t\treturn store.ErrMemoMutationConflict\n37: \t\t\t}\n38: \t\t\treturn err\n39: \t\t}\n40: \t\tsnapshot := &store.MemoRelationEndpointSnapshot{\n41: \t\t\tActorUserID:        actorUserID,\n42: \t\t\tActor:              actor,\n43: \t\t\tEndpointID:         state.id,\n44: \t\t\tEndpointCreatorID:  state.creatorID,\n45: \t\t\tEndpointRowStatus:  state.rowStatus,\n46: \t\t\tEndpointVisibility: state.visibility,\n47: \t\t\tEndpointSpaceID:    state.spaceID,\n48: \t\t}\n49: \t\tif state.spaceID != nil {\n50: \t\t\tif err := executor.QueryRowContext(ctx, \"SELECT EXISTS(SELECT 1 FROM space WHERE id = ?)\", *state.spaceID).Scan(&snapshot.EndpointSpaceExists); err != nil {\n51: \t\t\t\treturn err\n52: \t\t\t}\n53: \t\t\tif snapshot.EndpointSpaceExists && !actor.Admin {\n54: \t\t\t\tactive, err := sqliteSpaceMemberActive(ctx, executor, *state.spaceID, actorUserID)\n55: \t\t\t\tif err != nil {\n56: \t\t\t\t\treturn err\n57: \t\t\t\t}\n58: \t\t\t\tsnapshot.EndpointMemberActive = active\n59: \t\t\t}\n60: \t\t}\n61: \t\tif err := store.ValidateMemoRelationEndpointRead(snapshot); err != nil {\n62: \t\t\treturn err\n63: \t\t}\n64: \t}\n65: \treturn nil\n66: }\n67: "
+}

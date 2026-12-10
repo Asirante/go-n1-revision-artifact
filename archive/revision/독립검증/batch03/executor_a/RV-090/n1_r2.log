@@ -1,0 +1,193 @@
+=== RUN   TestRV090
+
+2026/12/10 18:19:42 [32m/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/rv_blind_test.go:5 [33mSLOW SQL >= 200ms
+[0m[31;1m[314.451ms] [33m[rows:100000][35m WITH RECURSIVE nums(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM nums WHERE x<100000) INSERT INTO heartbeats(user_id,entity,type,project,language,time,created_at,hash) SELECT "rv-user-0000", 'review.go','file','review-project','Go',1796807982375+x,1796807982375+x,printf('%016x',0+x) FROM nums[0m
+    rv_blind_test.go:4: SQL query="SELECT user_id as `user`, max(time) as time FROM `heartbeats` GROUP BY `user_id`" args=[] error=<nil> STACK=goroutine 22 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/muety/wakapi/services.rvSetup.func2(0xddf8d9a6a80)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/rv_blind_test.go:4 +0x6c
+        gorm.io/gorm.(*processor).Execute(0xddf8d823720, 0xddf8d744570?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*Statement).AddVar(0xddf8dba2000, {0x1a87b18, 0xddf8dba2000}, {0xddf8d956340?, 0x1, 0x300000003?})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/statement.go:240 +0x1326
+        gorm.io/gorm/clause.processValue({0x1a8cd28, 0xddf8dba2000}, {0x18ae330, 0xddf8d9a6780})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/clause/expression.go:180 +0x209
+        gorm.io/gorm/clause.Expr.Build({{0xec9498, 0x8}, {0xddf8d956300, 0x1, 0x1}, 0x0}, {0x1a8cd28, 0xddf8dba2000})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/clause/expression.go:37 +0x136
+        gorm.io/gorm.(*Statement).QuoteTo(0xddf8dba2000, {0x1a87690, 0xddf8dba2140}, {0x1a17cd0?, 0xddf8d9a6a20?})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/statement.go:98 +0x51f
+        gorm.io/gorm.(*Statement).WriteQuoted(0x1a17cd0?, {0x1a17cd0?, 0xddf8d9a6a20?})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/statement.go:81 +0x36
+        gorm.io/gorm/clause.From.Build({{0x0, 0x0, 0x0}, {0x0, 0x0, 0x0}}, {0x1a8cd28, 0xddf8dba2000})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/clause/from.go:25 +0xbe
+        gorm.io/gorm/clause.Clause.Build({{0xec4cd8, 0x4}, {0x0, 0x0}, {0x0, 0x0}, {0x0, 0x0}, {0x1a828d8, 0xddf8d9a6990}, ...}, ...)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/clause/clause.go:57 +0x162
+        gorm.io/gorm.(*Statement).Build(0xddf8dba2000, {0x1b51690?, 0xddf8d9a69c0?, 0xddf00000001?})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/statement.go:506 +0x2f0
+        gorm.io/gorm/callbacks.BuildQuerySQL(0xddf8d9a6840)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks/query.go:273 +0x9b7
+        gorm.io/gorm/callbacks.RowQuery(0xddf8d9a6840)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks/row.go:9 +0x27
+        gorm.io/gorm.(*processor).Execute(0xddf8d823810, 0xec4cc4?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Rows(0x50?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:528 +0x72
+        gorm.io/gorm.(*DB).Scan(0xddf8d9a6840, {0x1894e90, 0xddf8d70c408})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:545 +0x278
+        github.com/muety/wakapi/repositories.(*UserRepository).GetByLastActiveAfter(0xddf8d6fc100, {0xddf8d7361b0?, 0xddf8d745cd8?, 0x1b5e7c0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/repositories/user.go:98 +0x38a
+        github.com/muety/wakapi/services.(*UserService).GetActive(0xddf8d8ce000, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/user.go:246 +0x16f
+        github.com/muety/wakapi/services.(*HousekeepingService).runWarmProjectStatsCache(0xddf8d8ce3f0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/housekeeping.go:105 +0x58
+        github.com/muety/wakapi/services.TestRV090(0xddf8d835208)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/rv_blind_test.go:5 +0x65a
+        testing.tRunner(0xddf8d835208, 0x1a8fdb8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL query="SELECT user as `id` FROM (SELECT user_id as `user`, max(time) as time FROM `heartbeats` GROUP BY `user_id`) as q WHERE time >= ?" args=[2026-12-03 18:00:00 +0900 KST] error=<nil> STACK=goroutine 22 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/muety/wakapi/services.rvSetup.func2(0xddf8d9a6840)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/rv_blind_test.go:4 +0x6c
+        gorm.io/gorm.(*processor).Execute(0xddf8d823810, 0xec4cc4?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Rows(0x50?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:528 +0x72
+        gorm.io/gorm.(*DB).Scan(0xddf8d9a6840, {0x1894e90, 0xddf8d70c408})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:545 +0x278
+        github.com/muety/wakapi/repositories.(*UserRepository).GetByLastActiveAfter(0xddf8d6fc100, {0xddf8d7361b0?, 0xddf8d745cd8?, 0x1b5e7c0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/repositories/user.go:98 +0x38a
+        github.com/muety/wakapi/services.(*UserService).GetActive(0xddf8d8ce000, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/user.go:246 +0x16f
+        github.com/muety/wakapi/services.(*HousekeepingService).runWarmProjectStatsCache(0xddf8d8ce3f0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/housekeeping.go:105 +0x58
+        github.com/muety/wakapi/services.TestRV090(0xddf8d835208)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/rv_blind_test.go:5 +0x65a
+        testing.tRunner(0xddf8d835208, 0x1a8fdb8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL query="SELECT * FROM `users` WHERE id in (?)" args=[rv-user-0000] error=<nil> STACK=goroutine 22 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/muety/wakapi/services.rvSetup.func2(0xddf8d9a6c60)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/rv_blind_test.go:4 +0x6c
+        gorm.io/gorm.(*processor).Execute(0xddf8d823720, 0x1a8a200?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0xddf8d98a000?, {0x18934f8, 0xddf8d70cbd0}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:182 +0x107
+        github.com/muety/wakapi/repositories.(*UserRepository).GetByIds(0xddf8d6fc100, {0xddf8d98a000, 0x1, 0x14})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/repositories/user.go:35 +0x15d
+        github.com/muety/wakapi/repositories.(*UserRepository).GetByLastActiveAfter(0xddf8d6fc100, {0xddf8d7361b0?, 0xddf8d745cd8?, 0x1b5e7c0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/repositories/user.go:102 +0x3d2
+        github.com/muety/wakapi/services.(*UserService).GetActive(0xddf8d8ce000, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/user.go:246 +0x16f
+        github.com/muety/wakapi/services.(*HousekeepingService).runWarmProjectStatsCache(0xddf8d8ce3f0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/housekeeping.go:105 +0x58
+        github.com/muety/wakapi/services.TestRV090(0xddf8d835208)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/rv_blind_test.go:5 +0x65a
+        testing.tRunner(0xddf8d835208, 0x1a8fdb8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL query="SELECT user_id as `user`, count(id) as `count` FROM `heartbeats` WHERE user_id in (?) GROUP BY `user`" args=[rv-user-0000] error=<nil> STACK=goroutine 22 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/muety/wakapi/services.rvSetup.func2(0xddf8d9a6fc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/rv_blind_test.go:4 +0x6c
+        gorm.io/gorm.(*processor).Execute(0xddf8d823720, 0x1?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0xddf8d956610?, {0x18933a8, 0xddf8d70cf48}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:182 +0x107
+        github.com/muety/wakapi/repositories.(*HeartbeatRepository).CountByUsers(0xddf8d956050, {0xddf8d6fc2b0, 0x1, 0x1?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/repositories/heartbeat.go:263 +0x27f
+        github.com/muety/wakapi/services.(*HeartbeatService).CountByUsers(0xddf8d972080, {0xddf8d996460, 0x1, 0x9000001942660?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/heartbeat.go:122 +0x356
+        github.com/muety/wakapi/services.(*HousekeepingService).runWarmProjectStatsCache(0xddf8d8ce3f0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/housekeeping.go:112 +0x188
+        github.com/muety/wakapi/services.TestRV090(0xddf8d835208)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/rv_blind_test.go:5 +0x65a
+        testing.tRunner(0xddf8d835208, 0x1a8fdb8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:4: SQL query="with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1" args=[rv-user-0000 0001-01-01 00:00:00 +0000 UTC 2026-12-10 00:00:00 +0900 KST rv-user-0000] error=<nil> STACK=goroutine 48 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/muety/wakapi/services.rvSetup.func2(0xddf8d9a7410)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/rv_blind_test.go:4 +0x6c
+        gorm.io/gorm.(*processor).Execute(0xddf8d823810, 0xec4cc4?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Rows(0x50?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:528 +0x72
+        gorm.io/gorm.(*DB).Scan(0xddf8d9a7410, {0x1893418, 0xddf8d70d368})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:545 +0x278
+        github.com/muety/wakapi/repositories.(*HeartbeatRepository).GetUserProjectStats(0xddf8d956050, 0xddf8d8e6300, {0xddf8da15d38?, 0x5?, 0x0?}, {0x0?, 0x0?, 0x1b5e7c0?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/repositories/heartbeat.go:347 +0x2b9
+        github.com/muety/wakapi/services.(*ProjectService).GetUserProjectStats(0xddf8d980050, 0xddf8d8e6300, {0x28?, 0xddf8dbc3eb0?, 0x0?}, {0x2?, 0xddf8d88979c?, 0x1b5e7c0?}, {0x0, 0x0}, ...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/project.go:82 +0x5e8
+        github.com/muety/wakapi/services.(*HousekeepingService).WarmUserProjectStatsCache(0xddf8d8ce3f0, 0xddf8d8e6300)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/housekeeping.go:97 +0x129
+        github.com/muety/wakapi/services.(*HousekeepingService).runWarmProjectStatsCache.func2()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/housekeeping.go:129 +0x2a
+        github.com/muety/artifex/v2.Worker.Start.func1()
+        	/home/researcher/go/pkg/mod/github.com/muety/artifex/v2@v2.0.1-0.20221201142708-74e7d3f6feaf/worker.go:30 +0x23
+        created by github.com/muety/artifex/v2.Worker.Start in goroutine 22
+        	/home/researcher/go/pkg/mod/github.com/muety/artifex/v2@v2.0.1-0.20221201142708-74e7d3f6feaf/worker.go:24 +0x9a
+
+2026/12/10 18:19:42 [32m/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/repositories/heartbeat.go:347 [33mSLOW SQL >= 200ms
+[0m[31;1m[237.025ms] [33m[rows:1][35m with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = "rv-user-0000" and project != '' and time between -62135596800000 and 1796828400000 and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, "rv-user-0000" as user_id from ranked where rn = 1[0m
+    rv_blind_test.go:4: SQL query="SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?" args=[rv-user-0000] error=<nil> STACK=goroutine 48 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/muety/wakapi/services.rvSetup.func2(0xddf8d9a7800)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/rv_blind_test.go:4 +0x6c
+        gorm.io/gorm.(*processor).Execute(0xddf8d823720, 0x1a8a200?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x48?, {0x1893370, 0xddf8d70d980}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:182 +0x107
+        github.com/muety/wakapi/repositories.(*AliasRepository).GetByUser(0xddf8d6fc140, {0xddf8d994410, 0xc})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/repositories/alias.go:32 +0xef
+        github.com/muety/wakapi/services.(*AliasService).InitializeUser(0xfee540?, {0xddf8d994410, 0xc})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/alias.go:40 +0x53
+        github.com/muety/wakapi/services.(*AliasService).MayInitializeUser(0x3?, {0xddf8d994410, 0xc})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/alias.go:48 +0x4d
+        github.com/muety/wakapi/services.(*AliasService).GetAliasOrDefault(0xddf8d986100, {0xddf8d994410, 0xc}, 0x0, {0xddf8d994980, 0xe})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/alias.go:80 +0x9f
+        github.com/muety/wakapi/services.(*ProjectService).GetUserProjectStats(0xddf8d980050, 0xddf8d8e6300, {0x28?, 0xddf8dbc3eb0?, 0x0?}, {0x2?, 0xddf8d88979c?, 0x1b5e7c0?}, {0x0, 0x0}, ...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/project.go:91 +0x77b
+        github.com/muety/wakapi/services.(*HousekeepingService).WarmUserProjectStatsCache(0xddf8d8ce3f0, 0xddf8d8e6300)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/housekeeping.go:97 +0x129
+        github.com/muety/wakapi/services.(*HousekeepingService).runWarmProjectStatsCache.func2()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/housekeeping.go:129 +0x2a
+        github.com/muety/artifex/v2.Worker.Start.func1()
+        	/home/researcher/go/pkg/mod/github.com/muety/artifex/v2@v2.0.1-0.20221201142708-74e7d3f6feaf/worker.go:30 +0x23
+        created by github.com/muety/artifex/v2.Worker.Start in goroutine 22
+        	/home/researcher/go/pkg/mod/github.com/muety/artifex/v2@v2.0.1-0.20221201142708-74e7d3f6feaf/worker.go:24 +0x9a
+    rv_blind_test.go:4: SQL query="SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?" args=[rv-user-0000] error=<nil> STACK=goroutine 51 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/muety/wakapi/services.rvSetup.func2(0xddf8d9a7ad0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/rv_blind_test.go:4 +0x6c
+        gorm.io/gorm.(*processor).Execute(0xddf8d823720, 0x1a8a200?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0xec79ed?, {0x1894e90, 0xddf8d70dcf8}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:182 +0x107
+        github.com/muety/wakapi/repositories.(*HeartbeatRepository).GetEntitySetByUser(0xddf8d956050, 0x0, {0xddf8d994410, 0xc})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/repositories/heartbeat.go:276 +0x325
+        github.com/muety/wakapi/services.(*HeartbeatService).GetEntitySetByUser(0xddf8d972080, 0x0, {0xddf8d994410, 0xc})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/heartbeat.go:250 +0x2a2
+        github.com/muety/wakapi/services.(*ProjectService).populateUniqueUserProjects(0xddf8d980050, {0xddf8d994410, 0xc})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/project.go:147 +0x117
+        created by github.com/muety/wakapi/services.(*ProjectService).GetUserProjectStats in goroutine 48
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/muety__wakapi/services/project.go:139 +0x11a5
+    rv_blind_test.go:5: OBS N=1 real_heartbeat_rows=100000 all_worker_caches_populated=true
+--- PASS: TestRV090 (0.60s)
+PASS
+coverage: 6.4% of statements in github.com/muety/wakapi/services, github.com/muety/wakapi/models, github.com/muety/wakapi/repositories
+2026/12/10 18:19:42 INFO creating job queue name=wakapi.default workers=1
+2026/12/10 18:19:42 INFO creating job queue name=wakapi.housekeeping workers=1
+2026/12/10 18:19:42 INFO pre-warming project stats cache for user userID=rv-user-0000

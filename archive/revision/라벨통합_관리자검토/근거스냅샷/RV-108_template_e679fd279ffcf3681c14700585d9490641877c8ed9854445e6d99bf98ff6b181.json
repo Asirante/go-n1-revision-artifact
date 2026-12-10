@@ -1,0 +1,130 @@
+{
+  "limits": [
+    "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+    "Same-row writes and cross-iteration independence are separate source facts.",
+    "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+    "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+  ],
+  "logs": [
+    {
+      "N": 1,
+      "attributed_reads": 1,
+      "file": "executor_a/RV-108/n1_r1.log",
+      "rep": 1,
+      "sha256": "3aed4aea613e8f0b8026c648bc5c3e7f83bf82ce7a9ac8a13c259937c3f5f363"
+    },
+    {
+      "N": 1,
+      "attributed_reads": 1,
+      "file": "executor_a/RV-108/n1_r2.log",
+      "rep": 2,
+      "sha256": "5a2eec69326f4cef44596ba4d5b707d659a4754105de144267bb06fc7f3d73d1"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 20,
+      "file": "executor_a/RV-108/n20_r1.log",
+      "rep": 1,
+      "sha256": "f2bca1eb23f119ce944f1164903a0ea7a89f6db091e2bc91306dea7dfc50e554"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 20,
+      "file": "executor_a/RV-108/n20_r2.log",
+      "rep": 2,
+      "sha256": "2a61cc25569ffb5a2edf3d506cc6b234394503a370cd46146d7610fa3eb683ad"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 5,
+      "file": "executor_a/RV-108/n5_r1.log",
+      "rep": 1,
+      "sha256": "0ffd6852d117da797dd0d6083c15bdaa94a3429e622909dab34855f209d3b02f"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 5,
+      "file": "executor_a/RV-108/n5_r2.log",
+      "rep": 2,
+      "sha256": "a4ba21f1e88842e57d21783d41e9d9ed051f534ae03b4951d39e0ff5461e7995"
+    }
+  ],
+  "no_parsed_reads_logs": [],
+  "packet_id": "RV-108",
+  "qualified_template_ids": [
+    "19b5007055f10f5e"
+  ],
+  "same_read_template_qualifies": true,
+  "same_row_write_review_needed": false,
+  "status": "per_template_verified",
+  "templates": [
+    {
+      "method": "independent_original_stack_filter",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT pe.* FROM project__integration_extract_value as pe WHERE pe.integration_id=? AND pe.integration_id in (select id from project__integration where project_id=?) ORDER BY pe.name ASC",
+      "template_id": "19b5007055f10f5e"
+    }
+  ]
+}

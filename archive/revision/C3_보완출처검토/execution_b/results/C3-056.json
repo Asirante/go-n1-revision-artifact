@@ -1,0 +1,91 @@
+{
+  "packet_id": "C3-056",
+  "C3": "O",
+  "exclusion_kind": null,
+  "proven_bound": null,
+  "bound_scope": "고정 커밋의 확인된 정상 앱 경로에서 해당 반복문 1회 진입의 목록 길이. 다른 커밋·외부 라이브러리 호출·직접 소스 변조로 일반화하지 않음.",
+  "variable_source": "admin ArticleList의 DB 페이지 결과 articles; 요청 limit이 페이지 크기에 사용됨.",
+  "operating_entrypoints": [
+    "ArticleList → ArticleService.FindPageByCnd(NewPagedSqlCnd) → articleBuildArticles"
+  ],
+  "checked_alternative_paths": [
+    "GetPaging은 limit 누락/비양수에 20을 쓰며 양수 입력을 작은 수로 clamp하지 않는다.",
+    "20은 기본값이고 B<20이 아니다.",
+    "TagCache.GetList의 내부 tag 목록이 아니라 바깥 articles 길이가 대상 루프 출처임을 구분."
+  ],
+  "evidence_files": [
+    {
+      "repository": "mlogclub/bbs-go",
+      "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+      "path": "internal/handlers/admin/article_handlers.go",
+      "lines": [
+        26,
+        45
+      ],
+      "sha256": "13c54549023ce5a5227479b67798a4925783cfd01d7664aa5f9b121fda4b79a7",
+      "local_copy": "sources\\mlogclub__bbs-go\\internal\\handlers\\admin\\article_handlers.go",
+      "supports": "패킷 지정 반복문 및 지정 호출"
+    },
+    {
+      "repository": "mlogclub/bbs-go",
+      "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+      "path": "internal/handlers/admin/article_handlers.go",
+      "lines": [
+        67,
+        94
+      ],
+      "sha256": "13c54549023ce5a5227479b67798a4925783cfd01d7664aa5f9b121fda4b79a7",
+      "local_copy": "sources\\mlogclub__bbs-go\\internal\\handlers\\admin\\article_handlers.go",
+      "supports": "DB 조회에서 helper로 전달"
+    },
+    {
+      "repository": "mlogclub/bbs-go",
+      "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+      "path": "internal/pkg/params/query_filters.go",
+      "lines": [
+        33,
+        37
+      ],
+      "sha256": "fb970745c88e58eb93d49ea3b403e1915115a84b49e6d42729eccc05bb0b3388",
+      "local_copy": "sources\\mlogclub__bbs-go\\internal\\pkg\\params\\query_filters.go",
+      "supports": "paging 전달"
+    },
+    {
+      "repository": "mlogclub/bbs-go",
+      "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+      "path": "internal/pkg/params/params.go",
+      "lines": [
+        219,
+        228
+      ],
+      "sha256": "e737c38a64d33ebd85fdea7c119abc59440d99d5a9d2a2e3f108edac45647367",
+      "local_copy": "sources\\mlogclub__bbs-go\\internal\\pkg\\params\\params.go",
+      "supports": "요청 limit 및 기본값 20"
+    }
+  ],
+  "assumptions": [
+    "정상 운영 코드와 패킷의 고정 커밋만 사용; 테스트/mock은 출처·상한 근거에서 제외.",
+    "C3는 반복 목록 출처/길이에 적용하고, 지정 호출의 return/break 상한은 target_call_bound에 별도 기록."
+  ],
+  "target_call_bound": null,
+  "C1_structural_observation": null,
+  "limitations": [
+    "구조 분석만 수행했으며 앱·DB·테스트를 실행하지 않음. 실제 SQL 횟수나 최종 라벨은 판정하지 않음."
+  ],
+  "target": {
+    "file": "internal/handlers/admin/article_handlers.go",
+    "loop_line": 29,
+    "call_line": 40,
+    "callee": "(cache.tagCache).GetList",
+    "expression": "cache.TagCache.GetList(tagIds)",
+    "column": 11
+  },
+  "search_evidence": [
+    "searches.jsonl",
+    "continuation_searches.jsonl"
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "model_identity": "unknown",
+  "review_session": "continuation_session.json"
+}

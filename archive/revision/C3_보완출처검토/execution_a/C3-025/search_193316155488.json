@@ -1,0 +1,22 @@
+{
+  "args": [
+    "git",
+    "-C",
+    "/home/researcher/projects/go-n1/repos/ArtalkJS__Artalk",
+    "grep",
+    "-n",
+    "-E",
+    "\\.Scopes\\(",
+    "d25beede911d59a571382c6821cb8e7a7c27850a",
+    "--",
+    "*.go",
+    ":(exclude)**/*_test.go",
+    ":(exclude)**/test/**",
+    ":(exclude)**/tests/**",
+    ":(exclude)**/testdata/**",
+    ":(exclude)**/eval/**",
+    ":(exclude)**/dyn/**"
+  ],
+  "exit": 0,
+  "output": "internal/artransfer/exporter.go:18:\tdb.Scopes(func(db *gorm.DB) *gorm.DB {\nserver/handler/comments_get/base.go:45:\t\tq.Scopes(CommonScope(opts.User))\nserver/handler/comments_get/base.go:49:\t\t\tq.Scopes(SearchScope(dao, opts.Search))\nserver/handler/comments_get/base.go:53:\t\tq.Scopes(map[Scope]func(liteDB) liteDB{\nserver/handler/comments_get/expose.go:32:\t\t\t\td.Scopes(OnlyRoot()) // Nested mode get only the root comments\nserver/handler/comments_get/expose.go:53:\t\tdao.DB().Model(&entity.Comment{}).Scopes(scopes...).Count(&count) // Note: Count will omit preloads\nserver/handler/comments_get/expose.go:54:\t\tdao.DB().Model(&entity.Comment{}).Scopes(scopes...).Scopes(OnlyRoot()).Count(&rootsCount)\nserver/handler/comments_get/scope_page.go:31:\t\td.Scopes(\nserver/handler/comments_get/scope_page.go:37:\t\t\td.Scopes(CommentsWithinSomeUsers(opts.AdminUserIDs))\nserver/handler/comments_get/scope_site.go:43:\t\t\tq.Scopes(scope)\nserver/handler/comments_get/scope_user.go:53:\t\t\tq.Scopes(scope)\nserver/handler/comments_get/scoper.go:16:\t\t\td.Scopes(NoPending(user.ID))\nserver/handler/page_list.go:53:\t\t\tq = q.Scopes(func(d *gorm.DB) *gorm.DB {\nserver/handler/page_list.go:68:\t\tq = q.Scopes(Paginate(p.Offset, p.Limit))\nserver/handler/stat.go:80:\t\t\tapp.Dao().DB().Scopes(QueryComments).\nserver/handler/stat.go:94:\t\t\tapp.Dao().DB().Scopes(QueryPages).\nserver/handler/stat.go:108:\t\t\tapp.Dao().DB().Scopes(QueryPages).\nserver/handler/stat.go:173:\t\t\t\tapp.Dao().DB().Scopes(QueryComments).Where(\"page_key = ?\", k).Count(&count)\nserver/handler/stat.go:187:\t\t\tapp.Dao().DB().Scopes(QueryComments).Count(&count)\nserver/handler/stat.go:198:\t\t\tapp.Dao().DB().Scopes(QueryComments, QueryOrderRand).\nserver/handler/stat.go:211:\t\t\tapp.Dao().DB().Scopes(QueryPages, QueryOrderRand).\nserver/handler/user_list.go:55:\t\t\tq = q.Scopes(func(d *gorm.DB) *gorm.DB {\nserver/handler/user_list.go:66:\t\tq = q.Scopes(Paginate(p.Offset, p.Limit))\n"
+}

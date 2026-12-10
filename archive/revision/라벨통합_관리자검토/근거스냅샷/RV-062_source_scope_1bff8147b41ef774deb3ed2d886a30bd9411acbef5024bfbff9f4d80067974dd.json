@@ -1,0 +1,45 @@
+{
+  "final_labels": null,
+  "model_snapshot": "unknown",
+  "no_new_execution": true,
+  "packets": [
+    {
+      "basis": "Closed normal-router callback registration supports natural I=C=2, independently of the empty-plugin zero-SQL observation. Exported registration capability is not a global impossibility of extension by arbitrary external consumers.",
+      "packet_id": "RV-062",
+      "scope": "All six executions use the original authenticated delete route and original two registrations. No universal SQL-free claim about arbitrary plugins or alternate registration clients.",
+      "source_fact": "Normal router construction registers exactly two OnUserDeleted callbacks: streamHandler.NotifyDeletedUser and pluginManager.RemoveUser. The selected loop iterates that callback slice. Production registration search found these two registrations and the registration method, with no other normal producer.",
+      "source_refs": [
+        "gotify__server/api/user.go:33-44",
+        "gotify__server/router/router.go:119-120"
+      ]
+    },
+    {
+      "basis": "Pagination/stream boundary is the material C4 consideration: replacing all page reads with one pre-loop materialization changes bounded-page behavior, resumption/progress and temporal read boundaries. Duplicate bound arguments alone are not this structural reason.",
+      "evidence_refs": [
+        "quality_review/per_template_read_checks.json",
+        "executor_b/RV-072/result.json"
+      ],
+      "observation": "N productive pages plus terminal probe gives I=C=q=N+1. OFFSET values are SQL literals, not bound vectors. Exact retained SQL templates do not individually meet the positive-growth rule; effective offsets do vary. Missing-folder skips limit tested migration work.",
+      "packet_id": "RV-072",
+      "source_fact": "migrateFile uses batchSize=1000, an offset cursor initialized from migration state, one page query, an empty-page terminal break, and offset += batchSize after processing. This is the page acquisition loop itself.",
+      "source_refs": [
+        "Cloudreve__Cloudreve/application/migrator/file.go:18-19,34-59,148"
+      ]
+    },
+    {
+      "basis": "Hoisting this latest-state read before the time stream loses later configuration changes and freshness. Temporal C4 scope follows from the production loop, not from the empty monitor fixture or constant state argument.",
+      "evidence_refs": [
+        "executor_b/RV-087/result.json",
+        "quality_review/per_template_read_checks.json"
+      ],
+      "observation": "Observed empty monitors produce C=q=N and I=N+1 including shutdown selection; state argument remains constant. Original ticker/stop path retained. No active monitor checks or external actions were exercised.",
+      "packet_id": "RV-087",
+      "source_fact": "The original time.Tick(time.Second) drives repeated monitorTask invocations under a mutex. Each invocation re-reads enabled monitors, compares cached itemEditedTime with newly read UpdateTime, and uses current time plus per-monitor schedule/silence/error state.",
+      "source_refs": [
+        "zhenorzz__goploy/cmd/server/task/monitor.go:22-38,61-89"
+      ]
+    }
+  ],
+  "review_type": "source_only_scope_and_temporal_pagination_supplement",
+  "updated_utc": "2026-12-10T10:47:48.925738+00:00"
+}

@@ -1,0 +1,18 @@
+문서 보완 검증 결과 제안 — RV-020 / RV-063
+
+두 건 모두 N=1,5,20 각 2회, 총 12개 독립 측정 프로세스가 성공했다. RV-020 첫 실패 실행 1회를 포함한 실제 앱 실행은 총 13회(성공 12, 실패 1)다. RV-063 첫 시도는 컴파일 실패라 앱 실행이 없었다. 각 건의 첫 시도 실패와 단순 보완 1회를 보존했다. 결과 JSON의 new_independent_measurement_processes=6는 최종 성공 측정 시리즈를 뜻한다. 과거 결과를 본 AI 검증이며 사람 전문가·가림 검증이 아니다. 품질승인 전 제안만 저장했으며 원 라벨·통계·원고·대시보드는 변경하지 않았다.
+
+RV-020: 양성 제안.
+첫 시도는 원래 SQLite 연결과 관찰 연결이 다른 파일을 열어 target 이전에 실패했다. 고정 코드 util/config.go:2186–2188의 Hostname 기반 연결 규칙과 공개 DSN 생성기를 두 연결에 동일하게 적용하는 한 번의 보완 후 6회 통과했다.
+N=1 / 5 / 20 각각 실제 GetIntegrationAliases SELECT 실행 수 q=1/5/20, 서로 다른 실제 바인딩 인수 d=1/5/20, 원 backup.go:258 coverage=1/5/20이다. 두 반복 모두 일치한다. 드라이버에서 변환된 실제 정수 integration ID=1..N을 기록했고 과거의 포인터 주소 distinct를 쓰지 않았다. 원 BackupDB.load와 실제 integration/alias fixture를 사용했으며 작업 실행기는 시작하지 않았다.
+
+RV-063: 음성 제안, 실제 운영 오류 분기에 한정.
+첫 시도는 새 git archive에 ignored web/dist 임베드 자료가 없어 앱 실행 전 컴파일이 실패했다. 기존 검증의 compile-only placeholder를 새 사본에 복사하는 한 번의 보완 후 6회 통과했다. UI 동작 검증이 아니다.
+실제 MySQL session READ ONLY에서 project 조회는 성공하고 SetRun의 UPDATE Prepare가 실제 MySQL1792를 반환했다. N=1/5/20 각각 오류 수·원 deploy.go:118의 err.Error()를 포함한 로그 호출·해당 coverage가 모두 1/5/20이며 두 반복에 재현됐다. 실제 앞선 project SELECT의 인수는 각각 1..N이다. Prepare 실패는 바인딩/실행 전이므로 UPDATE의 실행된 바인딩 인수는 null로 기록하고 만들어 넣지 않았다.
+실제 오류 concrete type은 *mysql.MySQLError이며 고정 mysql v1.5.0 Error()는 Number와 Message의 fmt.Sprintf만 수행한다. 지정 formatter의 SELECT=0은 그 concrete 구현의 정적 호출 범위와 원 callsite 실행을 함께 확인한 결론이다. 일반 SQL계측기가 err.Error 진입·퇴장을 직접 감싼 0카운터라고 주장하지 않는다. 정상 배포 성공·배포 전 경로 전체 검증으로 확대하지 않는다. 배포 worker는 시작하지 않았고 enqueue가 없음을 확인했다. 6개 검증 DB 삭제 성공 로그가 있다.
+
+증거 위치: semaphore/result.json, goploy/result.json 및 각 attempt1/{runs.json,n*_r*.log,n*_r*.cover,n*_r*.command.json}. plan.json, repair.json, 하네스 해시, 고정 tracked source baseline/integrity를 함께 보존했다. 원 tracked 파일은 전부 불변이다. goploy/mysql_v1.5.0_errors.go.txt는 실제 캐시의 고정 오류 구현 사본과 해시 근거다.
+
+잔여 보류: RV-098/RV-128은 고정 OSS workflow no-op 및 합법적 호환 Pro 구현 부재로 실행하지 않았다. RV-103은 지원 lifecycle에서 지정 큐 포화 분기를 결정적으로 검증하는 경로를 찾지 못해 미확정 유지하며 큐를 변형하지 않았다. 안전상 보류 054/076/086/113/117은 재시도하지 않았다.
+
+소유 msdiq-review-20261210-mysql은 승인 범위에서 재시작했으며 root의 다른 작업과 충돌하지 않도록 running 상태를 전달했다. 본 검증이 만든 DB는 모두 삭제했다. 결과 제안 수용과 누적 통계 반영은 별도 품질승인 후에만 가능하다.

@@ -1,0 +1,21 @@
+{
+  "packet_id": "RV-119",
+  "created_utc": "2026-12-10T10:17:28.425193+00:00",
+  "call_identity": {
+    "packet_id": "RV-119",
+    "file": "backend/app/api/recurring.go",
+    "loop_line": 137,
+    "call_line": 160,
+    "column": 12,
+    "callee": "(repo.AttachmentRepo).CreateThumbnail",
+    "expression": "app.repos.Attachments.CreateThumbnail(ctx, groupId, attachmentId, msg.Metadata[\"title\"], msg.Metadat…",
+    "call_kind": "static",
+    "purpose": "syntax identity only; no prior judgment or detector result"
+  },
+  "fixture": "Actual registerRecurringTasks + real graceful.Runner, all ordinary local recurring tasks registered. Full Ent SQLite schema, realgroup/entity and Nphotoattachments with valid local PNG blobs. Original CreateMissingThumbnails producer sends N real mempubsub messages, selected original subscription calls CreateThumbnail. Assert N persisted thumbnail associations and cancel actual runner. Github/debug/demo disabled, exports empty, no external messages.",
+  "instrumentation": "Real database/sql driver wrapper below concrete Ent SQL driver; never Ent.Debug. All active SQL stacks separate selected CreateThumbnail subtree from producer and polling/other tasks. Exact recurring160 count. One second startup grace, bounded30sec completion,7sec shutdown.",
+  "C4_prospective": "Infinite pubsub receive stream with per-message storage/transaction side effects; preserve message/state semantics. N denotes valid messages.",
+  "runs": "N1,5,20 twice independentprocesses",
+  "retry_policy": "one justified repair max",
+  "model_identity": "unknown"
+}

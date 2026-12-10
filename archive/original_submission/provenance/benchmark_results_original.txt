@@ -1,0 +1,106 @@
+# RQ3 수정 효과 측정 결과 (함수 수준)
+
+<!-- eval/rq3/run_rq3.py report가 만든 파일 -->
+
+- 설계: [CASES.md](CASES.md) 3절. 사례: V009-1(gin-vue-admin, GORM), V075-1(answer, xorm), V242-1(semaphore, gorp·squirrel), V190-4(memos, database/sql).
+- 주 측정은 analyzer-v0.2가 탐지하고 안내한 호출만 고쳤다. 수정 diff: [patches/](patches/). 작업 사본(eval/rq3/work/, git 제외)에서만 고쳤고 repos/는 그대로다.
+- 쿼리 수: 기존 동적 하네스의 준비 코드 그대로, 판정 함수 한 번 호출의 기록 창(dyninst) 안 문장 수. 시간: Go 벤치마크(`-benchtime=1s -count=5`)의 ns/op 5회 중앙값(최소~최대). 벤치마크는 기록 창을 열지 않아 dyninst가 기록하지 않는다(래퍼 통과 비용만). DB는 하네스와 같은 SQLite(같은 프로세스, 네트워크 왕복 없음).
+- 환경: Intel(R) Core(TM) i5-14600K, 메모리 15,873 MB, Ubuntu 24.04.4 LTS(WSL2), Go go1.27.1, 8 GiB cgroup 상한, 조건마다 새 프로세스, 순서 섞음(시드 20261015), 한 번에 하나씩.
+
+- **최종 측정은 v2**(results/v2/). 이전 측정은 results/ 아래 다른 판에 남겨 두었다(4절 끝).
+
+## 1. 응답 동일성과 빌드 점검
+
+비교 방법은 4절. 시각 필드(created/updated/deleted/time/…At)는 실행마다 달라 지우고 비교한다.
+
+| 사례 | N=1 | N=10 | N=100 | 비고 |
+|---|---|---|---|---|
+| V009-1 | 같음 | 같음 | 같음 | before vet pkg(+tests) 실패; after vet pkg(+tests) 실패 |
+| V075-1 | 같음 | 같음 | 같음 | - |
+| V242-1 | 같음 | 같음 | 같음 | - |
+| V190-4 | 같음 | 같음 | 같음 | - |
+
+## 2. 쿼리 수와 시간 (사례 × N × 수정 전후)
+
+### 2.1 주 결과 (SQLite, 하네스 그대로)
+
+| 사례 | N | 쿼리 수 전 | 쿼리 수 후 | 비율(후/전) | 시간 전 µs (최소~최대) | 시간 후 µs (최소~최대) | 비율(후/전) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| V009-1 | 1 | 2 | 2 | 1.000 | 81.0 (80.9~90.4) | 81.5 (81.0~82.1) | 1.006 |
+| V009-1 | 10 | 11 | 2 | 0.182 | 462.2 (456.6~469.4) | 140.2 (137.5~141.1) | 0.303 |
+| V009-1 | 100 | 101 | 2 | 0.020 | 4,360.8 (4,328.3~4,432.4) | 640.5 (637.1~655.3) | 0.147 |
+| V075-1 | 1 | 8 | 8 | 1.000 | 214.0 (209.4~216.0) | 211.4 (206.1~214.4) | 0.988 |
+| V075-1 | 10 | 35 | 26 | 0.743 | 1,132.4 (1,105.8~1,143.1) | 724.4 (721.3~745.5) | 0.640 |
+| V075-1 | 100 | 305 | 206 | 0.675 | 9,688.6 (9,650.9~9,758.3) | 5,521.8 (5,408.3~5,556.6) | 0.570 |
+| V190-4 | 1 | 4 | 4 | 1.000 | 28.6 (28.5~30.0) | 29.6 (29.4~30.2) | 1.032 |
+| V190-4 | 10 | 31 | 4 | 0.129 | 235.8 (230.8~249.2) | 65.7 (65.5~66.1) | 0.278 |
+| V190-4 | 100 | 301 | 4 | 0.013 | 2,253.6 (2,248.1~2,274.9) | 347.2 (346.0~350.3) | 0.154 |
+| V242-1 | 1 | 1 | 1 | 1.000 | 80.5 (79.2~84.3) | 87.4 (86.6~88.8) | 1.086 |
+| V242-1 | 10 | 10 | 1 | 0.100 | 734.4 (731.9~737.9) | 140.6 (139.6~141.6) | 0.191 |
+| V242-1 | 100 | 100 | 1 | 0.010 | 7,298.1 (7,245.2~7,324.5) | 590.6 (590.0~594.4) | 0.081 |
+
+### 2.2 보조: V009-1 on PostgreSQL (godyn-pg 컨테이너, 같은 호스트 127.0.0.1 포트 전달)
+
+같은 데이터와 호출을 DB만 PostgreSQL 16으로 바꿔 쟀다(harness/V009-1-pg/). 프로세스 밖 DB라 쿼리마다 왕복(로컬 TCP + docker 포트 전달)이 생긴다.
+
+| N | 쿼리 수 전 | 쿼리 수 후 | 시간 전 µs (최소~최대) | 시간 후 µs (최소~최대) | 비율(후/전) | 참고: SQLite 비율 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 2 | 2 | 319.5 (310.4~330.8) | 321.5 (319.6~340.0) | 1.006 | 1.006 |
+| 10 | 11 | 2 | 1,759.1 (1,727.2~1,826.8) | 366.5 (355.5~373.0) | 0.208 | 0.303 |
+| 100 | 101 | 2 | 17,434.1 (17,226.2~17,585.8) | 674.2 (667.3~688.8) | 0.039 | 0.147 |
+
+## 3. 쿼리 템플릿 (N=100)
+
+- V009-1 before: `SELECT * FROM `sys_dictionary_details` WHERE parent_id = ? AND `sys_dictionary_details`.`d` ×101
+- V009-1 after: `SELECT * FROM `sys_dictionary_details` WHERE parent_id IN (?) AND `sys_dictionary_details`` ×1; `SELECT * FROM `sys_dictionary_details` WHERE parent_id IN (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?` ×1
+- V075-1 before: `SELECT `id`, `key`, `value` FROM `config` WHERE `key`=? LIMIT 1` ×101; `SELECT `id`, `created_at`, `updated_at`, `suspended_at`, `suspended_until`, `deleted_at`, ` ×100; `SELECT `id`, `created_at`, `updated_at`, `cancelled_at`, `user_id`, `trigger_user_id`, `ob` ×100; `SELECT `id`, `created_at`, `updated_at`, `user_id`, `invite_user_id`, `last_edit_user_id`,` ×1; `SELECT `id`, `created_at`, `updated_at`, `user_id`, `reply_user_id`, `reply_comment_id`, `` ×1; `SELECT count(*) FROM `comment` WHERE (status = ?) AND `object_id`=?` ×1; `SELECT `id`, `created_at`, `updated_at`, `type`, `content`, `status` FROM `site_info` WHER` ×1
+- V075-1 after: `SELECT `id`, `key`, `value` FROM `config` WHERE `key`=? LIMIT 1` ×101; `SELECT `id`, `created_at`, `updated_at`, `cancelled_at`, `user_id`, `trigger_user_id`, `ob` ×100; `SELECT `id`, `created_at`, `updated_at`, `user_id`, `invite_user_id`, `last_edit_user_id`,` ×1; `SELECT `id`, `created_at`, `updated_at`, `user_id`, `reply_user_id`, `reply_comment_id`, `` ×1; `SELECT count(*) FROM `comment` WHERE (status = ?) AND `object_id`=?` ×1; `SELECT `id`, `created_at`, `updated_at`, `suspended_at`, `suspended_until`, `deleted_at`, ` ×1; `SELECT `id`, `created_at`, `updated_at`, `type`, `content`, `status` FROM `site_info` WHER` ×1
+- V190-4 before: `SELECT id, creator_id, row_status, visibility, space_id FROM memo WHERE id = ?` ×100; `SELECT EXISTS(SELECT 1 FROM space WHERE id = ?)` ×100; `SELECT role FROM space_member WHERE space_id = ? AND user_id = ? AND status = 'ACTIVE' AND` ×100; `SELECT row_status, role FROM user WHERE id = ?` ×1
+- V190-4 after: `SELECT row_status, role FROM user WHERE id = ?` ×1; `SELECT id, creator_id, row_status, visibility, space_id FROM memo WHERE id IN (?,?,?,?,?,?` ×1; `SELECT id FROM space WHERE id IN (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,` ×1; `SELECT space_id, role FROM space_member WHERE user_id = ? AND status = 'ACTIVE' AND role I` ×1
+- V242-1 before: `SELECT ps.*, pt.name as tpl_name FROM project__schedule ps JOIN project__template pt ON pt` ×100
+- V242-1 after: `SELECT ps.*, pt.name as tpl_name FROM project__schedule ps JOIN project__template pt ON pt` ×1
+
+## 4. 동작 동일성 확인 방법과 결과
+
+수정 전·후 사본에서 같은 하네스로 판정 함수를 부르고, 관찰할 수 있는 결과를 JSON으로 저장해 비교한다(`run_rq3.py check`, results/<판>/check.csv, 원문 results/<판>/resp/). 측정용 데이터와 호출은 그대로 두고, 아래의 응답 비교 전용 상황은 **기록 창 뒤에** 만들어 쿼리 수·시간 측정에 영향이 없다. eval/dyn의 동적 검증 테스트는 고치지 않았다(RQ3 하네스만 고침).
+
+| 사례 | 관찰한 결과 | 측정 데이터에서 비어 있지 않은가 | 응답 비교 전용으로 더한 상황 | 결과 |
+|---|---|---|---|---|
+| V009-1 | `loadChildren`이 채운 루트 구조체 전체(자식 목록, disabled 계산) | 예: 자식 N개 | 3단계 트리(루트2 → 자식 3 → 자식마다 손자 2, sort 역순, status true/false/nil 섞음). 수정이 단계별 IN이라 여러 단계, 부모별 나누기, 정렬, 빈 손자 목록(`[]`)까지 비교 | N=1·10·100 같음 |
+| V075-1 | `GetCommentWithPage`의 반환(댓글 수, 댓글마다 작성자 이름·표시 이름·아바타·상태, 답글 대상, 투표 여부, 권한) | 예: 댓글 N개 | 없음. 댓글 목록은 `comment_id`로 정렬해 비교(아래) | N=1·10·100 같음 |
+| V242-1 | 내보내기에 쌓인 일정 값 전체(scope, 일정 필드, TaskParams)와 오류 목록 | **v2에서 고침**: 프로젝트마다 템플릿 1개와 일정 2개를 만들어 일정 2N개 | TaskParams가 붙은 일정 3개를 가진 프로젝트를 더해 다시 내보냄(수정한 일괄 조회의 TaskParams 경로) | N=1·10·100 같음 |
+| V190-4 | 판정 결과(허용 nil / 거부 오류 값). 함수는 읽기만 하고 인자·DB를 바꾸지 않아 이것이 유일한 관찰 결과다 | 측정 데이터의 결과는 nil(메모가 모두 Public이라 판정 규칙이 회원 여부를 보기 전에 허용) | 11가지 상황: 회원 스페이스의 SPACE 메모, 회원 아닌 스페이스의 SPACE 메모, 없는 메모, 다른 사용자의 Private, 내 Private, 다른 사용자의 Public, 삭제한 스페이스의 SPACE 메모, 오류 순서 둘(거부가 없는 메모보다 먼저, id 0 먼저), 섞은 경우. 결과가 nil · `memo mutation permission denied` · `memo state changed`로 갈린다 | N=1·10·100 같음 |
+
+- V075-1 정렬 근거: 목록 순서는 고치지 않은 `GetCommentPage`가 `CommentQuery.GetOrderBy()`의 `created_at DESC` 하나로 정하고(internal/service/comment/comment_service.go:73-81), `created_at`은 xorm `TIMESTAMP`(초 단위)다(internal/entity/comment_entity.go:39). 하네스가 댓글 N개를 1~2초 안에 만들어 같은 초의 댓글끼리는 순서가 DB에 맡겨진다. v1 점검에서 고치지 않은 수정 전 코드끼리도 순서가 달랐다([c9, c0, …, c8]과 [c0, …, c9]). 그래서 v2는 목록을 `comment_id`로 정렬해 비교한다. 정렬 전 v1 비교에서도 차이는 순서뿐이었다.
+- V190-4의 `archived_other` 상황은 `CreateMemo`가 행 상태를 받지 않아 실제로는 보관(Archived)이 아닌 일반 메모로 만들어졌다(결과 nil). 보관 메모 경로는 확인하지 못했다.
+- V009-1 vet: `go vet ./service/system`(테스트 포함)이 수정 전·후 모두 같은 원래 저장소 테스트 파일 문제로 실패한다(`auto_code_package_test.go:98` non-constant format string, `response.Table` unkeyed fields). 수정과 무관하며 `go build ./...`는 성공한다.
+
+### 측정 판
+
+| 판 | 위치 | 내용 | 상태 |
+|---|---|---|---|
+| v1 | results/v1/ | 첫 측정(하네스 첫 판). V242-1은 일정 행이 없었고, V075-1은 정렬 전 비교에서 순서가 달라 측정하지 않음 | 보존, 쓰지 않음 |
+| **v2** | results/v2/ | 동작 동일성 확인을 강화한 하네스(위 표)로 4사례 모두 다시 잼. V009-1·V190-4의 측정 데이터는 v1과 같고, V242-1은 일정 행이 더해져 숫자가 v1과 다르다 | **최종** |
+
+## 5. 한계
+
+- **SQLite, 같은 프로세스**: 주 결과는 하네스 그대로의 SQLite라 네트워크 왕복이 없다. 쿼리 하나의 비용이 작아 개선 폭은 **하한**이다. V009-1을 PostgreSQL 컨테이너(같은 호스트, 로컬 TCP)로 다시 잰 보조 결과(2.2절)에서 N=100 시간 비율은 0.039로 SQLite의 0.145보다 훨씬 작았다. 원격 DB에서는 차이가 더 클 것이다.
+- **함수 수준**: 판정 함수 한 번의 시간이다. HTTP 처리, 직렬화, 동시 요청을 포함한 앱 수준 측정(DESIGN.md의 Docker + k6)은 하지 않았다.
+- **사례 4개**: 저장소 4개, 접근 방식 4종(GORM, xorm, gorp·squirrel, database/sql). **sqlx 사례는 없다**(동적 양성 중 유일한 sqlx 단위 V198-1은 쓰기·스케줄러 경로라 맞지 않음, CASES.md 1절). 고루틴형 사례도 없다.
+- **부분 수정**: 주 측정은 analyzer가 탐지하고 안내한 호출만 고쳤다. V075-1의 투표 조회(`checkIsVote`)는 그대로라 수정 뒤에도 N에 비례하는 쿼리가 남는다. 수정 뒤 쿼리 6+2N 중 2N+1(설정 `config` 키 조회와 활동 `activity` 조회)은 스택상 모두 `checkIsVote` 경로이고, 사용자 조회는 N회에서 1회(`BatchUserBasicInfoByID`)로 줄었다(results/v2/queries/V075-1_after_N10.jsonl). 투표 조회까지 묶는 "보조: 전체 수정"은 하지 않았다. V242-1의 일정마다 TaskParams 조회(다른 반복문)도 그대로다.
+- **수정 품질**: 수정은 에이전트가 만든 것이다. 응답 동일성은 확인했지만 upstream이 받아들일 수정인지는 알 수 없다. V075-1은 저장소에 이미 있는 일괄 API를 썼다.
+- **데이터 모양**: 하네스 데이터(V009-1 손자 없음, V190-4 끝점마다 스페이스 하나, V242-1 프로젝트마다 일정 2개)를 N배로 키운 것이라 실제 분포와 다를 수 있다.
+
+## 6. 재현
+
+| 사례 | 저장소 커밋 | 패치 sha256 |
+|---|---|---|
+| V009-1 | e8d675c | `659ef742a96e6bc5…` |
+| V075-1 | 6744295 | `6cbc126e6cd8d78e…` |
+| V242-1 | a746396 | `b5319c65fec712da…` |
+| V190-4 | a80576a | `2db4ca3584eced68…` |
+
+```bash
+python3 eval/rq3/run_rq3.py prepare && python3 eval/rq3/run_rq3.py check && python3 eval/rq3/run_rq3.py count && python3 eval/rq3/run_rq3.py bench && python3 eval/rq3/run_rq3.py report
+```
+

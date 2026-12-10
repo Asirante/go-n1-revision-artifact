@@ -1,0 +1,23 @@
+{
+  "different_row_facts": "The normal merge transaction transfers comments, notifications, votes and identities to the target user and completes before the entire designated DelUser loop. Pre-loop reads need not be moved before that already-completed merge. Within the selected loop, deletion of one old users row does not by itself update another old user's comment/identity rows.",
+  "evidence_refs": [
+    "executor_b/RV-073/sql_templates.json",
+    "quality_review/per_template_read_checks.json"
+  ],
+  "iteration_dependency": "Observed disjoint old users with empty histories support varying read predicates without same-row read-result writes. Leftover or concurrently created rows invoke cleanup branches; exhaustive closure of such states is not claimed.",
+  "packet_id": "RV-073",
+  "read_templates": [
+    {
+      "same_iteration_write": "DelUser first deletes the users row, a DIFFERENT table. If the subsequent comment query returns rows, DelComment and DelCommentChildren delete those same comment rows/descendants. Observed comments are empty, so no returned comment row is deleted.",
+      "table_key": "comments: user_id=old user"
+    },
+    {
+      "same_iteration_write": "The preceding users DELETE affects a different table. If identities remain, DelAuthIdentity later deletes those same rows; observed identities are empty.",
+      "table_key": "auth_identities: user_id=old user"
+    }
+  ],
+  "source_refs": [
+    "ArtalkJS__Artalk/server/handler/auth_merge_apply.go:101-144",
+    "ArtalkJS__Artalk/internal/dao/query_del.go:103-129"
+  ]
+}

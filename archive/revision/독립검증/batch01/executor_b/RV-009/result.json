@@ -1,0 +1,188 @@
+{
+  "packet_id": "RV-009",
+  "status": "execution_complete",
+  "C1": {
+    "value": false,
+    "basis": "Original store.NullInt32Pointer only checks Valid and converts int64 to int32. Store-package coverage shows N calls; surrounding PostgreSQL SELECTs are excluded."
+  },
+  "C2": {
+    "value": "not_applicable",
+    "basis": "No designated-call SQL."
+  },
+  "C3": {
+    "value": true,
+    "basis": "memoIDs comes from attachment-target validation; variable input/DB IDs without proven B<20 limit."
+  },
+  "C4": {
+    "type": "pure_conversion_in_authorization",
+    "basis": "Surrounding authorization reads current memo snapshots in a transaction, but designated conversion has no database effects."
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "surrounding_read_queries": 1,
+        "target_reachability": "See coverage for original attachment_delete.go:93 and store.NullInt32Pointer",
+        "target_read_queries": 0
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "surrounding_read_queries": 1,
+        "target_reachability": "See coverage for original attachment_delete.go:93 and store.NullInt32Pointer",
+        "target_read_queries": 0
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "surrounding_read_queries": 20,
+        "target_reachability": "See coverage for original attachment_delete.go:93 and store.NullInt32Pointer",
+        "target_read_queries": 0
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "surrounding_read_queries": 20,
+        "target_reachability": "See coverage for original attachment_delete.go:93 and store.NullInt32Pointer",
+        "target_read_queries": 0
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "surrounding_read_queries": 5,
+        "target_reachability": "See coverage for original attachment_delete.go:93 and store.NullInt32Pointer",
+        "target_read_queries": 0
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "surrounding_read_queries": 5,
+        "target_reachability": "See coverage for original attachment_delete.go:93 and store.NullInt32Pointer",
+        "target_read_queries": 0
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "target_blocks": [
+          "github.com/usememos/memos/store/memo.go:374.2,374.18 1 1",
+          "github.com/usememos/memos/store/db/postgres/attachment_delete.go:93.3,94.30 2 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "target_blocks": [
+          "github.com/usememos/memos/store/memo.go:374.2,374.18 1 1",
+          "github.com/usememos/memos/store/db/postgres/attachment_delete.go:93.3,94.30 2 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "target_blocks": [
+          "github.com/usememos/memos/store/memo.go:374.2,374.18 1 20",
+          "github.com/usememos/memos/store/db/postgres/attachment_delete.go:93.3,94.30 2 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "target_blocks": [
+          "github.com/usememos/memos/store/memo.go:374.2,374.18 1 20",
+          "github.com/usememos/memos/store/db/postgres/attachment_delete.go:93.3,94.30 2 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "target_blocks": [
+          "github.com/usememos/memos/store/memo.go:374.2,374.18 1 5",
+          "github.com/usememos/memos/store/db/postgres/attachment_delete.go:93.3,94.30 2 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "target_blocks": [
+          "github.com/usememos/memos/store/memo.go:374.2,374.18 1 5",
+          "github.com/usememos/memos/store/db/postgres/attachment_delete.go:93.3,94.30 2 5"
+        ]
+      }
+    ],
+    "notes": [
+      "Real PostgreSQL 16; fresh process database and original LATEST schema.",
+      "Original helper authorizePostgresAttachmentMutation invoked with existing normal public author-owned memos, nil spaces, matching expected contents."
+    ]
+  },
+  "proposed_label": "음성",
+  "not_final_study_label": true,
+  "evidence_files": [
+    "RV-009/AGENTS__AGENTS.md",
+    "RV-009/build.log",
+    "RV-009/build_command.json",
+    "RV-009/callsite.json",
+    "RV-009/n1_r1.command.json",
+    "RV-009/n1_r1.cover",
+    "RV-009/n1_r1.log",
+    "RV-009/n1_r2.command.json",
+    "RV-009/n1_r2.cover",
+    "RV-009/n1_r2.log",
+    "RV-009/n20_r1.command.json",
+    "RV-009/n20_r1.cover",
+    "RV-009/n20_r1.log",
+    "RV-009/n20_r2.command.json",
+    "RV-009/n20_r2.cover",
+    "RV-009/n20_r2.log",
+    "RV-009/n5_r1.command.json",
+    "RV-009/n5_r1.cover",
+    "RV-009/n5_r1.log",
+    "RV-009/n5_r2.command.json",
+    "RV-009/n5_r2.cover",
+    "RV-009/n5_r2.log",
+    "RV-009/observations.json",
+    "RV-009/plan.json",
+    "RV-009/target_source.go",
+    "RV-009/tree_paths.json"
+  ],
+  "source_hashes": {
+    "target_sha256": "47062f1a8821cc9768b653611ce8348f45a3d86a96ed637e7c39f82dc0cb5101",
+    "packet_expected": "47062f1a8821cc9768b653611ce8348f45a3d86a96ed637e7c39f82dc0cb5101",
+    "matches": true
+  },
+  "command_log": {
+    "build": "RV-009/build_command.json",
+    "runs": [
+      "RV-009/n1_r1.command.json",
+      "RV-009/n1_r2.command.json",
+      "RV-009/n20_r1.command.json",
+      "RV-009/n20_r2.command.json",
+      "RV-009/n5_r1.command.json",
+      "RV-009/n5_r2.command.json"
+    ],
+    "setup_scripts": [
+      "inspect.py",
+      "prepare.py",
+      "run_harness.py",
+      "repair.py",
+      "amend12.py",
+      "driver_source.py"
+    ],
+    "environment_access": "environment_access.log"
+  },
+  "limitations": [
+    "Direct unexported app helper invocation, not the complete attachment deletion transport.",
+    "Valid=false conversion branch exercised; valid=true branch structurally checked but not exercised."
+  ],
+  "model_identity": "unknown",
+  "prohibited_exposure": null,
+  "human_expert_review": false
+}

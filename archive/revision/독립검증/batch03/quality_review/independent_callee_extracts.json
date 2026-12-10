@@ -1,0 +1,1538 @@
+[
+  {
+    "packet_id": "RV-080",
+    "repository": "cloudreve/Cloudreve",
+    "file": "application/dependency/options.go",
+    "line": 26,
+    "name": "apply",
+    "source": "26: func (f optionFunc) apply(o *dependency) {\n27: \tf(o)\n28: }\n29: \n30: // WithConfigPath Set the path of the config file."
+  },
+  {
+    "packet_id": "RV-078",
+    "repository": "cloudreve/Cloudreve",
+    "file": "application/migrator/migrator.go",
+    "line": 311,
+    "name": "formatTime",
+    "source": "311: func formatTime(t time.Time) time.Time {\n312: \tnewTime := time.UnixMilli(t.UnixMilli())\n313: \treturn newTime\n314: }"
+  },
+  {
+    "packet_id": "RV-069",
+    "repository": "cloudreve/Cloudreve",
+    "file": "inventory/common.go",
+    "line": 121,
+    "name": "Merge",
+    "source": "121: func (s *StorageDiff) Merge(diff StorageDiff) {\n122: \tfor k, v := range diff {\n123: \t\t(*s)[k] += v\n124: \t}\n125: }"
+  },
+  {
+    "packet_id": "RV-113",
+    "repository": "cloudreve/Cloudreve",
+    "file": "inventory/file.go",
+    "line": 380,
+    "name": "CreateDirectLink",
+    "source": "380: func (f *fileClient) CreateDirectLink(ctx context.Context, file int, name string, speed int, reuse bool) (*ent.DirectLink, error) {\n381: \tif reuse {\n382: \t\t// Find existed\n383: \t\texisted, err := f.client.DirectLink.\n384: \t\t\tQuery().\n385: \t\t\tWhere(directlink.FileID(file), directlink.Name(name), directlink.Speed(speed)).First(ctx)\n386: \t\tif err == nil {\n387: \t\t\treturn existed, nil\n388: \t\t}\n389: \t}\n390: \n391: \treturn f.client.DirectLink.\n392: \t\tCreate().\n393: \t\tSetFileID(file).\n394: \t\tSetName(name).\n395: \t\tSetSpeed(speed).\n396: \t\tSetDownloads(0).\n397: \t\tSave(ctx)\n398: }\n399: "
+  },
+  {
+    "packet_id": "RV-076",
+    "repository": "cloudreve/Cloudreve",
+    "file": "pkg/cluster/routes/routes.go",
+    "line": 78,
+    "name": "MasterDirectLink",
+    "source": "78: func MasterDirectLink(base *url.URL, id, name string) *url.URL {\n79: \tp := path.Join(\"/f\", id, url.PathEscape(name))\n80: \troute, _ := url.Parse(p)\n81: \treturn base.ResolveReference(route)\n82: }\n83: \n84: // MasterShareLongUrl generates a long share URL for redirect."
+  },
+  {
+    "packet_id": "RV-080",
+    "repository": "cloudreve/Cloudreve",
+    "file": "pkg/filemanager/driver/onedrive/options.go",
+    "line": 49,
+    "name": "apply",
+    "source": "49: func (f optionFunc) apply(o *options) {\n50: \tf(o)\n51: }\n52: "
+  },
+  {
+    "packet_id": "RV-064",
+    "repository": "cloudreve/Cloudreve",
+    "file": "pkg/filemanager/fs/dbfs/manage.go",
+    "line": 536,
+    "name": "MoveOrCopy",
+    "source": "536: func (f *DBFS) MoveOrCopy(ctx context.Context, path []*fs.URI, dst *fs.URI, isCopy bool) (*fs.IndexDiff, error) {\n537: \ttargets := make([]*File, 0, len(path))\n538: \tdstNavigator, err := f.getNavigator(ctx, dst, NavigatorCapabilityLockFile)\n539: \tif err != nil {\n540: \t\treturn nil, err\n541: \t}\n542: \n543: \t// Get destination file\n544: \tdestination, err := f.getFileByPath(ctx, dstNavigator, dst)\n545: \tif err != nil {\n546: \t\treturn nil, fmt.Errorf(\"faield to get destination folder: %w\", err)\n547: \t}\n548: \n549: \tif _, ok := ctx.Value(ByPassOwnerCheckCtxKey{}).(bool); !ok && destination.Owner().ID != f.user.ID {\n550: \t\treturn nil, fs.ErrOwnerOnly\n551: \t}\n552: \n553: \t// Target must be a folder\n554: \tif !destination.CanHaveChildren() {\n555: \t\treturn nil, fs.ErrNotSupportedAction.WithError(fmt.Errorf(\"destination must be a valid folder\"))\n556: \t}\n557: \n558: \tae := serializer.NewAggregateError()\n559: \tfileNavGroup := make(map[Navigator][]*File)\n560: \tdstRootPath := destination.Uri(true)\n561: \tctx = context.WithValue(ctx, inventory.LoadFileEntity{}, true)\n562: \tctx = context.WithValue(ctx, inventory.LoadFileMetadata{}, true)\n563: \n564: \tfor _, p := range path {\n565: \t\t// Get navigator\n566: \t\tnavigator, err := f.getNavigator(ctx, p, NavigatorCapabilityLockFile)\n567: \t\tif err != nil {\n568: \t\t\tae.Add(p.String(), err)\n569: \t\t\tcontinue\n570: \t\t}\n571: \n572: \t\t// Check fs capability\n573: \t\tif !canMoveOrCopyTo(p, dst, isCopy) {\n574: \t\t\tae.Add(p.String(), fs.ErrNotSupportedAction.WithError(fmt.Errorf(\"cannot move or copy file form %s to %s\", p.String(), dst.String())))\n575: \t\t\tcontinue\n576: \t\t}\n577: \n578: \t\t// Get target file\n579: \t\ttarget, err := f.getFileByPath(ctx, navigator, p)\n580: \t\tif err != nil {\n581: \t\t\tae.Add(p.String(), fmt.Errorf(\"failed to get file: %w\", err))\n582: \t\t\tcontinue\n583: \t\t}\n584: \n585: \t\tif _, ok := ctx.Value(ByPassOwnerCheckCtxKey{}).(bool); !ok && target.Owner().ID != f.user.ID {\n586: \t\t\tae.Add(p.String(), fs.ErrOwnerOnly)\n587: \t\t\tcontinue\n588: \t\t}\n589: \n590: \t\t// Root folder cannot be moved or copied\n591: \t\tif target.IsRootFolder() {\n592: \t\t\tae.Add(p.String(), fs.ErrNotSupportedAction.WithError(fmt.Errorf(\"cannot move root folder\")))\n593: \t\t\tcontinue\n594: \t\t}\n595: \n596: \t\t// Cannot move or copy folder to its descendant\n597: \t\tif target.Type() == types.FileTypeFolder &&\n598: \t\t\tdstRootPath.EqualOrIsDescendantOf(target.Uri(true), hashid.EncodeUserID(f.hasher, f.user.ID)) {\n599: \t\t\tae.Add(p.String(), fs.ErrNotSupportedAction.WithError(fmt.Errorf(\"cannot move or copy folder to itself or its descendant\")))\n600: \t\t\tcontinue\n601: \t\t}\n602: \n603: \t\ttargets = append(targets, target)\n604: \t\tif isCopy {\n605: \t\t\tif _, ok := fileNavGroup[navigator]; !ok {\n606: \t\t\t\tfileNavGroup[navigator] = make([]*File, 0)\n607: \t\t\t}\n608: \t\t\tfileNavGroup[navigator] = append(fileNavGroup[navigator], target)\n609: \t\t}\n610: \t}\n611: \n612: \tindexDiff := &fs.IndexDiff{}\n613: \tif len(targets) > 0 {\n614: \t\t// Lock all targets\n615: \t\tlockTargets := lo.Map(targets, func(value *File, key int) *LockByPath {\n616: \t\t\treturn &LockByPath{value.Uri(true), value, value.Type(), \"\"}\n617: \t\t})\n618: \n619: \t\t// Lock destination\n620: \t\tdstBase := destination.Uri(true)\n621: \t\tdstLockTargets := lo.Map(targets, func(value *File, key int) *LockByPath {\n622: \t\t\treturn &LockByPath{dstBase.Join(value.Name()), destination, value.Type(), \"\"}\n623: \t\t})\n624: \t\tallLockTargets := make([]*LockByPath, 0, len(targets)*2)\n625: \t\tif !isCopy {\n626: \t\t\t// For moving files from trash bin, also lock the dst with restored name.\n627: \t\t\tdstRestoreTargets := lo.FilterMap(targets, func(value *File, key int) (*LockByPath, bool) {\n628: \t\t\t\tif _, ok := value.Metadata()[MetadataRestoreUri]; ok {\n629: \t\t\t\t\treturn &LockByPath{dstBase.Join(value.DisplayName()), destination, value.Type(), \"\"}, true\n630: \t\t\t\t}\n631: \t\t\t\treturn nil, false\n632: \t\t\t})\n633: \t\t\tallLockTargets = append(allLockTargets, lockTargets...)\n634: \t\t\tallLockTargets = append(allLockTargets, dstRestoreTargets...)\n635: \t\t}\n636: \t\tallLockTargets = append(allLockTargets, dstLockTargets...)\n637: \t\tls, err := f.acquireByPath(ctx, -1, f.user, false, fs.LockApp(fs.ApplicationMoveCopy), allLockTargets...)\n638: \t\tdefer func() { _ = f.Release(ctx, ls) }()\n639: \t\tif err != nil {\n640: \t\t\treturn nil, err\n641: \t\t}\n642: \n643: \t\t// Start transaction to move files\n644: \t\tfc, tx, ctx, err := inventory.WithTx(ctx, f.fileClient)\n645: \t\tif err != nil {\n646: \t\t\treturn nil, serializer.NewError(serializer.CodeDBError, \"Failed to start transaction\", err)\n647: \t\t}\n648: \n649: \t\tvar (\n650: \t\t\tcopiedNewTargetsMap map[int]*ent.File\n651: \t\t\tstorageDiff         inventory.StorageDiff\n652: \t\t\tindexDiffBatch      *fs.IndexDiff\n653: \t\t)\n654: \t\tif isCopy {\n655: \t\t\tcopiedNewTargetsMap, storageDiff, indexDiffBatch, err = f.copyFiles(ctx, fileNavGroup, destination, fc)\n656: \t\t} else {\n657: \t\t\tstorageDiff, indexDiffBatch, err = f.moveFiles(ctx, targets, destination, fc, dstNavigator)\n658: \t\t}\n659: \n660: \t\tif err != nil {\n661: \t\t\t_ = inventory.Rollback(tx)\n662: \t\t\treturn nil, err\n663: \t\t}\n664: \n665: \t\tindexDiff.Merge(indexDiffBatch)\n666: \t\ttx.AppendStorageDiff(storageDiff)\n667: \t\tif err := inventory.CommitWithStorageDiff(ctx, tx, f.l, f.userClient); err != nil {\n668: \t\t\treturn nil, serializer.NewError(serializer.CodeDBError, \"Failed to commit move change\", err)\n669: \t\t}\n670: \n671: \t\tfor _, target := range targets {\n672: \t\t\tif isCopy {\n673: \t\t\t\tf.emitFileCreated(ctx, newFile(destination, copiedNewTargetsMap[target.ID()]))\n674: \t\t\t} else {\n675: \t\t\t\tf.emitFileMoved(ctx, target, destination)\n676: \t\t\t}\n677: \t\t}\n678: \n679: \t\t// TODO: after move, dbfs cache should be cleared\n680: \t}\n681: \n682: \treturn indexDiff, ae.Aggregate()\n683: }\n684: "
+  },
+  {
+    "packet_id": "RV-080",
+    "repository": "cloudreve/Cloudreve",
+    "file": "pkg/filemanager/fs/dbfs/options.go",
+    "line": 39,
+    "name": "apply",
+    "source": "39: func (o *dbfsOption) apply(opt fs.Option) {\n40: \tif fsOpt, ok := opt.(fs.OptionFunc); ok {\n41: \t\tfsOpt.Apply(o.FsOption)\n42: \t} else if dbfsOpt, ok := opt.(optionFunc); ok {\n43: \t\tdbfsOpt.Apply(o)\n44: \t}\n45: }\n46: \n47: type optionFunc func(*dbfsOption)\n48: "
+  },
+  {
+    "packet_id": "RV-069",
+    "repository": "cloudreve/Cloudreve",
+    "file": "pkg/filemanager/fs/fs.go",
+    "line": 853,
+    "name": "Merge",
+    "source": "853: func (i *IndexDiff) Merge(d *IndexDiff) {\n854: \tif i.IndexToCopy == nil {\n855: \t\ti.IndexToCopy = make([]IndexDiffCopyDetails, 0)\n856: \t}\n857: \tif i.IndexToChangeOwner == nil {\n858: \t\ti.IndexToChangeOwner = make([]IndexDiffOwnerChangeDetails, 0)\n859: \t}\n860: \tif i.IndexToDelete == nil {\n861: \t\ti.IndexToDelete = make([]int, 0)\n862: \t}\n863: \tif i.IndexToRename == nil {\n864: \t\ti.IndexToRename = make([]IndexDiffRenameDetails, 0)\n865: \t}\n866: \tif i.IndexToUpdate == nil {\n867: \t\ti.IndexToUpdate = make([]IndexDiffUpdateDetails, 0)\n868: \t}\n869: \tif d == nil {\n870: \t\treturn\n871: \t}\n872: \tif len(d.IndexToCopy) > 0 {\n873: \t\ti.IndexToCopy = append(i.IndexToCopy, d.IndexToCopy...)\n874: \t}\n875: \tif len(d.IndexToChangeOwner) > 0 {\n876: \t\ti.IndexToChangeOwner = append(i.IndexToChangeOwner, d.IndexToChangeOwner...)\n877: \t}\n878: \tif len(d.IndexToDelete) > 0 {\n879: \t\ti.IndexToDelete = append(i.IndexToDelete, d.IndexToDelete...)\n880: \t}\n881: \tif len(d.IndexToRename) > 0 {\n882: \t\ti.IndexToRename = append(i.IndexToRename, d.IndexToRename...)\n883: \t}\n884: \tif len(d.IndexToUpdate) > 0 {\n885: \t\ti.IndexToUpdate = append(i.IndexToUpdate, d.IndexToUpdate...)\n886: \t}\n887: }"
+  },
+  {
+    "packet_id": "RV-050",
+    "repository": "cloudreve/Cloudreve",
+    "file": "pkg/filemanager/manager/entity.go",
+    "line": 315,
+    "name": "GetEntitySource",
+    "source": "315: func (m *manager) GetEntitySource(ctx context.Context, entityID int, opts ...fs.Option) (entitysource.EntitySource, error) {\n316: \to := newOption()\n317: \tfor _, opt := range opts {\n318: \t\topt.Apply(o)\n319: \t}\n320: \n321: \tvar (\n322: \t\tentity fs.Entity\n323: \t\terr    error\n324: \t)\n325: \n326: \tif o.Entity != nil {\n327: \t\tentity = o.Entity\n328: \t} else {\n329: \t\tentity, err = m.fs.GetEntity(ctx, entityID)\n330: \t\tif err != nil {\n331: \t\t\treturn nil, err\n332: \t\t}\n333: \n334: \t\tif entity.ReferenceCount() == 0 {\n335: \t\t\treturn nil, fs.ErrEntityNotExist\n336: \t\t}\n337: \t}\n338: \n339: \tpolicy, handler, err := m.getEntityPolicyDriver(ctx, entity, o.Policy)\n340: \tif err != nil {\n341: \t\treturn nil, err\n342: \t}\n343: \n344: \treturn entitysource.NewEntitySource(entity, handler, policy, m.auth, m.settings, m.hasher, m.dep.RequestClient(), m.l,\n345: \t\tm.config, m.dep.MimeDetector(ctx), m.dep.EncryptorFactory(ctx), entitysource.WithContext(ctx), entitysource.WithThumb(o.IsThumb)), nil\n346: }\n347: "
+  },
+  {
+    "packet_id": "RV-117",
+    "repository": "cloudreve/Cloudreve",
+    "file": "pkg/filemanager/manager/fs.go",
+    "line": 92,
+    "name": "getEntityPolicyDriver",
+    "source": "92: func (m *manager) getEntityPolicyDriver(cxt context.Context, e fs.Entity, policyOverwrite *ent.StoragePolicy) (*ent.StoragePolicy, driver.Handler, error) {\n93: \tpolicyID := e.PolicyID()\n94: \tvar (\n95: \t\tpolicy *ent.StoragePolicy\n96: \t\terr    error\n97: \t)\n98: \tif policyID == 0 {\n99: \t\tpolicy = &ent.StoragePolicy{Type: types.PolicyTypeLocal, Settings: &types.PolicySetting{}}\n100: \t} else {\n101: \t\tif policyOverwrite != nil && policyOverwrite.ID == policyID {\n102: \t\t\tpolicy = policyOverwrite\n103: \t\t} else {\n104: \t\t\tpolicy, err = m.policyClient.GetPolicyByID(cxt, e.PolicyID())\n105: \t\t\tif err != nil {\n106: \t\t\t\treturn nil, nil, serializer.NewError(serializer.CodeDBError, \"failed to get policy\", err)\n107: \t\t\t}\n108: \t\t}\n109: \t}\n110: \n111: \td, err := m.GetStorageDriver(cxt, policy)\n112: \tif err != nil {\n113: \t\treturn nil, nil, err\n114: \t}\n115: \n116: \treturn policy, d, nil\n117: }"
+  },
+  {
+    "packet_id": "RV-064",
+    "repository": "cloudreve/Cloudreve",
+    "file": "pkg/filemanager/manager/operation.go",
+    "line": 146,
+    "name": "MoveOrCopy",
+    "source": "146: func (m *manager) MoveOrCopy(ctx context.Context, src []*fs.URI, dst *fs.URI, isCopy bool) error {\n147: \tindexDiff, err := m.fs.MoveOrCopy(ctx, src, dst, isCopy)\n148: \tif err != nil {\n149: \t\treturn err\n150: \t}\n151: \n152: \tm.processIndexDiff(ctx, indexDiff)\n153: \treturn nil\n154: }\n155: "
+  },
+  {
+    "packet_id": "RV-080",
+    "repository": "cloudreve/Cloudreve",
+    "file": "pkg/mediameta/extractor.go",
+    "line": 109,
+    "name": "apply",
+    "source": "109: func (f optionFunc) apply(o *option) {\n110: \tf(o)\n111: }\n112: "
+  },
+  {
+    "packet_id": "RV-080",
+    "repository": "cloudreve/Cloudreve",
+    "file": "pkg/queue/options.go",
+    "line": 17,
+    "name": "apply",
+    "source": "17: func (f OptionFunc) apply(option *options) {\n18: \tf(option)\n19: }\n20: \n21: type options struct {\n22: \tmaxTaskExecution   time.Duration // Maximum execution time for a Task.\n23: \tretryDelay         time.Duration\n24: \ttaskPullInterval   time.Duration\n25: \tbackoffFactor      float64\n26: \tbackoffMaxDuration time.Duration\n27: \tmaxRetry           int\n28: \tresumeTaskType     []string\n29: \tworkerCount        int\n30: \tname               string\n31: }\n32: "
+  },
+  {
+    "packet_id": "RV-080",
+    "repository": "cloudreve/Cloudreve",
+    "file": "pkg/request/options.go",
+    "line": 41,
+    "name": "apply",
+    "source": "41: func (f optionFunc) apply(o *options) {\n42: \tf(o)\n43: }\n44: "
+  },
+  {
+    "packet_id": "RV-069",
+    "repository": "cloudreve/Cloudreve",
+    "file": "pkg/serializer/error.go",
+    "line": 406,
+    "name": "Merge",
+    "source": "406: func (e *AggregateError) Merge(err error) bool {\n407: \tvar errs *AggregateError\n408: \tif errors.As(err, &errs) {\n409: \t\tfor id, err := range errs.errs {\n410: \t\t\te.errs[id] = err\n411: \t\t}\n412: \n413: \t\treturn true\n414: \t}\n415: \treturn false\n416: }\n417: \n418: // Raw returns the raw error map"
+  },
+  {
+    "packet_id": "RV-067",
+    "repository": "apache/answer",
+    "file": "internal/base/handler/lang.go",
+    "line": 31,
+    "name": "GetLangByCtx",
+    "source": "31: func GetLangByCtx(ctx context.Context) i18n.Language {\n32: \tif ginCtx, ok := ctx.(*gin.Context); ok {\n33: \t\tacceptLanguage, ok := ginCtx.Get(constant.AcceptLanguageFlag)\n34: \t\tif ok {\n35: \t\t\tif acceptLanguage, ok := acceptLanguage.(i18n.Language); ok {\n36: \t\t\t\treturn acceptLanguage\n37: \t\t\t}\n38: \t\t\treturn i18n.DefaultLanguage\n39: \t\t}\n40: \t}\n41: \n42: \tacceptLanguage, ok := ctx.Value(constant.AcceptLanguageContextKey).(i18n.Language)\n43: \tif ok {\n44: \t\treturn acceptLanguage\n45: \t}\n46: \treturn i18n.DefaultLanguage\n47: }"
+  },
+  {
+    "packet_id": "RV-052",
+    "repository": "apache/answer",
+    "file": "internal/controller/comment_controller.go",
+    "line": 244,
+    "name": "GetCommentWithPage",
+    "source": "244: func (cc *CommentController) GetCommentWithPage(ctx *gin.Context) {\n245: \treq := &schema.GetCommentWithPageReq{}\n246: \tif handler.BindAndCheck(ctx, req) {\n247: \t\treturn\n248: \t}\n249: \treq.ObjectID = uid.DeShortID(req.ObjectID)\n250: \treq.CommentID = uid.DeShortID(req.CommentID)\n251: \treq.UserID = middleware.GetLoginUserIDFromContext(ctx)\n252: \treq.IsAdminModerator = middleware.GetUserIsAdminModerator(ctx)\n253: \tcanList, err := cc.rankService.CheckOperationPermissions(ctx, req.UserID, []string{\n254: \t\tpermission.CommentEdit,\n255: \t\tpermission.CommentDelete,\n256: \t})\n257: \tif err != nil {\n258: \t\thandler.HandleResponse(ctx, err, nil)\n259: \t\treturn\n260: \t}\n261: \treq.CanEdit = canList[0]\n262: \treq.CanDelete = canList[1]\n263: \n264: \tresp, err := cc.commentService.GetCommentWithPage(ctx, req)\n265: \thandler.HandleResponse(ctx, err, resp)\n266: }\n267: \n268: // GetCommentPersonalWithPage user personal comment list\n269: // @Summary user personal comment list\n270: // @Description user personal comment list\n271: // @Tags Comment\n272: // @Produce json\n273: // @Param page query int false \"page\"\n274: // @Param page_size query int false \"page size\"\n275: // @Param username query string false \"username\"\n276: // @Success 200 {object} handler.RespBody{data=pager.PageModel{list=[]schema.GetCommentPersonalWithPageResp}}\n277: // @Router /answer/api/v1/personal/comment/page [get]"
+  },
+  {
+    "packet_id": "RV-088",
+    "repository": "apache/answer",
+    "file": "internal/migrations/migrations.go",
+    "line": 54,
+    "name": "Description",
+    "source": "54: func (m *migration) Description() string {\n55: \treturn m.description\n56: }\n57: \n58: // Migrate executes the migration"
+  },
+  {
+    "packet_id": "RV-120",
+    "repository": "apache/answer",
+    "file": "internal/repo/answer/answer_repo.go",
+    "line": 170,
+    "name": "GetAnswer",
+    "source": "170: func (ar *answerRepo) GetAnswer(ctx context.Context, id string) (\n171: \tanswer *entity.Answer, exist bool, err error,\n172: ) {\n173: \tid = uid.DeShortID(id)\n174: \tanswer = &entity.Answer{}\n175: \texist, err = ar.data.DB.Context(ctx).ID(id).Get(answer)\n176: \tif err != nil {\n177: \t\treturn nil, false, errors.InternalServer(reason.DatabaseError).WithError(err).WithStack()\n178: \t}\n179: \tif handler.GetEnableShortID(ctx) {\n180: \t\tanswer.ID = uid.EnShortID(answer.ID)\n181: \t\tanswer.QuestionID = uid.EnShortID(answer.QuestionID)\n182: \t}\n183: \treturn\n184: }\n185: \n186: // GetAnswerCount count answer"
+  },
+  {
+    "packet_id": "RV-084",
+    "repository": "apache/answer",
+    "file": "internal/schema/reason_schema.go",
+    "line": 43,
+    "name": "Translate",
+    "source": "43: func (r *ReasonItem) Translate(keyPrefix string, lang i18n.Language) {\n44: \ttrField := func(fieldName, fieldData string) string {\n45: \t\t// If fieldData is empty, means no need to translate\n46: \t\tif len(fieldData) == 0 {\n47: \t\t\treturn fieldData\n48: \t\t}\n49: \t\tkey := keyPrefix + \".\" + fieldName\n50: \t\tfieldTr := translator.Tr(lang, key)\n51: \t\tif fieldTr != key {\n52: \t\t\t// If i18n key exists, return i18n value\n53: \t\t\treturn fieldTr\n54: \t\t}\n55: \t\t// If i18n key not exists, return fieldData original value\n56: \t\treturn fieldData\n57: \t}\n58: \n59: \tr.ReasonKey = keyPrefix\n60: \tr.Name = trField(\"name\", r.Name)\n61: \tr.Description = trField(\"desc\", r.Description)\n62: \tr.Placeholder = trField(\"placeholder\", r.Placeholder)\n63: }"
+  },
+  {
+    "packet_id": "RV-052",
+    "repository": "apache/answer",
+    "file": "internal/service/comment/comment_service.go",
+    "line": 410,
+    "name": "GetCommentWithPage",
+    "source": "410: func (cs *CommentService) GetCommentWithPage(ctx context.Context, req *schema.GetCommentWithPageReq) (\n411: \tpageModel *pager.PageModel, err error) {\n412: \tobjInfo, err := cs.objectInfoService.GetInfo(ctx, req.ObjectID)\n413: \tif err != nil {\n414: \t\treturn nil, err\n415: \t}\n416: \tif err := objInfo.CheckVisibility(req.UserID, req.IsAdminModerator); err != nil {\n417: \t\treturn nil, err\n418: \t}\n419: \tdto := &CommentQuery{\n420: \t\tPageCond:  pager.PageCond{Page: req.Page, PageSize: req.PageSize},\n421: \t\tObjectID:  req.ObjectID,\n422: \t\tQueryCond: req.QueryCond,\n423: \t}\n424: \tcommentList, total, err := cs.commentRepo.GetCommentPage(ctx, dto)\n425: \tif err != nil {\n426: \t\treturn nil, err\n427: \t}\n428: \tresp := make([]*schema.GetCommentResp, 0)\n429: \tfor _, comment := range commentList {\n430: \t\tcommentResp, err := cs.convertCommentEntity2Resp(ctx, req, comment)\n431: \t\tif err != nil {\n432: \t\t\treturn nil, err\n433: \t\t}\n434: \t\tresp = append(resp, commentResp)\n435: \t}\n436: \n437: \t// if user request the specific comment, add it if not exist.\n438: \tif len(req.CommentID) > 0 {\n439: \t\tcommentExist := false\n440: \t\tfor _, t := range resp {\n441: \t\t\tif t.CommentID == req.CommentID {\n442: \t\t\t\tcommentExist = true\n443: \t\t\t\tbreak\n444: \t\t\t}\n445: \t\t}\n446: \t\tif !commentExist {\n447: \t\t\tcomment, exist, err := cs.commentCommonRepo.GetComment(ctx, req.CommentID)\n448: \t\t\tif err != nil {\n449: \t\t\t\treturn nil, err\n450: \t\t\t}\n451: \t\t\tif exist && comment.ObjectID == req.ObjectID {\n452: \t\t\t\tcommentResp, err := cs.convertCommentEntity2Resp(ctx, req, comment)\n453: \t\t\t\tif err != nil {\n454: \t\t\t\t\treturn nil, err\n455: \t\t\t\t}\n456: \t\t\t\tresp = append(resp, commentResp)\n457: \t\t\t}\n458: \t\t}\n459: \t}\n460: \treturn pager.NewPageModel(total, resp), nil\n461: }\n462: "
+  },
+  {
+    "packet_id": "RV-107",
+    "repository": "apache/answer",
+    "file": "internal/service/notification/invite_answer_notification.go",
+    "line": 55,
+    "name": "sendInviteAnswerNotificationEmail",
+    "source": "55: func (ns *ExternalNotificationService) sendInviteAnswerNotificationEmail(ctx context.Context,\n56: \tuserID, email, lang string, rawData *schema.NewInviteAnswerTemplateRawData) {\n57: \tif unavailable := ns.checkUserStatusBeforeNotification(ctx, userID); unavailable {\n58: \t\treturn\n59: \t}\n60: \tcodeContent := &schema.EmailCodeContent{\n61: \t\tSourceType: schema.UnsubscribeSourceType,\n62: \t\tNotificationSources: []constant.NotificationSource{\n63: \t\t\tconstant.InboxSource,\n64: \t\t},\n65: \t\tEmail:                    email,\n66: \t\tUserID:                   userID,\n67: \t\tSkipValidationLatestCode: true,\n68: \t}\n69: \n70: \t// If receiver has set language, use it to send email.\n71: \tif len(lang) > 0 {\n72: \t\tctx = context.WithValue(ctx, constant.AcceptLanguageContextKey, i18n.Language(lang))\n73: \t}\n74: \ttitle, body, err := ns.emailService.NewInviteAnswerTemplate(ctx, rawData)\n75: \tif err != nil {\n76: \t\tlog.Error(err)\n77: \t\treturn\n78: \t}\n79: \n80: \tns.emailService.SendAndSaveCodeWithTime(\n81: \t\tctx, userID, email, title, body, rawData.UnsubscribeCode, codeContent.ToJSONString(), 1*24*time.Hour)\n82: }"
+  },
+  {
+    "packet_id": "RV-084",
+    "repository": "apache/answer",
+    "file": "plugin/plugin.go",
+    "line": 222,
+    "name": "Translate",
+    "source": "222: func Translate(ctx *GinContext, key string) string {\n223: \treturn translator.Tr(handler.GetLangByCtx(ctx), key)\n224: }\n225: \n226: // TranslateWithData translates the key to the language with data"
+  },
+  {
+    "packet_id": "RV-084",
+    "repository": "apache/answer",
+    "file": "plugin/plugin.go",
+    "line": 249,
+    "name": "Translate",
+    "source": "249: func (t Translator) Translate(ctx *GinContext) string {\n250: \tif t.Fn == nil {\n251: \t\treturn \"\"\n252: \t}\n253: \treturn t.Fn(ctx)\n254: }"
+  },
+  {
+    "packet_id": "RV-129",
+    "repository": "AlistGo/alist",
+    "file": "drivers/wukong/driver.go",
+    "line": 953,
+    "name": "asIDValue",
+    "source": "953: func asIDValue(id string) any {\n954: \tif n, err := strconv.ParseInt(id, 10, 64); err == nil {\n955: \t\treturn n\n956: \t}\n957: \treturn id\n958: }\n959: "
+  },
+  {
+    "packet_id": "RV-056",
+    "repository": "AlistGo/alist",
+    "file": "internal/db/role.go",
+    "line": 10,
+    "name": "GetRole",
+    "source": "10: func GetRole(id uint) (*model.Role, error) {\n11: \tvar r model.Role\n12: \tif err := db.First(&r, id).Error; err != nil {\n13: \t\treturn nil, errors.Wrapf(err, \"failed get role\")\n14: \t}\n15: \treturn &r, nil\n16: }\n17: "
+  },
+  {
+    "packet_id": "RV-085",
+    "repository": "AlistGo/alist",
+    "file": "internal/db/role.go",
+    "line": 10,
+    "name": "GetRole",
+    "source": "10: func GetRole(id uint) (*model.Role, error) {\n11: \tvar r model.Role\n12: \tif err := db.First(&r, id).Error; err != nil {\n13: \t\treturn nil, errors.Wrapf(err, \"failed get role\")\n14: \t}\n15: \treturn &r, nil\n16: }\n17: "
+  },
+  {
+    "packet_id": "RV-106",
+    "repository": "AlistGo/alist",
+    "file": "internal/db/role.go",
+    "line": 10,
+    "name": "GetRole",
+    "source": "10: func GetRole(id uint) (*model.Role, error) {\n11: \tvar r model.Role\n12: \tif err := db.First(&r, id).Error; err != nil {\n13: \t\treturn nil, errors.Wrapf(err, \"failed get role\")\n14: \t}\n15: \treturn &r, nil\n16: }\n17: "
+  },
+  {
+    "packet_id": "RV-056",
+    "repository": "AlistGo/alist",
+    "file": "internal/op/role.go",
+    "line": 47,
+    "name": "GetRole",
+    "source": "47: func GetRole(id uint) (*model.Role, error) {\n48: \tkey := fmt.Sprint(id)\n49: \tif r, ok := roleCache.Get(key); ok {\n50: \t\treturn r, nil\n51: \t}\n52: \tr, err, _ := roleG.Do(key, func() (*model.Role, error) {\n53: \t\t_r, err := db.GetRole(id)\n54: \t\tif err != nil {\n55: \t\t\treturn nil, err\n56: \t\t}\n57: \t\tif err := enforceAdminRoleDefaults(_r); err != nil {\n58: \t\t\treturn nil, err\n59: \t\t}\n60: \t\troleCache.Set(key, _r, cache.WithEx[*model.Role](time.Hour))\n61: \t\troleCache.Set(_r.Name, _r, cache.WithEx[*model.Role](time.Hour))\n62: \t\treturn _r, nil\n63: \t})\n64: \treturn r, err\n65: }\n66: "
+  },
+  {
+    "packet_id": "RV-085",
+    "repository": "AlistGo/alist",
+    "file": "internal/op/role.go",
+    "line": 47,
+    "name": "GetRole",
+    "source": "47: func GetRole(id uint) (*model.Role, error) {\n48: \tkey := fmt.Sprint(id)\n49: \tif r, ok := roleCache.Get(key); ok {\n50: \t\treturn r, nil\n51: \t}\n52: \tr, err, _ := roleG.Do(key, func() (*model.Role, error) {\n53: \t\t_r, err := db.GetRole(id)\n54: \t\tif err != nil {\n55: \t\t\treturn nil, err\n56: \t\t}\n57: \t\tif err := enforceAdminRoleDefaults(_r); err != nil {\n58: \t\t\treturn nil, err\n59: \t\t}\n60: \t\troleCache.Set(key, _r, cache.WithEx[*model.Role](time.Hour))\n61: \t\troleCache.Set(_r.Name, _r, cache.WithEx[*model.Role](time.Hour))\n62: \t\treturn _r, nil\n63: \t})\n64: \treturn r, err\n65: }\n66: "
+  },
+  {
+    "packet_id": "RV-106",
+    "repository": "AlistGo/alist",
+    "file": "internal/op/role.go",
+    "line": 47,
+    "name": "GetRole",
+    "source": "47: func GetRole(id uint) (*model.Role, error) {\n48: \tkey := fmt.Sprint(id)\n49: \tif r, ok := roleCache.Get(key); ok {\n50: \t\treturn r, nil\n51: \t}\n52: \tr, err, _ := roleG.Do(key, func() (*model.Role, error) {\n53: \t\t_r, err := db.GetRole(id)\n54: \t\tif err != nil {\n55: \t\t\treturn nil, err\n56: \t\t}\n57: \t\tif err := enforceAdminRoleDefaults(_r); err != nil {\n58: \t\t\treturn nil, err\n59: \t\t}\n60: \t\troleCache.Set(key, _r, cache.WithEx[*model.Role](time.Hour))\n61: \t\troleCache.Set(_r.Name, _r, cache.WithEx[*model.Role](time.Hour))\n62: \t\treturn _r, nil\n63: \t})\n64: \treturn r, err\n65: }\n66: "
+  },
+  {
+    "packet_id": "RV-092",
+    "repository": "AlistGo/alist",
+    "file": "pkg/utils/hash.go",
+    "line": 19,
+    "name": "GetMD5EncodeStr",
+    "source": "19: func GetMD5EncodeStr(data string) string {\n20: \treturn HashData(MD5, []byte(data))\n21: }\n22: \n23: //inspired by \"github.com/rclone/rclone/fs/hash\"\n24: \n25: // ErrUnsupported should be returned by filesystem,\n26: // if it is requested to deliver an unsupported hash type.\n27: var ErrUnsupported = errors.New(\"hash type not supported\")\n28: \n29: // HashType indicates a standard hashing algorithm\n30: type HashType struct {\n31: \tWidth   int\n32: \tName    string\n33: \tAlias   string\n34: \tNewFunc func(...any) hash.Hash\n35: }\n36: "
+  },
+  {
+    "packet_id": "RV-056",
+    "repository": "AlistGo/alist",
+    "file": "server/handles/role.go",
+    "line": 30,
+    "name": "GetRole",
+    "source": "30: func GetRole(c *gin.Context) {\n31: \tidStr := c.Query(\"id\")\n32: \tid, err := strconv.Atoi(idStr)\n33: \tif err != nil {\n34: \t\tcommon.ErrorResp(c, err, 400)\n35: \t\treturn\n36: \t}\n37: \trole, err := op.GetRole(uint(id))\n38: \tif err != nil {\n39: \t\tcommon.ErrorResp(c, err, 500, true)\n40: \t\treturn\n41: \t}\n42: \tcommon.SuccessResp(c, role)\n43: }\n44: "
+  },
+  {
+    "packet_id": "RV-085",
+    "repository": "AlistGo/alist",
+    "file": "server/handles/role.go",
+    "line": 30,
+    "name": "GetRole",
+    "source": "30: func GetRole(c *gin.Context) {\n31: \tidStr := c.Query(\"id\")\n32: \tid, err := strconv.Atoi(idStr)\n33: \tif err != nil {\n34: \t\tcommon.ErrorResp(c, err, 400)\n35: \t\treturn\n36: \t}\n37: \trole, err := op.GetRole(uint(id))\n38: \tif err != nil {\n39: \t\tcommon.ErrorResp(c, err, 500, true)\n40: \t\treturn\n41: \t}\n42: \tcommon.SuccessResp(c, role)\n43: }\n44: "
+  },
+  {
+    "packet_id": "RV-106",
+    "repository": "AlistGo/alist",
+    "file": "server/handles/role.go",
+    "line": 30,
+    "name": "GetRole",
+    "source": "30: func GetRole(c *gin.Context) {\n31: \tidStr := c.Query(\"id\")\n32: \tid, err := strconv.Atoi(idStr)\n33: \tif err != nil {\n34: \t\tcommon.ErrorResp(c, err, 400)\n35: \t\treturn\n36: \t}\n37: \trole, err := op.GetRole(uint(id))\n38: \tif err != nil {\n39: \t\tcommon.ErrorResp(c, err, 500, true)\n40: \t\treturn\n41: \t}\n42: \tcommon.SuccessResp(c, role)\n43: }\n44: "
+  },
+  {
+    "packet_id": "RV-108",
+    "repository": "semaphoreui/semaphore",
+    "file": "api/projects/integration_extract_value.go",
+    "line": 33,
+    "name": "GetIntegrationExtractValues",
+    "source": "33: func GetIntegrationExtractValues(w http.ResponseWriter, r *http.Request) {\n34: \tproject := helpers.GetFromContext(r, \"project\").(db.Project)\n35: \tintegration := helpers.GetFromContext(r, \"integration\").(db.Integration)\n36: \tvalues, err := helpers.Store(r).GetIntegrationExtractValues(project.ID, helpers.QueryParams(r.URL), integration.ID)\n37: \n38: \tif err != nil {\n39: \t\thelpers.WriteError(w, err)\n40: \t\treturn\n41: \t}\n42: \n43: \thelpers.WriteJSON(w, http.StatusOK, values)\n44: }\n45: "
+  },
+  {
+    "packet_id": "RV-075",
+    "repository": "semaphoreui/semaphore",
+    "file": "api/projects/integration_matcher.go",
+    "line": 61,
+    "name": "GetIntegrationMatchers",
+    "source": "61: func GetIntegrationMatchers(w http.ResponseWriter, r *http.Request) {\n62: \tproject := helpers.GetFromContext(r, \"project\").(db.Project)\n63: \tintegration := helpers.GetFromContext(r, \"integration\").(db.Integration)\n64: \n65: \tmatchers, err := helpers.Store(r).GetIntegrationMatchers(project.ID, helpers.QueryParams(r.URL), integration.ID)\n66: \n67: \tif err != nil {\n68: \t\thelpers.WriteError(w, err)\n69: \t\treturn\n70: \t}\n71: \n72: \thelpers.WriteJSON(w, http.StatusOK, matchers)\n73: }\n74: "
+  },
+  {
+    "packet_id": "RV-128",
+    "repository": "semaphoreui/semaphore",
+    "file": "api/projects/tasks.go",
+    "line": 198,
+    "name": "GetTask",
+    "source": "198: func (c *TaskController) GetTask(w http.ResponseWriter, r *http.Request) {\n199: \ttask := helpers.GetFromContext(r, \"task\").(db.Task)\n200: \thelpers.WriteJSON(w, http.StatusOK, task)\n201: }\n202: "
+  },
+  {
+    "packet_id": "RV-105",
+    "repository": "semaphoreui/semaphore",
+    "file": "db/sql/access_key.go",
+    "line": 12,
+    "name": "GetAccessKey",
+    "source": "12: func (d *SqlDb) GetAccessKey(projectID int, accessKeyID int) (key db.AccessKey, err error) {\n13: \terr = d.getObject(projectID, db.AccessKeyProps, accessKeyID, &key)\n14: \treturn\n15: }\n16: "
+  },
+  {
+    "packet_id": "RV-108",
+    "repository": "semaphoreui/semaphore",
+    "file": "db/sql/integration.go",
+    "line": 237,
+    "name": "GetIntegrationExtractValues",
+    "source": "237: func (d *SqlDb) GetIntegrationExtractValues(projectID int, params db.RetrieveQueryParams, integrationID int) ([]db.IntegrationExtractValue, error) {\n238: \tvar values []db.IntegrationExtractValue\n239: \n240: \tq := squirrel.Select(\"pe.*\").\n241: \t\tFrom(\"project__integration_extract_value as pe\").\n242: \t\tWhere(\"pe.integration_id=?\", integrationID).\n243: \t\tWhere(\"pe.integration_id in (select id from project__integration where project_id=?)\", projectID)\n244: \n245: \tq, err := getQueryForParams(q, \"pe.\", db.IntegrationExtractValueProps, params)\n246: \tif err != nil {\n247: \t\treturn nil, err\n248: \t}\n249: \n250: \tquery, args, err := q.ToSql()\n251: \tif err != nil {\n252: \t\treturn nil, err\n253: \t}\n254: \n255: \t_, err = d.selectAll(&values, query, args...)\n256: \n257: \treturn values, err\n258: }\n259: "
+  },
+  {
+    "packet_id": "RV-075",
+    "repository": "semaphoreui/semaphore",
+    "file": "db/sql/integration.go",
+    "line": 382,
+    "name": "GetIntegrationMatchers",
+    "source": "382: func (d *SqlDb) GetIntegrationMatchers(projectID int, params db.RetrieveQueryParams, integrationID int) (matchers []db.IntegrationMatcher, err error) {\n383: \tquery, args, err := squirrel.Select(\"m.*\").\n384: \t\tFrom(\"project__integration_matcher as m\").\n385: \t\tWhere(squirrel.Eq{\"integration_id\": integrationID}).\n386: \t\tWhere(\"m.integration_id in (select id from project__integration where project_id=?)\", projectID).\n387: \t\tOrderBy(\"m.id\").\n388: \t\tToSql()\n389: \n390: \tif err != nil {\n391: \t\treturn\n392: \t}\n393: \n394: \t_, err = d.selectAll(&matchers, query, args...)\n395: \n396: \treturn\n397: }\n398: "
+  },
+  {
+    "packet_id": "RV-128",
+    "repository": "semaphoreui/semaphore",
+    "file": "db/sql/task.go",
+    "line": 345,
+    "name": "GetTask",
+    "source": "345: func (d *SqlDb) GetTask(projectID int, taskID int) (task db.Task, err error) {\n346: \tq := squirrel.Select(\"task.*\").\n347: \t\tFrom(\"task\").\n348: \t\tJoin(\"project__template as tpl on task.template_id=tpl.id\").\n349: \t\tWhere(\"tpl.project_id=? AND task.id=?\", projectID, taskID)\n350: \n351: \tquery, args, err := q.ToSql()\n352: \n353: \tif err != nil {\n354: \t\treturn\n355: \t}\n356: \n357: \terr = d.selectOne(&task, query, args...)\n358: \n359: \treturn\n360: }\n361: "
+  },
+  {
+    "packet_id": "RV-057",
+    "repository": "semaphoreui/semaphore",
+    "file": "db/sql/template.go",
+    "line": 164,
+    "name": "GetTemplateEnvironments",
+    "source": "164: func (d *SqlDb) GetTemplateEnvironments(projectID int, templateID int) (environmentIDs []int, err error) {\n165: \tenvironmentIDs = make([]int, 0)\n166: \n167: \tvar rows []struct {\n168: \t\tEnvironmentID int `db:\"environment_id\"`\n169: \t}\n170: \n171: \t_, err = d.selectAll(\n172: \t\t&rows,\n173: \t\t\"select environment_id from project__template_environment \"+\n174: \t\t\t\"where project_id=? and template_id=? order by environment_id\",\n175: \t\tprojectID,\n176: \t\ttemplateID,\n177: \t)\n178: \n179: \tif err != nil {\n180: \t\treturn\n181: \t}\n182: \n183: \tfor _, r := range rows {\n184: \t\tenvironmentIDs = append(environmentIDs, r.EnvironmentID)\n185: \t}\n186: \n187: \treturn\n188: }\n189: "
+  },
+  {
+    "packet_id": "RV-110",
+    "repository": "semaphoreui/semaphore",
+    "file": "services/server/secret_storage_sync_scheduler.go",
+    "line": 69,
+    "name": "tick",
+    "source": "69: func (s *SecretStorageSyncScheduler) tick() {\n70: \tif s.tickDeduplicator != nil && !s.tickDeduplicator.TryLockExecution(secretStorageSyncTickLockID) {\n71: \t\treturn\n72: \t}\n73: \n74: \tsyncs, err := s.secretSyncRepo.GetSyncEnabledSecretSyncs()\n75: \tif err != nil {\n76: \t\tlog.WithError(err).Warn(\"secret sync: failed to list sync-enabled configs\")\n77: \t\treturn\n78: \t}\n79: \n80: \tnow := tz.Now()\n81: \tfor _, sync := range syncs {\n82: \t\tif !secretSyncDue(sync, now) {\n83: \t\t\tcontinue\n84: \t\t}\n85: \n86: \t\tsyncErr := s.secretStorageService.SyncSecrets(sync)\n87: \t\tmarkTime := tz.Now()\n88: \t\tsuccess := syncErr == nil\n89: \n90: \t\tif syncErr != nil {\n91: \t\t\tlog.WithError(syncErr).\n92: \t\t\t\tWithField(\"sync_id\", sync.ID).\n93: \t\t\t\tWithField(\"storage_id\", sync.StorageID).\n94: \t\t\t\tWarn(\"secret sync failed\")\n95: \t\t}\n96: \n97: \t\tif err := s.secretSyncRepo.MarkSecretSyncSynced(sync.ID, success, markTime); err != nil {\n98: \t\t\tlog.WithError(err).\n99: \t\t\t\tWithField(\"sync_id\", sync.ID).\n100: \t\t\t\tWarn(\"secret sync: failed to record sync timestamp\")\n101: \t\t}\n102: \t}\n103: }\n104: "
+  },
+  {
+    "packet_id": "RV-128",
+    "repository": "semaphoreui/semaphore",
+    "file": "services/tasks/TaskPool.go",
+    "line": 229,
+    "name": "GetTask",
+    "source": "229: func (p *TaskPool) GetTask(id int) (task *TaskRunner, err error) {\n230: \tfor _, t := range p.state.QueueRange() {\n231: \t\tif t.Task.ID == id {\n232: \t\t\ttask = t\n233: \t\t\tbreak\n234: \t\t}\n235: \t}\n236: \n237: \tif task == nil {\n238: \t\tfor _, t := range p.state.RunningRange() {\n239: \t\t\tif t.Task.ID == id {\n240: \t\t\t\ttask = t\n241: \t\t\t\tbreak\n242: \t\t\t}\n243: \t\t}\n244: \t}\n245: \n246: \tif util.HAEnabled() {\n247: \t\tif task == nil {\n248: \t\t\ttask, err = p.HydrateTaskRunnerFromDB(id)\n249: \t\t}\n250: \t}\n251: \n252: \treturn\n253: }\n254: "
+  },
+  {
+    "packet_id": "RV-098",
+    "repository": "semaphoreui/semaphore",
+    "file": "services/tasks/TaskRunner.go",
+    "line": 486,
+    "name": "populateDetails",
+    "source": "486: func (t *TaskRunner) populateDetails() error {\n487: \t// get template\n488: \tvar err error\n489: \n490: \tt.Template, err = t.pool.store.GetTemplate(t.Task.ProjectID, t.Task.TemplateID)\n491: \tif err != nil {\n492: \t\treturn t.prepareError(err, \"Template not found!\")\n493: \t}\n494: \n495: \t// get project alert setting\n496: \tproject, err := t.pool.store.GetProject(t.Template.ProjectID)\n497: \tif err != nil {\n498: \t\treturn t.prepareError(err, \"Project not found!\")\n499: \t}\n500: \n501: \tt.alert = project.Alert\n502: \tt.alertChat = project.AlertChat\n503: \n504: \t// get project users\n505: \tprojectUsers, err := t.pool.store.GetProjectUsers(t.Template.ProjectID, db.RetrieveQueryParams{})\n506: \tif err != nil {\n507: \t\treturn t.prepareError(err, \"Users not found!\")\n508: \t}\n509: \n510: \tusers := make(map[int]bool)\n511: \n512: \tfor _, user := range projectUsers {\n513: \t\tusers[user.ID] = true\n514: \t}\n515: \n516: \tadmins, err := t.pool.store.GetAllAdmins()\n517: \tif err != nil {\n518: \t\treturn err\n519: \t}\n520: \n521: \tfor _, admin := range admins {\n522: \t\tusers[admin.ID] = true\n523: \t}\n524: \n525: \tt.users = []int{}\n526: \tfor userID := range users {\n527: \t\tt.users = append(t.users, userID)\n528: \t}\n529: \n530: \t// get inventory\n531: \tcanOverrideInventory, err := t.Template.CanOverrideInventory()\n532: \tif err != nil {\n533: \t\treturn err\n534: \t}\n535: \n536: \tif canOverrideInventory && t.Task.InventoryID != nil {\n537: \t\tt.Inventory, err = t.pool.inventoryService.GetInventory(t.Template.ProjectID, *t.Task.InventoryID)\n538: \t\tif err != nil {\n539: \t\t\tif t.Template.InventoryID != nil {\n540: \t\t\t\tt.Inventory, err = t.pool.inventoryService.GetInventory(t.Template.ProjectID, *t.Template.InventoryID)\n541: \t\t\t\tif err != nil {\n542: \t\t\t\t\treturn t.prepareError(err, \"Template Inventory not found!\")\n543: \t\t\t\t}\n544: \t\t\t}\n545: \t\t}\n546: \t} else {\n547: \t\tif t.Template.InventoryID != nil {\n548: \t\t\tt.Inventory, err = t.pool.inventoryService.GetInventory(t.Template.ProjectID, *t.Template.InventoryID)\n549: \t\t\tif err != nil {\n550: \t\t\t\treturn t.prepareError(err, \"Template Inventory not found!\")\n551: \t\t\t}\n552: \t\t}\n553: \t}\n554: \n555: \t// get repository\n556: \tt.Repository, err = t.pool.store.GetRepository(t.Template.ProjectID, t.Template.RepositoryID)\n557: \n558: \tif err != nil {\n559: \t\treturn err\n560: \t}\n561: \n562: \tif err = t.pool.encryptionService.DeserializeSecret(&t.Repository.SSHKey); err != nil {\n563: \t\treturn err\n564: \t}\n565: \n566: \tt.Repository = withEffectiveBranch(t.Repository, t.Template, t.Task)\n567: \n568: \tif err = t.loadHostConfigs(); err != nil {\n569: \t\treturn err\n570: \t}\n571: \n572: \t// load and merge all configured environments\n573: \terr = t.loadEnvironments()\n574: \tif err != nil {\n575: \t\treturn err\n576: \t}\n577: \n578: \terr = t.populateTaskEnvironment()\n579: \n580: \treturn err\n581: }\n582: \n583: // loadEnvironments loads all Variable Groups configured on the template\n584: // (Template.EnvironmentIDs) and merges their JSON, ENV vars, and secrets\n585: // into t.Environment. Later entries override earlier ones on key conflicts."
+  },
+  {
+    "packet_id": "RV-058",
+    "repository": "sysadminsmedia/homebox",
+    "file": "backend/internal/data/repo/repo_entities.go",
+    "line": 563,
+    "name": "GetByRef",
+    "source": "563: func (r *EntityRepository) GetByRef(ctx context.Context, gid uuid.UUID, ref string) (EntityOut, error) {\n564: \tctx, span := entityTracer().Start(ctx, \"repo.EntityRepository.GetByRef\",\n565: \t\ttrace.WithAttributes(\n566: \t\t\tattribute.String(\"group.id\", gid.String()),\n567: \t\t\tattribute.String(\"entity.import_ref\", ref),\n568: \t\t))\n569: \tdefer span.End()\n570: \n571: \tout, err := r.getOne(ctx, entity.ImportRef(ref), entity.HasGroupWith(group.ID(gid)))\n572: \trecordSpanError(span, err)\n573: \treturn out, err\n574: }\n575: \n576: // GetOneByGroup returns a single entity by ID, verified to belong to a specific group."
+  },
+  {
+    "packet_id": "RV-119",
+    "repository": "sysadminsmedia/homebox",
+    "file": "backend/internal/data/repo/repo_item_attachments.go",
+    "line": 621,
+    "name": "CreateThumbnail",
+    "source": "621: func (r *AttachmentRepo) CreateThumbnail(ctx context.Context, groupId, attachmentId uuid.UUID, title string, path string) error {\n622: \tctx, span := otel.Tracer(\"data\").Start(ctx, \"repo.AttachmentRepo.CreateThumbnail\")\n623: \tdefer span.End()\n624: \n625: \tlog.Debug().Msg(\"starting thumbnail creation\")\n626: \ttx, err := r.db.Tx(ctx)\n627: \tif err != nil {\n628: \t\treturn nil\n629: \t}\n630: \t// If there is an error during file creation rollback the database\n631: \tdefer func() {\n632: \t\tif v := recover(); v != nil {\n633: \t\t\terr := tx.Rollback()\n634: \t\t\tif err != nil {\n635: \t\t\t\treturn\n636: \t\t\t}\n637: \t\t}\n638: \t}()\n639: \n640: \tlog.Debug().Msg(\"set initial database transaction\")\n641: \tatt := tx.Attachment.Create().\n642: \t\tSetID(uuid.New()).\n643: \t\tSetTitle(fmt.Sprintf(\"%s-thumb\", title)).\n644: \t\tSetType(\"thumbnail\")\n645: \n646: \tlog.Debug().Msg(\"opening original file\")\n647: \tbucket, err := blob.OpenBucket(ctx, r.GetConnString())\n648: \tif err != nil {\n649: \t\tlog.Err(err).Msg(\"failed to open bucket\")\n650: \t\terr := tx.Rollback()\n651: \t\tif err != nil {\n652: \t\t\treturn err\n653: \t\t}\n654: \t\treturn err\n655: \t}\n656: \tdefer func(bucket *blob.Bucket) {\n657: \t\terr := bucket.Close()\n658: \t\tif err != nil {\n659: \t\t\terr := tx.Rollback()\n660: \t\t\tif err != nil {\n661: \t\t\t\treturn\n662: \t\t\t}\n663: \t\t\tlog.Err(err).Msg(\"failed to close bucket\")\n664: \t\t}\n665: \t}(bucket)\n666: \n667: \torigFile, err := bucket.Open(r.fullPath(path))\n668: \tif err != nil {\n669: \t\terr := tx.Rollback()\n670: \t\tif err != nil {\n671: \t\t\treturn err\n672: \t\t}\n673: \t\treturn err\n674: \t}\n675: \tdefer func(file fs.File) {\n676: \t\terr := file.Close()\n677: \t\tif err != nil {\n678: \t\t\terr := tx.Rollback()\n679: \t\t\tif err != nil {\n680: \t\t\t\treturn\n681: \t\t\t}\n682: \t\t\tlog.Err(err).Msg(\"failed to close file\")\n683: \t\t}\n684: \t}(origFile)\n685: \n686: \tlog.Debug().Msg(\"stat original file for file size\")\n687: \tstats, err := origFile.Stat()\n688: \tif err != nil {\n689: \t\terr := tx.Rollback()\n690: \t\tif err != nil {\n691: \t\t\treturn err\n692: \t\t}\n693: \t\tlog.Err(err).Msg(\"failed to stat original file\")\n694: \t\treturn err\n695: \t}\n696: \n697: \tif stats.Size() > 100*1024*1024 {\n698: \t\treturn fmt.Errorf(\"original file %s is too large to create a thumbnail\", title)\n699: \t}\n700: \n701: \tlog.Debug().Msg(\"reading original file content\")\n702: \t// Use LimitReader as a safety measure to prevent reading more than 100MB\n703: \t// even if the stat size is incorrect or tampered\n704: \tlimitedReader := io.LimitReader(origFile, 100*1024*1024)\n705: \tcontentBytes, err := io.ReadAll(limitedReader)\n706: \tif err != nil {\n707: \t\terr := tx.Rollback()\n708: \t\tif err != nil {\n709: \t\t\treturn err\n710: \t\t}\n711: \t\tlog.Err(err).Msg(\"failed to read original file content\")\n712: \t\treturn err\n713: \t}\n714: \n715: \tlog.Debug().Msg(\"detecting content type of original file\")\n716: \tcontentType := http.DetectContentType(contentBytes[:min(512, len(contentBytes))])\n717: \n718: \tif contentType == \"application/octet-stream\" {\n719: \t\tswitch {\n720: \t\tcase strings.HasSuffix(title, \".heic\") || strings.HasSuffix(title, \".heif\"):\n721: \t\t\tcontentType = \"image/heic\"\n722: \t\tcase strings.HasSuffix(title, \".avif\"):\n723: \t\t\tcontentType = \"image/avif\"\n724: \t\tcase strings.HasSuffix(title, \".jxl\"):\n725: \t\t\tcontentType = \"image/jxl\"\n726: \t\t}\n727: \t}\n728: \n729: \t// Pre-read orientation once for all image types that support it\n730: \t// This avoids re-decoding the metadata for each image type\n731: \tvar orientation uint16 = 1 // Default orientation\n732: \tif contentType != \"image/avif\" && contentType != \"image/jxl\" {\n733: \t\timageMeta, err := imagemeta.Decode(bytes.NewReader(contentBytes))\n734: \t\tif err == nil {\n735: \t\t\t// imagemeta v1 groups the primary image tags under IFD0 rather than\n736: \t\t\t// exposing Orientation directly on Exif.\n737: \t\t\torientation = uint16(imageMeta.IFD0.Orientation)\n738: \t\t}\n739: \t\t// If error, just use default orientation (1)\n740: \t}\n741: \n742: \tswitch {\n743: \tcase isImageFile(contentType):\n744: \t\tlog.Debug().Msg(\"creating thumbnail for image file\")\n745: \t\timg, _, err := image.Decode(bytes.NewReader(contentBytes))\n746: \t\tif err != nil {\n747: \t\t\tlog.Err(err).Msg(\"failed to decode image file\")\n748: \t\t\terr := tx.Rollback()\n749: \t\t\tif err != nil {\n750: \t\t\t\tlog.Err(err).Msg(\"failed to rollback transaction\")\n751: \t\t\t\treturn err\n752: \t\t\t}\n753: \t\t\treturn err\n754: \t\t}\n755: \t\tuploadResult, err := r.processThumbnailFromImage(ctx, groupId, img, title, orientation)\n756: \t\tif err != nil {\n757: \t\t\terr := tx.Rollback()\n758: \t\t\tif err != nil {\n759: \t\t\t\treturn err\n760: \t\t\t}\n761: \t\t\treturn err\n762: \t\t}\n763: \t\tatt.SetPath(uploadResult.Path)\n764: \tcase contentType == \"image/webp\":\n765: \t\tlog.Debug().Msg(\"creating thumbnail for webp file\")\n766: \t\timg, err := webp.Decode(bytes.NewReader(contentBytes))\n767: \t\tif err != nil {\n768: \t\t\tlog.Err(err).Msg(\"failed to decode webp image\")\n769: \t\t\terr := tx.Rollback()\n770: \t\t\tif err != nil {\n771: \t\t\t\treturn err\n772: \t\t\t}\n773: \t\t\treturn err\n774: \t\t}\n775: \t\tuploadResult, err := r.processThumbnailFromImage(ctx, groupId, img, title, orientation)\n776: \t\tif err != nil {\n777: \t\t\terr := tx.Rollback()\n778: \t\t\tif err != nil {\n779: \t\t\t\treturn err\n780: \t\t\t}\n781: \t\t\treturn err\n782: \t\t}\n783: \t\tatt.SetPath(uploadResult.Path)\n784: \tcase contentType == \"image/avif\":\n785: \t\tlog.Debug().Msg(\"creating thumbnail for avif file\")\n786: \t\timg, err := avif.Decode(bytes.NewReader(contentBytes))\n787: \t\tif err != nil {\n788: \t\t\tlog.Err(err).Msg(\"failed to decode avif image\")\n789: \t\t\terr := tx.Rollback()\n790: \t\t\tif err != nil {\n791: \t\t\t\treturn err\n792: \t\t\t}\n793: \t\t\treturn err\n794: \t\t}\n795: \t\tuploadResult, err := r.processThumbnailFromImage(ctx, groupId, img, title, uint16(1))\n796: \t\tif err != nil {\n797: \t\t\terr := tx.Rollback()\n798: \t\t\tif err != nil {\n799: \t\t\t\treturn err\n800: \t\t\t}\n801: \t\t\treturn err\n802: \t\t}\n803: \t\tatt.SetPath(uploadResult.Path)\n804: \tcase contentType == \"image/heic\" || contentType == \"image/heif\":\n805: \t\tlog.Debug().Msg(\"creating thumbnail for heic file\")\n806: \t\timg, err := heic.Decode(bytes.NewReader(contentBytes))\n807: \t\tif err != nil {\n808: \t\t\tlog.Err(err).Msg(\"failed to decode avif image\")\n809: \t\t\terr := tx.Rollback()\n810: \t\t\tif err != nil {\n811: \t\t\t\treturn err\n812: \t\t\t}\n813: \t\t\treturn err\n814: \t\t}\n815: \t\tuploadResult, err := r.processThumbnailFromImage(ctx, groupId, img, title, orientation)\n816: \t\tif err != nil {\n817: \t\t\terr := tx.Rollback()\n818: \t\t\tif err != nil {\n819: \t\t\t\treturn err\n820: \t\t\t}\n821: \t\t\treturn err\n822: \t\t}\n823: \t\tatt.SetPath(uploadResult.Path)\n824: \tcase contentType == \"image/jxl\":\n825: \t\tlog.Debug().Msg(\"creating thumbnail for jpegxl file\")\n826: \t\timg, err := jpegxl.Decode(bytes.NewReader(contentBytes))\n827: \t\tif err != nil {\n828: \t\t\tlog.Err(err).Msg(\"failed to decode avif image\")\n829: \t\t\terr := tx.Rollback()\n830: \t\t\tif err != nil {\n831: \t\t\t\treturn err\n832: \t\t\t}\n833: \t\t\treturn err\n834: \t\t}\n835: \t\tuploadResult, err := r.processThumbnailFromImage(ctx, groupId, img, title, uint16(1))\n836: \t\tif err != nil {\n837: \t\t\terr := tx.Rollback()\n838: \t\t\tif err != nil {\n839: \t\t\t\treturn err\n840: \t\t\t}\n841: \t\t\treturn err\n842: \t\t}\n843: \t\tatt.SetPath(uploadResult.Path)\n844: \tdefault:\n845: \t\treturn fmt.Errorf(\"file type %s is not supported for thumbnail creation or document thumnails disabled\", title)\n846: \t}\n847: \n848: \tatt.SetMimeType(\"image/webp\")\n849: \n850: \tlog.Debug().Msg(\"saving thumbnail attachment to database\")\n851: \tthumbnail, err := att.Save(ctx)\n852: \tif err != nil {\n853: \t\treturn err\n854: \t}\n855: \n856: \t_, err = tx.Attachment.UpdateOneID(attachmentId).SetThumbnail(thumbnail).Save(ctx)\n857: \tif err != nil {\n858: \t\treturn err\n859: \t}\n860: \n861: \tlog.Debug().Msg(\"finishing thumbnail creation transaction\")\n862: \tif err := tx.Commit(); err != nil {\n863: \t\tlog.Err(err).Msg(\"failed to commit transaction\")\n864: \t\treturn nil\n865: \t}\n866: \treturn nil\n867: }\n868: "
+  },
+  {
+    "packet_id": "RV-083",
+    "repository": "casdoor/casdoor",
+    "file": "controllers/permission.go",
+    "line": 134,
+    "name": "UpdatePermission",
+    "source": "134: func (c *ApiController) UpdatePermission() {\n135: \tid := c.Ctx.Input.Query(\"id\")\n136: \n137: \tvar permission object.Permission\n138: \terr := json.Unmarshal(c.Ctx.Input.RequestBody, &permission)\n139: \tif err != nil {\n140: \t\tc.ResponseError(err.Error())\n141: \t\treturn\n142: \t}\n143: \n144: \tc.Data[\"json\"] = wrapActionResponse(object.UpdatePermission(id, &permission))\n145: \tc.ServeJSON()\n146: }\n147: \n148: // UpdatePermissions\n149: // @Title UpdatePermissions\n150: // @Tag Permission API\n151: // @Description update permissions in batch\n152: // @Param   body    body   []object.Permission  true        \"The details of the permissions\"\n153: // @Success 200 {object} controllers.Response The Response object\n154: // @router /update-permissions [post]"
+  },
+  {
+    "packet_id": "RV-059",
+    "repository": "casdoor/casdoor",
+    "file": "object/adapter_safe.go",
+    "line": 127,
+    "name": "buildCasbinRule",
+    "source": "127: func (a *SafeAdapter) buildCasbinRule(ptype string, rule []string) *xormadapter.CasbinRule {\n128: \tline := xormadapter.CasbinRule{Ptype: ptype}\n129: \n130: \tl := len(rule)\n131: \tif l > 0 {\n132: \t\tline.V0 = rule[0]\n133: \t}\n134: \tif l > 1 {\n135: \t\tline.V1 = rule[1]\n136: \t}\n137: \tif l > 2 {\n138: \t\tline.V2 = rule[2]\n139: \t}\n140: \tif l > 3 {\n141: \t\tline.V3 = rule[3]\n142: \t}\n143: \tif l > 4 {\n144: \t\tline.V4 = rule[4]\n145: \t}\n146: \tif l > 5 {\n147: \t\tline.V5 = rule[5]\n148: \t}\n149: \n150: \treturn &line\n151: }"
+  },
+  {
+    "packet_id": "RV-083",
+    "repository": "casdoor/casdoor",
+    "file": "object/permission.go",
+    "line": 162,
+    "name": "UpdatePermission",
+    "source": "162: func UpdatePermission(id string, permission *Permission) (bool, error) {\n163: \terr := checkPermissionValid(permission)\n164: \tif err != nil {\n165: \t\treturn false, err\n166: \t}\n167: \n168: \towner, name := util.GetOwnerAndNameFromIdNoCheck(id)\n169: \toldPermission, err := getPermission(owner, name)\n170: \tif oldPermission == nil {\n171: \t\treturn false, nil\n172: \t}\n173: \n174: \terr = checkPermissionModel(permission)\n175: \tif err != nil {\n176: \t\treturn false, err\n177: \t}\n178: \n179: \taffected, err := ormer.Engine.ID(core.PK{owner, name}).AllCols().Update(permission)\n180: \tif err != nil {\n181: \t\treturn false, err\n182: \t}\n183: \n184: \tif affected != 0 {\n185: \t\t// if oldPermission.Adapter != \"\" && oldPermission.Adapter != permission.Adapter {\n186: \t\t// \tisEmpty, _ := ormer.Engine.IsTableEmpty(oldPermission.Adapter)\n187: \t\t// \tif isEmpty {\n188: \t\t// \t\terr = ormer.Engine.DropTables(oldPermission.Adapter)\n189: \t\t// \t\tif err != nil {\n190: \t\t// \t\t\treturn false, err\n191: \t\t// \t\t}\n192: \t\t// \t}\n193: \t\t// }\n194: \n195: \t\terr = updatePermissionsPolicies([]*Permission{oldPermission}, []*Permission{permission})\n196: \t\tif err != nil {\n197: \t\t\treturn false, err\n198: \t\t}\n199: \t}\n200: \n201: \treturn affected != 0, nil\n202: }\n203: \n204: // UpdatePermissions updates multiple permissions in a single call. Compared with issuing one\n205: // UpdatePermission request per permission, it rebuilds the Casbin policies grouped by model and\n206: // adapter, so each distinct enforcer is only constructed once instead of twice per permission."
+  },
+  {
+    "packet_id": "RV-089",
+    "repository": "casdoor/casdoor",
+    "file": "object/permission.go",
+    "line": 648,
+    "name": "isResourceHit",
+    "source": "648: func (p *Permission) isResourceHit(name string) bool {\n649: \tfor _, resource := range p.Resources {\n650: \t\tif resource == \"*\" || resource == name {\n651: \t\t\treturn true\n652: \t\t}\n653: \t}\n654: \treturn false\n655: }"
+  },
+  {
+    "packet_id": "RV-112",
+    "repository": "casdoor/casdoor",
+    "file": "object/permission_enforcer.go",
+    "line": 30,
+    "name": "getPermissionEnforcer",
+    "source": "30: func getPermissionEnforcer(p *Permission, permissionIDs ...string) (*casbin.Enforcer, error) {\n31: \t// Init an enforcer instance without specifying a model or adapter.\n32: \t// If you specify an adapter, it will load all policies, which is a\n33: \t// heavy process that can slow down the application.\n34: \tenforcer, err := casbin.NewEnforcer(&log.DefaultLogger{}, false)\n35: \tif err != nil {\n36: \t\treturn nil, err\n37: \t}\n38: \n39: \terr = p.setEnforcerModel(enforcer)\n40: \tif err != nil {\n41: \t\treturn nil, err\n42: \t}\n43: \n44: \terr = p.setEnforcerAdapter(enforcer)\n45: \tif err != nil {\n46: \t\treturn nil, err\n47: \t}\n48: \n49: \tpolicyFilterV5 := []string{p.GetId()}\n50: \tif len(permissionIDs) != 0 {\n51: \t\tpolicyFilterV5 = permissionIDs\n52: \t}\n53: \n54: \tpolicyFilter := xormadapter.Filter{\n55: \t\t// Permission enforcers only persist p rules. Legacy g rows are rebuilt from roles at runtime.\n56: \t\tPtype: []string{\"p\"},\n57: \t\tV5:    policyFilterV5,\n58: \t}\n59: \n60: \terr = enforcer.LoadFilteredPolicy(policyFilter)\n61: \tif err != nil {\n62: \t\treturn nil, err\n63: \t}\n64: \n65: \t// we can rebuild group policies in memory\n66: \terr = loadRuntimeGroupingPolicies(enforcer, p, permissionIDs...)\n67: \tif err != nil {\n68: \t\treturn nil, err\n69: \t}\n70: \n71: \treturn enforcer, nil\n72: }\n73: "
+  },
+  {
+    "packet_id": "RV-123",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/handlers/render/topic_render.go",
+    "line": 78,
+    "name": "BuildSimpleTopic",
+    "source": "78: func BuildSimpleTopic(topic *models.Topic) *resp.TopicResponse {\n79: \tbuildContent := constants.IsTweetTopicType(topic.Type) // 动态时渲染内容\n80: \treturn _buildTopic(topic, buildContent)\n81: }\n82: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/article_repository.go",
+    "line": 90,
+    "name": "Delete",
+    "source": "90: func (r *articleRepository) Delete(db *gorm.DB, id int64) {\n91: \tdb.Delete(&models.Article{}, \"id = ?\", id)\n92: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/article_tag_repository.go",
+    "line": 87,
+    "name": "Delete",
+    "source": "87: func (r *articleTagRepository) Delete(db *gorm.DB, id int64) {\n88: \tdb.Delete(&models.ArticleTag{}, \"id = ?\", id)\n89: }\n90: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/badge_repository.go",
+    "line": 100,
+    "name": "Delete",
+    "source": "100: func (r *badgeRepository) Delete(db *gorm.DB, id int64) {\n101: \tdb.Delete(&models.Badge{}, \"id = ?\", id)\n102: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/category_repository.go",
+    "line": 86,
+    "name": "Delete",
+    "source": "86: func (r *categoryRepository) Delete(db *gorm.DB, id int64) {\n87: \tdb.Delete(&models.Category{}, \"id = ?\", id)\n88: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/check_in_repository.go",
+    "line": 90,
+    "name": "Delete",
+    "source": "90: func (r *checkInRepository) Delete(db *gorm.DB, id int64) {\n91: \tdb.Delete(&models.CheckIn{}, \"id = ?\", id)\n92: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/comment_repository.go",
+    "line": 90,
+    "name": "Delete",
+    "source": "90: func (r *commentRepository) Delete(db *gorm.DB, id int64) {\n91: \tdb.Delete(&models.Comment{}, \"id = ?\", id)\n92: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/dict_repository.go",
+    "line": 100,
+    "name": "Delete",
+    "source": "100: func (r *dictRepository) Delete(db *gorm.DB, id int64) {\n101: \tdb.Delete(&models.Dict{}, \"id = ?\", id)\n102: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/dict_type_repository.go",
+    "line": 100,
+    "name": "Delete",
+    "source": "100: func (r *dictTypeRepository) Delete(db *gorm.DB, id int64) {\n101: \tdb.Delete(&models.DictType{}, \"id = ?\", id)\n102: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/email_code_repository.go",
+    "line": 90,
+    "name": "Delete",
+    "source": "90: func (r *emailCodeRepository) Delete(db *gorm.DB, id int64) {\n91: \tdb.Delete(&models.EmailCode{}, \"id = ?\", id)\n92: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/email_log_repository.go",
+    "line": 90,
+    "name": "Delete",
+    "source": "90: func (r *emailLogRepository) Delete(db *gorm.DB, id int64) {\n91: \tdb.Delete(&models.EmailLog{}, \"id = ?\", id)\n92: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/favorite_repository.go",
+    "line": 86,
+    "name": "Delete",
+    "source": "86: func (r *favoriteRepository) Delete(db *gorm.DB, id int64) {\n87: \tdb.Delete(&models.Favorite{}, \"id = ?\", id)\n88: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/forbidden_word_repository.go",
+    "line": 100,
+    "name": "Delete",
+    "source": "100: func (r *forbiddenWordRepository) Delete(db *gorm.DB, id int64) {\n101: \tdb.Delete(&models.ForbiddenWord{}, \"id = ?\", id)\n102: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/level_config_repository.go",
+    "line": 100,
+    "name": "Delete",
+    "source": "100: func (r *levelConfigRepository) Delete(db *gorm.DB, id int64) {\n101: \tdb.Delete(&models.LevelConfig{}, \"id = ?\", id)\n102: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/link_repository.go",
+    "line": 86,
+    "name": "Delete",
+    "source": "86: func (r *linkRepository) Delete(db *gorm.DB, id int64) {\n87: \tdb.Delete(&models.Link{}, \"id = ?\", id)\n88: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/message_repository.go",
+    "line": 86,
+    "name": "Delete",
+    "source": "86: func (r *messageRepository) Delete(db *gorm.DB, id int64) {\n87: \tdb.Delete(&models.Message{}, \"id = ?\", id)\n88: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/migration_repository.go",
+    "line": 100,
+    "name": "Delete",
+    "source": "100: func (r *migrationRepository) Delete(db *gorm.DB, id int64) {\n101: \tdb.Delete(&models.Migration{}, \"id = ?\", id)\n102: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/operate_log_repository.go",
+    "line": 90,
+    "name": "Delete",
+    "source": "90: func (r *operateLogRepository) Delete(db *gorm.DB, id int64) {\n91: \tdb.Delete(&models.OperateLog{}, \"id = ?\", id)\n92: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/permission_repository.go",
+    "line": 81,
+    "name": "Delete",
+    "source": "81: func (r *permissionRepository) Delete(db *gorm.DB, id int64) {\n82: \tdb.Delete(&models.Permission{}, \"id = ?\", id)\n83: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/role_permission_repository.go",
+    "line": 77,
+    "name": "Delete",
+    "source": "77: func (r *rolePermissionRepository) Delete(db *gorm.DB, id int64) {\n78: \tdb.Delete(&models.RolePermission{}, \"id = ?\", id)\n79: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/role_repository.go",
+    "line": 100,
+    "name": "Delete",
+    "source": "100: func (r *roleRepository) Delete(db *gorm.DB, id int64) {\n101: \tdb.Delete(&models.Role{}, \"id = ?\", id)\n102: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/sms_code_repository.go",
+    "line": 100,
+    "name": "Delete",
+    "source": "100: func (r *smsCodeRepository) Delete(db *gorm.DB, id int64) {\n101: \tdb.Delete(&models.SmsCode{}, \"id = ?\", id)\n102: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/sys_config_repository.go",
+    "line": 86,
+    "name": "Delete",
+    "source": "86: func (r *sysConfigRepository) Delete(db *gorm.DB, id int64) {\n87: \tdb.Delete(&models.SysConfig{}, \"id = ?\", id)\n88: }\n89: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/tag_repository.go",
+    "line": 92,
+    "name": "Delete",
+    "source": "92: func (r *tagRepository) Delete(db *gorm.DB, id int64) {\n93: \tdb.Delete(&models.Tag{}, \"id = ?\", id)\n94: }\n95: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/task_config_repository.go",
+    "line": 112,
+    "name": "Delete",
+    "source": "112: func (r *taskConfigRepository) Delete(db *gorm.DB, id int64) {\n113: \tdb.Delete(&models.TaskConfig{}, \"id = ?\", id)\n114: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/third_user_repository.go",
+    "line": 101,
+    "name": "Delete",
+    "source": "101: func (r *thirdUserRepository) Delete(db *gorm.DB, id int64) {\n102: \tdb.Delete(&models.ThirdUser{}, \"id = ?\", id)\n103: }\n104: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/topic_repository.go",
+    "line": 100,
+    "name": "Delete",
+    "source": "100: func (r *topicRepository) Delete(db *gorm.DB, id int64) {\n101: \tdb.Delete(&models.Topic{}, \"id = ?\", id)\n102: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/topic_tag_repository.go",
+    "line": 87,
+    "name": "Delete",
+    "source": "87: func (r *topicTagRepository) Delete(db *gorm.DB, id int64) {\n88: \tdb.Delete(&models.TopicTag{}, \"id = ?\", id)\n89: }\n90: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/user_badge_repository.go",
+    "line": 100,
+    "name": "Delete",
+    "source": "100: func (r *userBadgeRepository) Delete(db *gorm.DB, id int64) {\n101: \tdb.Delete(&models.UserBadge{}, \"id = ?\", id)\n102: }\n103: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/user_exp_log_repository.go",
+    "line": 100,
+    "name": "Delete",
+    "source": "100: func (r *userExpLogRepository) Delete(db *gorm.DB, id int64) {\n101: \tdb.Delete(&models.UserExpLog{}, \"id = ?\", id)\n102: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/user_feed_repository.go",
+    "line": 90,
+    "name": "Delete",
+    "source": "90: func (r *userFeedRepository) Delete(db *gorm.DB, id int64) {\n91: \tdb.Delete(&models.UserFeed{}, \"id = ?\", id)\n92: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/user_follow_repository.go",
+    "line": 90,
+    "name": "Delete",
+    "source": "90: func (r *userFollowRepository) Delete(db *gorm.DB, id int64) {\n91: \tdb.Delete(&models.UserFollow{}, \"id = ?\", id)\n92: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/user_like_repository.go",
+    "line": 86,
+    "name": "Delete",
+    "source": "86: func (r *userLikeRepository) Delete(db *gorm.DB, id int64) {\n87: \tdb.Delete(&models.UserLike{}, \"id = ?\", id)\n88: }\n89: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/user_report_repository.go",
+    "line": 100,
+    "name": "Delete",
+    "source": "100: func (r *userReportRepository) Delete(db *gorm.DB, id int64) {\n101: \tdb.Delete(&models.UserReport{}, \"id = ?\", id)\n102: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/user_repository.go",
+    "line": 90,
+    "name": "Delete",
+    "source": "90: func (r *userRepository) Delete(db *gorm.DB, id int64) {\n91: \tdb.Delete(&models.User{}, \"id = ?\", id)\n92: }\n93: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/user_role_repository.go",
+    "line": 100,
+    "name": "Delete",
+    "source": "100: func (r *userRoleRepository) Delete(db *gorm.DB, id int64) {\n101: \tdb.Delete(&models.UserRole{}, \"id = ?\", id)\n102: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/user_score_log_repository.go",
+    "line": 86,
+    "name": "Delete",
+    "source": "86: func (r *userScoreLogRepository) Delete(db *gorm.DB, id int64) {\n87: \tdb.Delete(&models.UserScoreLog{}, \"id = ?\", id)\n88: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/user_task_event_repository.go",
+    "line": 100,
+    "name": "Delete",
+    "source": "100: func (r *userTaskEventRepository) Delete(db *gorm.DB, id int64) {\n101: \tdb.Delete(&models.UserTaskEvent{}, \"id = ?\", id)\n102: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/user_task_log_repository.go",
+    "line": 100,
+    "name": "Delete",
+    "source": "100: func (r *userTaskLogRepository) Delete(db *gorm.DB, id int64) {\n101: \tdb.Delete(&models.UserTaskLog{}, \"id = ?\", id)\n102: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/user_token_repository.go",
+    "line": 93,
+    "name": "Delete",
+    "source": "93: func (r *userTokenRepository) Delete(db *gorm.DB, id int64) {\n94: \tdb.Delete(&models.UserToken{}, \"id = ?\", id)\n95: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/vote_option_repository.go",
+    "line": 100,
+    "name": "Delete",
+    "source": "100: func (r *voteOptionRepository) Delete(db *gorm.DB, id int64) {\n101: \tdb.Delete(&models.VoteOption{}, \"id = ?\", id)\n102: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/vote_record_repository.go",
+    "line": 100,
+    "name": "Delete",
+    "source": "100: func (r *voteRecordRepository) Delete(db *gorm.DB, id int64) {\n101: \tdb.Delete(&models.VoteRecord{}, \"id = ?\", id)\n102: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/repositories/vote_repository.go",
+    "line": 100,
+    "name": "Delete",
+    "source": "100: func (r *voteRepository) Delete(db *gorm.DB, id int64) {\n101: \tdb.Delete(&models.Vote{}, \"id = ?\", id)\n102: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/article_service.go",
+    "line": 76,
+    "name": "Delete",
+    "source": "76: func (s *articleService) Delete(id int64) error {\n77: \terr := repositories.ArticleRepository.UpdateColumn(sqls.DB(), id, \"status\", constants.StatusDeleted)\n78: \tif err == nil {\n79: \t\tArticleTagService.DeleteByArticleId(id)\n80: \t\t_ = search.DeleteArticleIndex(id)\n81: \t}\n82: \treturn err\n83: }\n84: \n85: // 根据文章编号批量获取文章"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/check_in_service.go",
+    "line": 73,
+    "name": "Delete",
+    "source": "73: func (s *checkInService) Delete(id int64) {\n74: \trepositories.CheckInRepository.Delete(sqls.DB(), id)\n75: }\n76: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/comment_service.go",
+    "line": 82,
+    "name": "Delete",
+    "source": "82: func (s *commentService) Delete(id int64) error {\n83: \tcomment := s.Get(id)\n84: \tif comment == nil || comment.Status == constants.StatusDeleted {\n85: \t\treturn nil\n86: \t}\n87: \tif err := repositories.CommentRepository.UpdateColumn(sqls.DB(), id, \"status\", constants.StatusDeleted); err != nil {\n88: \t\treturn err\n89: \t}\n90: \t// 用户跟帖计数 -1\n91: \tUserService.DecrCommentCount(comment.UserId)\n92: \treturn nil\n93: }\n94: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/dict_service.go",
+    "line": 67,
+    "name": "Delete",
+    "source": "67: func (s *dictService) Delete(id int64) {\n68: \trepositories.DictRepository.Delete(sqls.DB(), id)\n69: }\n70: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/dict_type_service.go",
+    "line": 65,
+    "name": "Delete",
+    "source": "65: func (s *dictTypeService) Delete(id int64) {\n66: \trepositories.DictTypeRepository.Delete(sqls.DB(), id)\n67: }\n68: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/email_code_service.go",
+    "line": 65,
+    "name": "Delete",
+    "source": "65: func (s *emailCodeService) Delete(id int64) {\n66: \trepositories.EmailCodeRepository.Delete(sqls.DB(), id)\n67: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/email_log_service.go",
+    "line": 65,
+    "name": "Delete",
+    "source": "65: func (s *emailLogService) Delete(id int64) {\n66: \trepositories.EmailLogRepository.Delete(sqls.DB(), id)\n67: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/favorite_service.go",
+    "line": 67,
+    "name": "Delete",
+    "source": "67: func (s *favoriteService) Delete(id int64) {\n68: \trepositories.FavoriteRepository.Delete(sqls.DB(), id)\n69: }\n70: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/forbidden_word_service.go",
+    "line": 86,
+    "name": "Delete",
+    "source": "86: func (s *forbiddenWordService) Delete(id int64) {\n87: \trepositories.ForbiddenWordRepository.Delete(sqls.DB(), id)\n88: \tcache.ForbiddenWordCache.Invalidate()\n89: }\n90: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/link_service.go",
+    "line": 63,
+    "name": "Delete",
+    "source": "63: func (s *linkService) Delete(id int64) {\n64: \trepositories.LinkRepository.Delete(sqls.DB(), id)\n65: }\n66: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/message_service.go",
+    "line": 79,
+    "name": "Delete",
+    "source": "79: func (s *messageService) Delete(id int64) {\n80: \trepositories.MessageRepository.Delete(sqls.DB(), id)\n81: }\n82: \n83: // GetUnReadCount 获取未读消息数量"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/migration_service.go",
+    "line": 65,
+    "name": "Delete",
+    "source": "65: func (s *migrationService) Delete(id int64) {\n66: \trepositories.MigrationRepository.Delete(sqls.DB(), id)\n67: }\n68: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/operate_log_service.go",
+    "line": 69,
+    "name": "Delete",
+    "source": "69: func (s *operateLogService) Delete(id int64) {\n70: \trepositories.OperateLogRepository.Delete(sqls.DB(), id)\n71: }\n72: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/role_service.go",
+    "line": 79,
+    "name": "Delete",
+    "source": "79: func (s *roleService) Delete(id int64) {\n80: \trepositories.RoleRepository.Delete(sqls.DB(), id)\n81: }\n82: "
+  },
+  {
+    "packet_id": "RV-091",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/seo_sitemap_service.go",
+    "line": 395,
+    "name": "seoSitemapLastMod",
+    "source": "395: func seoSitemapLastMod(timestamp int64) string {\n396: \tif timestamp <= 0 {\n397: \t\treturn \"\"\n398: \t}\n399: \treturn time.UnixMilli(timestamp).UTC().Format(\"2006-01-02\")\n400: }\n401: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/sms_code_service.go",
+    "line": 72,
+    "name": "Delete",
+    "source": "72: func (s *smsCodeService) Delete(id int64) {\n73: \trepositories.SmsCodeRepository.Delete(sqls.DB(), id)\n74: }\n75: \n76: type SmsCode struct {\n77: \tCode  string\n78: \tPhone string\n79: }\n80: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/third_user_service.go",
+    "line": 78,
+    "name": "Delete",
+    "source": "78: func (s *thirdUserService) Delete(id int64) {\n79: \trepositories.ThirdUserRepository.Delete(sqls.DB(), id)\n80: }\n81: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/topic_service.go",
+    "line": 86,
+    "name": "Delete",
+    "source": "86: func (s *topicService) Delete(topicId, deleteUserId int64, r *http.Request) error {\n87: \ttopic := s.Get(topicId)\n88: \tif topic == nil {\n89: \t\treturn nil\n90: \t}\n91: \terr := sqls.WithTransaction(func(ctx *sqls.TxContext) error {\n92: \t\t// 问答帖未采纳答案即被删除时，将悬赏积分退还给发帖人\n93: \t\tif topic.Type == constants.TopicTypeQA && topic.BountyScore > 0 && topic.AcceptedCommentId == 0 {\n94: \t\t\tif err := UserService.AddScoreTx(ctx, topic.UserId, topic.BountyScore, constants.SourceTypeQaBountyRefund,\n95: \t\t\t\tstrconv.FormatInt(topic.Id, 10), locales.Get(\"topic.bounty_refund\")); err != nil {\n96: \t\t\t\treturn err\n97: \t\t\t}\n98: \t\t}\n99: \t\tif err := repositories.TopicRepository.UpdateColumn(ctx.Tx, topicId, \"status\", constants.StatusDeleted); err != nil {\n100: \t\t\treturn err\n101: \t\t}\n102: \t\t// 话题标签软删除\n103: \t\tif err := TopicTagService.DeleteByTopicId(ctx, topicId); err != nil {\n104: \t\t\treturn err\n105: \t\t}\n106: \t\t// 附件软删除（同一事务内执行，避免 SQLite 卡住）\n107: \t\tif err := AttachmentService.SoftDeleteByTopicId(ctx, topicId); err != nil {\n108: \t\t\treturn err\n109: \t\t}\n110: \t\t// 用户发帖计数 -1（仅当帖子此前处于已发布状态才计入过数量）\n111: \t\tif topic.Status == constants.StatusOk {\n112: \t\t\tif err := UserService.DecrTopicCount(ctx, topic.UserId); err != nil {\n113: \t\t\t\treturn err\n114: \t\t\t}\n115: \t\t}\n116: \t\treturn nil\n117: \t})\n118: \tif err != nil {\n119: \t\treturn err\n120: \t}\n121: \tsearch.DeleteTopicIndex(topicId)\n122: \tevent.Send(event.TopicDeleteEvent{\n123: \t\tUserId:       topic.UserId,\n124: \t\tTopicId:      topic.Id,\n125: \t\tDeleteUserId: deleteUserId,\n126: \t})\n127: \treturn nil\n128: }\n129: \n130: // Undelete 取消删除"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/user_exp_log_service.go",
+    "line": 65,
+    "name": "Delete",
+    "source": "65: func (s *userExpLogService) Delete(id int64) {\n66: \trepositories.UserExpLogRepository.Delete(sqls.DB(), id)\n67: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/user_feed_service.go",
+    "line": 65,
+    "name": "Delete",
+    "source": "65: func (s *userFeedService) Delete(id int64) {\n66: \trepositories.UserFeedRepository.Delete(sqls.DB(), id)\n67: }\n68: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/user_follow_service.go",
+    "line": 71,
+    "name": "Delete",
+    "source": "71: func (s *userFollowService) Delete(id int64) {\n72: \trepositories.UserFollowRepository.Delete(sqls.DB(), id)\n73: }\n74: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/user_like_service.go",
+    "line": 67,
+    "name": "Delete",
+    "source": "67: func (s *userLikeService) Delete(id int64) {\n68: \trepositories.UserLikeRepository.Delete(sqls.DB(), id)\n69: }\n70: \n71: // 统计数量"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/user_report_service.go",
+    "line": 65,
+    "name": "Delete",
+    "source": "65: func (s *userReportService) Delete(id int64) {\n66: \trepositories.UserReportRepository.Delete(sqls.DB(), id)\n67: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/user_role_service.go",
+    "line": 60,
+    "name": "Delete",
+    "source": "60: func (s *userRoleService) Delete(id int64) {\n61: \trepositories.UserRoleRepository.Delete(sqls.DB(), id)\n62: }\n63: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/user_score_log_service.go",
+    "line": 61,
+    "name": "Delete",
+    "source": "61: func (s *userScoreLogService) Delete(id int64) {\n62: \trepositories.UserScoreLogRepository.Delete(sqls.DB(), id)\n63: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/user_service.go",
+    "line": 110,
+    "name": "Delete",
+    "source": "110: func (s *userService) Delete(id int64) {\n111: \trepositories.UserRepository.Delete(sqls.DB(), id)\n112: \tcache.UserCache.Invalidate(id)\n113: \t_ = search.DeleteUserIndex(id)\n114: }\n115: \n116: // Scan 扫描"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/user_task_event_service.go",
+    "line": 65,
+    "name": "Delete",
+    "source": "65: func (s *userTaskEventService) Delete(id int64) {\n66: \trepositories.UserTaskEventRepository.Delete(sqls.DB(), id)\n67: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/user_task_log_service.go",
+    "line": 65,
+    "name": "Delete",
+    "source": "65: func (s *userTaskLogService) Delete(id int64) {\n66: \trepositories.UserTaskLogRepository.Delete(sqls.DB(), id)\n67: }"
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/vote_option_service.go",
+    "line": 65,
+    "name": "Delete",
+    "source": "65: func (s *voteOptionService) Delete(id int64) {\n66: \trepositories.VoteOptionRepository.Delete(sqls.DB(), id)\n67: }\n68: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/vote_record_service.go",
+    "line": 65,
+    "name": "Delete",
+    "source": "65: func (s *voteRecordService) Delete(id int64) {\n66: \trepositories.VoteRecordRepository.Delete(sqls.DB(), id)\n67: }\n68: "
+  },
+  {
+    "packet_id": "RV-060",
+    "repository": "mlogclub/bbs-go",
+    "file": "internal/services/vote_service.go",
+    "line": 78,
+    "name": "Delete",
+    "source": "78: func (s *voteService) Delete(id int64) {\n79: \trepositories.VoteRepository.Delete(sqls.DB(), id)\n80: }\n81: "
+  },
+  {
+    "packet_id": "RV-102",
+    "repository": "flipped-aurora/gin-vue-admin",
+    "file": "server/initialize/ensure_tables.go",
+    "line": 22,
+    "name": "InitializerName",
+    "source": "22: func (e *ensureTables) InitializerName() string {\n23: \treturn \"ensure_tables_created\"\n24: }"
+  },
+  {
+    "packet_id": "RV-065",
+    "repository": "flipped-aurora/gin-vue-admin",
+    "file": "server/service/system/sys_authority.go",
+    "line": 316,
+    "name": "findChildrenAuthority",
+    "source": "316: func (authorityService *AuthorityService) findChildrenAuthority(authority *system.SysAuthority) (err error) {\n317: \terr = global.GVA_DB.Preload(\"DataAuthorityId\").Where(\"parent_id = ?\", authority.AuthorityId).Find(&authority.Children).Error\n318: \tif len(authority.Children) > 0 {\n319: \t\tfor k := range authority.Children {\n320: \t\t\terr = authorityService.findChildrenAuthority(&authority.Children[k])\n321: \t\t}\n322: \t}\n323: \treturn err\n324: }\n325: "
+  },
+  {
+    "packet_id": "RV-099",
+    "repository": "flipped-aurora/gin-vue-admin",
+    "file": "server/service/system/sys_version.go",
+    "line": 104,
+    "name": "createMenusRecursively",
+    "source": "104: func (sysVersionService *SysVersionService) createMenusRecursively(tx *gorm.DB, menus []system.SysBaseMenu, parentId uint) error {\n105: \tfor _, menu := range menus {\n106: \t\t// 检查菜单是否已存在\n107: \t\tvar existingMenu system.SysBaseMenu\n108: \t\tif err := tx.Where(\"name = ? AND path = ?\", menu.Name, menu.Path).First(&existingMenu).Error; err == nil {\n109: \t\t\t// 菜单已存在，使用现有菜单ID继续处理子菜单\n110: \t\t\tif len(menu.Children) > 0 {\n111: \t\t\t\tif err := sysVersionService.createMenusRecursively(tx, menu.Children, existingMenu.ID); err != nil {\n112: \t\t\t\t\treturn err\n113: \t\t\t\t}\n114: \t\t\t}\n115: \t\t\tcontinue\n116: \t\t}\n117: \n118: \t\t// 保存参数和按钮数据，稍后处理\n119: \t\tparameters := menu.Parameters\n120: \t\tmenuBtns := menu.MenuBtn\n121: \t\tchildren := menu.Children\n122: \n123: \t\t// 创建新菜单（不包含关联数据）\n124: \t\tnewMenu := system.SysBaseMenu{\n125: \t\t\tParentId:  parentId,\n126: \t\t\tPath:      menu.Path,\n127: \t\t\tName:      menu.Name,\n128: \t\t\tHidden:    menu.Hidden,\n129: \t\t\tComponent: menu.Component,\n130: \t\t\tSort:      menu.Sort,\n131: \t\t\tMeta:      menu.Meta,\n132: \t\t}\n133: \n134: \t\tif err := tx.Create(&newMenu).Error; err != nil {\n135: \t\t\treturn err\n136: \t\t}\n137: \n138: \t\t// 创建参数\n139: \t\tif len(parameters) > 0 {\n140: \t\t\tfor _, param := range parameters {\n141: \t\t\t\tnewParam := system.SysBaseMenuParameter{\n142: \t\t\t\t\tSysBaseMenuID: newMenu.ID,\n143: \t\t\t\t\tType:          param.Type,\n144: \t\t\t\t\tKey:           param.Key,\n145: \t\t\t\t\tValue:         param.Value,\n146: \t\t\t\t}\n147: \t\t\t\tif err := tx.Create(&newParam).Error; err != nil {\n148: \t\t\t\t\treturn err\n149: \t\t\t\t}\n150: \t\t\t}\n151: \t\t}\n152: \n153: \t\t// 创建菜单按钮\n154: \t\tif len(menuBtns) > 0 {\n155: \t\t\tfor _, btn := range menuBtns {\n156: \t\t\t\tnewBtn := system.SysBaseMenuBtn{\n157: \t\t\t\t\tSysBaseMenuID: newMenu.ID,\n158: \t\t\t\t\tName:          btn.Name,\n159: \t\t\t\t\tDesc:          btn.Desc,\n160: \t\t\t\t}\n161: \t\t\t\tif err := tx.Create(&newBtn).Error; err != nil {\n162: \t\t\t\t\treturn err\n163: \t\t\t\t}\n164: \t\t\t}\n165: \t\t}\n166: \n167: \t\t// 递归处理子菜单\n168: \t\tif len(children) > 0 {\n169: \t\t\tif err := sysVersionService.createMenusRecursively(tx, children, newMenu.ID); err != nil {\n170: \t\t\t\treturn err\n171: \t\t\t}\n172: \t\t}\n173: \t}\n174: \treturn nil\n175: }\n176: \n177: // ImportApis 导入API数据"
+  },
+  {
+    "packet_id": "RV-102",
+    "repository": "flipped-aurora/gin-vue-admin",
+    "file": "server/source/example/file_upload_download.go",
+    "line": 36,
+    "name": "InitializerName",
+    "source": "36: func (i *initExaFileMysql) InitializerName() string {\n37: \treturn example.ExaFileUploadAndDownload{}.TableName()\n38: }\n39: "
+  },
+  {
+    "packet_id": "RV-102",
+    "repository": "flipped-aurora/gin-vue-admin",
+    "file": "server/source/system/api.go",
+    "line": 21,
+    "name": "InitializerName",
+    "source": "21: func (i *initApi) InitializerName() string {\n22: \treturn sysModel.SysApi{}.TableName()\n23: }\n24: "
+  },
+  {
+    "packet_id": "RV-102",
+    "repository": "flipped-aurora/gin-vue-admin",
+    "file": "server/source/system/api_ignore.go",
+    "line": 20,
+    "name": "InitializerName",
+    "source": "20: func (i *initApiIgnore) InitializerName() string {\n21: \treturn sysModel.SysIgnoreApi{}.TableName()\n22: }\n23: "
+  },
+  {
+    "packet_id": "RV-102",
+    "repository": "flipped-aurora/gin-vue-admin",
+    "file": "server/source/system/authorities_menus.go",
+    "line": 29,
+    "name": "InitializerName",
+    "source": "29: func (i *initMenuAuthority) InitializerName() string {\n30: \treturn \"sys_menu_authorities\"\n31: }\n32: "
+  },
+  {
+    "packet_id": "RV-102",
+    "repository": "flipped-aurora/gin-vue-admin",
+    "file": "server/source/system/authority.go",
+    "line": 37,
+    "name": "InitializerName",
+    "source": "37: func (i *initAuthority) InitializerName() string {\n38: \treturn sysModel.SysAuthority{}.TableName()\n39: }\n40: "
+  },
+  {
+    "packet_id": "RV-102",
+    "repository": "flipped-aurora/gin-vue-admin",
+    "file": "server/source/system/casbin.go",
+    "line": 37,
+    "name": "InitializerName",
+    "source": "37: func (i *initCasbin) InitializerName() string {\n38: \tvar entity adapter.CasbinRule\n39: \treturn entity.TableName()\n40: }\n41: "
+  },
+  {
+    "packet_id": "RV-102",
+    "repository": "flipped-aurora/gin-vue-admin",
+    "file": "server/source/system/dictionary.go",
+    "line": 36,
+    "name": "InitializerName",
+    "source": "36: func (i *initDict) InitializerName() string {\n37: \treturn sysModel.SysDictionary{}.TableName()\n38: }\n39: "
+  },
+  {
+    "packet_id": "RV-102",
+    "repository": "flipped-aurora/gin-vue-admin",
+    "file": "server/source/system/dictionary_detail.go",
+    "line": 37,
+    "name": "InitializerName",
+    "source": "37: func (i *initDictDetail) InitializerName() string {\n38: \treturn sysModel.SysDictionaryDetail{}.TableName()\n39: }\n40: "
+  },
+  {
+    "packet_id": "RV-102",
+    "repository": "flipped-aurora/gin-vue-admin",
+    "file": "server/source/system/excel_template.go",
+    "line": 20,
+    "name": "InitializerName",
+    "source": "20: func (i *initExcelTemplate) InitializerName() string {\n21: \treturn \"sys_export_templates\"\n22: }\n23: "
+  },
+  {
+    "packet_id": "RV-102",
+    "repository": "flipped-aurora/gin-vue-admin",
+    "file": "server/source/system/menu.go",
+    "line": 21,
+    "name": "InitializerName",
+    "source": "21: func (i *initMenu) InitializerName() string {\n22: \treturn SysBaseMenu{}.TableName()\n23: }\n24: "
+  },
+  {
+    "packet_id": "RV-102",
+    "repository": "flipped-aurora/gin-vue-admin",
+    "file": "server/source/system/user.go",
+    "line": 38,
+    "name": "InitializerName",
+    "source": "38: func (i *initUser) InitializerName() string {\n39: \treturn sysModel.SysUser{}.TableName()\n40: }\n41: "
+  },
+  {
+    "packet_id": "RV-068",
+    "repository": "flipped-aurora/gin-vue-admin",
+    "file": "server/utils/ast/import.go",
+    "line": 15,
+    "name": "NewImport",
+    "source": "15: func NewImport(importPath string) *Import {\n16: \treturn &Import{ImportPath: importPath}\n17: }\n18: "
+  },
+  {
+    "packet_id": "RV-066",
+    "repository": "knadh/listmonk",
+    "file": "cmd/campaigns.go",
+    "line": 810,
+    "name": "checkCampaignPerm",
+    "source": "810: func (a *App) checkCampaignPerm(types auth.PermType, id int, c echo.Context) error {\n811: \t// Get the authenticated user.\n812: \tuser := auth.GetUser(c)\n813: \n814: \tperm := auth.PermCampaignsGet\n815: \tif types&auth.PermTypeGet != 0 {\n816: \t\t// It's a get request and there's a blanket get all permission.\n817: \t\tif user.HasPerm(auth.PermCampaignsGetAll) {\n818: \t\t\treturn nil\n819: \t\t}\n820: \t} else {\n821: \t\t// It's a manage request and there's a blanket manage_all permission.\n822: \t\tif user.HasPerm(auth.PermCampaignsManageAll) {\n823: \t\t\treturn nil\n824: \t\t}\n825: \n826: \t\tperm = auth.PermCampaignsManage\n827: \t}\n828: \n829: \t// There are no *_all campaign permissions. Instead, check if the user access\n830: \t// blanket get_all/manage_all list permissions. If yes, then the user can access\n831: \t// all campaigns. If there are no *_all permissions, then ensure that the\n832: \t// campaign belongs to the lists that the user has access to.\n833: \tif hasAllPerm, permittedListIDs := user.GetPermittedLists(auth.PermTypeGet | auth.PermTypeManage); !hasAllPerm {\n834: \t\tif ok, err := a.core.CampaignHasLists(id, permittedListIDs); err != nil {\n835: \t\t\treturn err\n836: \t\t} else if !ok {\n837: \t\t\treturn echo.NewHTTPError(http.StatusForbidden,\n838: \t\t\t\ta.i18n.Ts(\"globals.messages.permissionDenied\", \"name\", perm))\n839: \t\t}\n840: \t}\n841: \n842: \treturn nil\n843: }\n844: \n845: // canEditCampaign returns true if a campaign is in a status where updating\n846: // its properties is allowed."
+  },
+  {
+    "packet_id": "RV-103",
+    "repository": "knadh/listmonk",
+    "file": "internal/manager/pipe.go",
+    "line": 161,
+    "name": "Stop",
+    "source": "161: func (p *pipe) Stop(withErrors bool) {\n162: \t// Already stopped.\n163: \tif p.stopped.Load() {\n164: \t\treturn\n165: \t}\n166: \n167: \tif withErrors {\n168: \t\tp.withErrors.Store(true)\n169: \t}\n170: \n171: \tp.stopped.Store(true)\n172: }\n173: \n174: // newMessage returns a campaign message while internally incrementing the\n175: // number of messages in the pipe wait group so that the status of every\n176: // message can be atomically tracked."
+  },
+  {
+    "packet_id": "RV-103",
+    "repository": "knadh/listmonk",
+    "file": "internal/subimporter/importer.go",
+    "line": 367,
+    "name": "Stop",
+    "source": "367: func (s *Session) Stop() {\n368: \tclose(s.subQueue)\n369: }\n370: \n371: // ExtractZIP takes a ZIP file's path and extracts all .csv files in it to\n372: // a temporary directory, and returns the name of the temp directory and the\n373: // list of extracted .csv files."
+  },
+  {
+    "packet_id": "RV-103",
+    "repository": "knadh/listmonk",
+    "file": "internal/subimporter/importer.go",
+    "line": 592,
+    "name": "Stop",
+    "source": "592: func (im *Importer) Stop() {\n593: \tif im.getStatus() != StatusImporting {\n594: \t\tim.Lock()\n595: \t\tim.status = Status{Status: StatusNone}\n596: \t\tim.Unlock()\n597: \n598: \t\treturn\n599: \t}\n600: \n601: \tselect {\n602: \tcase im.stop <- true:\n603: \t\tim.setStatus(StatusStopping)\n604: \tdefault:\n605: \t}\n606: }\n607: \n608: // SanitizeEmail validates and sanitizes an e-mail string and returns the\n609: // canonical (lowercased, trimmed) address. Domain allowlist/blocklist rules\n610: // are enforced on top of the bare-address validation in utils.SanitizeEmail."
+  },
+  {
+    "packet_id": "RV-070",
+    "repository": "writefreely/writefreely",
+    "file": "activitypub.go",
+    "line": 949,
+    "name": "federatePost",
+    "source": "949: func federatePost(app *App, p *PublicPost, collID int64, isUpdate bool) error {\n950: \t// If app is private, do not federate\n951: \tif app.cfg.App.Private {\n952: \t\treturn nil\n953: \t}\n954: \n955: \t// Do not federate posts from private or protected blogs\n956: \tif p.Collection.Visibility == CollPrivate || p.Collection.Visibility == CollProtected {\n957: \t\treturn nil\n958: \t}\n959: \n960: \tif debugging {\n961: \t\tif isUpdate {\n962: \t\t\tlog.Info(\"Federating updated post!\")\n963: \t\t} else {\n964: \t\t\tlog.Info(\"Federating new post!\")\n965: \t\t}\n966: \t}\n967: \n968: \tactor := p.Collection.PersonObject(collID)\n969: \tna := p.ActivityObject(app)\n970: \n971: \t// Add followers\n972: \tp.Collection.ID = collID\n973: \tfollowers, err := app.db.GetAPFollowers(&p.Collection.Collection)\n974: \tif err != nil {\n975: \t\tlog.Error(\"Couldn't post! %v\", err)\n976: \t\treturn err\n977: \t}\n978: \tlog.Info(\"Followers for %d: %+v\", collID, followers)\n979: \n980: \tinboxes := map[string][]string{}\n981: \tfor _, f := range *followers {\n982: \t\tinbox := f.SharedInbox\n983: \t\tif inbox == \"\" {\n984: \t\t\tinbox = f.Inbox\n985: \t\t}\n986: \t\tif _, ok := inboxes[inbox]; ok {\n987: \t\t\t// check if we're already sending to this shared inbox\n988: \t\t\tinboxes[inbox] = append(inboxes[inbox], f.ActorID)\n989: \t\t} else {\n990: \t\t\t// add the new shared inbox to the list\n991: \t\t\tinboxes[inbox] = []string{f.ActorID}\n992: \t\t}\n993: \t}\n994: \n995: \tvar activity *activitystreams.Activity\n996: \t// for each one of the shared inboxes\n997: \tfor si, instFolls := range inboxes {\n998: \t\t// add all followers from that instance\n999: \t\t// to the CC field\n1000: \t\tna.CC = []string{}\n1001: \t\tna.CC = append(na.CC, instFolls...)\n1002: \t\t// create a new \"Create\" activity\n1003: \t\t// with our article as object\n1004: \t\tlabel := \"Create\"\n1005: \t\tif isUpdate {\n1006: \t\t\tlabel = \"Update\"\n1007: \t\t\tna.Updated = &p.Updated\n1008: \t\t\tactivity = activitystreams.NewUpdateActivity(na)\n1009: \t\t} else {\n1010: \t\t\tactivity = activitystreams.NewCreateActivity(na)\n1011: \t\t\tactivity.To = na.To\n1012: \t\t\tactivity.CC = na.CC\n1013: \t\t}\n1014: \t\t// and post it to that sharedInbox\n1015: \t\tif debugging {\n1016: \t\t\tlogOutgoingActivity(label, activity)\n1017: \t\t}\n1018: \t\terr = makeActivityPost(app.cfg.App.Host, actor, si, activity)\n1019: \t\tif err != nil {\n1020: \t\t\tlog.Error(\"Couldn't post! %v\", err)\n1021: \t\t}\n1022: \t}\n1023: \n1024: \t// re-create the object so that the CC list gets reset and has\n1025: \t// the mentioned users. This might seem wasteful but the code is\n1026: \t// cleaner than adding the mentioned users to CC here instead of\n1027: \t// in p.ActivityObject()\n1028: \tna = p.ActivityObject(app)\n1029: \tfor _, tag := range na.Tag {\n1030: \t\tif tag.Type == \"Mention\" {\n1031: \t\t\tactivity = activitystreams.NewCreateActivity(na)\n1032: \t\t\tactivity.To = na.To\n1033: \t\t\tactivity.CC = na.CC\n1034: \t\t\t// This here might be redundant in some cases as we might have already\n1035: \t\t\t// sent this to the sharedInbox of this instance above, but we need too\n1036: \t\t\t// much logic to catch this at the expense of the odd extra request.\n1037: \t\t\t// I don't believe we'd ever have too many mentions in a single post that this\n1038: \t\t\t// could become a burden.\n1039: \t\t\tremoteUser, err := getRemoteUser(app, tag.HRef)\n1040: \t\t\tif err != nil {\n1041: \t\t\t\tlog.Error(\"Unable to find remote user %s. Skipping: %v\", tag.HRef, err)\n1042: \t\t\t\tcontinue\n1043: \t\t\t}\n1044: \t\t\terr = makeActivityPost(app.cfg.App.Host, actor, remoteUser.Inbox, activity)\n1045: \t\t\tif err != nil {\n1046: \t\t\t\tlog.Error(\"Couldn't post! %v\", err)\n1047: \t\t\t}\n1048: \t\t}\n1049: \t}\n1050: \n1051: \treturn nil\n1052: }\n1053: "
+  },
+  {
+    "packet_id": "RV-079",
+    "repository": "writefreely/writefreely",
+    "file": "database.go",
+    "line": 1291,
+    "name": "GetPostsCount",
+    "source": "1291: func (db *datastore) GetPostsCount(c *CollectionObj, includeFuture bool) error {\n1292: \tvar count int64\n1293: \ttimeCondition := \"\"\n1294: \tif !includeFuture {\n1295: \t\ttimeCondition = \"AND created <= \" + db.now()\n1296: \t}\n1297: \terr := db.QueryRow(\"SELECT COUNT(*) FROM posts WHERE collection_id = ? AND pinned_position IS NULL \"+timeCondition, c.ID).Scan(&count)\n1298: \tswitch {\n1299: \tcase err == sql.ErrNoRows:\n1300: \t\tc.TotalPosts = 0\n1301: \tcase err != nil:\n1302: \t\tlog.Error(\"Failed selecting from collections: %v\", err)\n1303: \t\tc.TotalPosts = 0\n1304: \t\treturn err\n1305: \t}\n1306: \n1307: \tc.TotalPosts = int(count)\n1308: \treturn nil\n1309: }\n1310: \n1311: // GetPosts retrieves all posts for the given Collection.\n1312: // It will return future posts if `includeFuture` is true.\n1313: // It will include only standard (non-pinned) posts unless `includePinned` is true.\n1314: // TODO: change includeFuture to isOwner, since that's how it's used"
+  },
+  {
+    "packet_id": "RV-116",
+    "repository": "ArtalkJS/Artalk",
+    "file": "internal/artransfer/importer.go",
+    "line": 305,
+    "name": "prepareSite",
+    "source": "305: func prepareSite(tx *gorm.DB, targetSiteName string, targetSiteURLs string) (*entity.Site, error) {\n306: \tif targetSiteName == \"\" {\n307: \t\treturn nil, fmt.Errorf(\"target_site_name is required for prepareSite()`\")\n308: \t}\n309: \n310: \tsite := findSite(tx, targetSiteName)\n311: \n312: \t// Create site\n313: \tif site.IsEmpty() {\n314: \t\tsite = entity.Site{}\n315: \t\tsite.Name = targetSiteName\n316: \t\tsite.Urls = targetSiteURLs\n317: \n318: \t\tif err := dbSave(tx, &site); err != nil {\n319: \t\t\treturn nil, fmt.Errorf(\"failed to create site\")\n320: \t\t}\n321: \n322: \t\treturn &site, nil\n323: \t}\n324: \n325: \t// Edit existing site\n326: \toriginalURLs := strings.Split(site.Urls, \",\")\n327: \tnewURLs := []string{}\n328: \t{\n329: \t\ttargetURLsSpit := utils.SplitAndTrimSpace(targetSiteURLs, \",\")\n330: \t\tfor _, u := range targetURLsSpit {\n331: \t\t\tisInCurrentList := func(u string) bool {\n332: \t\t\t\tfor _, uu := range originalURLs {\n333: \t\t\t\t\tif uu == u {\n334: \t\t\t\t\t\treturn true\n335: \t\t\t\t\t}\n336: \t\t\t\t}\n337: \t\t\t\treturn false\n338: \t\t\t}\n339: \n340: \t\t\t// if target url item not exist in current site url list, then append to newURLs\n341: \t\t\tif !isInCurrentList(u) {\n342: \t\t\t\tnewURLs = append(newURLs, u)\n343: \t\t\t}\n344: \t\t}\n345: \t}\n346: \n347: \t// Update site urls\n348: \tif len(newURLs) > 0 {\n349: \t\tnewURLs = append(newURLs, originalURLs...) // Prepend new urls\n350: \t\tsite.Urls = strings.Join(newURLs, \",\")\n351: \n352: \t\tif err := dbSave(tx, &site); err != nil {\n353: \t\t\treturn nil, fmt.Errorf(\"failed to update site urls\")\n354: \t\t}\n355: \t}\n356: \n357: \treturn &site, nil\n358: }\n359: "
+  },
+  {
+    "packet_id": "RV-073",
+    "repository": "ArtalkJS/Artalk",
+    "file": "internal/dao/query_del.go",
+    "line": 103,
+    "name": "DelUser",
+    "source": "103: func (dao *Dao) DelUser(user *entity.User) error {\n104: \terr := dao.DB().Unscoped().Delete(&user).Error\n105: \tif err != nil {\n106: \t\treturn err\n107: \t}\n108: \n109: \t// Delete user comments\n110: \tvar comments []entity.Comment\n111: \tdao.DB().Where(\"user_id = ?\", user.ID).Find(&comments)\n112: \tfor _, c := range comments {\n113: \t\tdao.DelComment(&c)           // Delete parent comment\n114: \t\tdao.DelCommentChildren(c.ID) // Delete all child comments\n115: \t}\n116: \n117: \t// Delete user auth identities\n118: \tvar authIdentity []entity.AuthIdentity\n119: \tdao.DB().Where(\"user_id = ?\", user.ID).Find(&authIdentity)\n120: \tfor _, a := range authIdentity {\n121: \t\tdao.DelAuthIdentity(&a)\n122: \t}\n123: \n124: \t// Clear cache\n125: \tdao.CacheAction(func(cache *DaoCache) {\n126: \t\tcache.UserCacheDel(user)\n127: \t})\n128: \n129: \treturn nil\n130: }\n131: "
+  },
+  {
+    "packet_id": "RV-127",
+    "repository": "usememos/memos",
+    "file": "server/api/v1/user_service_memo_import.go",
+    "line": 195,
+    "name": "importMemo",
+    "source": "195: func (i *memoImporter) importMemo(record *memoexport.Memo) error {\n196: \tcontent, err := i.archive.Content(record)\n197: \tif err != nil {\n198: \t\treturn err\n199: \t}\n200: \tif len(content) > i.contentLengthLimit {\n201: \t\treturn errors.Errorf(\"content too long (max %d characters)\", i.contentLengthLimit)\n202: \t}\n203: \ttargetUID := record.UID\n204: \tif existing := i.existing[record.UID]; existing != nil {\n205: \t\tif existing.CreatorID == i.user.ID {\n206: \t\t\tswitch i.policy {\n207: \t\t\tcase v1pb.ImportMemosRequest_SKIP:\n208: \t\t\t\ti.resolved[record.UID] = existing\n209: \t\t\t\ti.report.Skipped++\n210: \t\t\t\treturn nil\n211: \t\t\tcase v1pb.ImportMemosRequest_REPLACE:\n212: \t\t\t\treturn i.replaceMemo(record, existing, content)\n213: \t\t\t}\n214: \t\t}\n215: \t\ttargetUID = shortuuid.New()\n216: \t}\n217: \treturn i.createMemo(record, targetUID, content)\n218: }\n219: "
+  },
+  {
+    "packet_id": "RV-081",
+    "repository": "usememos/memos",
+    "file": "store/db/postgres/memo_policy.go",
+    "line": 112,
+    "name": "readPostgresMemoSpaceState",
+    "source": "112: func readPostgresMemoSpaceState(ctx context.Context, tx *sql.Tx, spaceID, actorUserID int32) (bool, bool, error) {\n113: \tvar spaceExists, memberActive bool\n114: \tif err := tx.QueryRowContext(ctx, `SELECT\n115: \t\tEXISTS(SELECT 1 FROM space WHERE id = $1),\n116: \t\tEXISTS(SELECT 1 FROM space_member WHERE space_id = $1 AND user_id = $2\n117: \t\t\tAND status = 'ACTIVE' AND role IN ('ADMIN', 'USER'))`,\n118: \t\tspaceID, actorUserID).Scan(&spaceExists, &memberActive); err != nil {\n119: \t\treturn false, false, err\n120: \t}\n121: \treturn spaceExists, memberActive, nil\n122: }\n123: "
+  },
+  {
+    "packet_id": "RV-082",
+    "repository": "muety/wakapi",
+    "file": "services/duration.go",
+    "line": 118,
+    "name": "Regenerate",
+    "source": "118: func (srv *DurationService) Regenerate(user *models.User, forceAll bool) {\n119: \tif srv.pending.Contain(user.ID) {\n120: \t\tconfig.Log().Warn(\"skipping regeneration of durations for user, because already running\", \"user\", user.ID)\n121: \t\treturn\n122: \t}\n123: \tsrv.pending.Add(user.ID)\n124: \tdefer srv.pending.Delete(user.ID)\n125: \n126: \tvar from time.Time\n127: \tlatest, err := srv.repository.GetLatestByUser(user)\n128: \tif err == nil && latest != nil && !forceAll {\n129: \t\tfrom = latest.TimeEnd()\n130: \t}\n131: \n132: \tslog.Info(\"generating ephemeral durations for user up until now\", \"user\", user.ID, \"from\", from)\n133: \n134: \tdurations, err := srv.Get(from, time.Now(), user, nil, nil, forceAll)\n135: \tif err != nil {\n136: \t\tconfig.Log().Error(\"failed to regenerate ephemeral durations for user up until now\", \"user\", user.ID, \"error\", err)\n137: \t\treturn\n138: \t}\n139: \tif len(durations) > 0 && durations[0].Time.T().Before(from) && !forceAll {\n140: \t\tconfig.Log().Warn(\"got generated duration before requested min date\", \"user\", user.ID, \"time\", durations[0].Time.T(), \"group_hash\", durations[0].GroupHash, \"min_date\", from)\n141: \t}\n142: \n143: \tif forceAll {\n144: \t\tif err := srv.repository.DeleteByUser(user); err != nil {\n145: \t\t\tconfig.Log().Error(\"failed to delete old durations while generating ephemeral new ones\", \"user\", user.ID, \"error\", err)\n146: \t\t\treturn\n147: \t\t}\n148: \t}\n149: \n150: \tif err := srv.repository.InsertBatch(durations); err != nil {\n151: \t\tconfig.Log().Error(\"failed to persist new ephemeral durations for user\", \"user\", user.ID, \"error\", err)\n152: \t\treturn\n153: \t}\n154: }\n155: "
+  },
+  {
+    "packet_id": "RV-090",
+    "repository": "muety/wakapi",
+    "file": "services/housekeeping.go",
+    "line": 95,
+    "name": "WarmUserProjectStatsCache",
+    "source": "95: func (s *HousekeepingService) WarmUserProjectStatsCache(user *models.User) error {\n96: \tslog.Info(\"pre-warming project stats cache for user\", \"userID\", user.ID)\n97: \tif _, err := s.projectSrvc.GetUserProjectStats(user, time.Time{}, utils.BeginOfToday(time.Local), \"\", nil, true); err != nil {\n98: \t\tconfig.Log().Error(\"failed to pre-warm project stats cache\", \"userID\", user.ID, \"error\", err)\n99: \t}\n100: \treturn nil\n101: }\n102: "
+  },
+  {
+    "packet_id": "RV-087",
+    "repository": "zhenorzz/goploy",
+    "file": "cmd/server/task/monitor.go",
+    "line": 61,
+    "name": "monitorTask",
+    "source": "61: func monitorTask() {\n62: \tmonitors, err := model.Monitor{State: model.Enable}.GetAllByState()\n63: \tif err != nil && !errors.Is(err, sql.ErrNoRows) {\n64: \t\tlog.Error(\"get monitor list error, detail:\" + err.Error())\n65: \t}\n66: \tmonitorIDs := map[int64]struct{}{}\n67: \tfor _, m := range monitors {\n68: \t\tmonitorIDs[m.ID] = struct{}{}\n69: \t\tmonitorCache, ok := monitorCaches[m.ID]\n70: \t\tif !ok || monitorCache.itemEditedTime != m.UpdateTime {\n71: \t\t\tmonitorCache = MonitorCache{itemEditedTime: m.UpdateTime}\n72: \t\t}\n73: \n74: \t\tif monitorCache.silentCycle > 0 {\n75: \t\t\tmonitorCache.silentCycle++\n76: \t\t\tif monitorCache.silentCycle >= m.SilentCycle*60 {\n77: \t\t\t\tmonitorCache.silentCycle = 0\n78: \t\t\t}\n79: \t\t\tmonitorCaches[m.ID] = monitorCache\n80: \t\t\tcontinue\n81: \t\t}\n82: \n83: \t\tnow := time.Now().Unix()\n84: \n85: \t\tif int(now-monitorCache.time) < m.Second {\n86: \t\t\tcontinue\n87: \t\t}\n88: \n89: \t\tmonitorCache.time = now\n90: \n91: \t\tms := monitor.NewMonitorFromTarget(\n92: \t\t\tm.Type,\n93: \t\t\tm.Target,\n94: \t\t\tmonitor.WithNamespace(m.NamespaceID),\n95: \t\t\tmonitor.WithSuccessScript(m.SuccessServerID, m.SuccessScript),\n96: \t\t\tmonitor.WithFailScript(m.FailServerID, m.FailScript),\n97: \t\t)\n98: \n99: \t\tif err := ms.Check(); err != nil {\n100: \t\t\tmonitorErrorContent := err.Error()\n101: \t\t\tmonitorCache.errorTimes++\n102: \t\t\tlog.Error(\"m \" + m.Name + \" encounter error, \" + monitorErrorContent)\n103: \t\t\tif m.Times <= uint16(monitorCache.errorTimes) {\n104: \t\t\t\tif err := notify.Send(fmt.Sprintf(\"monitor%d\", m.ID), notify.UseByMonitor, notify.MonitorData{\n105: \t\t\t\t\tMonitor:  m,\n106: \t\t\t\t\tErrorMsg: monitorErrorContent,\n107: \t\t\t\t}, m.NotifyType, m.NotifyTarget); err != nil {\n108: \t\t\t\t\tlog.Error(\"m \" + m.Name + \" notify error, \" + err.Error())\n109: \t\t\t\t} else {\n110: \t\t\t\t\tmonitorCache.errorTimes = 0\n111: \t\t\t\t\tmonitorCache.silentCycle = 1\n112: \t\t\t\t\t_ = m.UpdateLatestErrorContent(monitorErrorContent)\n113: \t\t\t\t\tws.Send(ws.Data{\n114: \t\t\t\t\t\tType:    ws.TypeMonitor,\n115: \t\t\t\t\t\tMessage: monitorMessage{MonitorID: m.ID, ErrorContent: monitorErrorContent},\n116: \t\t\t\t\t})\n117: \t\t\t\t}\n118: \t\t\t}\n119: \t\t\tvar serverID int64\n120: \t\t\tvar se monitor.ScriptError\n121: \t\t\tif errors.As(err, &se) {\n122: \t\t\t\tserverID = se.ServerID\n123: \t\t\t}\n124: \n125: \t\t\tif err = ms.RunFailScript(serverID); err != nil {\n126: \t\t\t\tlog.Error(\"Failed to run fail script \" + err.Error())\n127: \t\t\t}\n128: \t\t} else {\n129: \t\t\tfor _, item := range ms.Target.Items {\n130: \t\t\t\tserverID, err := strconv.ParseInt(item, 10, 64)\n131: \t\t\t\tif err != nil {\n132: \t\t\t\t\terr = ms.RunSuccessScript(-1)\n133: \t\t\t\t} else {\n134: \t\t\t\t\terr = ms.RunSuccessScript(serverID)\n135: \t\t\t\t}\n136: \t\t\t\tif err != nil {\n137: \t\t\t\t\tlog.Error(\"Failed to run successful script \" + err.Error())\n138: \t\t\t\t}\n139: \n140: \t\t\t}\n141: \t\t\tmonitorCache.errorTimes = 0\n142: \n143: \t\t}\n144: \t\tmonitorCaches[m.ID] = monitorCache\n145: \t}\n146: \n147: \tfor cacheID := range monitorCaches {\n148: \t\tif _, ok := monitorIDs[cacheID]; !ok {\n149: \t\t\tdelete(monitorCaches, cacheID)\n150: \t\t}\n151: \t}\n152: }"
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/models/sys_api.go",
+    "line": 38,
+    "name": "Generate",
+    "source": "38: func (e *SysApi) Generate() models.ActiveRecord {\n39: \to := *e\n40: \treturn &o\n41: }\n42: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/models/sys_config.go",
+    "line": 23,
+    "name": "Generate",
+    "source": "23: func (e *SysConfig) Generate() models.ActiveRecord {\n24: \to := *e\n25: \treturn &o\n26: }\n27: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/models/sys_dept.go",
+    "line": 26,
+    "name": "Generate",
+    "source": "26: func (e *SysDept) Generate() models.ActiveRecord {\n27: \to := *e\n28: \treturn &o\n29: }\n30: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/models/sys_dict_data.go",
+    "line": 27,
+    "name": "Generate",
+    "source": "27: func (e *SysDictData) Generate() models.ActiveRecord {\n28: \to := *e\n29: \treturn &o\n30: }\n31: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/models/sys_dict_type.go",
+    "line": 21,
+    "name": "Generate",
+    "source": "21: func (e *SysDictType) Generate() models.ActiveRecord {\n22: \to := *e\n23: \treturn &o\n24: }\n25: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/models/sys_login_log.go",
+    "line": 36,
+    "name": "Generate",
+    "source": "36: func (e *SysLoginLog) Generate() models.ActiveRecord {\n37: \to := *e\n38: \treturn &o\n39: }\n40: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/models/sys_menu.go",
+    "line": 73,
+    "name": "Generate",
+    "source": "73: func (e *SysMenu) Generate() models.ActiveRecord {\n74: \to := *e\n75: \treturn &o\n76: }\n77: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/models/sys_opera_log.go",
+    "line": 44,
+    "name": "Generate",
+    "source": "44: func (e *SysOperaLog) Generate() models.ActiveRecord {\n45: \to := *e\n46: \treturn &o\n47: }\n48: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/models/sys_post.go",
+    "line": 23,
+    "name": "Generate",
+    "source": "23: func (e *SysPost) Generate() models.ActiveRecord {\n24: \to := *e\n25: \treturn &o\n26: }\n27: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/models/sys_role.go",
+    "line": 28,
+    "name": "Generate",
+    "source": "28: func (e *SysRole) Generate() models.ActiveRecord {\n29: \to := *e\n30: \treturn &o\n31: }\n32: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/models/sys_user.go",
+    "line": 36,
+    "name": "Generate",
+    "source": "36: func (e *SysUser) Generate() models.ActiveRecord {\n37: \to := *e\n38: \treturn &o\n39: }\n40: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_api.go",
+    "line": 41,
+    "name": "Generate",
+    "source": "41: func (s *SysApiInsertReq) Generate(model *models.SysApi) {\n42: \tmodel.Handle = s.Handle\n43: \tmodel.Title = s.Title\n44: \tmodel.Path = s.Path\n45: \tmodel.Type = s.Type\n46: \tmodel.Action = s.Action\n47: }\n48: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_api.go",
+    "line": 64,
+    "name": "Generate",
+    "source": "64: func (s *SysApiUpdateReq) Generate(model *models.SysApi) {\n65: \tif s.Id != 0 {\n66: \t\tmodel.Id = s.Id\n67: \t}\n68: \tmodel.Handle = s.Handle\n69: \tmodel.Title = s.Title\n70: \tmodel.Path = s.Path\n71: \tmodel.Type = s.Type\n72: \tmodel.Action = s.Action\n73: }\n74: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_config.go",
+    "line": 52,
+    "name": "Generate",
+    "source": "52: func (s *SysConfigControl) Generate(model *models.SysConfig) {\n53: \tif s.Id == 0 {\n54: \t\tmodel.Model = common.Model{Id: s.Id}\n55: \t}\n56: \tmodel.ConfigName = s.ConfigName\n57: \tmodel.ConfigKey = s.ConfigKey\n58: \tmodel.ConfigValue = s.ConfigValue\n59: \tmodel.ConfigType = s.ConfigType\n60: \tmodel.IsFrontend = s.IsFrontend\n61: \tmodel.Remark = s.Remark\n62: \n63: }\n64: \n65: // GetId 获取数据对应的ID"
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_config.go",
+    "line": 77,
+    "name": "Generate",
+    "source": "77: func (s *GetSetSysConfigReq) Generate(model *models.SysConfig) {\n78: \tmodel.ConfigValue = s.ConfigValue\n79: }\n80: \n81: type UpdateSetSysConfigReq map[string]string\n82: \n83: // SysConfigByKeyReq 根据Key获取配置\n84: type SysConfigByKeyReq struct {\n85: \tConfigKey string `uri:\"configKey\" search:\"type:contains;column:config_key;table:sys_config\"`\n86: }\n87: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_dept.go",
+    "line": 38,
+    "name": "Generate",
+    "source": "38: func (s *SysDeptInsertReq) Generate(model *models.SysDept) {\n39: \tif s.DeptId != 0 {\n40: \t\tmodel.DeptId = s.DeptId\n41: \t}\n42: \tmodel.DeptName = s.DeptName\n43: \tmodel.ParentId = s.ParentId\n44: \tmodel.DeptPath = s.DeptPath\n45: \tmodel.Sort = s.Sort\n46: \tmodel.Leader = s.Leader\n47: \tmodel.Phone = s.Phone\n48: \tmodel.Email = s.Email\n49: \tmodel.Status = s.Status\n50: }\n51: \n52: // GetId 获取数据对应的ID"
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_dept.go",
+    "line": 71,
+    "name": "Generate",
+    "source": "71: func (s *SysDeptUpdateReq) Generate(model *models.SysDept) {\n72: \tif s.DeptId != 0 {\n73: \t\tmodel.DeptId = s.DeptId\n74: \t}\n75: \tmodel.DeptName = s.DeptName\n76: \tmodel.ParentId = s.ParentId\n77: \tmodel.DeptPath = s.DeptPath\n78: \tmodel.Sort = s.Sort\n79: \tmodel.Leader = s.Leader\n80: \tmodel.Phone = s.Phone\n81: \tmodel.Email = s.Email\n82: \tmodel.Status = s.Status\n83: }\n84: \n85: // GetId 获取数据对应的ID"
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_dict_data.go",
+    "line": 42,
+    "name": "Generate",
+    "source": "42: func (s *SysDictDataInsertReq) Generate(model *models.SysDictData) {\n43: \tmodel.DictCode = s.Id\n44: \tmodel.DictSort = s.DictSort\n45: \tmodel.DictLabel = s.DictLabel\n46: \tmodel.DictValue = s.DictValue\n47: \tmodel.DictType = s.DictType\n48: \tmodel.CssClass = s.CssClass\n49: \tmodel.ListClass = s.ListClass\n50: \tmodel.IsDefault = s.IsDefault\n51: \tmodel.Status = s.Status\n52: \tmodel.Default = s.Default\n53: \tmodel.Remark = s.Remark\n54: }\n55: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_dict_data.go",
+    "line": 75,
+    "name": "Generate",
+    "source": "75: func (s *SysDictDataUpdateReq) Generate(model *models.SysDictData) {\n76: \tmodel.DictCode = s.Id\n77: \tmodel.DictSort = s.DictSort\n78: \tmodel.DictLabel = s.DictLabel\n79: \tmodel.DictValue = s.DictValue\n80: \tmodel.DictType = s.DictType\n81: \tmodel.CssClass = s.CssClass\n82: \tmodel.ListClass = s.ListClass\n83: \tmodel.IsDefault = s.IsDefault\n84: \tmodel.Status = s.Status\n85: \tmodel.Default = s.Default\n86: \tmodel.Remark = s.Remark\n87: }\n88: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_dict_type.go",
+    "line": 35,
+    "name": "Generate",
+    "source": "35: func (s *SysDictTypeInsertReq) Generate(model *models.SysDictType) {\n36: \tif s.Id != 0 {\n37: \t\tmodel.ID = s.Id\n38: \t}\n39: \tmodel.DictName = s.DictName\n40: \tmodel.DictType = s.DictType\n41: \tmodel.Status = s.Status\n42: \tmodel.Remark = s.Remark\n43: \n44: }\n45: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_dict_type.go",
+    "line": 59,
+    "name": "Generate",
+    "source": "59: func (s *SysDictTypeUpdateReq) Generate(model *models.SysDictType) {\n60: \tif s.Id != 0 {\n61: \t\tmodel.ID = s.Id\n62: \t}\n63: \tmodel.DictName = s.DictName\n64: \tmodel.DictType = s.DictType\n65: \tmodel.Status = s.Status\n66: \tmodel.Remark = s.Remark\n67: \n68: }\n69: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_menu.go",
+    "line": 43,
+    "name": "Generate",
+    "source": "43: func (s *SysMenuInsertReq) Generate(model *models.SysMenu) {\n44: \tif s.MenuId != 0 {\n45: \t\tmodel.MenuId = s.MenuId\n46: \t}\n47: \tmodel.MenuName = s.MenuName\n48: \tmodel.Title = s.Title\n49: \tmodel.Icon = s.Icon\n50: \tmodel.Path = s.Path\n51: \tmodel.Paths = s.Paths\n52: \tmodel.MenuType = s.MenuType\n53: \tmodel.Action = s.Action\n54: \tmodel.SysApi = s.SysApi\n55: \tmodel.Permission = s.Permission\n56: \tmodel.ParentId = s.ParentId\n57: \tmodel.NoCache = s.NoCache\n58: \tmodel.Breadcrumb = s.Breadcrumb\n59: \tmodel.Component = s.Component\n60: \tmodel.Sort = s.Sort\n61: \tmodel.Visible = s.Visible\n62: \tmodel.IsFrame = s.IsFrame\n63: \tif s.CreateBy != 0 {\n64: \t\tmodel.CreateBy = s.CreateBy\n65: \t}\n66: \tif s.UpdateBy != 0 {\n67: \t\tmodel.UpdateBy = s.UpdateBy\n68: \t}\n69: }\n70: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_menu.go",
+    "line": 97,
+    "name": "Generate",
+    "source": "97: func (s *SysMenuUpdateReq) Generate(model *models.SysMenu) {\n98: \tif s.MenuId != 0 {\n99: \t\tmodel.MenuId = s.MenuId\n100: \t}\n101: \tmodel.MenuName = s.MenuName\n102: \tmodel.Title = s.Title\n103: \tmodel.Icon = s.Icon\n104: \tmodel.Path = s.Path\n105: \tmodel.Paths = s.Paths\n106: \tmodel.MenuType = s.MenuType\n107: \tmodel.Action = s.Action\n108: \tmodel.SysApi = s.SysApi\n109: \tmodel.Permission = s.Permission\n110: \tmodel.ParentId = s.ParentId\n111: \tmodel.NoCache = s.NoCache\n112: \tmodel.Breadcrumb = s.Breadcrumb\n113: \tmodel.Component = s.Component\n114: \tmodel.Sort = s.Sort\n115: \tmodel.Visible = s.Visible\n116: \tmodel.IsFrame = s.IsFrame\n117: \tif s.CreateBy != 0 {\n118: \t\tmodel.CreateBy = s.CreateBy\n119: \t}\n120: \tif s.UpdateBy != 0 {\n121: \t\tmodel.UpdateBy = s.UpdateBy\n122: \t}\n123: }\n124: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_opera_log.go",
+    "line": 64,
+    "name": "Generate",
+    "source": "64: func (s *SysOperaLogControl) Generate() (*models.SysOperaLog, error) {\n65: \treturn &models.SysOperaLog{\n66: \t\tModel:         common.Model{Id: s.ID},\n67: \t\tTitle:         s.Title,\n68: \t\tBusinessType:  s.BusinessType,\n69: \t\tBusinessTypes: s.BusinessTypes,\n70: \t\tMethod:        s.Method,\n71: \t\tRequestMethod: s.RequestMethod,\n72: \t\tOperatorType:  s.OperatorType,\n73: \t\tOperName:      s.OperName,\n74: \t\tDeptName:      s.DeptName,\n75: \t\tOperUrl:       s.OperUrl,\n76: \t\tOperIp:        s.OperIp,\n77: \t\tOperLocation:  s.OperLocation,\n78: \t\tOperParam:     s.OperParam,\n79: \t\tStatus:        s.Status,\n80: \t\tOperTime:      s.OperTime,\n81: \t\tJsonResult:    s.JsonResult,\n82: \t\tRemark:        s.Remark,\n83: \t\tLatencyTime:   s.LatencyTime,\n84: \t\tUserAgent:     s.UserAgent,\n85: \t}, nil\n86: }\n87: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_post.go",
+    "line": 36,
+    "name": "Generate",
+    "source": "36: func (s *SysPostInsertReq) Generate(model *models.SysPost) {\n37: \tmodel.PostName = s.PostName\n38: \tmodel.PostCode = s.PostCode\n39: \tmodel.Sort = s.Sort\n40: \tmodel.Status = s.Status\n41: \tmodel.Remark = s.Remark\n42: \tif s.ControlBy.UpdateBy != 0 {\n43: \t\tmodel.UpdateBy = s.UpdateBy\n44: \t}\n45: \tif s.ControlBy.CreateBy != 0 {\n46: \t\tmodel.CreateBy = s.CreateBy\n47: \t}\n48: }\n49: \n50: // GetId 获取数据对应的ID"
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_post.go",
+    "line": 66,
+    "name": "Generate",
+    "source": "66: func (s *SysPostUpdateReq) Generate(model *models.SysPost) {\n67: \tmodel.PostId = s.PostId\n68: \tmodel.PostName = s.PostName\n69: \tmodel.PostCode = s.PostCode\n70: \tmodel.Sort = s.Sort\n71: \tmodel.Status = s.Status\n72: \tmodel.Remark = s.Remark\n73: \tif s.ControlBy.UpdateBy != 0 {\n74: \t\tmodel.UpdateBy = s.UpdateBy\n75: \t}\n76: \tif s.ControlBy.CreateBy != 0 {\n77: \t\tmodel.CreateBy = s.CreateBy\n78: \t}\n79: }\n80: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_post.go",
+    "line": 100,
+    "name": "Generate",
+    "source": "100: func (s *SysPostDeleteReq) Generate(model *models.SysPost) {\n101: \tif s.ControlBy.UpdateBy != 0 {\n102: \t\tmodel.UpdateBy = s.UpdateBy\n103: \t}\n104: \tif s.ControlBy.CreateBy != 0 {\n105: \t\tmodel.CreateBy = s.CreateBy\n106: \t}\n107: }\n108: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_role.go",
+    "line": 53,
+    "name": "Generate",
+    "source": "53: func (s *SysRoleInsertReq) Generate(model *models.SysRole) {\n54: \tif s.RoleId != 0 {\n55: \t\tmodel.RoleId = s.RoleId\n56: \t}\n57: \tmodel.RoleName = s.RoleName\n58: \tmodel.Status = s.Status\n59: \tmodel.RoleKey = s.RoleKey\n60: \tmodel.RoleSort = s.RoleSort\n61: \tmodel.Flag = s.Flag\n62: \tmodel.Remark = s.Remark\n63: \tmodel.Admin = s.Admin\n64: \tmodel.DataScope = s.DataScope\n65: \tmodel.SysMenu = &s.SysMenu\n66: \tmodel.SysDept = s.SysDept\n67: }\n68: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_role.go",
+    "line": 90,
+    "name": "Generate",
+    "source": "90: func (s *SysRoleUpdateReq) Generate(model *models.SysRole) {\n91: \tif s.RoleId != 0 {\n92: \t\tmodel.RoleId = s.RoleId\n93: \t}\n94: \tmodel.RoleName = s.RoleName\n95: \tmodel.Status = s.Status\n96: \tmodel.RoleKey = s.RoleKey\n97: \tmodel.RoleSort = s.RoleSort\n98: \tmodel.Flag = s.Flag\n99: \tmodel.Remark = s.Remark\n100: \tmodel.Admin = s.Admin\n101: \tmodel.DataScope = s.DataScope\n102: \tmodel.SysMenu = &s.SysMenu\n103: \tmodel.SysDept = s.SysDept\n104: }\n105: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_role.go",
+    "line": 116,
+    "name": "Generate",
+    "source": "116: func (s *UpdateStatusReq) Generate(model *models.SysRole) {\n117: \tif s.RoleId != 0 {\n118: \t\tmodel.RoleId = s.RoleId\n119: \t}\n120: \tmodel.Status = s.Status\n121: }\n122: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_role.go",
+    "line": 154,
+    "name": "Generate",
+    "source": "154: func (s *RoleDataScopeReq) Generate(model *models.SysRole) {\n155: \tif s.RoleId != 0 {\n156: \t\tmodel.RoleId = s.RoleId\n157: \t}\n158: \tmodel.DataScope = s.DataScope\n159: \tmodel.DeptIds = s.DeptIds\n160: }\n161: \n162: type DeptIdList struct {\n163: \tDeptId int `json:\"DeptId\"`\n164: }"
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_user.go",
+    "line": 50,
+    "name": "Generate",
+    "source": "50: func (s *ResetSysUserPwdReq) Generate(model *models.SysUser) {\n51: \tif s.UserId != 0 {\n52: \t\tmodel.UserId = s.UserId\n53: \t}\n54: \tmodel.Password = s.Password\n55: }\n56: \n57: type UpdateSysUserAvatarReq struct {\n58: \tUserId int    `json:\"userId\" comment:\"用户ID\" vd:\"len($)>0\"` // 用户ID\n59: \tAvatar string `json:\"avatar\" comment:\"头像\" vd:\"len($)>0\"`\n60: \tcommon.ControlBy\n61: }\n62: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_user.go",
+    "line": 67,
+    "name": "Generate",
+    "source": "67: func (s *UpdateSysUserAvatarReq) Generate(model *models.SysUser) {\n68: \tif s.UserId != 0 {\n69: \t\tmodel.UserId = s.UserId\n70: \t}\n71: \tmodel.Avatar = s.Avatar\n72: }\n73: \n74: type UpdateSysUserStatusReq struct {\n75: \tUserId int    `json:\"userId\" comment:\"用户ID\" vd:\"$>0\"` // 用户ID\n76: \tStatus string `json:\"status\" comment:\"状态\" vd:\"len($)>0\"`\n77: \tcommon.ControlBy\n78: }\n79: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_user.go",
+    "line": 84,
+    "name": "Generate",
+    "source": "84: func (s *UpdateSysUserStatusReq) Generate(model *models.SysUser) {\n85: \tif s.UserId != 0 {\n86: \t\tmodel.UserId = s.UserId\n87: \t}\n88: \tmodel.Status = s.Status\n89: }\n90: \n91: type SysUserInsertReq struct {\n92: \tUserId   int    `json:\"userId\" comment:\"用户ID\"` // 用户ID\n93: \tUsername string `json:\"username\" comment:\"用户名\" vd:\"len($)>0\"`\n94: \tPassword string `json:\"password\" comment:\"密码\"`\n95: \tNickName string `json:\"nickName\" comment:\"昵称\" vd:\"len($)>0\"`\n96: \tPhone    string `json:\"phone\" comment:\"手机号\" vd:\"len($)>0\"`\n97: \tRoleId   int    `json:\"roleId\" comment:\"角色ID\"`\n98: \tAvatar   string `json:\"avatar\" comment:\"头像\"`\n99: \tSex      string `json:\"sex\" comment:\"性别\"`\n100: \tEmail    string `json:\"email\" comment:\"邮箱\" vd:\"len($)>0,email\"`\n101: \tDeptId   int    `json:\"deptId\" comment:\"部门\" vd:\"$>0\"`\n102: \tPostId   int    `json:\"postId\" comment:\"岗位\"`\n103: \tRemark   string `json:\"remark\" comment:\"备注\"`\n104: \tStatus   string `json:\"status\" comment:\"状态\" vd:\"len($)>0\" default:\"1\"`\n105: \tcommon.ControlBy\n106: }\n107: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_user.go",
+    "line": 108,
+    "name": "Generate",
+    "source": "108: func (s *SysUserInsertReq) Generate(model *models.SysUser) {\n109: \tif s.UserId != 0 {\n110: \t\tmodel.UserId = s.UserId\n111: \t}\n112: \tmodel.Username = s.Username\n113: \tmodel.Password = s.Password\n114: \tmodel.NickName = s.NickName\n115: \tmodel.Phone = s.Phone\n116: \tmodel.RoleId = s.RoleId\n117: \tmodel.Avatar = s.Avatar\n118: \tmodel.Sex = s.Sex\n119: \tmodel.Email = s.Email\n120: \tmodel.DeptId = s.DeptId\n121: \tmodel.PostId = s.PostId\n122: \tmodel.Remark = s.Remark\n123: \tmodel.Status = s.Status\n124: \tmodel.CreateBy = s.CreateBy\n125: }\n126: "
+  },
+  {
+    "packet_id": "RV-100",
+    "repository": "go-admin-team/go-admin",
+    "file": "app/admin/service/dto/sys_user.go",
+    "line": 147,
+    "name": "Generate",
+    "source": "147: func (s *SysUserUpdateReq) Generate(model *models.SysUser) {\n148: \tif s.UserId != 0 {\n149: \t\tmodel.UserId = s.UserId\n150: \t}\n151: \tmodel.Username = s.Username\n152: \tmodel.NickName = s.NickName\n153: \tmodel.Phone = s.Phone\n154: \tmodel.RoleId = s.RoleId\n155: \tmodel.Avatar = s.Avatar\n156: \tmodel.Sex = s.Sex\n157: \tmodel.Email = s.Email\n158: \tmodel.DeptId = s.DeptId\n159: \tmodel.PostId = s.PostId\n160: \tmodel.Remark = s.Remark\n161: \tmodel.Status = s.Status\n162: }\n163: "
+  }
+]

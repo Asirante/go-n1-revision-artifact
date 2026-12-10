@@ -1,0 +1,59 @@
+{
+  "packet_id": "RV-015",
+  "status": "structure_only",
+  "review_status": "full_application_target_source_context_closed_with_runtime_limits",
+  "followup_not_blind": true,
+  "human_expert_review": false,
+  "model_identity": "unknown",
+  "not_final_study_label": true,
+  "proposed_label": "반복쓰기",
+  "C1": {
+    "value": "source_supported",
+    "basis": "All identified app DB read routes are enumerated in full_target_source_review.json. No new SQL measurements."
+  },
+  "C2": {
+    "value": "source_argument_origins_only",
+    "basis": "Per-read argument sources enumerated; prior runtime distinctness not generalized to unexecuted branches."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Persisted attachment list for entity deletion"
+  },
+  "C4": {
+    "value": "write_operation_with_reads",
+    "basis": "The entire normal target is deletion with owner/path/thumbnail reads and optional post-write hydration. The additional local-path read route is explicitly retained, including cross-iteration reference-count dependence. This is not justified solely by the old URL-link branch."
+  },
+  "source_hashes": {
+    "commit": "3d84c421a225e78eb9d71a533c5601a0b76aceb9",
+    "expected": "48953a8ae2ba4e913a790efc34392dddfb811d8721915a09d824e7950ec56b1d",
+    "target_sha256": "48953a8ae2ba4e913a790efc34392dddfb811d8721915a09d824e7950ec56b1d",
+    "matches": true,
+    "additional_sources": "../source_closure/manifest.json"
+  },
+  "observations": {
+    "new_runtime_runs": 0,
+    "new_runtime_query_counts": null,
+    "source_review": "full_target_source_review.json"
+  },
+  "prior_result": "독립검증/batch02/executor_b/RV-015/result.json",
+  "prior_result_sha256": "290e26de3da1945b08dade66351a664592ec621980f47087ccf6436ba8fa3529",
+  "evidence_files": [
+    "plan.json",
+    "packet.json",
+    "callsite.json",
+    "target_source.go",
+    "full_target_source_review.json",
+    "../source_closure/manifest.json"
+  ],
+  "command_log": {
+    "source_snapshot_script": "../snapshot_source_closure.py",
+    "runtime_commands": []
+  },
+  "limitations": [
+    "Source-only followup after old results viewed; not new execution completion.",
+    "Prior completed runs remain limited to their explicit fixtures and are not relabeled or overwritten.",
+    "Unexecuted branches and error/transaction/storage behavior remain explicitly listed; no all-branches runtime or semantic batching equivalence claim.",
+    "The write-context candidate is based on complete original application target control flow, not only a previously successful branch.",
+    "Study labels, integration ledgers and statistics were not changed."
+  ]
+}

@@ -1,0 +1,522 @@
+{
+  "reviewer_model_snapshot": "unknown",
+  "review_scope": "New execution evidence quality; not old-label comparison, final study classification, or performance calculation",
+  "blinding_breach": null,
+  "packets": [
+    {
+      "packet_id": "RV-001",
+      "decision": "accepted_evidence",
+      "evidence_type": "actual_app_execution",
+      "justification": "Real ScheduleExporter.load uses migrated SQLite-backed SqlDb and N valid persisted projects. Original callsite block at Schedule.go:25 and getSchedules entry execute N times in all six runs. The helper only projects in-memory fields; preceding GetProjectSchedules reads are explicitly excluded from target SQL. Zero schedules is a valid helper input and does not prevent designated-call reach.",
+      "observations": {
+        "N": [
+          1,
+          5,
+          20
+        ],
+        "repetitions": 2,
+        "target_calls": [
+          1,
+          5,
+          20
+        ],
+        "target_reads": [
+          0,
+          0,
+          0
+        ],
+        "surrounding_reads_excluded": [
+          1,
+          5,
+          20
+        ]
+      },
+      "references": [
+        "executor_a/RV-001/plan.json",
+        "executor_a/semaphore_harness.go.txt",
+        "executor_a/RV-001/n1_r1.log",
+        "executor_a/RV-001/n20_r2.cover",
+        "quality_review/independent_observations.json",
+        "quality_review/copy_integrity.json",
+        "executor_a/RV-001/result.json"
+      ],
+      "limitations": [
+        "Execution fixture has zero schedules; nonempty helper loop behavior is established structurally, not by this fixture.",
+        "Direct exporter method test; no claim of full external application request execution."
+      ],
+      "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+      "verification_basis": "actual_app_execution",
+      "protocol_compliance": "Evidence accepted only within stated branch and limitations; final study classification remains separate."
+    },
+    {
+      "packet_id": "RV-002",
+      "decision": "accepted_evidence",
+      "evidence_type": "actual_app_execution_single_activity_type",
+      "justification": "Real timeline service, SQLite/xorm repositories and real in-memory cache run six times. Target activity.go:133 coverage is N. Config ID3 is fetched once, subsequent target calls use cache; hidden vote entries are filtered only after designated call. This is valid narrow execution evidence, not sufficient evidence for a universal negative or all variable-type workloads.",
+      "observations": {
+        "N": [
+          1,
+          5,
+          20
+        ],
+        "repetitions": 2,
+        "target_calls": [
+          1,
+          5,
+          20
+        ],
+        "target_reads": [
+          1,
+          1,
+          1
+        ],
+        "distinct_argument_vectors": [
+          1,
+          1,
+          1
+        ]
+      },
+      "references": [
+        "executor_a/RV-002/plan.json",
+        "executor_a/RV-002/harness.go.txt",
+        "executor_a/RV-002/n20_r1.log",
+        "executor_a/RV-002/n20_r2.cover",
+        "quality_review/independent_observations.json",
+        "quality_review/copy_integrity.json",
+        "executor_a/RV-002/result.json"
+      ],
+      "limitations": [
+        "All activities share valid activity type3. C2 distinct-argument scaling remains unresolved; no closed production cardinality bound proved.",
+        "Initial fixture ID format repair must remain recorded; no further repair inference."
+      ],
+      "required_next_steps": [
+        "Retain proposed study classification unresolved unless additional valid independent evidence resolves variable activity-type behavior."
+      ],
+      "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+      "verification_basis": "actual_app_execution_single_activity_type",
+      "protocol_compliance": "Original callsite execution accepted; distinct-type positive-growth conditions remain unresolved."
+    },
+    {
+      "packet_id": "RV-003",
+      "decision": "unresolved",
+      "evidence_type": "structure_only_with_direct_helper_execution",
+      "justification": "Pinned fs.WithEntity only returns a field-setting option closure. Six direct helper/Apply tests pass, but the harness reconstructs a loop and never executes archive.go:625. This supports helper behavior only; it cannot prove designated original workflow reach.",
+      "observations": {
+        "direct_helper_runs": 6,
+        "original_callsite_reached": false,
+        "original_callsite_coverage": []
+      },
+      "references": [
+        "executor_a/RV-003/plan.json",
+        "executor_a/RV-003/harness.go.txt",
+        "executor_a/RV-003/n20_r2.log",
+        "quality_review/independent_callee_extracts.json",
+        "quality_review/independent_observations.json",
+        "quality_review/copy_integrity.json",
+        "executor_a/RV-003/result.json"
+      ],
+      "limitations": [
+        "No original archive workflow execution; no target I(N) or SQL observation window in that workflow."
+      ],
+      "required_next_steps": [
+        "Keep structure_only; require a valid original archive-task fixture to claim original execution completion."
+      ],
+      "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+      "verification_basis": "structure_only_with_direct_helper_execution",
+      "protocol_compliance": "Original callsite not executed; structure_only supplemental evidence, not execution completion."
+    },
+    {
+      "packet_id": "RV-004",
+      "decision": "accepted_evidence",
+      "evidence_type": "actual_bounded_initialization_execution",
+      "justification": "Unmodified controller.init executes the literal 17-channel list, skips Azure and reaches exact line89 block16 times in each of two independent processes. GetCompatibleChannelMeta is a closed switch over in-memory model lists. N20 was not fabricated by mutating the fixed list.",
+      "observations": {
+        "literal_source_size": 17,
+        "target_calls_per_process": 16,
+        "independent_processes": 2,
+        "target_read_SQL_by_closed_source": 0
+      },
+      "references": [
+        "executor_a/RV-004/plan.json",
+        "executor_a/RV-004/harness.go.txt",
+        "executor_a/RV-004/n17_r1.cover",
+        "executor_a/RV-004/n17_r2.cover",
+        "quality_review/independent_callee_extracts.json",
+        "quality_review/independent_observations.json",
+        "quality_review/copy_integrity.json",
+        "executor_a/RV-004/result.json"
+      ],
+      "limitations": [
+        "This is fixed-source initialization, not N1/5/20 scaling. No separate DB-server trace was collected; zero target SQL is supported by closed callee source plus actual reach."
+      ],
+      "required_next_steps": [],
+      "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+      "verification_basis": "actual_bounded_initialization_execution",
+      "protocol_compliance": "Source-defined fixed-list exception; actual bounded initialization reached, no synthetic N1/5/20 experiment."
+    },
+    {
+      "packet_id": "RV-005",
+      "decision": "accepted_evidence",
+      "evidence_type": "actual_app_execution",
+      "justification": "Real FillEvents and SQLite-backed GetUser run with N distinct valid created users. Nil object fields validly bypass unrelated object lookup. Six process logs and coverage show target line99 reached N times; trace stacks include getEventUsername/FillEvents. Real user lookup performs three reads per user (user, TOTP, email OTP).",
+      "observations": {
+        "N": [
+          1,
+          5,
+          20
+        ],
+        "repetitions": 2,
+        "target_calls": [
+          1,
+          5,
+          20
+        ],
+        "target_reads": [
+          3,
+          15,
+          60
+        ],
+        "distinct_argument_vectors": [
+          1,
+          5,
+          20
+        ]
+      },
+      "references": [
+        "executor_a/RV-005/plan.json",
+        "executor_a/semaphore_harness.go.txt",
+        "executor_a/RV-005/n1_r1.log",
+        "executor_a/RV-005/n20_r2.cover",
+        "quality_review/independent_observations.json",
+        "quality_review/copy_integrity.json",
+        "executor_a/RV-005/result.json"
+      ],
+      "limitations": [
+        "User cache suppresses repeats within a call; results establish the distinct-user branch, not all input distributions.",
+        "SQL trace is at real gorp boundary and successful application completion corroborates execution; no DB-server trace collected."
+      ],
+      "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+      "verification_basis": "actual_app_execution",
+      "protocol_compliance": "Evidence accepted only within stated branch and limitations; final study classification remains separate."
+    },
+    {
+      "packet_id": "RV-006",
+      "decision": "accepted_evidence",
+      "evidence_type": "actual_app_handler_execution",
+      "justification": "Real admin handler and default-tag MySQL path run on the new localhost MySQL8.4 container, using a fresh per-process DB and actual schema/migrations. N valid collections are created through CreateCollection, Federation is enabled. Coverage and driver stacks show exact GetAPFollowers call/read N times; other handler reads are excluded.",
+      "observations": {
+        "N": [
+          1,
+          5,
+          20
+        ],
+        "repetitions": 2,
+        "target_calls": [
+          1,
+          5,
+          20
+        ],
+        "target_reads": [
+          1,
+          5,
+          20
+        ],
+        "distinct_argument_vectors": [
+          1,
+          5,
+          20
+        ]
+      },
+      "references": [
+        "executor_a/RV-006/plan.json",
+        "executor_a/RV-006/harness.go.txt",
+        "executor_a/RV-006/n20_r2.log",
+        "executor_a/RV-006/n20_r2.cover",
+        "environment/격리DB_환경기록.json",
+        "quality_review/independent_observations.json",
+        "quality_review/copy_integrity.json",
+        "executor_a/RV-006/result.json"
+      ],
+      "limitations": [
+        "MaxBlogs=0 is a supported unlimited configuration; does not imply all deployments have no cap.",
+        "Minimal test rendering template replaces the downstream view asset only; middleware/session authentication is not an end-to-end tested path.",
+        "No follower rows needed for the valid read path; results do not establish all federation behaviors."
+      ],
+      "required_next_steps": [],
+      "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+      "verification_basis": "actual_app_handler_execution",
+      "protocol_compliance": "Evidence accepted only within stated branch and limitations; final study classification remains separate."
+    },
+    {
+      "packet_id": "RV-007",
+      "decision": "accepted_evidence",
+      "evidence_type": "actual_transaction_execution_result_method_target",
+      "justification": "Real MySQL ApplyMemoMutation runs serializable transactions on valid author-owned bound attachments. Result wrapper delegates to actual mysql driver result; all six runs show N RowsAffected events with original memo_attachment.go:114 stack, each returning1. Surrounding SELECT/DELETE statements are kept outside target attribution.",
+      "observations": {
+        "N": [
+          1,
+          5,
+          20
+        ],
+        "repetitions": 2,
+        "target_calls": [
+          1,
+          5,
+          20
+        ],
+        "target_read_queries": [
+          0,
+          0,
+          0
+        ]
+      },
+      "references": [
+        "executor_b/RV-007/plan.json",
+        "executor_b/copies/usememos__memos/store/db/mysql/blind_rv007_test.go",
+        "executor_b/RV-007/n20_r2.log",
+        "executor_b/RV-007/n20_r2.cover",
+        "environment/격리DB_환경기록.json",
+        "quality_review/independent_observations.json",
+        "quality_review/copy_integrity.json",
+        "executor_b/RV-007/result.json"
+      ],
+      "limitations": [
+        "Accepted unit is RowsAffected, not the surrounding read/delete mutation.",
+        "Direct DB method fixture has matching creator/content and default actor=MemoCreatorID; transport policy middleware is not tested."
+      ],
+      "required_next_steps": [],
+      "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+      "verification_basis": "actual_transaction_execution_result_method_target",
+      "protocol_compliance": "Evidence accepted only within stated branch and limitations; final study classification remains separate."
+    },
+    {
+      "packet_id": "RV-008",
+      "decision": "accepted_evidence",
+      "evidence_type": "actual_app_execution_with_read_delete_semantics",
+      "justification": "Real Dao.DelUser on isolated SQLite with N user root comments and one child from another user per root. Callback SQL records retain text, arguments, errors, and stacks inside the observation window. All six runs pass. Coverage confirms N original-loop iterations; stack provenance separates DelCommentChildren reads and writes from preceding DelComment and other DelUser reads.",
+      "observations": {
+        "N": [
+          1,
+          5,
+          20
+        ],
+        "repetitions": 2,
+        "target_calls": [
+          1,
+          5,
+          20
+        ],
+        "target_reads": [
+          3,
+          15,
+          60
+        ],
+        "distinct_argument_vectors": [
+          2,
+          10,
+          40
+        ]
+      },
+      "references": [
+        "executor_b/RV-008/plan.json",
+        "executor_b/copies/ArtalkJS__Artalk/internal/dao/blind_rv008_test.go",
+        "executor_b/RV-008/n1_r1.log",
+        "executor_b/RV-008/n20_r2.cover",
+        "quality_review/independent_observations.json",
+        "quality_review/copy_integrity.json",
+        "executor_b/RV-008/result.json"
+      ],
+      "limitations": [
+        "This is read/delete traversal; counts do not establish batch-prefetch semantic equivalence.",
+        "observed_root_or_child_parameters includes child IDs; use exact loop coverage for N target calls.",
+        "Cache-disabled NewDao path only; no claim for every cache state."
+      ],
+      "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+      "verification_basis": "actual_app_execution_with_read_delete_semantics",
+      "protocol_compliance": "Evidence accepted only within stated branch and limitations; final study classification remains separate."
+    },
+    {
+      "packet_id": "RV-009",
+      "decision": "accepted_evidence",
+      "evidence_type": "actual_transaction_helper_callsite_execution",
+      "justification": "Actual PostgreSQL authorizePostgresAttachmentMutation runs with N valid author-owned public memos and matching expected content. Target line93 coverage and store.NullInt32Pointer coverage establish original callsite plus callee reach. Conversion has no SQL in pinned source; N preceding SELECTs are excluded.",
+      "observations": {
+        "N": [
+          1,
+          5,
+          20
+        ],
+        "repetitions": 2,
+        "target_calls": [
+          1,
+          5,
+          20
+        ],
+        "target_read_queries": [
+          0,
+          0,
+          0
+        ],
+        "surrounding_reads": [
+          1,
+          5,
+          20
+        ]
+      },
+      "references": [
+        "executor_b/RV-009/plan.json",
+        "executor_b/copies/usememos__memos/store/db/postgres/blind_rv009_test.go",
+        "executor_b/RV-009/n20_r2.log",
+        "executor_b/RV-009/n20_r2.cover",
+        "environment/격리DB_환경기록.json",
+        "quality_review/independent_callee_extracts.json",
+        "quality_review/independent_observations.json",
+        "quality_review/copy_integrity.json",
+        "executor_b/RV-009/result.json"
+      ],
+      "limitations": [
+        "No-space branch is exercised. Pointer conversion for a valid nonnull input is structurally reviewed, not exercised by this fixture.",
+        "Direct enclosing authorization helper is executed; no claim of full attachment deletion API execution."
+      ],
+      "required_next_steps": [],
+      "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+      "verification_basis": "actual_transaction_helper_callsite_execution",
+      "protocol_compliance": "Evidence accepted only within stated branch and limitations; final study classification remains separate."
+    },
+    {
+      "packet_id": "RV-010",
+      "decision": "accepted_evidence",
+      "evidence_type": "actual_authenticated_handler_execution",
+      "justification": "After one preserved idcodec initialization repair, real TopicList with a named active owner-role fixture and actual SQLite/GORM runs six times. Each topic has a valid distinct vote and two options. Exact target line92 coverage is N; stacks attribute only BuildVote reads: user vote-record lookup plus option lookup. Actual limit=N respects paging input.",
+      "observations": {
+        "N": [
+          1,
+          5,
+          20
+        ],
+        "repetitions": 2,
+        "target_calls": [
+          1,
+          5,
+          20
+        ],
+        "target_reads": [
+          2,
+          10,
+          40
+        ],
+        "distinct_argument_vectors": [
+          2,
+          10,
+          40
+        ]
+      },
+      "references": [
+        "executor_b/RV-010/plan.json",
+        "executor_b/RV-010/repair.json",
+        "executor_b/RV-010/attempt1/n1_r1.log",
+        "executor_b/copies/mlogclub__bbs-go/internal/handlers/admin/blind_rv010_test.go",
+        "executor_b/RV-010/n20_r2.log",
+        "executor_b/RV-010/n20_r2.cover",
+        "quality_review/independent_observations.json",
+        "quality_review/copy_integrity.json",
+        "executor_b/RV-010/result.json"
+      ],
+      "limitations": [
+        "Handler gets current-user context directly; authorization middleware is outside observed execution.",
+        "Missing existing vote-record is normal application absence, not a failed query; this exercises authenticated nonvoter branch.",
+        "No universal pagination bound is inferred from N20 execution."
+      ],
+      "required_next_steps": [],
+      "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+      "verification_basis": "actual_authenticated_handler_execution",
+      "protocol_compliance": "Evidence accepted only within stated branch and limitations; final study classification remains separate."
+    },
+    {
+      "packet_id": "RV-011",
+      "decision": "unresolved",
+      "evidence_type": "blocked_before_designated_call",
+      "justification": "First runtime failed on SQLite dialect selection. One preserved repair changed setup to entsql.OpenDB. Second runtime panicked in ent.Client.Sql concrete driver assertion during pre-loop Tree before line294. No designated CheckRef reach or execution measurements exist.",
+      "observations": {
+        "successful_designated_call_runs": 0,
+        "repair_count": 1,
+        "second_failure_before_target": true
+      },
+      "references": [
+        "executor_b/RV-011/plan.json",
+        "executor_b/RV-011/attempt1/n1_r1.log",
+        "executor_b/RV-011/repair.json",
+        "executor_b/RV-011/n1_r1.log",
+        "executor_b/copies/sysadminsmedia__homebox/backend/internal/core/services/blind_rv011_test.go",
+        "quality_review/independent_callee_extracts.json",
+        "quality_review/independent_observations.json",
+        "quality_review/copy_integrity.json",
+        "executor_b/RV-011/result.json"
+      ],
+      "limitations": [
+        "Static CheckRef existence query is not execution completion. The requested one-repair budget is exhausted."
+      ],
+      "required_next_steps": [
+        "Retain unresolved. A future separately authorized attempt needs instrumentation compatible with concrete Ent SQL driver assumptions."
+      ],
+      "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+      "verification_basis": "blocked_before_designated_call",
+      "protocol_compliance": "Not accepted as prescribed supported-configuration target execution completion; see blockers."
+    },
+    {
+      "packet_id": "RV-012",
+      "decision": "unresolved",
+      "evidence_type": "auxiliary_alternate_configuration_execution",
+      "justification": "Six alternate-harness runs reach original addPost callsite and EmailSubsEnabled with q=d=N using valid per-post destination aliases. However empty requested build tags select database-no-sqlite.go; harness directly constructs a SQLite datastore bypassing supported production DB initialization, and test-only go.mod replaces required sqlite3 v1.14.28 with cached v1.14.32. These traces are not accepted as pinned supported-production execution completion.",
+      "observations": {
+        "auxiliary_N": [
+          1,
+          5,
+          20
+        ],
+        "auxiliary_repetitions": 2,
+        "auxiliary_target_reads": [
+          1,
+          5,
+          20
+        ],
+        "auxiliary_distinct_argument_vectors": [
+          1,
+          5,
+          20
+        ],
+        "supported_pinned_configuration_complete": false
+      },
+      "references": [
+        "executor_b/RV-012/plan.json",
+        "executor_b/RV-012/plan_amendment.json",
+        "executor_b/RV-012/repair.json",
+        "executor_b/RV-012/go.mod.original",
+        "executor_b/copies/writefreely__writefreely/blind_rv012_test.go",
+        "executor_b/RV-012/n20_r2.log",
+        "executor_b/RV-012/n20_r2.cover",
+        "quality_review/independent_observations.json",
+        "quality_review/copy_integrity.json",
+        "executor_b/RV-012/result.json"
+      ],
+      "limitations": [
+        "Preserve auxiliary observations without promoting them to protocol execution completion.",
+        "No negative conclusion follows from configuration mismatch; actual supported default build requires MySQL path."
+      ],
+      "required_next_steps": [
+        "Retain unresolved; a future separately authorized supported-default-build MySQL fixture can resolve the configuration gap."
+      ],
+      "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+      "verification_basis": "auxiliary_alternate_configuration_execution",
+      "protocol_compliance": "Not accepted as prescribed supported-configuration target execution completion; see blockers."
+    }
+  ],
+  "remaining_packets": [],
+  "global_limits": [
+    "Evidence acceptance is not final study-label adjudication.",
+    "C3 growth and C4 semantic batching conditions must remain separately stated; observed N20 alone establishes neither a universal upper bound nor semantics preservation.",
+    "All source integrity checks compare production Go only; RV012 dependency manifest departure is explicitly excluded from exact-environment acceptance.",
+    "No old labels, study outputs or administrator mappings read. Syntax-only ambiguity clarification and new environment logs were authorized.",
+    "Exact model snapshot unknown."
+  ]
+}

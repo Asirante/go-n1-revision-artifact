@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-035",
+  "repository": "writefreely/writefreely",
+  "commit": "5d1bc057e86aafb6888bf301376b46ea5e0620e7",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "migrations/v7.go",
+  "loop_line": 35,
+  "call_line": 36,
+  "column": 18,
+  "kind": "iface",
+  "callee": "(db.SQLBuilder).ToSQL",
+  "expression": "builder.ToSQL()",
+  "source_sha256": "a33fe0c355fc2370762259d65b37966d68f07e855218d2596cfe1b8f7c015f47",
+  "code_excerpt": "20: func oauthAttach(db *datastore) error {\n21: \tdialect := wf_db.DialectMySQL\n22: \tif db.driverName == driverSQLite {\n23: \t\tdialect = wf_db.DialectSQLite\n24: \t}\n25: \treturn wf_db.RunTransactionWithOptions(context.Background(), db.DB, &sql.TxOptions{}, func(ctx context.Context, tx *sql.Tx) error {\n26: \t\tbuilders := []wf_db.SQLBuilder{\n27: \t\t\tdialect.\n28: \t\t\t\tAlterTable(\"oauth_client_states\").\n29: \t\t\t\tAddColumn(dialect.\n30: \t\t\t\t\tColumn(\n31: \t\t\t\t\t\t\"attach_user_id\",\n32: \t\t\t\t\t\twf_db.ColumnTypeInteger,\n33: \t\t\t\t\t\twf_db.OptionalInt{Set: true, Value: 24}).SetNullable(true)),\n34: \t\t}\n35: \t\tfor _, builder := range builders {\n36: \t\t\tquery, err := builder.ToSQL()\n37: \t\t\tif err != nil {\n38: \t\t\t\treturn err\n39: \t\t\t}\n40: \t\t\tif _, err := tx.ExecContext(ctx, query); err != nil {\n41: \t\t\t\treturn err\n42: \t\t\t}\n43: \t\t}\n44: \t\treturn nil\n45: \t})\n46: }"
+}

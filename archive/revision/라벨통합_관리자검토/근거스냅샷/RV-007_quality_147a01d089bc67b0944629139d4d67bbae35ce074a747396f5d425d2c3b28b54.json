@@ -1,0 +1,42 @@
+{
+  "decision": "accepted_evidence",
+  "evidence_type": "actual_transaction_execution_result_method_target",
+  "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+  "justification": "Real MySQL ApplyMemoMutation runs serializable transactions on valid author-owned bound attachments. Result wrapper delegates to actual mysql driver result; all six runs show N RowsAffected events with original memo_attachment.go:114 stack, each returning1. Surrounding SELECT/DELETE statements are kept outside target attribution.",
+  "limitations": [
+    "Accepted unit is RowsAffected, not the surrounding read/delete mutation.",
+    "Direct DB method fixture has matching creator/content and default actor=MemoCreatorID; transport policy middleware is not tested."
+  ],
+  "observations": {
+    "N": [
+      1,
+      5,
+      20
+    ],
+    "repetitions": 2,
+    "target_calls": [
+      1,
+      5,
+      20
+    ],
+    "target_read_queries": [
+      0,
+      0,
+      0
+    ]
+  },
+  "packet_id": "RV-007",
+  "protocol_compliance": "Evidence accepted only within stated branch and limitations; final study classification remains separate.",
+  "references": [
+    "executor_b/RV-007/plan.json",
+    "executor_b/copies/usememos__memos/store/db/mysql/blind_rv007_test.go",
+    "executor_b/RV-007/n20_r2.log",
+    "executor_b/RV-007/n20_r2.cover",
+    "environment/격리DB_환경기록.json",
+    "quality_review/independent_observations.json",
+    "quality_review/copy_integrity.json",
+    "executor_b/RV-007/result.json"
+  ],
+  "required_next_steps": [],
+  "verification_basis": "actual_transaction_execution_result_method_target"
+}

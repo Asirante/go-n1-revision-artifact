@@ -1,0 +1,22 @@
+{
+  "args": [
+    "git",
+    "-C",
+    "/home/researcher/projects/go-n1/repos/sysadminsmedia__homebox",
+    "grep",
+    "-n",
+    "-E",
+    "fkCols|remapFK|rewriteRow",
+    "3d84c421a225e78eb9d71a533c5601a0b76aceb9",
+    "--",
+    "*.go",
+    ":(exclude)**/*_test.go",
+    ":(exclude)**/test/**",
+    ":(exclude)**/tests/**",
+    ":(exclude)**/testdata/**",
+    ":(exclude)**/eval/**",
+    ":(exclude)**/dyn/**"
+  ],
+  "exit": 0,
+  "output": "backend/internal/core/services/service_exports.go:81:\t// fkCols are immediate foreign keys: { column → target table }. The\nbackend/internal/core/services/service_exports.go:84:\tfkCols map[string]string\nbackend/internal/core/services/service_exports.go:129:\t\tfkCols: map[string]string{\"entity_template_fields\": \"entity_templates\"},\nbackend/internal/core/services/service_exports.go:143:\t\tfkCols:    map[string]string{\"entity_type_entities\": \"entity_types\"},\nbackend/internal/core/services/service_exports.go:150:\t\tfkCols: map[string]string{\"entity_fields\": entitiesTable},\nbackend/internal/core/services/service_exports.go:156:\t\tfkCols: map[string]string{\"entity_id\": entitiesTable},\nbackend/internal/core/services/service_exports.go:170:\t\tfkCols:    map[string]string{\"entity_attachments\": entitiesTable},\nbackend/internal/core/services/service_exports.go:176:\t\tfkCols: map[string]string{\"tag_id\": \"tags\", \"entity_id\": entitiesTable},\nbackend/internal/core/services/service_exports.go:1275:\t// remapFK substitutes an old FK value with its remapped new value, or\nbackend/internal/core/services/service_exports.go:1278:\tremapFK := func(target string, v any) any {\nbackend/internal/core/services/service_exports.go:1317:\t\t\tnewID, err := remapImportRow(row, spec, gid, userID, srcGroupID, remapFK, rememberID)\nbackend/internal/core/services/service_exports.go:1343:\t\tnewFK := remapFK(d.targetTable, d.oldFKValue)\nbackend/internal/core/services/service_exports.go:1363:\tremapFK func(target string, v any) any,\nbackend/internal/core/services/service_exports.go:1385:\tfor col, target := range spec.fkCols {\nbackend/internal/core/services/service_exports.go:1387:\t\t\trow[col] = remapFK(target, v)\n"
+}

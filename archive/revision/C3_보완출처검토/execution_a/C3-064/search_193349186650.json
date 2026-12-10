@@ -1,0 +1,22 @@
+{
+  "args": [
+    "git",
+    "-C",
+    "/home/researcher/projects/go-n1/repos/casdoor__casdoor",
+    "grep",
+    "-n",
+    "-E",
+    "syncLdapGroups|SyncLdapGroups|ldapGroups|GetLdapGroups",
+    "8eb7b2ec0ae4a90593d5be4bf4abeb48aa0390de",
+    "--",
+    "*.go",
+    ":(exclude)**/*_test.go",
+    ":(exclude)**/test/**",
+    ":(exclude)**/tests/**",
+    ":(exclude)**/testdata/**",
+    ":(exclude)**/eval/**",
+    ":(exclude)**/dyn/**"
+  ],
+  "exit": 0,
+  "output": "controllers/ldap.go:86:\t// groupsMap, err := conn.GetLdapGroups(ldapServer.BaseDn)\nobject/ldap_autosync.go:124:\t\tgroups, err := conn.GetLdapGroups(ldap)\nobject/ldap_autosync.go:128:\t\t\tnewGroups, updatedGroups, err := SyncLdapGroups(ldap.Owner, groups, ldap.Id)\nobject/ldap_conn.go:299:// GetLdapGroups fetches LDAP groups and organizational units\nobject/ldap_conn.go:300:func (l *LdapConn) GetLdapGroups(ldapServer *Ldap) ([]LdapGroup, error) {\nobject/ldap_conn.go:666:// SyncLdapGroups syncs LDAP groups/OUs to Casdoor groups with hierarchy\nobject/ldap_conn.go:667:func SyncLdapGroups(owner string, ldapGroups []LdapGroup, ldapId string) (newGroups int, updatedGroups int, err error) {\nobject/ldap_conn.go:668:\tif len(ldapGroups) == 0 {\nobject/ldap_conn.go:674:\tfor i := range ldapGroups {\nobject/ldap_conn.go:675:\t\tdnToGroup[ldapGroups[i].Dn] = &ldapGroups[i]\nobject/ldap_conn.go:773:\tfor i := range ldapGroups {\nobject/ldap_conn.go:774:\t\terr := processGroup(&ldapGroups[i])\n"
+}

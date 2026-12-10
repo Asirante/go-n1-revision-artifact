@@ -1,0 +1,78 @@
+{
+  "C3": "O",
+  "proven_bound": null,
+  "exclusion_kind": null,
+  "bound_scope": "LDAP directory group and organizational-unit search results",
+  "variable_source": "autoSync fetches GetLdapGroups and forwards the returned collection to SyncLdapGroups. GetLdapGroups appends group and OU entries from external LDAP results with no small total cap.",
+  "operating_entrypoints": [
+    "LDAP autoSync with EnableGroups -> conn.GetLdapGroups -> SyncLdapGroups -> range ldapGroups -> processGroup"
+  ],
+  "checked_alternative_paths": [
+    "Group search and OU search both use sizeLimit0 and SearchWithPaging100;100 is page size, not a B<20 total bound.",
+    "The fixed objectClass filter list is not the result list.",
+    "processGroup recursion/parent handling is separate from the designated top-level loop cardinality."
+  ],
+  "assumptions": [],
+  "C1_structural_observation": "processGroup contains synchronization logic; no source-only runtime DB count assigned.",
+  "limitations": [
+    "Actual directory server policies may impose deployment limits; none is assumed as a code-proven bound.",
+    "C3 supplement only: not a new execution sample, not an AI-error-rate denominator addition, and not a final N+1/reference label."
+  ],
+  "packet_id": "C3-064",
+  "repository": "casdoor/casdoor",
+  "commit": "8eb7b2ec0ae4a90593d5be4bf4abeb48aa0390de",
+  "target": {
+    "file": "object/ldap_conn.go",
+    "loop_line": 773,
+    "call_line": 774,
+    "callee": "(함수 값)",
+    "expression": "processGroup(&ldapGroups[i])"
+  },
+  "evidence_files": [
+    {
+      "repository": "casdoor/casdoor",
+      "commit": "8eb7b2ec0ae4a90593d5be4bf4abeb48aa0390de",
+      "path": "object/ldap_conn.go",
+      "line_start": 773,
+      "line_end": 774,
+      "sha256": "7e48a54184d8fdd31a306174a4e9d3218a162287d218a737a80f131c5e3ba392",
+      "snapshot": "sources/C3-064/object/ldap_conn.go"
+    },
+    {
+      "repository": "casdoor/casdoor",
+      "commit": "8eb7b2ec0ae4a90593d5be4bf4abeb48aa0390de",
+      "path": "object/ldap_conn.go",
+      "line_start": 300,
+      "line_end": 400,
+      "sha256": "7e48a54184d8fdd31a306174a4e9d3218a162287d218a737a80f131c5e3ba392",
+      "snapshot": "sources/C3-064/object/ldap_conn.go"
+    },
+    {
+      "repository": "casdoor/casdoor",
+      "commit": "8eb7b2ec0ae4a90593d5be4bf4abeb48aa0390de",
+      "path": "object/ldap_conn.go",
+      "line_start": 660,
+      "line_end": 782,
+      "sha256": "7e48a54184d8fdd31a306174a4e9d3218a162287d218a737a80f131c5e3ba392",
+      "snapshot": "sources/C3-064/object/ldap_conn.go"
+    },
+    {
+      "repository": "casdoor/casdoor",
+      "commit": "8eb7b2ec0ae4a90593d5be4bf4abeb48aa0390de",
+      "path": "object/ldap_autosync.go",
+      "line_start": 114,
+      "line_end": 135,
+      "sha256": "9d64f43f20495103716137bed4ac7ad5eb26ca967530aa72da10aaa5682505fc",
+      "snapshot": "sources/C3-064/object/ldap_autosync.go"
+    }
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "execution_performed": false,
+  "model_identity": "unknown",
+  "created_at": "2026-12-10T10:46:30.170213+00:00",
+  "search_evidence": [
+    "C3-064/search_193349186650.json",
+    "C3-064/search_193512812237.json"
+  ]
+}

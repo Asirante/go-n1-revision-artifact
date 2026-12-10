@@ -1,0 +1,177 @@
+{
+  "packet_id": "RV-010",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "BuildVote stack executes VoteRecordService.GetBy and VoteOptionService.FindByVoteId using actual GORM SQLite driver."
+  },
+  "C2": {
+    "value": true,
+    "basis": "Vote ID differs per topic; target queries=2N and distinct argument vectors=2N for authenticated owner."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Admin handler uses DB topic page; params.GetPaging accepts supplied positive limit, default20, no B<20 cap demonstrated."
+  },
+  "C4": {
+    "type": "materialized_page",
+    "basis": "Pagination happens before loop; designated reads are over the materialized page and show no cross-iteration writes. Page-local prefetch equivalence not proven."
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 2,
+        "event": "summary",
+        "target_read_queries": 2
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 2,
+        "event": "summary",
+        "target_read_queries": 2
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 40,
+        "event": "summary",
+        "target_read_queries": 40
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 40,
+        "event": "summary",
+        "target_read_queries": 40
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 10,
+        "event": "summary",
+        "target_read_queries": 10
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 10,
+        "event": "summary",
+        "target_read_queries": 10
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "target_blocks": [
+          "bbs-go/internal/handlers/admin/topic_handlers.go:92.4,93.1 1 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "target_blocks": [
+          "bbs-go/internal/handlers/admin/topic_handlers.go:92.4,93.1 1 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "target_blocks": [
+          "bbs-go/internal/handlers/admin/topic_handlers.go:92.4,93.1 1 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "target_blocks": [
+          "bbs-go/internal/handlers/admin/topic_handlers.go:92.4,93.1 1 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "target_blocks": [
+          "bbs-go/internal/handlers/admin/topic_handlers.go:92.4,93.1 1 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "target_blocks": [
+          "bbs-go/internal/handlers/admin/topic_handlers.go:92.4,93.1 1 5"
+        ]
+      }
+    ],
+    "notes": [
+      "N valid topics, votes and two options each; valid active named user bound to owner role.",
+      "Target source line92 coverage count=N; required option query and authenticated record query each execute N.",
+      "Initial attempt failed at codec initialization before target; one harness repair initialized application codec."
+    ]
+  },
+  "proposed_label": "양성",
+  "not_final_study_label": true,
+  "evidence_files": [
+    "RV-010/build.log",
+    "RV-010/build_command.json",
+    "RV-010/callsite.json",
+    "RV-010/copy_manifest.json",
+    "RV-010/n1_r1.command.json",
+    "RV-010/n1_r1.cover",
+    "RV-010/n1_r1.log",
+    "RV-010/n1_r2.command.json",
+    "RV-010/n1_r2.cover",
+    "RV-010/n1_r2.log",
+    "RV-010/n20_r1.command.json",
+    "RV-010/n20_r1.cover",
+    "RV-010/n20_r1.log",
+    "RV-010/n20_r2.command.json",
+    "RV-010/n20_r2.cover",
+    "RV-010/n20_r2.log",
+    "RV-010/n5_r1.command.json",
+    "RV-010/n5_r1.cover",
+    "RV-010/n5_r1.log",
+    "RV-010/n5_r2.command.json",
+    "RV-010/n5_r2.cover",
+    "RV-010/n5_r2.log",
+    "RV-010/observations.json",
+    "RV-010/plan.json",
+    "RV-010/repair.json",
+    "RV-010/target_source.go",
+    "RV-010/tree_paths.json",
+    "RV-010/attempt1/build.log",
+    "RV-010/attempt1/build_command.json",
+    "RV-010/attempt1/n1_r1.command.json",
+    "RV-010/attempt1/n1_r1.log"
+  ],
+  "source_hashes": {
+    "target_sha256": "becd0622aafa86d35504f3bd60fc9ee582c014b7083978f71c9805fdb65af0bc",
+    "packet_expected": "becd0622aafa86d35504f3bd60fc9ee582c014b7083978f71c9805fdb65af0bc",
+    "matches": true
+  },
+  "command_log": {
+    "build": "RV-010/build_command.json",
+    "runs": [
+      "RV-010/n1_r1.command.json",
+      "RV-010/n1_r2.command.json",
+      "RV-010/n20_r1.command.json",
+      "RV-010/n20_r2.command.json",
+      "RV-010/n5_r1.command.json",
+      "RV-010/n5_r2.command.json",
+      "RV-010/attempt1/n1_r1.command.json"
+    ],
+    "setup_scripts": [
+      "inspect.py",
+      "prepare.py",
+      "run_harness.py",
+      "repair.py",
+      "amend12.py",
+      "driver_source.py"
+    ],
+    "environment_access": "environment_access.log"
+  },
+  "limitations": [
+    "Direct handler call with authenticated-user context; router/middleware authorization itself not executed.",
+    "Only authenticated branch measured; guest branch is structurally present."
+  ],
+  "model_identity": "unknown",
+  "prohibited_exposure": null,
+  "human_expert_review": false
+}

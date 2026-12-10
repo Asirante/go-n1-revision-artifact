@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-092",
+  "repository": "AlistGo/alist",
+  "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+  "file": "drivers/thunder_browser/util.go",
+  "loop_line": 139,
+  "call_line": 140,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "114: \t}\n115: \tmetas[\"timestamp\"], metas[\"captcha_sign\"] = c.GetCaptchaSign()\n116: \treturn c.refreshCaptchaToken(action, metas)\n117: }\n118: \n119: // RefreshCaptchaTokenInLogin 刷新验证码token(登录时)\n120: func (c *Common) RefreshCaptchaTokenInLogin(action, username string) error {\n121: \tmetas := make(map[string]string)\n122: \tif ok, _ := regexp.MatchString(`\\w+([-+.]\\w+)*@\\w+([-.]\\w+)*\\.\\w+([-.]\\w+)*`, username); ok {\n123: \t\tmetas[\"email\"] = username\n124: \t} else if len(username) >= 11 && len(username) <= 18 {\n125: \t\tmetas[\"phone_number\"] = username\n126: \t} else {\n127: \t\tmetas[\"username\"] = username\n128: \t}\n129: \treturn c.refreshCaptchaToken(action, metas)\n130: }\n131: \n132: // GetCaptchaSign 获取验证码签名\n133: func (c *Common) GetCaptchaSign() (timestamp, sign string) {\n134: \tif len(c.Algorithms) == 0 {\n135: \t\treturn c.Timestamp, c.CaptchaSign\n136: \t}\n137: \ttimestamp = fmt.Sprint(time.Now().UnixMilli())\n138: \tstr := fmt.Sprint(c.ClientID, c.ClientVersion, c.PackageName, c.DeviceID, timestamp)\n139: \tfor _, algorithm := range c.Algorithms {\n140: \t\tstr = utils.GetMD5EncodeStr(str + algorithm)\n141: \t}\n142: \tsign = \"1.\" + str\n143: \treturn\n144: }\n145: \n146: // 刷新验证码token\n147: func (c *Common) refreshCaptchaToken(action string, metas map[string]string) error {\n148: \tparam := CaptchaTokenRequest{\n149: \t\tAction:       action,\n150: \t\tCaptchaToken: c.captchaToken,\n151: \t\tClientID:     c.ClientID,\n152: \t\tDeviceID:     c.DeviceID,\n153: \t\tMeta:         metas,\n154: \t\tRedirectUri:  \"xlaccsdk01://xunlei.com/callback?state=harbor\",\n155: \t}\n156: \tvar e ErrResp\n157: \tvar resp CaptchaTokenResponse\n158: \t_, err := c.Request(XLUSER_API_URL+\"/shield/captcha/init\", http.MethodPost, func(req *resty.Request) {\n159: \t\treq.SetError(&e).SetBody(param)\n160: \t}, &resp)\n161: \n162: \tif err != nil {\n163: \t\treturn err\n164: \t}\n165: \n166: \tif e.IsError() {\n167: \t\treturn &e\n168: \t}\n169: \n170: \tif resp.Url != \"\" {\n171: \t\treturn fmt.Errorf(`need verify: <a target=\"_blank\" href=\"%s\">Click Here</a>`, resp.Url)\n172: \t}\n173: \n174: \tif resp.CaptchaToken == \"\" {\n175: \t\treturn fmt.Errorf(\"empty captchaToken\")",
+  "full_source_sha256": "9e8568334e00fa3220d1f3922f4fb620843468b465e2219a0917dcfa5105c567",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

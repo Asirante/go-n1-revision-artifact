@@ -1,0 +1,15 @@
+{
+  "timing": "before first runtime/build of harness",
+  "entry": "DurationService.RegenerateAll",
+  "fixture": "real SQLite GORM production models; N persisted normal users with no heartbeat history; real User/Heartbeat/LanguageMapping/Duration services and repositories",
+  "configuration": "original config.Get default queue initialization creates one processing worker; original registered event hub unchanged; no events emitted; unused mail/key dependencies nil on this GetAll-only path",
+  "attribution": "real GORM Query/Row/Delete/Create SQL callback; Regenerate frame plus exact duration.go:167 caller; original outer GetAll excluded",
+  "completion": "observation-only sentinel queued after original N jobs on original single worker; no synthetic DB callbacks; await then close SQL window",
+  "side_effects": "local durations read/empty heartbeat stream/language maps and per-user delete retained; no external mail/network",
+  "sizes": [
+    1,
+    5,
+    20
+  ],
+  "repetitions": 2
+}

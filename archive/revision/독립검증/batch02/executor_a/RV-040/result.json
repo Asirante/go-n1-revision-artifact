@@ -1,0 +1,176 @@
+{
+  "packet_id": "RV-040",
+  "status": "execution_complete",
+  "C1": "compressFileToArchive -> GetEntitySource reads entity each iteration plus cached storage policy/node lookup",
+  "C2": "Distinct actual SQL argument vectors recorded per run.",
+  "C3": "variable URI/file list, no forced small bound with default MaxArchiveSize0",
+  "C4": "Local file stream copied into ZIP, but all fs.File values are preloaded and entity IDs are already known. DB read target is per-entity lookup; policy cache retained, concurrent file modifications and resource lifetime not claimed batch-safe.",
+  "observations": [
+    "Real SQLite Ent schema, persisted group/user/root/local storage policy, N files + primary entities with positive reference counts and actual six-byte temporary files. Production dependency container uses isolated config, real memorycache and production default setting provider. Actual manager/database FS resolves N cloudreve://my URIs then compresses into in-memory ZIP; assertN entries and zero failures.",
+    "All six independent runs completed successfully: True.",
+    "SQL selection and exact callsite block counts retained in sql_attribution.json and runs below."
+  ],
+  "runs": [
+    {
+      "N": 1,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 178,
+          "end": 178,
+          "count": 1,
+          "raw": "github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager/archive.go:178.4,178.109 1 1"
+        }
+      ],
+      "q_target": 3,
+      "d_argument_vectors": 2,
+      "writes_in_target": null,
+      "evidence": [
+        "n1_r1.log",
+        "n1_r1.cover"
+      ]
+    },
+    {
+      "N": 1,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 178,
+          "end": 178,
+          "count": 1,
+          "raw": "github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager/archive.go:178.4,178.109 1 1"
+        }
+      ],
+      "q_target": 3,
+      "d_argument_vectors": 2,
+      "writes_in_target": null,
+      "evidence": [
+        "n1_r2.log",
+        "n1_r2.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 178,
+          "end": 178,
+          "count": 5,
+          "raw": "github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager/archive.go:178.4,178.109 1 5"
+        }
+      ],
+      "q_target": 7,
+      "d_argument_vectors": 6,
+      "writes_in_target": null,
+      "evidence": [
+        "n5_r1.log",
+        "n5_r1.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 178,
+          "end": 178,
+          "count": 5,
+          "raw": "github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager/archive.go:178.4,178.109 1 5"
+        }
+      ],
+      "q_target": 7,
+      "d_argument_vectors": 6,
+      "writes_in_target": null,
+      "evidence": [
+        "n5_r2.log",
+        "n5_r2.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 178,
+          "end": 178,
+          "count": 20,
+          "raw": "github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager/archive.go:178.4,178.109 1 20"
+        }
+      ],
+      "q_target": 22,
+      "d_argument_vectors": 21,
+      "writes_in_target": null,
+      "evidence": [
+        "n20_r1.log",
+        "n20_r1.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 178,
+          "end": 178,
+          "count": 20,
+          "raw": "github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager/archive.go:178.4,178.109 1 20"
+        }
+      ],
+      "q_target": 22,
+      "d_argument_vectors": 21,
+      "writes_in_target": null,
+      "evidence": [
+        "n20_r2.log",
+        "n20_r2.cover"
+      ]
+    }
+  ],
+  "proposed_label": "양성",
+  "evidence_files": [
+    "callsite.json",
+    "harness.go.txt",
+    "n1_r1.cover",
+    "n1_r1.log",
+    "n1_r2.cover",
+    "n1_r2.log",
+    "n20_r1.cover",
+    "n20_r1.log",
+    "n20_r2.cover",
+    "n20_r2.log",
+    "n5_r1.cover",
+    "n5_r1.log",
+    "n5_r2.cover",
+    "n5_r2.log",
+    "packet.json",
+    "plan.json",
+    "repair.txt",
+    "runs.json",
+    "source_hash.json",
+    "sql_attribution.json",
+    "target_source.go.txt",
+    "../source_integrity.json",
+    "../exposure_log.json"
+  ],
+  "source_hashes": {
+    "expected": "07f9e9de478e63073bbefd1d213c18caacd564c18952c4d4edea0aef28b320af",
+    "actual": "07f9e9de478e63073bbefd1d213c18caacd564c18952c4d4edea0aef28b320af"
+  },
+  "command_log": [
+    "../cloudreve40/build_command.json",
+    "runs.json"
+  ],
+  "limitations": [
+    "AI-assisted execution/source evidence; not human expert judgment or final study label.",
+    "Fixture-specific evidence; no universal batching semantics claim."
+  ],
+  "execution_type": "actual_original_caller",
+  "model_identity": "unknown",
+  "created_utc": "2026-12-10T09:13:35.070980+00:00"
+}

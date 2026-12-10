@@ -1,0 +1,164 @@
+{
+  "packet_id": "RV-005",
+  "status": "execution_complete",
+  "C1": "true: getEventUsername -> SqlDb.GetUser executes user, user__totp, user__email_otp SELECTs per distinct user",
+  "C2": "true on observed distinct valid UserID fixtures; q=3N and d=N distinct argument vectors",
+  "C3": "variable events/users; getEvents applies caller Count only when positive; api getAllEvents uses0 and exporter uses math.MaxInt, so no forced B<20",
+  "C4": "per-call username map memoizes duplicate UserIDs; no mutation/read-after-write dependency for distinct IDs. Eager event slice already loaded",
+  "observations": [
+    "Actual FillEvents with N distinct persisted external users, nil object metadata and nonnil UserIDs; all usernames returned.",
+    "Real migrated modernc SQLite driver. Exact target coverageN; actual SQL q=3,15,60 and d=1,5,20 each replicated twice."
+  ],
+  "runs": [
+    {
+      "N": 1,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 99,
+          "end": 100,
+          "count": 1
+        }
+      ],
+      "q_target": 3,
+      "d_argument_vectors": 1,
+      "evidence": [
+        "n1_r1.log",
+        "n1_r1.cover"
+      ]
+    },
+    {
+      "N": 1,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 99,
+          "end": 100,
+          "count": 1
+        }
+      ],
+      "q_target": 3,
+      "d_argument_vectors": 1,
+      "evidence": [
+        "n1_r2.log",
+        "n1_r2.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 99,
+          "end": 100,
+          "count": 20
+        }
+      ],
+      "q_target": 60,
+      "d_argument_vectors": 20,
+      "evidence": [
+        "n20_r1.log",
+        "n20_r1.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 99,
+          "end": 100,
+          "count": 20
+        }
+      ],
+      "q_target": 60,
+      "d_argument_vectors": 20,
+      "evidence": [
+        "n20_r2.log",
+        "n20_r2.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 99,
+          "end": 100,
+          "count": 5
+        }
+      ],
+      "q_target": 15,
+      "d_argument_vectors": 5,
+      "evidence": [
+        "n5_r1.log",
+        "n5_r1.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 99,
+          "end": 100,
+          "count": 5
+        }
+      ],
+      "q_target": 15,
+      "d_argument_vectors": 5,
+      "evidence": [
+        "n5_r2.log",
+        "n5_r2.cover"
+      ]
+    }
+  ],
+  "proposed_label": "양성",
+  "evidence_files": [
+    "plan.json",
+    "callsite.json",
+    "source_metadata.json",
+    "pinned_sources/",
+    "n1_r1.cover",
+    "n1_r1.log",
+    "n1_r2.cover",
+    "n1_r2.log",
+    "n20_r1.cover",
+    "n20_r1.log",
+    "n20_r2.cover",
+    "n20_r2.log",
+    "n5_r1.cover",
+    "n5_r1.log",
+    "n5_r2.cover",
+    "n5_r2.log",
+    "../semaphore_harness.go.txt"
+  ],
+  "source_hashes": {
+    "db/Event.go": "06d3b51b66d6a89f85ba6e90b06e8eae8fe261903d502a2b07fd83d1a9f0e78d",
+    "db/sql/user.go": "b43e3247e89c6f9fdffc6b6c8b6d1a6c43f22661dffaa2b170529d9ca8776687",
+    "db/sql/event.go": "f1569f9abe22f9d11e165fd9392c54010efae25634f617053dd041754cf146c4",
+    "api/events.go": "ccf590b41c975e0760a3dc8976dd36f64f3374c54f8c2ef7e83a95a91a6f3d5b",
+    "services/export/Event.go": "0f76681a97d40f7009ec4582d4fc5952e4a49a76103b59637b2a91b5a06df098",
+    "db/sql/SqlDb.go": "c4840c399c294effecf31ac2574b04e62af594def75de170d35a8171d44e5aa0"
+  },
+  "command_log": [
+    "../semaphore_build_command.json",
+    "../semaphore_build_attempt1.log",
+    "../semaphore_build.log",
+    "../semaphore_repair.txt",
+    "../semaphore_runs.json"
+  ],
+  "limitations": [
+    "Fixture directly invokes actual FillEvents; upstream unbounded API/export source supported by pinned code, not executed end-to-end.",
+    "One harness compile repair: Close() arity."
+  ],
+  "model_identity": "unknown",
+  "review_type": "AI-assisted execution and structural evidence; not human expert review or finalized study label",
+  "finalized_utc": "2026-12-10T08:42:29.186579+00:00"
+}

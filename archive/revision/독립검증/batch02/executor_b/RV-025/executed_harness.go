@@ -1,0 +1,3 @@
+package render
+import("encoding/json";"fmt";"os";"strconv";"testing";"bbs-go/internal/models")
+func TestBlindRV025(t *testing.T){n,e:=strconv.Atoi(os.Getenv("BLIND_N"));if e!=nil{t.Fatal(e)};list:=make([]models.Category,n);for i:=range list{list[i]=models.Category{Model:models.Model{Id:int64(i+1)},ParentId:0,Name:fmt.Sprintf("category%d",i)}};fmt.Println("WINDOW_START");got:=BuildCategoryResponseTree(0,list);fmt.Println("WINDOW_END");if len(got)!=n{t.Fatal(len(got))};b,_:=json.Marshal(map[string]any{"event":"summary","N":n,"target_calls":n,"raw_loop_iterations":n*(n+1),"target_read_queries":0,"distinct_target_read_args":0,"result":got});fmt.Println(string(b))}

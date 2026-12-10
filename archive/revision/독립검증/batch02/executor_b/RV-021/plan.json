@@ -1,0 +1,27 @@
+{
+  "packet_id": "RV-021",
+  "saved_before_execution": true,
+  "entrypoint": "Wukong.List",
+  "inputs_and_branch_requirements": "N local HTTP pages with one valid file each; has_more true until final page; use production client against httptest loopback.",
+  "instrumentation": "Exact130 coverage, actual HTTP request offsets, source hasMore helper; no external API and no fabricated DB queries.",
+  "sizes": [
+    1,
+    5,
+    20
+  ],
+  "independent_process_repetitions": 2,
+  "compile_preflight": "Build actual target package offline without original tests; preserve failure logs as concrete blockers, no inference from build failure.",
+  "observations": [
+    "target reachability",
+    "I(N) and C(N)",
+    "SQL/args/stack only in observation window",
+    "distinct read args",
+    "branch validity",
+    "source/hash integrity",
+    "C4 semantics"
+  ],
+  "repair_policy": "At most one justified environment/harness repair after initial attempt. No module fetch or pinned dependency upgrade.",
+  "expected_label": null,
+  "model_identity": "unknown",
+  "exposure_log": null
+}

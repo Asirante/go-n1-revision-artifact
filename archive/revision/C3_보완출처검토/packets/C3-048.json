@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-048",
+  "repository": "apache/answer",
+  "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "internal/service/file_record/file_record_service.go",
+  "loop_line": 108,
+  "call_line": 115,
+  "column": 9,
+  "kind": "iface",
+  "callee": "(siteinfo_common.SiteInfoCommonService).IsBrandingFileUsed",
+  "expression": "fs.siteInfoService.IsBrandingFileUsed(ctx, fileRecord.FilePath)",
+  "source_sha256": "3490a9c1b379f7dd72822ead4149b06f071ed54ff2dabf857b64e8122ca38ab8",
+  "code_excerpt": "93: // CleanOrphanUploadFiles clean orphan upload files\n94: func (fs *FileRecordService) CleanOrphanUploadFiles(ctx context.Context) {\n95: \tpage, pageSize := 1, 1000\n96: \n97: \tfor {\n98: \t\tfileRecordList, total, err := fs.fileRecordRepo.GetFileRecordPage(ctx, page, pageSize, &entity.FileRecord{\n99: \t\t\tStatus: entity.FileRecordStatusAvailable,\n100: \t\t})\n101: \t\tif err != nil {\n102: \t\t\tlog.Errorf(\"get file record page error: %v\", err)\n103: \t\t\treturn\n104: \t\t}\n105: \t\tif len(fileRecordList) == 0 || total == 0 {\n106: \t\t\tbreak\n107: \t\t}\n108: \t\tfor _, fileRecord := range fileRecordList {\n109: \t\t\t// If this file record created in 48 hours, no need to check\n110: \t\t\tif fileRecord.CreatedAt.AddDate(0, 0, 2).After(time.Now()) {\n111: \t\t\t\tcontinue\n112: \t\t\t}\n113: \t\t\tif isBrandingOrAvatarFile(fileRecord.FilePath) {\n114: \t\t\t\tif strings.Contains(fileRecord.FilePath, constant.BrandingSubPath+\"/\") {\n115: \t\t\t\t\tif fs.siteInfoService.IsBrandingFileUsed(ctx, fileRecord.FilePath) {\n116: \t\t\t\t\t\tcontinue\n117: \t\t\t\t\t}\n118: \t\t\t\t} else if strings.Contains(fileRecord.FilePath, constant.AvatarSubPath+\"/\") {\n119: \t\t\t\t\tif fs.userService.IsAvatarFileUsed(ctx, fileRecord.FilePath) {\n120: \t\t\t\t\t\tcontinue\n121: \t\t\t\t\t}\n122: \t\t\t\t}\n123: \t\t\t\tif err := fs.DeleteAndMoveFileRecord(ctx, fileRecord); err != nil {\n124: \t\t\t\t\tlog.Error(err)\n125: \t\t\t\t}\n126: \t\t\t\tcontinue\n127: \t\t\t}\n128: \t\t\tif checker.IsNotZeroString(fileRecord.ObjectID) {\n129: \t\t\t\t_, exist, err := fs.revisionRepo.GetLastRevisionByObjectID(ctx, fileRecord.ObjectID)\n130: \t\t\t\tif err != nil {\n131: \t\t\t\t\tlog.Errorf(\"get last revision by object id error: %v\", err)\n132: \t\t\t\t\tcontinue\n133: \t\t\t\t}\n134: \t\t\t\tif exist {\n135: \t\t\t\t\tcontinue\n136: \t\t\t\t}\n137: \t\t\t} else {\n138: \t\t\t\tlastRevision, exist, err := fs.revisionRepo.GetLastRevisionByFileURL(ctx, fileRecord.FileURL)\n139: \t\t\t\tif err != nil {\n140: \t\t\t\t\tlog.Errorf(\"get last revision by file url error: %v\", err)\n141: \t\t\t\t\tcontinue\n142: \t\t\t\t}\n143: \t\t\t\tif exist {"
+}

@@ -1,0 +1,29 @@
+=== RUN   TestBlindRV022
+WINDOW_START
+--- FAIL: TestBlindRV022 (0.00s)
+panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]
+[signal SIGSEGV: segmentation violation code=0x1 addr=0x20 pc=0x182e7ff]
+
+goroutine 26 [running]:
+testing.tRunner.func1.2({0x3711520, 0x3afd840})
+	/home/researcher/.local/go/src/testing/testing.go:2123 +0x232
+testing.tRunner.func1()
+	/home/researcher/.local/go/src/testing/testing.go:2126 +0x329
+panic({0x3711520?, 0x3afd840?})
+	/home/researcher/.local/go/src/runtime/panic.go:859 +0x125
+github.com/cloudreve/Cloudreve/v4/pkg/hashid.EncodeUserID(...)
+	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_b/copies/Cloudreve__Cloudreve/pkg/hashid/hash.go:80
+github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).navigatorId(0x3a360fdb8460, 0x3a360fe02500)
+	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_b/copies/Cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:775 +0x9f
+github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).getNavigator(0x3a360fdb8460, {0x39236d0, 0x3b88b60}, 0x3a360fe02500, {0x3a36104a43b0, 0x1, 0x1f9ef60?})
+	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_b/copies/Cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:721 +0x105
+github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs/dbfs.(*DBFS).Get(0x3a360fdb8460, {0x39236d0, 0x3b88b60}, 0x3a360fe02500, {0x3a36104a6440, 0x2, 0x80?})
+	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_b/copies/Cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/dbfs.go:378 +0x17c
+github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.(*manager).GetDirectLink(0x3a36103ffe70, {0x39236d0, 0x3b88b60}, {0x3a36103ffe50, 0x1, 0x47c6d7?})
+	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_b/copies/Cloudreve__Cloudreve/pkg/filemanager/manager/entity.go:68 +0x343
+github.com/cloudreve/Cloudreve/v4/pkg/filemanager/manager.TestBlindRV022(0x3a36100fc908)
+	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch02/executor_b/copies/Cloudreve__Cloudreve/pkg/filemanager/manager/blind_rv022_test.go:3 +0x886
+testing.tRunner(0x3a36100fc908, 0x3931c68)
+	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+created by testing.(*T).Run in goroutine 1
+	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4

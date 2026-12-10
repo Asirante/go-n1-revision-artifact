@@ -1,0 +1,174 @@
+{
+  "packet_id": "RV-045",
+  "status": "execution_complete",
+  "C1": "mysqlSpaceExists SELECT EXISTS by spaceID",
+  "C2": "Distinct actual SQL argument vectors recorded per run.",
+  "C3": "variable distinct attached memo spaces",
+  "C4": "Same-transaction snapshot authorization before subsequent DELETE loop. No write between selected reads; security checks cannot be omitted.",
+  "observations": [
+    "Fresh per-process isolated MySQL DB with original LATEST.sql schema. Actual store facade and MySQL driver; active USER actor1. Add-only instrumentation exposes existing mysql.DB over trace-wrapped real sql.DB, no original source edits.",
+    "All six independent runs completed successfully: True.",
+    "SQL selection and exact callsite block counts retained in sql_attribution.json and runs below."
+  ],
+  "runs": [
+    {
+      "N": 1,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 82,
+          "end": 84,
+          "count": 1,
+          "raw": "github.com/usememos/memos/store/db/mysql/attachment_delete.go:82.4,84.18 3 1"
+        }
+      ],
+      "q_target": 1,
+      "d_argument_vectors": 1,
+      "writes_in_target": null,
+      "evidence": [
+        "n1_r1.log",
+        "n1_r1.cover"
+      ]
+    },
+    {
+      "N": 1,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 82,
+          "end": 84,
+          "count": 1,
+          "raw": "github.com/usememos/memos/store/db/mysql/attachment_delete.go:82.4,84.18 3 1"
+        }
+      ],
+      "q_target": 1,
+      "d_argument_vectors": 1,
+      "writes_in_target": null,
+      "evidence": [
+        "n1_r2.log",
+        "n1_r2.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 82,
+          "end": 84,
+          "count": 5,
+          "raw": "github.com/usememos/memos/store/db/mysql/attachment_delete.go:82.4,84.18 3 5"
+        }
+      ],
+      "q_target": 5,
+      "d_argument_vectors": 5,
+      "writes_in_target": null,
+      "evidence": [
+        "n5_r1.log",
+        "n5_r1.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 82,
+          "end": 84,
+          "count": 5,
+          "raw": "github.com/usememos/memos/store/db/mysql/attachment_delete.go:82.4,84.18 3 5"
+        }
+      ],
+      "q_target": 5,
+      "d_argument_vectors": 5,
+      "writes_in_target": null,
+      "evidence": [
+        "n5_r2.log",
+        "n5_r2.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 82,
+          "end": 84,
+          "count": 20,
+          "raw": "github.com/usememos/memos/store/db/mysql/attachment_delete.go:82.4,84.18 3 20"
+        }
+      ],
+      "q_target": 20,
+      "d_argument_vectors": 20,
+      "writes_in_target": null,
+      "evidence": [
+        "n20_r1.log",
+        "n20_r1.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 82,
+          "end": 84,
+          "count": 20,
+          "raw": "github.com/usememos/memos/store/db/mysql/attachment_delete.go:82.4,84.18 3 20"
+        }
+      ],
+      "q_target": 20,
+      "d_argument_vectors": 20,
+      "writes_in_target": null,
+      "evidence": [
+        "n20_r2.log",
+        "n20_r2.cover"
+      ]
+    }
+  ],
+  "proposed_label": "양성",
+  "evidence_files": [
+    "callsite.json",
+    "n1_r1.cover",
+    "n1_r1.log",
+    "n1_r2.cover",
+    "n1_r2.log",
+    "n20_r1.cover",
+    "n20_r1.log",
+    "n20_r2.cover",
+    "n20_r2.log",
+    "n5_r1.cover",
+    "n5_r1.log",
+    "n5_r2.cover",
+    "n5_r2.log",
+    "packet.json",
+    "plan.json",
+    "runs.json",
+    "source_hash.json",
+    "sql_attribution.json",
+    "target_source.go.txt",
+    "../source_integrity.json",
+    "../exposure_log.json"
+  ],
+  "source_hashes": {
+    "expected": "52fb093233b2d77aacd71d82a754ffb7bca6764d937f7621020bc38796663437",
+    "actual": "52fb093233b2d77aacd71d82a754ffb7bca6764d937f7621020bc38796663437"
+  },
+  "command_log": [
+    "../memos/build_command.json",
+    "runs.json"
+  ],
+  "limitations": [
+    "AI-assisted execution/source evidence; not human expert judgment or final study label.",
+    "Fixture-specific evidence; no universal batching semantics claim."
+  ],
+  "execution_type": "actual_original_caller",
+  "model_identity": "unknown",
+  "created_utc": "2026-12-10T09:13:35.743922+00:00"
+}

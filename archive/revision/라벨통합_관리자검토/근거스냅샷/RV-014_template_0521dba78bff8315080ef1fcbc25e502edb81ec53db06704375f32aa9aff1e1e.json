@@ -1,0 +1,130 @@
+{
+  "limits": [
+    "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+    "Same-row writes and cross-iteration independence are separate source facts.",
+    "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+    "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+  ],
+  "logs": [
+    {
+      "N": 1,
+      "attributed_reads": 1,
+      "file": "executor_b/RV-014/n1_r1.log",
+      "rep": 1,
+      "sha256": "1a0a169492d1075a71df2ad3aeb17ff73326a89db2b12039b89316ad57408c57"
+    },
+    {
+      "N": 1,
+      "attributed_reads": 1,
+      "file": "executor_b/RV-014/n1_r2.log",
+      "rep": 2,
+      "sha256": "cbe18e3c3b7e9cff0a34665e860eb8013c652a662af44c35a15044e5eda462ce"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 20,
+      "file": "executor_b/RV-014/n20_r1.log",
+      "rep": 1,
+      "sha256": "01a01a6323e4fb325ff7e629bbc9374da911c6395af4c88db36de22d3a9056a4"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 20,
+      "file": "executor_b/RV-014/n20_r2.log",
+      "rep": 2,
+      "sha256": "5278916a96d23ff82fb8397b18f582031771608cd9c46eda2f87701984a64b6a"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 5,
+      "file": "executor_b/RV-014/n5_r1.log",
+      "rep": 1,
+      "sha256": "e122f7abd0aa39b4733017f281e4aa59a6e26f05275ef5b4638d9da49f09cf94"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 5,
+      "file": "executor_b/RV-014/n5_r2.log",
+      "rep": 2,
+      "sha256": "c3f28309584a1ffa740c26499bc4ca8bba6cf9fc9b739f912cfac3f71bf75334"
+    }
+  ],
+  "no_parsed_reads_logs": [],
+  "packet_id": "RV-014",
+  "qualified_template_ids": [
+    "873a2ec2c1bc6e10"
+  ],
+  "same_read_template_qualifies": true,
+  "same_row_write_review_needed": true,
+  "status": "per_template_verified",
+  "templates": [
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT `attachment`.`id` AS `id`, `attachment`.`uid` AS `uid`, `attachment`.`filename` AS `filename`, `attachment`.`type` AS `type`, `attachment`.`size` AS `size`, `attachment`.`creator_id` AS `creator_id`, UNIX_TIMESTAMP(`attachment`.`created_ts`) AS `created_ts`, UNIX_TIMESTAMP(`attachment`.`updated_ts`) AS `updated_ts`, `attachment`.`memo_id` AS `memo_id`, `attachment`.`storage_type` AS `storage_type`, `attachment`.`reference` AS `reference`, `attachment`.`payload` AS `payload`, CASE WHEN `memo`.`uid` IS NOT NULL THEN `memo`.`uid` ELSE NULL END AS `memo_uid`, `attachment_creator`.`username` AS `creator_username` FROM `attachment` LEFT JOIN `memo` ON `attachment`.`memo_id` = `memo`.`id` LEFT JOIN `user` AS `attachment_creator` ON `attachment`.`creator_id` = `attachment_creator`.`id` LEFT JOIN `space` AS `attachment_space` ON `memo`.`space_id` = `attachment_space`.`id` WHERE 1 = 1 AND `attachment`.`uid` = ? ORDER BY `updated_ts` DESC LIMIT 100",
+      "template_id": "873a2ec2c1bc6e10"
+    }
+  ]
+}

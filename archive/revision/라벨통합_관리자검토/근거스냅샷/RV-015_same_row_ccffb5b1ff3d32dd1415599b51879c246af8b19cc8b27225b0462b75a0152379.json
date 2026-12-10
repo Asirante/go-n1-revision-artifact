@@ -1,0 +1,24 @@
+{
+  "observed_route": "External-link branch only; first template is measured. Local-path/thumbnail templates are source facts, not runtime observations.",
+  "packet_id": "RV-015",
+  "read_templates": [
+    {
+      "branches": "Absent/unauthorized query errors before delete. External-link branch deletes immediately554. Group/entity existence is validation of related rows within this SQL predicate; it is not a separate parent-only read template.",
+      "same_iteration_write": "The selected attachment row is deleted by the same AttachmentRepo.Delete call, on both external and successful local branches.",
+      "table_key": "attachments, id plus entity->group membership predicate"
+    },
+    {
+      "branches": "Local-file branch only; len(all)==1 controls physical-file/thumbnail deletion. Earlier iterations can change this set, a separate inter-iteration fact.",
+      "same_iteration_write": "Returned set includes current doc; current doc is later deleted. Other same-path attachments remain except possible thumbnail handling.",
+      "table_key": "attachments, path=doc.Path"
+    },
+    {
+      "branches": "Only local last-path branch; absent thumbnail does not trigger thumbnail deletion.",
+      "same_iteration_write": "If thumbnail exists, both doc and thumbnail relationship fields are cleared and thumbnail row is deleted580; doc then deleted602.",
+      "table_key": "attachments, thumbnail relationship of doc"
+    }
+  ],
+  "source_refs": [
+    "batch02 homebox backend/internal/data/repo/repo_item_attachments.go:538-602"
+  ]
+}

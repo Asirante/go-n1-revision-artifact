@@ -1,0 +1,108 @@
+{
+  "C3": "O",
+  "proven_bound": null,
+  "exclusion_kind": null,
+  "bound_scope": "Mutable SMTP configuration read on application start/reload",
+  "variable_source": "initSMTPMessengers ranges ko.Slices(\"smtp\"). initSettings loads DB settings into ko. Administrative UpdateSettings binds a variable SMTP array, stores it, then schedules/requires a reload.",
+  "operating_entrypoints": [
+    "main initialization/reload -> initSettings -> initSMTPMessengers",
+    "App.UpdateSettings / UpdateSettingsByKey -> Core settings persistence -> handleSettingsRestart -> chReload"
+  ],
+  "checked_alternative_paths": [
+    "Name uniqueness/enabled checks do not enforce a count maximum.",
+    "Enabled and nonempty-name guards determine selected email.New692 calls; combined email.New701 is a separate call.",
+    "Configuration file/environment inputs coexist with the mutable DB settings path; the presence of a deployment configuration source does not close the operational source."
+  ],
+  "assumptions": [
+    "The parent confirmed the common rule: runtime-admin-editable DB settings are not excluded merely as static deployment configuration."
+  ],
+  "C1_structural_observation": "email.New is messenger construction; no C1 SQL/runtime classification performed.",
+  "limitations": [
+    "No observed deployment size is assumed. Source-only review does not connect to SMTP servers or exercise reload.",
+    "C3 supplement only: not a new execution sample, not an AI-error-rate denominator addition, and not a final N+1/reference label."
+  ],
+  "packet_id": "C3-046",
+  "repository": "knadh/listmonk",
+  "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+  "target": {
+    "file": "cmd/init.go",
+    "loop_line": 675,
+    "call_line": 692,
+    "callee": "email.New",
+    "expression": "email.New(s.Name, s)"
+  },
+  "evidence_files": [
+    {
+      "repository": "knadh/listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "cmd/init.go",
+      "line_start": 675,
+      "line_end": 692,
+      "sha256": "fabdaa4afa847e62eaacdfa35ce73d4d5e637cfd7be75d19a67d3cd2d23db706",
+      "snapshot": "sources/C3-046/cmd/init.go"
+    },
+    {
+      "repository": "knadh/listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "cmd/init.go",
+      "line_start": 433,
+      "line_end": 455,
+      "sha256": "fabdaa4afa847e62eaacdfa35ce73d4d5e637cfd7be75d19a67d3cd2d23db706",
+      "snapshot": "sources/C3-046/cmd/init.go"
+    },
+    {
+      "repository": "knadh/listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "cmd/init.go",
+      "line_start": 667,
+      "line_end": 714,
+      "sha256": "fabdaa4afa847e62eaacdfa35ce73d4d5e637cfd7be75d19a67d3cd2d23db706",
+      "snapshot": "sources/C3-046/cmd/init.go"
+    },
+    {
+      "repository": "knadh/listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "cmd/main.go",
+      "line_start": 175,
+      "line_end": 216,
+      "sha256": "b74a7c865049990fb0302feff48b1ec8c5478cc5af281486c8e50d16cbe94ba2",
+      "snapshot": "sources/C3-046/cmd/main.go"
+    },
+    {
+      "repository": "knadh/listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "cmd/settings.go",
+      "line_start": 88,
+      "line_end": 135,
+      "sha256": "6852925ba4ffa27de7630bc79c97d983ca762eb9c6707e84064d10d36156cab2",
+      "snapshot": "sources/C3-046/cmd/settings.go"
+    },
+    {
+      "repository": "knadh/listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "cmd/settings.go",
+      "line_start": 313,
+      "line_end": 363,
+      "sha256": "6852925ba4ffa27de7630bc79c97d983ca762eb9c6707e84064d10d36156cab2",
+      "snapshot": "sources/C3-046/cmd/settings.go"
+    },
+    {
+      "repository": "knadh/listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "internal/core/settings.go",
+      "line_start": 34,
+      "line_end": 59,
+      "sha256": "4b2125716095e70612d6ad51e1a83758ec97c7890bc474127951418509b06638",
+      "snapshot": "sources/C3-046/internal/core/settings.go"
+    }
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "execution_performed": false,
+  "model_identity": "unknown",
+  "created_at": "2026-12-10T10:47:24.635766+00:00",
+  "search_evidence": [
+    "C3-046/search_193512590809.json",
+    "C3-046/search_194039554223.json"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "different_row_facts": "Owner validation checks fields of the attachment; no separate varying owner-row read was attributed to the selected call.",
+  "packet_id": "RV-014",
+  "read_templates": [
+    {
+      "branches": "Absent attachment skips deletion; invalid owner/binding fails. Existing valid EXTERNAL attachment is the observed same-row delete branch.",
+      "same_iteration_write": "Designated Store.GetAttachment is read-only, but discardAttachments caller deletes the returned attachment in the same loop iteration after ownership/unbound checks.",
+      "table_key": "attachment, uid from archive entry"
+    }
+  ],
+  "source_refs": [
+    "batch02 memos server/api/v1/user_service_memo_import.go:573-583",
+    "store/attachment.go:165"
+  ]
+}

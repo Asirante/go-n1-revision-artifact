@@ -1,0 +1,203 @@
+{
+  "packet_id": "RV-074",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "Original FirstOrCreate runs real SELECT and INSERT per new API registration."
+  },
+  "C2": {
+    "value": true,
+    "basis": "Measured target bound argument vectors retained separately from surrounding SQL."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Variable input list/group source; no enforced normal B<20 established. N20 test is not a bound proof."
+  },
+  "C4": {
+    "basis": "Read/create transaction preserved; designated terminal call differs from neighboring pure Model builder.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "reachability": "Original FirstOrCreate source line50; actual SELECT followed by INSERT",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "reachability": "Original FirstOrCreate source line50; actual SELECT followed by INSERT",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "reachability": "Original FirstOrCreate source line50; actual SELECT followed by INSERT",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "reachability": "Original FirstOrCreate source line50; actual SELECT followed by INSERT",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "reachability": "Original FirstOrCreate source line50; actual SELECT followed by INSERT",
+        "target_read_queries": 5
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "reachability": "Original FirstOrCreate source line50; actual SELECT followed by INSERT",
+        "target_read_queries": 5
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils/check.go:50.4,51.18 2 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils/check.go:50.4,51.18 2 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils/check.go:50.4,51.18 2 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils/check.go:50.4,51.18 2 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils/check.go:50.4,51.18 2 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/flipped-aurora/gin-vue-admin/server/plugin/plugin-tool/utils/check.go:50.4,51.18 2 5"
+        ]
+      }
+    ],
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      }
+    ],
+    "loop_accounting": "For the selected nonrecursive/leaf/distinct-item fixture, raw designated loop body iterations I=N and designated calls C=N; original source blocks retained above. Loop header entry count is not substituted for body iterations. Async completion/other nested loops noted separately when applicable."
+  },
+  "proposed_label": "반복쓰기",
+  "not_final_study_label": true,
+  "repair_count": 0,
+  "limitations": [
+    "Read/create transaction preserved; designated terminal call differs from neighboring pure Model builder."
+  ],
+  "source_hashes": {
+    "target_sha256": "f48b21a58f7c385e32b4c19193fab0b9e1d2fd8b9e8c61784124d2a753b6014f",
+    "expected": "f48b21a58f7c385e32b4c19193fab0b9e1d2fd8b9e8c61784124d2a753b6014f",
+    "matches": true,
+    "harness_sha256": "86f9f00461bc3660141423f7c4db6fa318cb9dbd7179167b6f9150312cb04682"
+  },
+  "evidence_files": [
+    "RV-074/build.log",
+    "RV-074/build_command.json",
+    "RV-074/callsite.json",
+    "RV-074/executed_harness.go",
+    "RV-074/harness_design.json",
+    "RV-074/n1_r1.command.json",
+    "RV-074/n1_r1.cover",
+    "RV-074/n1_r1.log",
+    "RV-074/n1_r2.command.json",
+    "RV-074/n1_r2.cover",
+    "RV-074/n1_r2.log",
+    "RV-074/n20_r1.command.json",
+    "RV-074/n20_r1.cover",
+    "RV-074/n20_r1.log",
+    "RV-074/n20_r2.command.json",
+    "RV-074/n20_r2.cover",
+    "RV-074/n20_r2.log",
+    "RV-074/n5_r1.command.json",
+    "RV-074/n5_r1.cover",
+    "RV-074/n5_r1.log",
+    "RV-074/n5_r2.command.json",
+    "RV-074/n5_r2.cover",
+    "RV-074/n5_r2.log",
+    "RV-074/observations.json",
+    "RV-074/orchestration.log",
+    "RV-074/packet.json",
+    "RV-074/plan.json",
+    "RV-074/preflight.log",
+    "RV-074/preflight_command.json",
+    "RV-074/target_source.go"
+  ],
+  "command_log": {
+    "build": "RV-074/build_command.json",
+    "runs": [
+      "RV-074/n1_r1.command.json",
+      "RV-074/n1_r2.command.json",
+      "RV-074/n20_r1.command.json",
+      "RV-074/n20_r2.command.json",
+      "RV-074/n5_r1.command.json",
+      "RV-074/n5_r2.command.json"
+    ]
+  },
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "denominator_retained": true,
+  "blinding_log": "blinding_log.json",
+  "review_status": "pending independent evidence audit"
+}

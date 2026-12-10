@@ -1,0 +1,119 @@
+{
+  "packet_id": "RV-050",
+  "repository": "cloudreve",
+  "target": "pkg/filemanager/workflows/archive.go:624 manager.GetEntitySource",
+  "conclusion": "공식 local provider는 한정된 추가 환경 확인에 도움. 미확정 사유인 전체 provider·설정 분기 범위를 닫지는 못함.",
+  "previous_gap": "기존 slave task의 entity/policy 제공 경로에서는 실제 SQL0이지만 모든 provider·설정 조회 경로까지 입증되지 않았다.",
+  "required_changes": [
+    "원 SlaveCreateArchiveTask.Do의 entity/policy state와 Node 문맥을 유지한다. manager를 임의로 다른 caller로 교체하지 않는다.",
+    "공식 local policy와 작업 전용 임시 Blob 디렉터리를 사용하면 외부 저장소 없이 local driver 경로를 구성할 수 있다. 다만 master-local/slave-remote 정책 변환 규칙을 먼저 일치시켜야 한다.",
+    "원624줄이 WithEntity와 WithPolicy를 함께 전달하므로 GetEntitySource의 DB 재조회 생략 여부는 실제 전달 policy ID와 entity PolicyID의 일치에 의존한다.",
+    "정상 dependency의 Settings/MimeDetector/EncryptorFactory 등 lazy dependency 초기화가 실행 구간 안에서 DB를 읽는지 별도로 구분할 관측 설계가 필요하다."
+  ],
+  "uncertainties": [
+    "공식 local-storage 문서는 모든 cloud provider 생성자가 SQL을 읽지 않는다는 보장이 아니다.",
+    "하나의 local 또는 slave 경로 추가 성공을 전체 지정 호출의 음성으로 확대하지 않는다. 기존 범위 미확정 이유를 그대로 유지한다.",
+    "공식 직접 통합테스트 검색에서 이 target을 다루는 테스트를 찾지 못했다. 외부 provider나 운영자료에 접근하지 않았다."
+  ],
+  "evidence": [
+    {
+      "path": "pkg/filemanager/workflows/archive.go",
+      "line_start": 565,
+      "line_end": 577,
+      "sha256": "53a59fc01e8400b7b99348beb795a9a8f90175f25c5810e961afdbfdbee1faa4",
+      "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\filemanager\\workflows\\archive.go",
+      "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/workflows/archive.go#L565-L577",
+      "observation": "원 slave task와 nil-user stateless manager"
+    },
+    {
+      "path": "pkg/filemanager/workflows/archive.go",
+      "line_start": 615,
+      "line_end": 631,
+      "sha256": "53a59fc01e8400b7b99348beb795a9a8f90175f25c5810e961afdbfdbee1faa4",
+      "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\filemanager\\workflows\\archive.go",
+      "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/workflows/archive.go#L615-L631",
+      "observation": "원624줄 entity/policy 전달"
+    },
+    {
+      "path": "pkg/filemanager/manager/entity.go",
+      "line_start": 315,
+      "line_end": 345,
+      "sha256": "1edd8a59e1f5fd7481bb6053778db7a9b0eba1af7b3e068251cef2fb7e0ebc87",
+      "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\filemanager\\manager\\entity.go",
+      "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/entity.go#L315-L345",
+      "observation": "Entity 제공 시 재조회 생략과 후속 dependency 생성"
+    },
+    {
+      "path": "pkg/filemanager/manager/fs.go",
+      "line_start": 31,
+      "line_end": 62,
+      "sha256": "c8ed3f97fea8e339bc69ff74c78ad4d12bc49717d400993251701218ae757e15",
+      "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\filemanager\\manager\\fs.go",
+      "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/fs.go#L31-L62",
+      "observation": "slave policy 변환 규칙"
+    },
+    {
+      "path": "pkg/filemanager/manager/fs.go",
+      "line_start": 65,
+      "line_end": 116,
+      "sha256": "c8ed3f97fea8e339bc69ff74c78ad4d12bc49717d400993251701218ae757e15",
+      "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\filemanager\\manager\\fs.go",
+      "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/fs.go#L65-L116",
+      "observation": "provider 선택과 policy override 일치조건"
+    },
+    {
+      "path": "application/dependency/dependency.go",
+      "line_start": 231,
+      "line_end": 242,
+      "sha256": "4881bccea08394097b287503c80f40a829a2d71c224c67ff04b4f3ebdab0642f",
+      "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\application\\dependency\\dependency.go",
+      "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/application/dependency/dependency.go#L231-L242",
+      "observation": "EncryptorFactory의 설정 공급자 의존"
+    }
+  ],
+  "review_type": "read_only_official_documentation_and_pinned_source_review",
+  "application_execution_performed": false,
+  "new_runtime_observations": 0,
+  "server_started": false,
+  "network_dependency_downloaded": false,
+  "reference_labels_modified": false,
+  "statistics_modified": false,
+  "manuscript_modified": false,
+  "count_as_validation_success": false,
+  "previous_results_accessed": true,
+  "blinded": false,
+  "human_expert_review": false,
+  "administrative_status": "미확정 유지; 재검증 선행조건 조사만",
+  "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+  "callsite_identity": {
+    "path": "가림패킷\\RV-050_callsite.json",
+    "sha256": "fb4898261217c7b0b95fddb8c6f47dafff8284006fb881f815817d1325db05c8"
+  },
+  "web_sources": [
+    {
+      "id": "C-CONFIG",
+      "url": "https://docs.cloudreve.org/en/overview/configure",
+      "scope": "현재 v4 공식 문서",
+      "finding": "운영 설정 파일과 DB 저장 애플리케이션 설정을 구분하며 SQLite 기본 지원을 설명한다."
+    },
+    {
+      "id": "C-DEV",
+      "url": "https://docs.cloudreve.org/en/api/contributing",
+      "scope": "현재 v4 공식 개발 문서",
+      "finding": "개발 백엔드 API와 별도 프런트엔드 서버를 구분한다. 명령을 이번에 실행하거나 의존성을 다운로드하지 않았다."
+    },
+    {
+      "id": "C-LOCAL",
+      "url": "https://docs.cloudreve.org/en/usage/storage/local",
+      "scope": "현재 v4 공식 문서",
+      "finding": "로컬 Blob 저장 디렉터리와 상대 경로 기준, site URL 확인 항목을 설명한다."
+    }
+  ],
+  "version_scope": {
+    "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+    "module_major": "v4",
+    "go_directive": "1.26.0",
+    "toolchain": "go1.26.5",
+    "note": "현재 웹 build의 Go>=1.23 안내는 이 커밋의 구체 요구를 대체하지 못한다. main.go의 주석 처리된 옛 bootstrap이 아니라 cmd/server.go를 따른다."
+  }
+}

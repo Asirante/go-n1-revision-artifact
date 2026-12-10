@@ -1,0 +1,115 @@
+{
+  "packet_id": "C3-026",
+  "C3": "O",
+  "exclusion_kind": null,
+  "proven_bound": null,
+  "bound_scope": "고정 커밋의 확인된 정상 앱 경로에서 해당 반복문 1회 진입의 목록 길이. 다른 커밋·외부 라이브러리 호출·직접 소스 변조로 일반화하지 않음.",
+  "variable_source": "요청의 ReferenceRelations를 복사·중복 제거해 만든 endpointIDs; CommentContextMemoID가 추가될 수 있다.",
+  "operating_entrypoints": [
+    "SetMemoRelations/CreateMemo/UpdateMemo → prepareMemoRelations → apply/createMemoWithMutation → Store.ApplyMemoMutation → SQLite endpoint 검증"
+  ],
+  "checked_alternative_paths": [
+    "prepareMemoRelations는 타입·존재·읽기 권한·중복을 검사하고 개수 제한 없이 append한다.",
+    "Store.ApplyMemoMutation의 REFERENCE/자기 참조/중복 검증도 개수를 제한하지 않는다.",
+    "spaceID 존재 및 actor.Admin 분기는 지정 membership 조회의 도달 여부만 바꾼다."
+  ],
+  "evidence_files": [
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/db/sqlite/memo_relation_policy.go",
+      "lines": [
+        29,
+        59
+      ],
+      "sha256": "4ca15100e6a2499a9cf43388538186a050f2452d10d2bb813347b2483ebafa72",
+      "local_copy": "sources\\usememos__memos\\store\\db\\sqlite\\memo_relation_policy.go",
+      "supports": "패킷 지정 반복문 및 지정 호출"
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "server/api/v1/memo_relation_service.go",
+      "lines": [
+        16,
+        100
+      ],
+      "sha256": "9a8b8a699ea3c634d274ed276972b07eb69fae55c8ec087d59b978a9797f371a",
+      "local_copy": "sources\\usememos__memos\\server\\api\\v1\\memo_relation_service.go",
+      "supports": "요청 출처와 준비 검증"
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "server/api/v1/memo_attachment_service.go",
+      "lines": [
+        156,
+        188
+      ],
+      "sha256": "3d9301dd354a56c1b7e2b7a4556d5bec7f8a33b6d989cccc0b2976bcc8582e3e",
+      "local_copy": "sources\\usememos__memos\\server\\api\\v1\\memo_attachment_service.go",
+      "supports": "생성 mutation 연결"
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "server/api/v1/memo_attachment_service.go",
+      "lines": [
+        223,
+        250
+      ],
+      "sha256": "3d9301dd354a56c1b7e2b7a4556d5bec7f8a33b6d989cccc0b2976bcc8582e3e",
+      "local_copy": "sources\\usememos__memos\\server\\api\\v1\\memo_attachment_service.go",
+      "supports": "갱신 mutation 연결"
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/memo_attachment.go",
+      "lines": [
+        144,
+        165
+      ],
+      "sha256": "eb3c065bf6028f40c2da3d3ead2efc5ef90f9f40f8ff30f1d362d9a172c5f8fb",
+      "local_copy": "sources\\usememos__memos\\store\\memo_attachment.go",
+      "supports": "store 검증의 개수 제한 부재"
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/db/sqlite/memo_relation_policy.go",
+      "lines": [
+        20,
+        98
+      ],
+      "sha256": "4ca15100e6a2499a9cf43388538186a050f2452d10d2bb813347b2483ebafa72",
+      "local_copy": "sources\\usememos__memos\\store\\db\\sqlite\\memo_relation_policy.go",
+      "supports": "endpoint 목록 생성 및 반복"
+    }
+  ],
+  "assumptions": [
+    "정상 운영 코드와 패킷의 고정 커밋만 사용; 테스트/mock은 출처·상한 근거에서 제외.",
+    "C3는 반복 목록 출처/길이에 적용하고, 지정 호출의 return/break 상한은 target_call_bound에 별도 기록."
+  ],
+  "target_call_bound": null,
+  "C1_structural_observation": null,
+  "limitations": [
+    "구조 분석만 수행했으며 앱·DB·테스트를 실행하지 않음. 실제 SQL 횟수나 최종 라벨은 판정하지 않음."
+  ],
+  "target": {
+    "file": "store/db/sqlite/memo_relation_policy.go",
+    "loop_line": 32,
+    "call_line": 54,
+    "callee": "sqlite.sqliteSpaceMemberActive",
+    "expression": "sqliteSpaceMemberActive(ctx, executor, *state.spaceID, actorUserID)",
+    "column": 20
+  },
+  "search_evidence": [
+    "searches.jsonl",
+    "continuation_searches.jsonl"
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "model_identity": "unknown",
+  "review_session": "continuation_session.json"
+}

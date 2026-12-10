@@ -1,0 +1,403 @@
+{
+  "limits": [
+    "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+    "Same-row writes and cross-iteration independence are separate source facts.",
+    "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+    "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+  ],
+  "logs": [
+    {
+      "N": 1,
+      "attributed_reads": 8,
+      "file": "executor_b/RV-083/n1_r1.log",
+      "rep": 1,
+      "sha256": "f5ae005bf670eddf9e8efd4c36061f3080be64d6b7c97f59024588dba1f9819c"
+    },
+    {
+      "N": 1,
+      "attributed_reads": 8,
+      "file": "executor_b/RV-083/n1_r2.log",
+      "rep": 2,
+      "sha256": "cfd4c525e38ca44615d46f55cbb0ba5c6442fe19c4218db5f060a512def8ef2e"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 198,
+      "file": "executor_b/RV-083/n20_r1.log",
+      "rep": 1,
+      "sha256": "285a64bc7f9182de97ee075fc15f857055cadadb54847c7213b3ec79d4d85ddf"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 198,
+      "file": "executor_b/RV-083/n20_r2.log",
+      "rep": 2,
+      "sha256": "b54971625d3a3f7a6c71dfdbcc368df2b5db96d0eecc5816953d4ab40056aadd"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 48,
+      "file": "executor_b/RV-083/n5_r1.log",
+      "rep": 1,
+      "sha256": "12fc123fc491608cdec27fd132cd3eab39e6e144035aa6828ca03e92127753f3"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 48,
+      "file": "executor_b/RV-083/n5_r2.log",
+      "rep": 2,
+      "sha256": "6c5910a2160068eb6c4ec591a9a4df71aa2d4cf353afb5c579e239ae8d3665c6"
+    }
+  ],
+  "no_parsed_reads_logs": [],
+  "packet_id": "RV-083",
+  "qualified_template_ids": [
+    "350efff7b0419319",
+    "be456496194345cb"
+  ],
+  "same_read_template_qualifies": true,
+  "same_row_write_review_needed": true,
+  "status": "per_template_verified",
+  "templates": [
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 1,
+          "d5": 1,
+          "distinct_growth": false,
+          "q1": 2,
+          "q20": 40,
+          "q5": 10,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 1,
+          "d5": 1,
+          "distinct_growth": false,
+          "q1": 2,
+          "q20": 40,
+          "q5": 10,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": false,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 2,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 2,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 1,
+          "q": 10,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 1,
+          "q": 10,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 1,
+          "q": 40,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 1,
+          "q": 40,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT `TABLE_NAME`, `ENGINE`, `AUTO_INCREMENT`, `TABLE_COMMENT` from `INFORMATION_SCHEMA`.`TABLES` WHERE `TABLE_SCHEMA`=? AND (`ENGINE`='MyISAM' OR `ENGINE` = 'InnoDB' OR `ENGINE` = 'TokuDB')",
+      "template_id": "20c5a2acf352cbba"
+    },
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 2,
+          "q20": 40,
+          "q5": 10,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 2,
+          "q20": 40,
+          "q5": 10,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 2,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 2,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 10,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 10,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 40,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 40,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT `id`, `ptype`, `v0`, `v1`, `v2`, `v3`, `v4`, `v5` FROM `permission_rule` WHERE (ptype = ?) AND (v5 = ?)",
+      "template_id": "350efff7b0419319"
+    },
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 2,
+          "q20": 40,
+          "q5": 10,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 2,
+          "q20": 40,
+          "q5": 10,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 2,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 2,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 10,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 10,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 40,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 40,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT `owner`, `name`, `created_time`, `display_name`, `description`, `users`, `groups`, `roles`, `domains`, `model`, `adapter`, `resource_type`, `resources`, `actions`, `effect`, `is_enabled`, `expire_time`, `submitter`, `approver`, `approve_time`, `state` FROM `permission` WHERE `owner`=? AND `name`=? LIMIT 1",
+      "template_id": "be456496194345cb"
+    },
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 1,
+          "d5": 1,
+          "distinct_growth": false,
+          "q1": 1,
+          "q20": 39,
+          "q5": 9,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 1,
+          "d5": 1,
+          "distinct_growth": false,
+          "q1": 1,
+          "q20": 39,
+          "q5": 9,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": false,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 1,
+          "q": 9,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 1,
+          "q": 9,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 1,
+          "q": 39,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 1,
+          "q": 39,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT `COLUMN_NAME`, `IS_NULLABLE`, `COLUMN_DEFAULT`, `COLUMN_TYPE`, `COLUMN_KEY`, `EXTRA`, `COLUMN_COMMENT`, (INSTR(VERSION(), 'maria') > 0 && (SUBSTRING_INDEX(VERSION(), '.', 1) > 10 || (SUBSTRING_INDEX(VERSION(), '.', 1) = 10 && (SUBSTRING_INDEX(SUBSTRING(VERSION(), 4), '.', 1) > 2 || (SUBSTRING_INDEX(SUBSTRING(VERSION(), 4), '.', 1) = 2 && SUBSTRING_INDEX(SUBSTRING(VERSION(), 6), '-', 1) >= 7))))) AS NEEDS_QUOTE FROM `INFORMATION_SCHEMA`.`COLUMNS` WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = ? ORDER BY `COLUMNS`.ORDINAL_POSITION",
+      "template_id": "1c6272bbc43ba388"
+    },
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 1,
+          "d5": 1,
+          "distinct_growth": false,
+          "q1": 1,
+          "q20": 39,
+          "q5": 9,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 1,
+          "d5": 1,
+          "distinct_growth": false,
+          "q1": 1,
+          "q20": 39,
+          "q5": 9,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": false,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 1,
+          "q": 9,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 1,
+          "q": 9,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 1,
+          "q": 39,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 1,
+          "q": 39,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT `INDEX_NAME`, `NON_UNIQUE`, `COLUMN_NAME` FROM `INFORMATION_SCHEMA`.`STATISTICS` WHERE `TABLE_SCHEMA` = ? AND `TABLE_NAME` = ?",
+      "template_id": "d268c4371557b04a"
+    }
+  ]
+}

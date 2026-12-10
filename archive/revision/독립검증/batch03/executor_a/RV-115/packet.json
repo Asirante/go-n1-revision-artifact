@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-115",
+  "repository": "cloudreve/Cloudreve",
+  "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+  "file": "pkg/filemanager/fs/dbfs/manage.go",
+  "loop_line": 347,
+  "call_line": 351,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "322: \t\treturn serializer.NewError(serializer.CodeDBError, \"Failed to commit soft-delete change\", err)\n323: \t}\n324: \n325: \tf.emitFileDeleted(ctx, targets...)\n326: \n327: \treturn ae.Aggregate()\n328: }\n329: \n330: func (f *DBFS) Delete(ctx context.Context, path []*fs.URI, opts ...fs.Option) ([]fs.Entity, *fs.IndexDiff, error) {\n331: \to := newDbfsOption()\n332: \tfor _, opt := range opts {\n333: \t\to.apply(opt)\n334: \t}\n335: \n336: \tvar opt *types.EntityProps\n337: \tif o.UnlinkOnly {\n338: \t\topt = &types.EntityProps{\n339: \t\t\tUnlinkOnly: true,\n340: \t\t}\n341: \t}\n342: \n343: \tae := serializer.NewAggregateError()\n344: \tfileNavGroup := make(map[Navigator][]*File)\n345: \tctx = context.WithValue(ctx, inventory.LoadFileEntity{}, true)\n346: \n347: \tfor _, p := range path {\n348: \t\t// Get navigator\n349: \t\tnavigator, err := f.getNavigator(ctx, p, NavigatorCapabilityDeleteFile, NavigatorCapabilityLockFile)\n350: \t\tif err != nil {\n351: \t\t\tae.Add(p.String(), err)\n352: \t\t\tcontinue\n353: \t\t}\n354: \n355: \t\t// Get target file\n356: \t\ttarget, err := f.getFileByPath(ctx, navigator, p)\n357: \t\tif err != nil {\n358: \t\t\tae.Add(p.String(), fmt.Errorf(\"failed to get target file: %w\", err))\n359: \t\t\tcontinue\n360: \t\t}\n361: \n362: \t\tif _, ok := ctx.Value(ByPassOwnerCheckCtxKey{}).(bool); !o.SysSkipSoftDelete && !ok && target.Owner().ID != f.user.ID {\n363: \t\t\tae.Add(p.String(), fs.ErrOwnerOnly)\n364: \t\t\tcontinue\n365: \t\t}\n366: \n367: \t\t// Root folder cannot be deleted\n368: \t\tif target.IsRootFolder() {\n369: \t\t\tae.Add(p.String(), fs.ErrNotSupportedAction.WithError(fmt.Errorf(\"cannot delete root folder\")))\n370: \t\t\tcontinue\n371: \t\t}\n372: \n373: \t\tif _, ok := fileNavGroup[navigator]; !ok {\n374: \t\t\tfileNavGroup[navigator] = make([]*File, 0)\n375: \t\t}\n376: \t\tfileNavGroup[navigator] = append(fileNavGroup[navigator], target)\n377: \t}\n378: \n379: \ttargets := lo.Flatten(lo.Values(fileNavGroup))\n380: \tif len(targets) == 0 {\n381: \t\treturn nil, nil, ae.Aggregate()\n382: \t}\n383: \t// Lock all targets\n384: \tlockTargets := lo.Map(targets, func(value *File, key int) *LockByPath {\n385: \t\treturn &LockByPath{value.Uri(true), value, value.Type(), \"\"}\n386: \t})",
+  "full_source_sha256": "f6858736ef5634772f276fb75be455b7a0c8d0faafe3fb842a6242e310caa41a",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

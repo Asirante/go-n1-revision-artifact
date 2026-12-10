@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-004",
+  "repository": "zhenorzz/goploy",
+  "commit": "436d5e3f34718eb53e123e58d46e35857709a9dd",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "internal/server/router.go",
+  "loop_line": 203,
+  "call_line": 204,
+  "column": 13,
+  "kind": "dynamic",
+  "callee": "(함수 값)",
+  "expression": "middleware(gp)",
+  "source_sha256": "75ba22c0f5becfd3f6e7db6b58bb3d7e8b5638668b7c3272ee6938db9cd9dbd2",
+  "code_excerpt": "188: \n189: \t// save the body request data because io.ReadAll will clear the requestBody\n190: \tif r.ContentLength > 0 && hasContentType(r, \"application/json\") {\n191: \t\tgp.Body, _ = io.ReadAll(r.Body)\n192: \t}\n193: \n194: \t// common middlewares\n195: \tfor _, middleware := range *rt.middlewares {\n196: \t\terr := middleware(gp)\n197: \t\tif err != nil {\n198: \t\t\treturn gp, response.JSON{Code: response.Error, Message: err.Error()}\n199: \t\t}\n200: \t}\n201: \n202: \t// route middlewares\n203: \tfor _, middleware := range route.middlewares {\n204: \t\tif err := middleware(gp); err != nil {\n205: \t\t\treturn gp, response.JSON{Code: response.Error, Message: err.Error()}\n206: \t\t}\n207: \t}\n208: \n209: \tresp := route.callback(gp)\n210: \n211: \tif route.logFunc != nil {\n212: \t\troute.logFunc(gp, resp)\n213: \t}\n214: \n215: \treturn gp, resp\n216: }\n217: \n218: func hasContentType(r *http.Request, mimetype string) bool {\n219: \tcontentType := r.Header.Get(\"Content-type\")\n220: \tif contentType == \"\" {\n221: \t\treturn false\n222: \t}\n223: \tfor _, v := range strings.Split(contentType, \",\") {\n224: \t\tt, _, err := mime.ParseMediaType(v)\n225: \t\tif err != nil {\n226: \t\t\tbreak\n227: \t\t}\n228: \t\tif t == mimetype {\n229: \t\t\treturn true\n230: \t\t}\n231: \t}\n232: \treturn false\n233: }"
+}

@@ -1,0 +1,17 @@
+{
+  "different_row_facts": "Public DeleteAttachmentsWithPolicy completes authorization helper38 before DELETE attachment43 onward. Attachment rows differ from space/member rows. That path does not update memo rows either.",
+  "observed_route": "Actual original authorization helper only, valid owned memos and expected contents, q=d=N. Full public deletion not executed for this packet; source caller ordering inspected.",
+  "packet_id": "RV-081",
+  "read_templates": [
+    {
+      "branches": "Observed N distinct existing spaces and active author memberships. Missing/deactivated space/member branches return different authorization outcomes without writing them.",
+      "same_iteration_write": "No space or space_member row modification in designated authorizePostgresAttachmentMutation loop or its enclosing public deletion path.",
+      "table_key": "space(id=spaceID) and space_member(space_id=spaceID,user_id=actorID,status ACTIVE,role ADMIN/USER), one EXISTS SELECT"
+    }
+  ],
+  "source_refs": [
+    "usememos__memos/store/db/postgres/memo_policy.go:112-121",
+    "store/db/postgres/attachment_delete.go:38-55,80-113",
+    "quality_review/per_template_read_checks.json RV-081"
+  ]
+}

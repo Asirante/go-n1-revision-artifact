@@ -1,0 +1,203 @@
+{
+  "packet_id": "RV-065",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "Original findChildrenAuthority reads children once per leaf root authority."
+  },
+  "C2": {
+    "value": true,
+    "basis": "Measured target bound argument vectors retained separately from surrounding SQL."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Variable input list/group source; no enforced normal B<20 established. N20 test is not a bound proof."
+  },
+  "C4": {
+    "basis": "Normal UseStrictAuth=false configuration; actual existing authority parameter. No claims about strict branch or nonleaf recursion.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "branch": "normal UseStrictAuth=false, persisted leaf root authorities",
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "branch": "normal UseStrictAuth=false, persisted leaf root authorities",
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "branch": "normal UseStrictAuth=false, persisted leaf root authorities",
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "branch": "normal UseStrictAuth=false, persisted leaf root authorities",
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "branch": "normal UseStrictAuth=false, persisted leaf root authorities",
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "target_read_queries": 5
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "branch": "normal UseStrictAuth=false, persisted leaf root authorities",
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "target_read_queries": 5
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_authority.go:208.3,209.1 1 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_authority.go:208.3,209.1 1 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_authority.go:208.3,209.1 1 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_authority.go:208.3,209.1 1 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_authority.go:208.3,209.1 1 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/flipped-aurora/gin-vue-admin/server/service/system/sys_authority.go:208.3,209.1 1 5"
+        ]
+      }
+    ],
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      }
+    ],
+    "loop_accounting": "For the selected nonrecursive/leaf/distinct-item fixture, raw designated loop body iterations I=N and designated calls C=N; original source blocks retained above. Loop header entry count is not substituted for body iterations. Async completion/other nested loops noted separately when applicable."
+  },
+  "proposed_label": "양성",
+  "not_final_study_label": true,
+  "repair_count": 0,
+  "limitations": [
+    "Normal UseStrictAuth=false configuration; actual existing authority parameter. No claims about strict branch or nonleaf recursion."
+  ],
+  "source_hashes": {
+    "target_sha256": "99b8e72035c79e1ee53b04f3ab4fc511d9752d7d61db6c0791d427f405113bda",
+    "expected": "99b8e72035c79e1ee53b04f3ab4fc511d9752d7d61db6c0791d427f405113bda",
+    "matches": true,
+    "harness_sha256": "a079b77d82be5c4198ddc20dd8ceee8b9ae27321cc45ffab13d80d61f50ee1c4"
+  },
+  "evidence_files": [
+    "RV-065/build.log",
+    "RV-065/build_command.json",
+    "RV-065/callsite.json",
+    "RV-065/executed_harness.go",
+    "RV-065/harness_design.json",
+    "RV-065/n1_r1.command.json",
+    "RV-065/n1_r1.cover",
+    "RV-065/n1_r1.log",
+    "RV-065/n1_r2.command.json",
+    "RV-065/n1_r2.cover",
+    "RV-065/n1_r2.log",
+    "RV-065/n20_r1.command.json",
+    "RV-065/n20_r1.cover",
+    "RV-065/n20_r1.log",
+    "RV-065/n20_r2.command.json",
+    "RV-065/n20_r2.cover",
+    "RV-065/n20_r2.log",
+    "RV-065/n5_r1.command.json",
+    "RV-065/n5_r1.cover",
+    "RV-065/n5_r1.log",
+    "RV-065/n5_r2.command.json",
+    "RV-065/n5_r2.cover",
+    "RV-065/n5_r2.log",
+    "RV-065/observations.json",
+    "RV-065/orchestration.log",
+    "RV-065/packet.json",
+    "RV-065/plan.json",
+    "RV-065/preflight.log",
+    "RV-065/preflight_command.json",
+    "RV-065/target_source.go"
+  ],
+  "command_log": {
+    "build": "RV-065/build_command.json",
+    "runs": [
+      "RV-065/n1_r1.command.json",
+      "RV-065/n1_r2.command.json",
+      "RV-065/n20_r1.command.json",
+      "RV-065/n20_r2.command.json",
+      "RV-065/n5_r1.command.json",
+      "RV-065/n5_r2.command.json"
+    ]
+  },
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "denominator_retained": true,
+  "blinding_log": "blinding_log.json",
+  "review_status": "pending independent evidence audit"
+}

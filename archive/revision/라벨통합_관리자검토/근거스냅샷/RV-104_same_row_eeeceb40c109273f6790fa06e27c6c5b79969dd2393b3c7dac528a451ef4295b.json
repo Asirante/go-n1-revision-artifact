@@ -1,0 +1,14 @@
+{
+  "different_row_facts": "Space/membership validation and attachments are distinct rows. Same transaction does not imply same-row mutation.",
+  "packet_id": "RV-104",
+  "read_templates": [
+    {
+      "branches": "Expected-content and authorization failures abort; observed private owned memo snapshots pass.",
+      "same_iteration_write": "No memo write inside authorization loop. Later attachment deletion removes attachment rows, not the memo row read.",
+      "table_key": "memo, id; authorization/content snapshot"
+    }
+  ],
+  "source_refs": [
+    "batch03 memos store/db/postgres/attachment_delete.go:71-111"
+  ]
+}

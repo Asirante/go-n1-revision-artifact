@@ -1,0 +1,248 @@
+=== RUN   TestRV002
+    rv_blind_test.go:8: SQLTRACE [xorm] [info]  2026/12/10 17:40:53.291877 [SQL] SELECT `id`, `created_at`, `updated_at`, `user_id`, `invite_user_id`, `last_edit_user_id`, `title`, `original_text`, `parsed_text`, `pin`, `show`, `status`, `view_count`, `unique_view_count`, `vote_count`, `answer_count`, `hot_score`, `collection_count`, `follow_count`, `accepted_answer_id`, `last_answer_id`, `post_update_time`, `revision_id`, `linked_count` FROM `question` WHERE (id = ?) AND `id`=? LIMIT 1 [10010000000000001 10010000000000001] - 39.011µs
+         STACK=goroutine 11 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/apache/answer/internal/service/activity_test.rvWriter.Write({0x102819ad9a70?}, {0x10281ce6e200, 0x1fd, 0x200})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/rv_blind_test.go:8 +0x34
+        log.(*Logger).output(0x10281ce70e10, 0x0, 0x3, 0x10281ce4f4e8)
+        	/home/researcher/.local/go/src/log/log.go:244 +0x42c
+        log.(*Logger).Output(...)
+        	/home/researcher/.local/go/src/log/log.go:194
+        xorm.io/xorm/log.(*SimpleLogger).Infof(0x10281ce70e70, {0x106622f?, 0x2?}, {0x10281ce38ec0?, 0x10281b8c6840?, 0xc3549b?})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/log/logger.go:168 +0x6b
+        xorm.io/xorm/log.(*LoggerAdapter).AfterSQL(0x10281ce58cc0, {{0xc2beb74551650420, 0x3ff7589, 0x1dd13e0}, {0x1c633d0, 0x1df83a0}, {0x10281b8c6840, 0x19a}, {0x10281b9f1620, 0x2, ...}, ...})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/log/logger_context.go:72 +0x219
+        xorm.io/xorm/core.(*DB).afterProcess(0x102819abcea0, 0x10281ce52d00)
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/core/db.go:300 +0x132
+        xorm.io/xorm/core.(*DB).QueryContext(0x102819abcea0, {0x1c633d0, 0x1df83a0}, {0x10281b8c6840, 0x19a}, {0x10281b9f1620, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/core/db.go:153 +0x229
+        xorm.io/xorm.(*Session).queryRows(0x10281ce35e10, {0x10281b8c6840, 0x19a}, {0x10281b9f1620, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_raw.go:52 +0x30c
+        xorm.io/xorm.(*Session).nocacheGet(0x10281ce35e10, 0x19, 0x10281b939590, {0x10281ce4fad8, 0x1, 0x1}, {0x10281b8c6840?, 0x10281ce58d00?}, {0x10281b9f1620, 0x2, ...})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:147 +0x92
+        xorm.io/xorm.(*Session).get(0x10281ce35e10, {0x10281ce4fad8, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:120 +0x945
+        xorm.io/xorm.(*Session).Get(0x10281ce74b48?, {0x10281ce4fad8?, 0x10c8690?, 0x10281ce58cd0?})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:34 +0x5f
+        github.com/apache/answer/internal/repo/question.(*questionRepo).GetQuestion(0x102819ba4be8, {0x1c633d0, 0x1df83a0}, {0x1063277?, 0x4942cf?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/repo/question/question_repo.go:241 +0x154
+        github.com/apache/answer/internal/service/object_info.(*ObjService).GetInfo(0x10281ce517c0, {0x1c633d0, 0x1df83a0}, {0x1063277, 0x11})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/object_info/object_info.go:195 +0x7d3
+        github.com/apache/answer/internal/service/activity.(*ActivityService).ensureTimelineObjectVisible(0x10281ce4fe10, {0x1c633d0, 0x1df83a0}, {0x1063277?, 0x1b9cff0?}, {0x1063288, 0x11}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/activity.go:290 +0x65
+        github.com/apache/answer/internal/service/activity.(*ActivityService).GetObjectTimeline(0x10281ce4fe10, {0x1c633d0, 0x1df83a0}, 0x10281ce4fde0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/activity.go:95 +0x7c
+        github.com/apache/answer/internal/service/activity_test.TestRV002(0x102819c0b688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/rv_blind_test.go:16 +0xcf7
+        testing.tRunner(0x102819c0b688, 0x1c6a0a8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQLTRACE [xorm] [info]  2026/12/10 17:40:53.293470 [SQL] SELECT `id`, `created_at`, `updated_at`, `user_id`, `invite_user_id`, `last_edit_user_id`, `title`, `original_text`, `parsed_text`, `pin`, `show`, `status`, `view_count`, `unique_view_count`, `vote_count`, `answer_count`, `hot_score`, `collection_count`, `follow_count`, `accepted_answer_id`, `last_answer_id`, `post_update_time`, `revision_id`, `linked_count` FROM `question` WHERE (id = ?) AND `id`=? LIMIT 1 [10010000000000001 10010000000000001] - 42.502µs
+         STACK=goroutine 11 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/apache/answer/internal/service/activity_test.rvWriter.Write({0x10281ce6e200?}, {0x10281ce6e200, 0x1fd, 0x200})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/rv_blind_test.go:8 +0x34
+        log.(*Logger).output(0x10281ce70e10, 0x0, 0x3, 0x10281ce4f4e0)
+        	/home/researcher/.local/go/src/log/log.go:244 +0x42c
+        log.(*Logger).Output(...)
+        	/home/researcher/.local/go/src/log/log.go:194
+        xorm.io/xorm/log.(*SimpleLogger).Infof(0x10281ce70e70, {0x106622f?, 0x2?}, {0x10281ce38f00?, 0x10281b8c6dc0?, 0xc3549b?})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/log/logger.go:168 +0x6b
+        xorm.io/xorm/log.(*LoggerAdapter).AfterSQL(0x10281ce58cc0, {{0xc2beb745517d5001, 0x417c16a, 0x1dd13e0}, {0x1c633d0, 0x1df83a0}, {0x10281b8c6dc0, 0x19a}, {0x10281b9f17a0, 0x2, ...}, ...})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/log/logger_context.go:72 +0x219
+        xorm.io/xorm/core.(*DB).afterProcess(0x102819abcea0, 0x10281ce52d80)
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/core/db.go:300 +0x132
+        xorm.io/xorm/core.(*DB).QueryContext(0x102819abcea0, {0x1c633d0, 0x1df83a0}, {0x10281b8c6dc0, 0x19a}, {0x10281b9f17a0, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/core/db.go:153 +0x229
+        xorm.io/xorm.(*Session).queryRows(0x10281ce7e1a0, {0x10281b8c6dc0, 0x19a}, {0x10281b9f17a0, 0x2, 0x2})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_raw.go:52 +0x30c
+        xorm.io/xorm.(*Session).nocacheGet(0x10281ce7e1a0, 0x19, 0x10281b939590, {0x10281ce4fad0, 0x1, 0x1}, {0x10281b8c6dc0?, 0x10281ce59270?}, {0x10281b9f17a0, 0x2, ...})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:147 +0x92
+        xorm.io/xorm.(*Session).get(0x10281ce7e1a0, {0x10281ce4fad0, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:120 +0x945
+        xorm.io/xorm.(*Session).Get(0x10281ce74d88?, {0x10281ce4fad0?, 0x10c8690?, 0x10281ce59240?})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:34 +0x5f
+        github.com/apache/answer/internal/repo/question.(*questionRepo).GetQuestion(0x102819ba4be8, {0x1c633d0, 0x1df83a0}, {0x1063277?, 0x10281ce4fb40?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/repo/question/question_repo.go:241 +0x154
+        github.com/apache/answer/internal/service/object_info.(*ObjService).GetInfo(0x10281ce517c0, {0x1c633d0, 0x1df83a0}, {0x1063277, 0x11})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/object_info/object_info.go:195 +0x7d3
+        github.com/apache/answer/internal/service/activity.(*ActivityService).getTimelineMainObjInfo(0x10281ce4fe10, {0x1c633d0, 0x1df83a0}, {0x1063277, 0x11})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/activity.go:170 +0x85
+        github.com/apache/answer/internal/service/activity.(*ActivityService).GetObjectTimeline(0x10281ce4fe10, {0x1c633d0, 0x1df83a0}, 0x10281ce4fde0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/activity.go:104 +0x135
+        github.com/apache/answer/internal/service/activity_test.TestRV002(0x102819c0b688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/rv_blind_test.go:16 +0xcf7
+        testing.tRunner(0x102819c0b688, 0x1c6a0a8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQLTRACE [xorm] [info]  2026/12/10 17:40:53.293656 [SQL] SELECT `id`, `created_at`, `updated_at`, `suspended_at`, `suspended_until`, `deleted_at`, `last_login_date`, `username`, `pass`, `e_mail`, `mail_status`, `notice_status`, `follow_count`, `answer_count`, `question_count`, `rank`, `status`, `authority_group`, `display_name`, `avatar`, `mobile`, `bio`, `bio_html`, `website`, `location`, `ip_info`, `is_admin`, `language`, `color_scheme` FROM `user` WHERE (id = ?) LIMIT 1 [10040000000000000] - 37.574µs
+         STACK=goroutine 11 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/apache/answer/internal/service/activity_test.rvWriter.Write({0x10281ce6e200?}, {0x10281ce6e200, 0x1f5, 0x200})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/rv_blind_test.go:8 +0x34
+        log.(*Logger).output(0x10281ce70e10, 0x0, 0x3, 0x10281ce4f510)
+        	/home/researcher/.local/go/src/log/log.go:244 +0x42c
+        log.(*Logger).Output(...)
+        	/home/researcher/.local/go/src/log/log.go:194
+        xorm.io/xorm/log.(*SimpleLogger).Infof(0x10281ce70e70, {0x106622f?, 0x1?}, {0x10281ce38f40?, 0x10281b91af00?, 0xc3549b?})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/log/logger.go:168 +0x6b
+        xorm.io/xorm/log.(*LoggerAdapter).AfterSQL(0x10281ce58cc0, {{0xc2beb74551803fe9, 0x41ab14f, 0x1dd13e0}, {0x1c633d0, 0x1df83a0}, {0x10281b91af00, 0x1a4}, {0x10281ce59a30, 0x1, ...}, ...})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/log/logger_context.go:72 +0x219
+        xorm.io/xorm/core.(*DB).afterProcess(0x102819abcea0, 0x10281ce52e00)
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/core/db.go:300 +0x132
+        xorm.io/xorm/core.(*DB).QueryContext(0x102819abcea0, {0x1c633d0, 0x1df83a0}, {0x10281b91af00, 0x1a4}, {0x10281ce59a30, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/core/db.go:153 +0x229
+        xorm.io/xorm.(*Session).queryRows(0x10281ce7e340, {0x10281b91af00, 0x1a4}, {0x10281ce59a30, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_raw.go:52 +0x30c
+        xorm.io/xorm.(*Session).nocacheGet(0x10281ce7e340, 0x19, 0x10281ce60e10, {0x10281ce4faf0, 0x1, 0x1}, {0x10281b91af00?, 0x10281ce597e0?}, {0x10281ce59a30, 0x1, ...})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:147 +0x92
+        xorm.io/xorm.(*Session).get(0x10281ce7e340, {0x10281ce4faf0, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:120 +0x945
+        xorm.io/xorm.(*Session).Get(0x10281ce74fc8?, {0x10281ce4faf0?, 0x10c8690?, 0x10281ce597b0?})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:34 +0x5f
+        github.com/apache/answer/internal/repo/user.(*userRepo).GetByUserID(0x102819a9c840, {0x1c633d0, 0x1df83a0}, {0x102819b9afa8, 0x11})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/repo/user/user_repo.go:191 +0x11a
+        github.com/apache/answer/internal/service/user_common.(*UserCommon).GetUserBasicInfoByID(0x10281ce70480, {0x1c633d0, 0x1df83a0}, {0x102819b9afa8?, 0x11?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/user_common/user.go:90 +0x36
+        github.com/apache/answer/internal/service/activity.(*ActivityService).getTimelineMainObjInfo(0x10281ce4fe10, {0x1c633d0, 0x1df83a0}, {0x1063277, 0x11})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/activity.go:187 +0x24f
+        github.com/apache/answer/internal/service/activity.(*ActivityService).GetObjectTimeline(0x10281ce4fe10, {0x1c633d0, 0x1df83a0}, 0x10281ce4fde0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/activity.go:104 +0x135
+        github.com/apache/answer/internal/service/activity_test.TestRV002(0x102819c0b688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/rv_blind_test.go:16 +0xcf7
+        testing.tRunner(0x102819c0b688, 0x1c6a0a8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQLTRACE [xorm] [info]  2026/12/10 17:40:53.294070 [SQL] SELECT `id`, `created_at`, `updated_at`, `type`, `content`, `status` FROM `site_info` WHERE type=? LIMIT 1 [users_settings] - 19.985µs
+         STACK=goroutine 11 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/apache/answer/internal/service/activity_test.rvWriter.Write({0x10281ce6e200?}, {0x10281ce6e200, 0xb8, 0x200})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/rv_blind_test.go:8 +0x34
+        log.(*Logger).output(0x10281ce70e10, 0x0, 0x3, 0x10281ce4f3e0)
+        	/home/researcher/.local/go/src/log/log.go:244 +0x42c
+        log.(*Logger).Output(...)
+        	/home/researcher/.local/go/src/log/log.go:194
+        xorm.io/xorm/log.(*SimpleLogger).Infof(0x10281ce70e70, {0x106622f?, 0x1?}, {0x10281ce38f80?, 0x102819c3a6e0?, 0xc3549b?})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/log/logger.go:168 +0x6b
+        xorm.io/xorm/log.(*LoggerAdapter).AfterSQL(0x10281ce58cc0, {{0xc2beb7455186d3d3, 0x4214538, 0x1dd13e0}, {0x1c633d0, 0x1df83a0}, {0x102819c3a6e0, 0x6a}, {0x10281cf1a030, 0x1, ...}, ...})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/log/logger_context.go:72 +0x219
+        xorm.io/xorm/core.(*DB).afterProcess(0x102819abcea0, 0x10281ce52e80)
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/core/db.go:300 +0x132
+        xorm.io/xorm/core.(*DB).QueryContext(0x102819abcea0, {0x1c633d0, 0x1df83a0}, {0x102819c3a6e0, 0x6a}, {0x10281cf1a030, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/core/db.go:153 +0x229
+        xorm.io/xorm.(*Session).queryRows(0x10281ce7e410, {0x102819c3a6e0, 0x6a}, {0x10281cf1a030, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_raw.go:52 +0x30c
+        xorm.io/xorm.(*Session).nocacheGet(0x10281ce7e410, 0x19, 0x10281ce6ab40, {0x10281ce4f9c8, 0x1, 0x1}, {0x102819c3a6e0?, 0x0?}, {0x10281cf1a030, 0x1, ...})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:147 +0x92
+        xorm.io/xorm.(*Session).get(0x10281ce7e410, {0x10281ce4f9c8, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:120 +0x945
+        xorm.io/xorm.(*Session).Get(0x10281ce7e410?, {0x10281ce4f9c8?, 0x10281ce71770?, 0x0?})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:34 +0x5f
+        github.com/apache/answer/internal/repo/site_info.(*siteInfoRepo).GetByType(0x102819a9c838, {0x1c633d0, 0x1df83a0}, {0x105c535, 0xe}, {0x0?, 0x7e507832f6a0?, 0x7e50c2388108?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/repo/site_info/siteinfo_repo.go:74 +0x14c
+        github.com/apache/answer/internal/service/siteinfo_common.(*siteInfoCommonService).GetSiteInfoByType(0x20?, {0x1c633d0?, 0x1df83a0?}, {0x105c535?, 0x10281ce4fa98?}, {0x1aeb050, 0x10281b9f1940})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/siteinfo_common/siteinfo_service.go:289 +0x47
+        github.com/apache/answer/internal/service/siteinfo_common.(*siteInfoCommonService).GetSiteUsersSettings(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/siteinfo_common/siteinfo_service.go:100
+        github.com/apache/answer/internal/service/siteinfo_common.(*siteInfoCommonService).getAvatarDefaultConfig(0x10281ce58650, {0x1c633d0, 0x1df83a0})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/siteinfo_common/siteinfo_service.go:143 +0x66
+        github.com/apache/answer/internal/service/siteinfo_common.(*siteInfoCommonService).FormatAvatar(0x10281ce58650, {0x1c633d0?, 0x1df83a0?}, {0x0, 0x0}, {0x102819b9b0b0, 0x13}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/siteinfo_common/siteinfo_service.go:126 +0x4b
+        github.com/apache/answer/internal/service/user_common.(*UserCommon).GetUserBasicInfoByID(0x10281ce70480, {0x1c633d0, 0x1df83a0}, {0x102819b9afa8?, 0x11?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/user_common/user.go:95 +0xb8
+        github.com/apache/answer/internal/service/activity.(*ActivityService).getTimelineMainObjInfo(0x10281ce4fe10, {0x1c633d0, 0x1df83a0}, {0x1063277, 0x11})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/activity.go:187 +0x24f
+        github.com/apache/answer/internal/service/activity.(*ActivityService).GetObjectTimeline(0x10281ce4fe10, {0x1c633d0, 0x1df83a0}, 0x10281ce4fde0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/activity.go:104 +0x135
+        github.com/apache/answer/internal/service/activity_test.TestRV002(0x102819c0b688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/rv_blind_test.go:16 +0xcf7
+        testing.tRunner(0x102819c0b688, 0x1c6a0a8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQLTRACE [xorm] [info]  2026/12/10 17:40:53.294515 [SQL] SELECT `id`, `created_at`, `updated_at`, `cancelled_at`, `user_id`, `trigger_user_id`, `object_id`, `original_object_id`, `activity_type`, `cancelled`, `rank`, `has_rank`, `revision_id` FROM `activity` WHERE `original_object_id`=? ORDER BY `id` DESC [10010000000000001] - 34.623µs
+         STACK=goroutine 11 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/apache/answer/internal/service/activity_test.rvWriter.Write({0x10281ce6e200?}, {0x10281ce6e200, 0x14a, 0x200})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/rv_blind_test.go:8 +0x34
+        log.(*Logger).output(0x10281ce70e10, 0x0, 0x3, 0x10281ce4f4f8)
+        	/home/researcher/.local/go/src/log/log.go:244 +0x42c
+        log.(*Logger).Output(...)
+        	/home/researcher/.local/go/src/log/log.go:194
+        xorm.io/xorm/log.(*SimpleLogger).Infof(0x10281ce70e70, {0x106622f?, 0x1?}, {0x10281ce39140?, 0x102819be1980?, 0xc3549b?})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/log/logger.go:168 +0x6b
+        xorm.io/xorm/log.(*LoggerAdapter).AfterSQL(0x10281ce58cc0, {{0xc2beb745518d62c5, 0x427d430, 0x1dd13e0}, {0x1c633d0, 0x1df83a0}, {0x102819be1980, 0xf9}, {0x10281cf1a320, 0x1, ...}, ...})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/log/logger_context.go:72 +0x219
+        xorm.io/xorm/core.(*DB).afterProcess(0x102819abcea0, 0x10281ce53000)
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/core/db.go:300 +0x132
+        xorm.io/xorm/core.(*DB).QueryContext(0x102819abcea0, {0x1c633d0, 0x1df83a0}, {0x102819be1980, 0xf9}, {0x10281cf1a320, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/core/db.go:153 +0x229
+        xorm.io/xorm.(*Session).queryRows(0x10281ce7e4e0, {0x102819be1980, 0xf9}, {0x10281cf1a320, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_raw.go:52 +0x30c
+        xorm.io/xorm.(*Session).noCacheFind(0x10281ce7e4e0, 0x10281b938870, {0x1b08070?, 0x10281cf34348?, 0xc2de2c?}, {0x102819be1980, 0xf9}, {0x10281cf1a320, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_find.go:175 +0x165
+        xorm.io/xorm.(*Session).find(0x10281ce7e4e0, {0x1a995c8, 0x10281cf34348?}, {0x10281ce4fb98, 0x1, 0x10281ce4fb88?})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_find.go:161 +0x8f9
+        xorm.io/xorm.(*Session).Find(0x10281ce75448?, {0x1a995c8?, 0x10281cf34348?}, {0x10281ce4fb98?, 0x102819b9b0b0?, 0x13?})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_find.go:31 +0x6a
+        github.com/apache/answer/internal/repo/activity.(*activityRepo).GetObjectAllActivity(0x10281ce58c30, {0x1c633d0, 0x1df83a0}, {0x1063277, 0x11}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/repo/activity/activity_repo.go:61 +0x20a
+        github.com/apache/answer/internal/service/activity.(*ActivityService).GetObjectTimeline(0x10281ce4fe10, {0x1c633d0, 0x1df83a0}, 0x10281ce4fde0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/activity.go:109 +0x1aa
+        github.com/apache/answer/internal/service/activity_test.TestRV002(0x102819c0b688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/rv_blind_test.go:16 +0xcf7
+        testing.tRunner(0x102819c0b688, 0x1c6a0a8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQLTRACE [xorm] [info]  2026/12/10 17:40:53.294668 [SQL] SELECT `id`, `key`, `value` FROM `config` WHERE `id`=? LIMIT 1 [3] - 11.949µs
+         STACK=goroutine 11 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/apache/answer/internal/service/activity_test.rvWriter.Write({0x10281ce6e200?}, {0x10281ce6e200, 0x7f, 0x200})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/rv_blind_test.go:8 +0x34
+        log.(*Logger).output(0x10281ce70e10, 0x0, 0x3, 0x10281ce4f528)
+        	/home/researcher/.local/go/src/log/log.go:244 +0x42c
+        log.(*Logger).Output(...)
+        	/home/researcher/.local/go/src/log/log.go:194
+        xorm.io/xorm/log.(*SimpleLogger).Infof(0x10281ce70e70, {0x106622f?, 0x1?}, {0x10281ce392c0?, 0x10281ce54bc0?, 0xc3549b?})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/log/logger.go:168 +0x6b
+        xorm.io/xorm/log.(*LoggerAdapter).AfterSQL(0x10281ce58cc0, {{0xc2beb745519013c5, 0x42a852b, 0x1dd13e0}, {0x1c633d0, 0x1df83a0}, {0x10281ce54bc0, 0x3e}, {0x10281cf1a740, 0x1, ...}, ...})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/log/logger_context.go:72 +0x219
+        xorm.io/xorm/core.(*DB).afterProcess(0x102819abcea0, 0x10281ce53200)
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/core/db.go:300 +0x132
+        xorm.io/xorm/core.(*DB).QueryContext(0x102819abcea0, {0x1c633d0, 0x1df83a0}, {0x10281ce54bc0, 0x3e}, {0x10281cf1a740, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/core/db.go:153 +0x229
+        xorm.io/xorm.(*Session).queryRows(0x10281ce7f5f0, {0x10281ce54bc0, 0x3e}, {0x10281cf1a740, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_raw.go:52 +0x30c
+        xorm.io/xorm.(*Session).nocacheGet(0x10281ce7f5f0, 0x19, 0x10281b9384b0, {0x10281ce4fb50, 0x1, 0x1}, {0x10281ce54bc0?, 0x7e50c2388108?}, {0x10281cf1a740, 0x1, ...})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:147 +0x92
+        xorm.io/xorm.(*Session).get(0x10281ce7f5f0, {0x10281ce4fb50, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:120 +0x945
+        xorm.io/xorm.(*Session).Get(0x10281ce7f5f0?, {0x10281ce4fb50?, 0x10f3eb8?, 0x102819b9b2f0?})
+        	/home/researcher/go/pkg/mod/xorm.io/xorm@v1.3.2/session_get.go:34 +0x5f
+        github.com/apache/answer/internal/repo/config.configRepo.GetConfigByID({0x1b3c398?}, {0x1c633d0, 0x1df83a0}, 0x3)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/repo/config/config_repo.go:60 +0x245
+        github.com/apache/answer/internal/service/config.(*ConfigService).GetConfigByID(...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/config/config_service.go:100
+        github.com/apache/answer/internal/service/activity.(*ActivityService).GetObjectTimeline(0x10281ce4fe10, {0x1c633d0, 0x1df83a0}, 0x10281ce4fde0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/activity.go:133 +0x57b
+        github.com/apache/answer/internal/service/activity_test.TestRV002(0x102819c0b688)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/apache__answer/internal/service/activity/rv_blind_test.go:16 +0xcf7
+        testing.tRunner(0x102819c0b688, 0x1c6a0a8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:16: OBS N=1 actual_timeline_complete=true repeated_activity_type=3 output_items=0
+--- PASS: TestRV002 (0.02s)
+PASS
+coverage: 23.8% of statements in ./internal/service/activity, ./internal/service/config, ./internal/repo/config
+try to create database directory .

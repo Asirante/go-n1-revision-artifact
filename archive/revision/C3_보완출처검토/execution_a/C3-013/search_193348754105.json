@@ -1,0 +1,22 @@
+{
+  "args": [
+    "git",
+    "-C",
+    "/home/researcher/projects/go-n1/repos/usememos__memos",
+    "grep",
+    "-n",
+    "-E",
+    "authorizePostgresAttachmentMutation|DeleteAttachmentsWithPolicy",
+    "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+    "--",
+    "*.go",
+    ":(exclude)**/*_test.go",
+    ":(exclude)**/test/**",
+    ":(exclude)**/tests/**",
+    ":(exclude)**/testdata/**",
+    ":(exclude)**/eval/**",
+    ":(exclude)**/dyn/**"
+  ],
+  "exit": 0,
+  "output": "server/api/v1/attachment_service.go:603:\tif err := s.Store.DeleteAttachmentsWithPolicy(ctx, &store.AttachmentDeletionPolicy{\nstore/attachment_delete.go:19:// DeleteAttachmentsWithPolicy atomically authorizes and removes the selected\nstore/attachment_delete.go:22:func (s *Store) DeleteAttachmentsWithPolicy(ctx context.Context, policy *AttachmentDeletionPolicy, attachmentIDs []int32) error {\nstore/attachment_delete.go:27:\treturn s.driver.DeleteAttachmentsWithPolicy(ctx, normalizedPolicy, normalizedIDs)\nstore/db/mysql/attachment_delete.go:12:func (d *DB) DeleteAttachmentsWithPolicy(ctx context.Context, policy *store.AttachmentDeletionPolicy, attachmentIDs []int32) error {\nstore/db/postgres/attachment.go:243:\tif err := authorizePostgresAttachmentMutation(ctx, tx, update.Policy.ActorUserID, actor.Admin, memoIDs, nil); err != nil {\nstore/db/postgres/attachment_delete.go:12:func (d *DB) DeleteAttachmentsWithPolicy(ctx context.Context, policy *store.AttachmentDeletionPolicy, attachmentIDs []int32) error {\nstore/db/postgres/attachment_delete.go:37:\tif err := authorizePostgresAttachmentMutation(ctx, tx, policy.ActorUserID, actor.Admin, memoIDs, policy.ExpectedMemoContents); err != nil {\nstore/db/postgres/attachment_delete.go:71:func authorizePostgresAttachmentMutation(\nstore/db/sqlite/attachment_delete.go:12:func (d *DB) DeleteAttachmentsWithPolicy(ctx context.Context, policy *store.AttachmentDeletionPolicy, attachmentIDs []int32) error {\nstore/driver.go:28:\tDeleteAttachmentsWithPolicy(ctx context.Context, policy *AttachmentDeletionPolicy, attachmentIDs []int32) error\n"
+}

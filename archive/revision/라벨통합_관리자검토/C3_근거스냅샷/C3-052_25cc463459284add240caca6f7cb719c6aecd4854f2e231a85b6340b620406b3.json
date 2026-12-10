@@ -1,0 +1,115 @@
+{
+  "C3": "O",
+  "proven_bound": null,
+  "exclusion_kind": null,
+  "bound_scope": "Article list returned by request-configurable pagination",
+  "variable_source": "ArticleList builds a paged query from request page/limit. GetPaging defaults limit to20 and resets nonpositive values to20, but has no upper clamp. The result rows feed articleBuildArticles.",
+  "operating_entrypoints": [
+    "Admin ArticleList -> params.NewPagedSqlCnd/GetPaging -> ArticleService.FindPageByCnd -> ArticleRepository.FindPageByCnd -> articleBuildArticles"
+  ],
+  "checked_alternative_paths": [
+    "Production search found the private builder consumer ArticleList.",
+    "Default20 is neither a proven maximum nor B<20. ID/title/user/status filters can reduce rows but do not force a small list.",
+    "Cache capacity and tag/user uniqueness do not bound the article list."
+  ],
+  "assumptions": [],
+  "C1_structural_observation": "BuildUserInfoDefaultIfNull calls UserCache.Get before rendering; no pure-render assumption.",
+  "limitations": [
+    "Source establishes request/DB variability, not a runtime count or final N+1 label.",
+    "C3 supplement only: not a new execution sample, not an AI-error-rate denominator addition, and not a final N+1/reference label."
+  ],
+  "packet_id": "C3-052",
+  "repository": "mlogclub/bbs-go",
+  "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+  "target": {
+    "file": "internal/handlers/admin/article_handlers.go",
+    "loop_line": 29,
+    "call_line": 33,
+    "callee": "render.BuildUserInfoDefaultIfNull",
+    "expression": "render.BuildUserInfoDefaultIfNull(article.UserId)"
+  },
+  "evidence_files": [
+    {
+      "repository": "mlogclub/bbs-go",
+      "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+      "path": "internal/handlers/admin/article_handlers.go",
+      "line_start": 29,
+      "line_end": 33,
+      "sha256": "13c54549023ce5a5227479b67798a4925783cfd01d7664aa5f9b121fda4b79a7",
+      "snapshot": "sources/C3-052/internal/handlers/admin/article_handlers.go"
+    },
+    {
+      "repository": "mlogclub/bbs-go",
+      "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+      "path": "internal/handlers/admin/article_handlers.go",
+      "line_start": 26,
+      "line_end": 48,
+      "sha256": "13c54549023ce5a5227479b67798a4925783cfd01d7664aa5f9b121fda4b79a7",
+      "snapshot": "sources/C3-052/internal/handlers/admin/article_handlers.go"
+    },
+    {
+      "repository": "mlogclub/bbs-go",
+      "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+      "path": "internal/handlers/admin/article_handlers.go",
+      "line_start": 67,
+      "line_end": 95,
+      "sha256": "13c54549023ce5a5227479b67798a4925783cfd01d7664aa5f9b121fda4b79a7",
+      "snapshot": "sources/C3-052/internal/handlers/admin/article_handlers.go"
+    },
+    {
+      "repository": "mlogclub/bbs-go",
+      "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+      "path": "internal/pkg/params/params.go",
+      "line_start": 219,
+      "line_end": 229,
+      "sha256": "e737c38a64d33ebd85fdea7c119abc59440d99d5a9d2a2e3f108edac45647367",
+      "snapshot": "sources/C3-052/internal/pkg/params/params.go"
+    },
+    {
+      "repository": "mlogclub/bbs-go",
+      "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+      "path": "internal/pkg/params/query_filters.go",
+      "line_start": 33,
+      "line_end": 38,
+      "sha256": "fb970745c88e58eb93d49ea3b403e1915115a84b49e6d42729eccc05bb0b3388",
+      "snapshot": "sources/C3-052/internal/pkg/params/query_filters.go"
+    },
+    {
+      "repository": "mlogclub/bbs-go",
+      "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+      "path": "internal/services/article_service.go",
+      "line_start": 1,
+      "line_end": 85,
+      "sha256": "79dc0ee35d4422c61610295651a4d427e474ebc6599682f6a5da0c0cc863b688",
+      "snapshot": "sources/C3-052/internal/services/article_service.go"
+    },
+    {
+      "repository": "mlogclub/bbs-go",
+      "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+      "path": "internal/repositories/article_repository.go",
+      "line_start": 40,
+      "line_end": 75,
+      "sha256": "7af3cc36a0a6a7533f458c7d3a0a1c32cdcab6b7faa717cf198b46143a1964e2",
+      "snapshot": "sources/C3-052/internal/repositories/article_repository.go"
+    },
+    {
+      "repository": "mlogclub/bbs-go",
+      "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+      "path": "internal/handlers/render/user_render.go",
+      "line_start": 23,
+      "line_end": 33,
+      "sha256": "0a4eb36cab4488c74b8c1ad2308c0ed06a3c63ba38188664cf35d9f5405452b9",
+      "snapshot": "sources/C3-052/internal/handlers/render/user_render.go"
+    }
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "execution_performed": false,
+  "model_identity": "unknown",
+  "created_at": "2026-12-10T10:47:24.638766+00:00",
+  "search_evidence": [
+    "C3-052/search_193349054352.json",
+    "C3-052/search_193512713070.json",
+    "C3-052/search_194039633769.json"
+  ]
+}

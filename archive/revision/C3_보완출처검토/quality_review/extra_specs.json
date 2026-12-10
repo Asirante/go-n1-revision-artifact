@@ -1,0 +1,335 @@
+{
+  "C3-006": [
+    "uncertain",
+    "missing_operating_caller_link",
+    null,
+    "Method receives runtime.Router slice without local cap. Production search found definition but no direct call to CheckStorageSysApi.",
+    [
+      "SysApi.CheckStorageSysApi121",
+      "cmd/api/server.go:195 SDK router-list queue publication"
+    ],
+    [
+      "Queue-to-exact-method bridge is not established. Do not infer a bound from one startup router list.",
+      "No closed numeric bound proved for the parameter."
+    ],
+    "FirstOrCreate is terminal query/write, distinct from adjacent builders; no execution."
+  ],
+  "C3-009": [
+    "O",
+    "none",
+    null,
+    "NewSummaryService consumes heartbeat-created event channel until closure; event count grows with heartbeat ingestion.",
+    [
+      "services/summary.go:36,56,58"
+    ],
+    [
+      "Error logging64 is conditional and does not break subscriber loop.",
+      "Cache suppression is not a source cardinality bound."
+    ],
+    "config.Log accesses logger; source only."
+  ],
+  "C3-012": [
+    "X",
+    "closed_normal_operating_producer",
+    2,
+    "Normal VoteService assigns Activities from local getActivities lists of at most2.",
+    [
+      "VoteService.createVoteOperationInfo249 -> getActivities264 -> VoteRepo.Vote72 -> helper239"
+    ],
+    [
+      "All production VoteOperationInfo constructions/Activities assignments searched; only vote-service constructor feeds this type. AcceptAnswerOperationInfo is different.",
+      "Repository interface could accept other structs in changed code; bound is normal pinned app path, not API signature enforcement."
+    ],
+    "CheckReachLimit may query user rank; no execution."
+  ],
+  "C3-015": [
+    "X",
+    "closed_migration_registry",
+    36,
+    "Migrate traverses a suffix of36 literal migrations; DB version selects start, not additional entries.",
+    [
+      "internal/migrations/migrations.go:76,142,147,176"
+    ],
+    [
+      "ExpectedVersion uses len; each successful iteration increments version. Valid nonnegative DB version assumed.",
+      "GetMigrations returns slice but no production mutation caller found. External append cannot enlarge global slice length.",
+      "Target cache-flush flags reduce calls; closed-source exclusion differs from B<20 exclusion."
+    ],
+    "Cache Flush is effectful; no runtime SQL inference."
+  ],
+  "C3-018": [
+    "X",
+    "closed_registered_initializers",
+    12,
+    "Pinned normal app has12 production package-init RegisterInit calls; InitDB sorts and passes registry to SQLite handler.",
+    [
+      "sys_initdb.go:77,98,137",
+      "sys_initdb_sqlite.go:70"
+    ],
+    [
+      "All production RegisterInit references checked, including initialize/ensure_tables and example initializer.",
+      "Selected InitializerName79 is failure branch immediately followed by return: target count<=1, distinct from loop bound12.",
+      "Registration API permits changed downstream extensions; numeric proof is pinned app only."
+    ],
+    "Initializer interface target; no runtime or blanket purity claim."
+  ],
+  "C3-021": [
+    "X",
+    "closed_registered_initializers",
+    12,
+    "Same12 normal package-init registrations feed InitData; row count does not enlarge initializer list.",
+    [
+      "sys_initdb.go:77,98,137",
+      "sys_initdb_sqlite.go:70"
+    ],
+    [
+      "Duplicate names panic; successful InitDB clears registry.",
+      "DataInserted74 occurs each iteration before branch. Failure-only name-call bound1 at79 is not transferred here.",
+      "Exported RegisterInit extensibility is outside fixed pinned app proof."
+    ],
+    "DataInserted implementations can query DB; source cardinality only."
+  ],
+  "C3-024": [
+    "O",
+    "none_small_bound",
+    1000,
+    "DB available-file records are paginated at1000; avatar branch can process many rows per batch.",
+    [
+      "CleanOrphanUploadFiles94 -> GetFileRecordPage56 -> pager.Help30"
+    ],
+    [
+      "Age/path guards filter records but do not establish B<20.",
+      "SQL Limit1000 is per inner-loop page; outer loop advances until empty.1000 is not a small-bound exclusion."
+    ],
+    "Avatar-use lookup; no new runtime."
+  ],
+  "C3-027": [
+    "O",
+    "runtime_editable_configuration",
+    null,
+    "S3 buckets decode from DB-backed s3_buckets JSON; admin SaveSettings can replace it at runtime.",
+    [
+      "server/s3/backend.go:48",
+      "server/s3/utils.go:24",
+      "server/handles/setting.go:105"
+    ],
+    [
+      "Bootstrap[] is a default, not a closed list.",
+      "JSON decode into []Bucket and settings-save path do not enforce bucket count. Valid storage paths still required."
+    ],
+    "fs.Get may resolve backing storage; no universal DB claim."
+  ],
+  "C3-030": [
+    "uncertain",
+    "external_plugin_producer_not_closed",
+    null,
+    "UserConfigFields returns plugin-provided []ConfigField forwarded without a count check.",
+    [
+      "UserPluginController.GetUserPluginConfig80 -> plugin.CallUserConfig -> UserConfigFields -> SetConfigFields48"
+    ],
+    [
+      "Pinned repo defines UserConfig interface but no concrete UserConfigFields implementation found.",
+      "Plugin registration count does not prove fields-per-plugin count; producer closure remains missing."
+    ],
+    "Placeholder.Translate separated from neighboring translation calls; no execution."
+  ],
+  "C3-033": [
+    "uncertain",
+    "router_collection_scope_unproven",
+    null,
+    "Loop reads chi group r.Routes; eight local POST registrations alone do not prove inherited router size.",
+    [
+      "HeartbeatApiHandler.RegisterRoutes37"
+    ],
+    [
+      "Pinned RegisterRoutes definitions/call sites searched.",
+      "Need complete chi inline-group Routes semantics and prior router state before claiming B=8; no numeric bound accepted."
+    ],
+    "Options registration is not demonstrated DB read; source only."
+  ],
+  "C3-036": [
+    "O",
+    "none",
+    null,
+    "Heartbeat subscriber has lifetime channel event volume; selected deletion-error logger branch does not terminate loop.",
+    [
+      "services/summary.go:36,56,58"
+    ],
+    [
+      "Historical heartbeat/summary/cache guards examined.",
+      "Error branch or single cache key does not cap number of later events."
+    ],
+    "config.Log logger access; no execution."
+  ],
+  "C3-042": [
+    "O",
+    "none_small_bound",
+    200,
+    "ProjectExporter loads DB projects; SQL GetAllProjects limits200, then loaded project keys feed TaskExporter.",
+    [
+      "services/export/Project.go:9",
+      "services/export/Exporter.go:220,333",
+      "db/sql/project.go:26",
+      "services/export/Task.go:14"
+    ],
+    [
+      "Explicit SQL Limit200 is >=20 and does not justify small-bound exclusion.",
+      "Bound200 is scoped to normal SQL-store ExporterChain path; generic Store/DataExporter implementations are not proven globally bounded."
+    ],
+    "GetProjectTasks reads task data; no execution in supplement."
+  ],
+  "C3-048": [
+    "O",
+    "none_small_bound",
+    1000,
+    "Branding branch processes DB file-record pages of1000; historical file rows can exceed number of current branding settings.",
+    [
+      "CleanOrphanUploadFiles94 -> GetFileRecordPage56 -> pager.Help30"
+    ],
+    [
+      "Age/path guards do not impose B<20.",
+      "Page1000 is per inner loop; outer cleanup pages remain variable. Do not use branding-key enum count as row bound."
+    ],
+    "Branding-use check; source only."
+  ],
+  "C3-051": [
+    "uncertain",
+    "stored_key_domain_not_closed",
+    null,
+    "Rows.Next consumes stored user_setting rows. Current Store converter accepts six keys, but DB history/raw writes are not proven closed to those keys.",
+    [
+      "store/db/postgres/user_delete.go:238",
+      "store/user_setting.go:679",
+      "store/db/postgres/user_setting.go:13"
+    ],
+    [
+      "Current conversion rejects unsupported keys and upsert conflicts on(user_id,key); those facts alone do not prove all existing rows lie in six-key domain.",
+      "Complete legacy-migration/direct-driver write closure and DB constraints remain needed before small-bound claim.",
+      "Rows.Next includes terminal false probe beyond number of rows."
+    ],
+    "Cursor advancement only; no new driver execution."
+  ],
+  "C3-054": [
+    "X",
+    "closed_migration_registry",
+    19,
+    "getPendingMigrations returns suffix of nineteen literal migList entries.",
+    [
+      "cmd/upgrade.go:28,53,125"
+    ],
+    [
+      "Production migList references searched; no additional registration/mutation found.",
+      "Nightly record=false affects repeated invocations, not per-invocation list length."
+    ],
+    "Migration callbacks may read/write DB; no execution."
+  ],
+  "C3-057": [
+    "X",
+    "closed_patch_lists",
+    1,
+    "Five version groups each contain one literal patch callback; designated inner loop length1 per group.",
+    [
+      "InitUpgradePatch45",
+      "internal/bootstrap/patch/all.go:18"
+    ],
+    [
+      "Production UpgradePatches/Patches assignments searched; no runtime append found.",
+      "All five groups may run, so whole-function aggregate<=5 differs from designated inner-loop bound1.",
+      "Exported registry in changed downstream code is outside pinned-app proof."
+    ],
+    "safeCall executes effectful callback with recovery; no runtime."
+  ],
+  "C3-060": [
+    "X",
+    "closed_strategy_registry",
+    2,
+    "Unexported strategies slice receives only EmailVerifyStrategy and CaptchaStrategy in init.",
+    [
+      "internal/spam/spam.go:9,11,43"
+    ],
+    [
+      "Production mutation search finds two active appends. Commented third is not executable.",
+      "User/form values affect early return but cannot enlarge list."
+    ],
+    "Strategy implementations may perform checks; no runtime."
+  ],
+  "C3-063": [
+    "X",
+    "empty_normal_application_registry",
+    0,
+    "Normal app constructs Router with empty common middleware slice and has no production Router.Middleware registration call.",
+    [
+      "internal/server/router.go:31,40,195",
+      "cmd/server/main.go:119"
+    ],
+    [
+      "Route.Middleware registrations populate separate per-route slice processed203, not target common slice195.",
+      "All NewRouter and middleware-field references checked. Exported registration API can extend modified/embedded programs; zero applies only present app."
+    ],
+    "No target reach claimed; structural empty registry is not execution completion."
+  ],
+  "C3-066": [
+    "O",
+    "none",
+    null,
+    "NextCampaigns returns DB active/scheduled campaigns excluding current IDs; SQL has no campaign-row LIMIT.",
+    [
+      "Manager.scanCampaigns450",
+      "cmd/manager_store.go:39",
+      "queries/campaigns.sql:174"
+    ],
+    [
+      "Nested LIMIT1 selects default template, not number of campaigns.",
+      "Queue capacity/default branch is after newPipe call and cannot cap source list."
+    ],
+    "newPipe dependent work not executed in this supplement."
+  ],
+  "C3-069": [
+    "O",
+    "none",
+    null,
+    "Recursive loadChildren finds all DB children by parent_id without LIMIT.",
+    [
+      "DictionaryDetailService.loadChildren247"
+    ],
+    [
+      "Status flags decorate results without capping source cardinality.",
+      "Dictionary type/enum counts do not bound child rows. Recursion adds depth."
+    ],
+    "Recursive target queries DB by source; no execution."
+  ],
+  "C3-072": [
+    "O",
+    "none",
+    null,
+    "Public comment page API forwards request PageSize with minimum-only validation; pager defaults nonpositive size10 but preserves positive sizes.",
+    [
+      "CommentController.GetCommentWithPage244",
+      "CommentService.GetCommentWithPage410",
+      "commentRepo.GetCommentPage145",
+      "schema/comment_schema.go:142",
+      "pager.ValPageAndPageSize56"
+    ],
+    [
+      "Template-render caller uses page3, but public page API is an alternative uncapped-positive-size path.",
+      "Optional specific-comment conversion452 is a separate callsite, not designated430 loop."
+    ],
+    "Comment conversion may enrich data; no execution."
+  ],
+  "C3-075": [
+    "O",
+    "none",
+    null,
+    "Persisted User.Role list contains assignable additional role IDs; not limited to built-in special-role constants.",
+    [
+      "internal/op/role.go:103",
+      "internal/model/user.go:25",
+      "internal/db/user.go role queries"
+    ],
+    [
+      "Cache and singleflight suppress repeated work, not distinct-role cardinality.",
+      "ADMIN/GUEST constants and enum counts do not bound assigned DB roles; no local length check in selected path."
+    ],
+    "Singleflight callback may query db.GetRole; no execution."
+  ]
+}

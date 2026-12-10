@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-027",
+  "repository": "casdoor/casdoor",
+  "commit": "8eb7b2ec0ae4a90593d5be4bf4abeb48aa0390de",
+  "file": "object/openclaw_session_graph.go",
+  "loop_line": 800,
+  "call_line": 801,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "775: \treturn toolCallNodeIDToAssistantID[toolCallNodeID]\n776: }\n777: \n778: func appendUniqueString(values []string, value string) []string {\n779: \tvalue = strings.TrimSpace(value)\n780: \tif value == \"\" {\n781: \t\treturn values\n782: \t}\n783: \tfor _, existing := range values {\n784: \t\tif strings.TrimSpace(existing) == value {\n785: \t\t\treturn values\n786: \t\t}\n787: \t}\n788: \treturn append(values, value)\n789: }\n790: \n791: func appendUniqueStrings(values []string, additions []string) []string {\n792: \tfor _, addition := range additions {\n793: \t\tvalues = appendUniqueString(values, addition)\n794: \t}\n795: \treturn values\n796: }\n797: \n798: func uniqueStrings(values []string) []string {\n799: \tresult := make([]string, 0, len(values))\n800: \tfor _, value := range values {\n801: \t\tresult = appendUniqueString(result, value)\n802: \t}\n803: \treturn result\n804: }\n805: \n806: func buildAssistantStepSummary(toolNames []string) string {\n807: \tdeduped := []string{}\n808: \tseen := map[string]struct{}{}\n809: \tfor _, toolName := range toolNames {\n810: \t\ttoolName = strings.TrimSpace(toolName)\n811: \t\tif toolName == \"\" {\n812: \t\t\tcontinue\n813: \t\t}\n814: \t\tif _, ok := seen[toolName]; ok {\n815: \t\t\tcontinue\n816: \t\t}\n817: \t\tseen[toolName] = struct{}{}\n818: \t\tdeduped = append(deduped, toolName)\n819: \t}\n820: \n821: \tif len(toolNames) == 0 {\n822: \t\treturn \"assistant step\"\n823: \t}\n824: \tif len(deduped) == 0 {\n825: \t\treturn fmt.Sprintf(\"%d tool calls\", len(toolNames))\n826: \t}\n827: \tif len(deduped) <= 3 {\n828: \t\treturn fmt.Sprintf(\"%d tool calls: %s\", len(toolNames), strings.Join(deduped, \", \"))\n829: \t}\n830: \treturn fmt.Sprintf(\"%d tool calls: %s, ...\", len(toolNames), strings.Join(deduped[:3], \", \"))\n831: }\n832: \n833: func toolCallPayloadMatchesNode(payload openClawBehaviorPayload, node *OpenClawSessionGraphNode) bool {\n834: \tif node == nil || node.Kind != \"tool_call\" {\n835: \t\treturn false\n836: \t}",
+  "full_source_sha256": "d9402574c29a7589f65c552a3a3b2ddc41d3b9f4eee32d70fed79c2f2870f14e",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

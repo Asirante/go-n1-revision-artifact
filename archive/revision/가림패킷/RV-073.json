@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-073",
+  "repository": "ArtalkJS/Artalk",
+  "commit": "d25beede911d59a571382c6821cb8e7a7c27850a",
+  "file": "server/handler/auth_merge_apply.go",
+  "loop_line": 143,
+  "call_line": 144,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "118: \t\t\t\t\tresp.UpdatedNotify += tx.RowsAffected\n119: \t\t\t\t}\n120: \n121: \t\t\t\t// votes\n122: \t\t\t\tif tx := app.Dao().DB().Model(&entity.Vote{}).\n123: \t\t\t\t\tWhere(\"user_id = ?\", u.ID).Update(\"user_id\", targetUser.ID); tx.Error != nil {\n124: \t\t\t\t\treturn tx.Error\n125: \t\t\t\t} else {\n126: \t\t\t\t\tresp.UpdatedVote += tx.RowsAffected\n127: \t\t\t\t}\n128: \n129: \t\t\t\t// auth_identities\n130: \t\t\t\tif tx := app.Dao().DB().Model(&entity.AuthIdentity{}).\n131: \t\t\t\t\tWhere(\"user_id = ?\", u.ID).Update(\"user_id\", targetUser.ID); tx.Error != nil {\n132: \t\t\t\t\treturn tx.Error\n133: \t\t\t\t}\n134: \t\t\t}\n135: \n136: \t\t\treturn nil\n137: \t\t}); err != nil {\n138: \t\t\tlog.Error(\"Failed to merge user data: \", err.Error(), getMergeLogSummary())\n139: \t\t\treturn common.RespError(c, 500, \"Failed to merge data\")\n140: \t\t}\n141: \n142: \t\t// Delete other users except target user\n143: \t\tfor _, u := range otherUsers {\n144: \t\t\tif err := app.Dao().DelUser(&u); err != nil {\n145: \t\t\t\tlog.Error(\"Failed to delete other user [id=\", u.ID, \"]: \", err.Error(), getMergeLogSummary())\n146: \t\t\t} else {\n147: \t\t\t\tresp.DeletedUser++\n148: \t\t\t}\n149: \t\t}\n150: \n151: \t\t// Re-login\n152: \t\tjwtToken, err := common.LoginGetUserToken(targetUser, app.Conf().AppKey, app.Conf().LoginTimeout)\n153: \t\tif err != nil {\n154: \t\t\treturn common.RespError(c, 500, \"Failed to re-login\")\n155: \t\t}\n156: \t\tresp.UserToken = jwtToken\n157: \n158: \t\t// Log\n159: \t\tlog.Info(\"User data merged successfully\", getMergeLogSummary(), \" | \",\n160: \t\t\t\"Updated Comments: \", resp.UpdatedComment, \" | \",\n161: \t\t\t\"Updated Notifies: \", resp.UpdatedNotify, \" | \",\n162: \t\t\t\"Updated Votes: \", resp.UpdatedVote, \" | \",\n163: \t\t\t\"Deleted Users: \", resp.DeletedUser)\n164: \n165: \t\treturn common.RespData(c, resp)\n166: \t}))\n167: }",
+  "full_source_sha256": "3ce82b04744fa869e9f9e905083144ae1997c784ce5ff82950702e32998e99ca",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

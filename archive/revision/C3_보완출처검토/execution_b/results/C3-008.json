@@ -1,0 +1,92 @@
+{
+  "packet_id": "C3-008",
+  "C3": "X",
+  "exclusion_kind": "closed_fixed_list",
+  "proven_bound": 36,
+  "bound_scope": "고정 커밋의 확인된 정상 앱 경로에서 해당 반복문 1회 진입의 목록 길이. 다른 커밋·외부 라이브러리 호출·직접 소스 변조로 일반화하지 않음.",
+  "variable_source": "패키지 migrations 리터럴 36개; DB 버전은 시작 위치를 선택하고 ExpectedVersion은 고정 목록 길이.",
+  "operating_entrypoints": [
+    "CLI migrations.Migrate → GetCurrentDBVersion → ExpectedVersion → 고정 migration 목록 순회"
+  ],
+  "checked_alternative_paths": [
+    "migrations, GetMigrations, minDBVersion 참조 전체 검색; 운영 append/재할당 없음.",
+    "upgradeToSpecificVersion은 동일 목록의 인덱스를 선택한다.",
+    "최신 버전 이상이면 0회; 비정상 음수 버전으로 목록을 늘릴 수 없고 인덱싱 실패 가능하므로 정상 입력 상한과 구분."
+  ],
+  "evidence_files": [
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/migrations/migrations.go",
+      "lines": [
+        173,
+        186
+      ],
+      "sha256": "23eca8e9ac115cb6972ceae47b8055cb84d00d37a7550a877db1cca19ac9cfe6",
+      "local_copy": "sources\\apache__answer\\internal\\migrations\\migrations.go",
+      "supports": "패킷 지정 반복문 및 지정 호출"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/migrations/migrations.go",
+      "lines": [
+        31,
+        31
+      ],
+      "sha256": "23eca8e9ac115cb6972ceae47b8055cb84d00d37a7550a877db1cca19ac9cfe6",
+      "local_copy": "sources\\apache__answer\\internal\\migrations\\migrations.go",
+      "supports": "minDBVersion=0"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/migrations/migrations.go",
+      "lines": [
+        76,
+        143
+      ],
+      "sha256": "23eca8e9ac115cb6972ceae47b8055cb84d00d37a7550a877db1cca19ac9cfe6",
+      "local_copy": "sources\\apache__answer\\internal\\migrations\\migrations.go",
+      "supports": "36개 리터럴 및 기대 버전 계산"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/migrations/migrations.go",
+      "lines": [
+        161,
+        196
+      ],
+      "sha256": "23eca8e9ac115cb6972ceae47b8055cb84d00d37a7550a877db1cca19ac9cfe6",
+      "local_copy": "sources\\apache__answer\\internal\\migrations\\migrations.go",
+      "supports": "업그레이드 위치 선택과 단조 증가"
+    }
+  ],
+  "assumptions": [
+    "정상 운영 코드와 패킷의 고정 커밋만 사용; 테스트/mock은 출처·상한 근거에서 제외.",
+    "C3는 반복 목록 출처/길이에 적용하고, 지정 호출의 return/break 상한은 target_call_bound에 별도 기록."
+  ],
+  "target_call_bound": null,
+  "C1_structural_observation": null,
+  "limitations": [
+    "구조 분석만 수행했으며 앱·DB·테스트를 실행하지 않음. 실제 SQL 횟수나 최종 라벨은 판정하지 않음.",
+    "36은 작은 상한 제외가 아닌 닫힌 고정 목록 제외이다. C3-014의 오류 로그 후에는 계속 진행하므로 return 기반 1회 상한을 적용하지 않는다."
+  ],
+  "target": {
+    "file": "internal/migrations/migrations.go",
+    "loop_line": 176,
+    "call_line": 181,
+    "callee": "(migrations.Migration).Migrate",
+    "expression": "migrationFunc.Migrate(context.Background(), engine)",
+    "column": 13
+  },
+  "search_evidence": [
+    "searches.jsonl",
+    "continuation_searches.jsonl"
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "model_identity": "unknown",
+  "review_session": "continuation_session.json"
+}

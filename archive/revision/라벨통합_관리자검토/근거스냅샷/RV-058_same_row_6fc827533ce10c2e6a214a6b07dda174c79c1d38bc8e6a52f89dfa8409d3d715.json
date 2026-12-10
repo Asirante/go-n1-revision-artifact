@@ -1,0 +1,42 @@
+{
+  "different_row_facts": "Five varying READ templates qualify q/d, but only root entity read necessarily returns same row later written. Surrounding update does not automatically exclude all child/attachment read routes.",
+  "observed_route": "N distinct existing import refs with shared valid Room/group/type and empty child/tag/field/attachment edges.",
+  "packet_id": "RV-058",
+  "read_templates": [
+    {
+      "branches": "Observed existing-reference branch; absent reference follows different creation branch before selected390.",
+      "same_iteration_write": "GetByRef itself only reads. Caller UpdateByGroup later updates that same entity ID, including name, quantity and location relationships.",
+      "table_key": "entities(import_ref, group predicate)"
+    },
+    {
+      "branches": "Observed child result empty; cannot claim a same-row update for this qualifying varying-key read.",
+      "same_iteration_write": "Related child rows differ from matched item. CSV EntityUpdate leaves SyncChildEntityLocations false, so conditional clearChildLocationOverrides is not entered; no child-row update from that branch.",
+      "table_key": "entities(entity_children=returned itemID)"
+    },
+    {
+      "branches": "No observed returned tag row written; distinguish tag master row from join-table edge.",
+      "same_iteration_write": "Tag rows are not updated; later tag-set reconciliation can remove/add relation rows for that item. Fixture empty tags and input preserves empty set.",
+      "table_key": "tags JOIN tag_entities(entity_id=itemID)"
+    },
+    {
+      "branches": "Observed empty field result/input, so no observed field row mutated.",
+      "same_iteration_write": "Later field synchronization can update, delete or create fields for same item; CSV field IDs/absent fields determine branch.",
+      "table_key": "entity_fields(entity_fields=itemID)"
+    },
+    {
+      "branches": "Observed empty result; varying read remains distinct from same-entity update.",
+      "same_iteration_write": "CSV UpdateByGroup does not update attachment rows in inspected update path.",
+      "table_key": "attachments(entity_attachments=itemID)"
+    },
+    {
+      "branches": "Constant arguments in observed fixture; fail per-template distinct growth.",
+      "same_iteration_write": "Different referenced rows, not updated by CSV item update.",
+      "table_key": "groups(id), entity_types(id)"
+    }
+  ],
+  "source_refs": [
+    "homebox internal/core/services/service_entities.go:390,457",
+    "internal/data/repo/repo_entities.go:563,1710,1772,1815,1871,1885",
+    "quality_review/per_template_read_checks.json RV-058"
+  ]
+}

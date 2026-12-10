@@ -1,0 +1,15 @@
+{
+  "timing": "before first harness build/runtime",
+  "entry": "original UserController.UserRegisterByEmail",
+  "fixture": "real SQLite Xorm user/site_info/user_role_rel schema; persisted available admin and original DB-backed registration-enabled settings; valid request for existing email",
+  "branch": "normal authenticated-admin skip-captcha path, explicit middleware exclusion; real original user service detects duplicate email and returns one field; no fake error producer",
+  "source_bound": "content/user_service.go491ff has two one-field branches, each immediately returns; other errors have nil fields; therefore I=C<=1 for the designated controller loop",
+  "measurement": "exact controller301 coverage separated from other GetLangByCtx invocations; pure context lookup source proof; original service database read excluded",
+  "sizes": [
+    1,
+    5,
+    20
+  ],
+  "repetitions": 2,
+  "N_note": "requested N slots do not enlarge closed error list"
+}

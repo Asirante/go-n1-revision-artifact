@@ -1,0 +1,14 @@
+{
+  "different_row_facts": "Later memo row/reference relation updates are different rows/tables; transaction locks remain material.",
+  "packet_id": "RV-097",
+  "read_templates": [
+    {
+      "branches": "Observed required attachments already bound. An attachment may have been bound earlier in the transaction, but that is not a per-selected-iteration write after this read.",
+      "same_iteration_write": "No attachment update/delete occurs inside nearest RequiredAttachmentIDs loop121-129. Earlier binding/deletion phases are complete before this loop; later memo/reference writes target different tables.",
+      "table_key": "attachment, id AND memo_id, SELECT1 FOR UPDATE"
+    }
+  ],
+  "source_refs": [
+    "batch03 memos store/db/mysql/memo_attachment.go:89-142"
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "packet_id": "RV-061",
+  "method": "Group actual target READ events by whitespace-normalized emitted SQL, preserving placeholders and SQL literal offsets. Distinctness uses actual serialized argument vectors separately within each template/run. No reruns or synthetic queries.",
+  "runs": [
+    {
+      "N": 1,
+      "rep": 1,
+      "file": "n1_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `tags`.`id`, `tags`.`created_at`, `tags`.`updated_at`, `tags`.`name`, `tags`.`description`, `tags`.`color`, `tags`.`icon` FROM `tags` WHERE EXISTS (SELECT `tags_edge`.`id` FROM `tags` AS `tags_edge` WHERE `tags`.`tag_children` = `tags_edge`.`id` AND `tags_edge`.`id` = ?)",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"881e14b8-856b-45cb-8ea0-34704e279780\"}]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 1,
+      "rep": 2,
+      "file": "n1_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `tags`.`id`, `tags`.`created_at`, `tags`.`updated_at`, `tags`.`name`, `tags`.`description`, `tags`.`color`, `tags`.`icon` FROM `tags` WHERE EXISTS (SELECT `tags_edge`.`id` FROM `tags` AS `tags_edge` WHERE `tags`.`tag_children` = `tags_edge`.`id` AND `tags_edge`.`id` = ?)",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"77169cf0-756c-4d82-84db-7bf66b7d1d9e\"}]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "rep": 1,
+      "file": "n20_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `tags`.`id`, `tags`.`created_at`, `tags`.`updated_at`, `tags`.`name`, `tags`.`description`, `tags`.`color`, `tags`.`icon` FROM `tags` WHERE EXISTS (SELECT `tags_edge`.`id` FROM `tags` AS `tags_edge` WHERE `tags`.`tag_children` = `tags_edge`.`id` AND `tags_edge`.`id` = ?)",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"0b50a61d-d7f8-4332-9288-298c692c6967\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"134df8be-6784-4ab7-81a8-167ce9b692ea\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"1a96b94e-181f-4e8d-8f49-9db542249a84\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"1f34fbd2-915d-4ced-8ec2-adb8a16816a4\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"2683f5dc-80b3-43fb-bb9b-d1c9a57d9441\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"2b52e923-4039-46dc-8272-b7f17fc7b216\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"30f7ab89-39fe-47a5-b0d2-16f23b1e0dab\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"330db327-ad56-42ac-8211-baeb96d79438\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"51c95a90-9c1c-47da-928b-d1a3f91bd5c9\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"5a117364-a443-48e4-b371-7627d6f456ec\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"72eb6828-1166-43b5-ba06-fcd7eeee23b4\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"94b8a7fc-811a-4622-9b33-9e79cca590f4\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"94e446fc-a2f2-44e3-84a0-4cc37c7f3b5c\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"9668fc92-f0ce-42e7-93c8-1d81ef414e3c\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"b8ff25fe-8c98-46b4-a82a-526aab824860\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"d044f875-a681-4687-aa69-4ac55ff9b3fe\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"d218f287-03d4-49a2-80cd-524caee21785\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"d77ea59e-bc14-4e27-b65c-495e87f6f947\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"f12f14e9-8461-4d6d-aa81-acb55739e6de\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"f2172d66-bf33-48fe-a131-72b32817593c\"}]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "rep": 2,
+      "file": "n20_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `tags`.`id`, `tags`.`created_at`, `tags`.`updated_at`, `tags`.`name`, `tags`.`description`, `tags`.`color`, `tags`.`icon` FROM `tags` WHERE EXISTS (SELECT `tags_edge`.`id` FROM `tags` AS `tags_edge` WHERE `tags`.`tag_children` = `tags_edge`.`id` AND `tags_edge`.`id` = ?)",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"00ae9066-c678-4361-a259-b36be465406a\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"0dd317c7-9ed7-4fd8-8130-b32697b32000\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"4401618b-4a59-4e13-be1e-53c5bbfc6756\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"541cd936-d6a9-4eea-aeff-ffe95396a9fe\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"6416e700-8439-41a9-b64f-a201ced4f9b7\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"65224457-d072-4a7d-b62d-40b07665df73\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"7ad14265-fcf3-444d-bdf6-be32f6ce5595\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"83a38c4b-7e5a-49de-9f52-462728c3e638\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"929a0ccd-fce5-48a4-ae91-a518d611a0ef\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"93ec4492-3bd8-4eac-992d-9ed35862cd3c\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"94040887-ae32-4f43-bb72-fe2003d36ee9\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"9b0faaf4-882b-4140-bf0a-07857ccfba2e\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"ad5b0ecf-be9e-4814-991d-5b740207123c\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"ade863df-c504-4cda-95bb-f1c37345d08f\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"b391e986-46e2-40fa-885f-08bcc01f24e4\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"b3a7f024-7dcc-4304-9cf4-7477d9c0010f\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"c2feaba7-66a3-4d49-b2ca-79c4f72a0a09\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"da9c1d5b-7fb0-4898-a488-12064adf1a9d\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"e16dc374-b204-40fc-871c-b3746e5aa796\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"fd964b39-fdad-47ec-abd2-427528b971f1\"}]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 5,
+      "rep": 1,
+      "file": "n5_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `tags`.`id`, `tags`.`created_at`, `tags`.`updated_at`, `tags`.`name`, `tags`.`description`, `tags`.`color`, `tags`.`icon` FROM `tags` WHERE EXISTS (SELECT `tags_edge`.`id` FROM `tags` AS `tags_edge` WHERE `tags`.`tag_children` = `tags_edge`.`id` AND `tags_edge`.`id` = ?)",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"19d36a2a-037c-4de5-b7a3-3117da12c549\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"2a3793cb-dec5-42db-9585-a35723ff3415\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"68eacec9-7285-4d10-a845-503cd95eb45e\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"a2b4dfb3-6acd-4ac8-9148-9ac1eac29ca9\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"e0aaf511-a383-4858-8c80-e7965e0b0fb1\"}]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 5,
+      "rep": 2,
+      "file": "n5_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `tags`.`id`, `tags`.`created_at`, `tags`.`updated_at`, `tags`.`name`, `tags`.`description`, `tags`.`color`, `tags`.`icon` FROM `tags` WHERE EXISTS (SELECT `tags_edge`.`id` FROM `tags` AS `tags_edge` WHERE `tags`.`tag_children` = `tags_edge`.`id` AND `tags_edge`.`id` = ?)",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"3abfd00c-a59b-432c-94a6-2dcaf19f03ef\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"5845e1c1-ddd4-405e-b315-d023818dd304\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"72931781-e6c9-4858-8572-7f2a85431c68\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"a1effbec-f3ab-4cb6-9f6e-667658b40ef8\"}]",
+            "[{\"Name\":\"\",\"Ordinal\":1,\"Value\":\"b09d29ef-1d72-4655-b528-e2b13b7f321b\"}]"
+          ]
+        }
+      ]
+    }
+  ],
+  "per_template_growth": [
+    {
+      "sql_template": "SELECT `tags`.`id`, `tags`.`created_at`, `tags`.`updated_at`, `tags`.`name`, `tags`.`description`, `tags`.`color`, `tags`.`icon` FROM `tags` WHERE EXISTS (SELECT `tags_edge`.`id` FROM `tags` AS `tags_edge` WHERE `tags`.`tag_children` = `tags_edge`.`id` AND `tags_edge`.`id` = ?)",
+      "rep": 1,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `tags`.`id`, `tags`.`created_at`, `tags`.`updated_at`, `tags`.`name`, `tags`.`description`, `tags`.`color`, `tags`.`icon` FROM `tags` WHERE EXISTS (SELECT `tags_edge`.`id` FROM `tags` AS `tags_edge` WHERE `tags`.`tag_children` = `tags_edge`.`id` AND `tags_edge`.`id` = ?)",
+      "rep": 2,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    }
+  ]
+}

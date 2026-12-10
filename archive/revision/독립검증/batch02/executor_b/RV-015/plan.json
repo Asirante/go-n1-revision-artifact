@@ -1,0 +1,27 @@
+{
+  "packet_id": "RV-015",
+  "saved_before_execution": true,
+  "entrypoint": "EntityRepository.DeleteByGroup",
+  "inputs_and_branch_requirements": "Valid group/entity with N persisted attachments and corresponding temporary local storage files.",
+  "instrumentation": "Real Ent concrete *sql.Driver retained; instrument beneath database/sql to avoid wrapper type assertions; identify AttachmentRepo.Delete reads/writes.",
+  "sizes": [
+    1,
+    5,
+    20
+  ],
+  "independent_process_repetitions": 2,
+  "compile_preflight": "Build actual target package offline without original tests; preserve failure logs as concrete blockers, no inference from build failure.",
+  "observations": [
+    "target reachability",
+    "I(N) and C(N)",
+    "SQL/args/stack only in observation window",
+    "distinct read args",
+    "branch validity",
+    "source/hash integrity",
+    "C4 semantics"
+  ],
+  "repair_policy": "At most one justified environment/harness repair after initial attempt. No module fetch or pinned dependency upgrade.",
+  "expected_label": null,
+  "model_identity": "unknown",
+  "exposure_log": null
+}

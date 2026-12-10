@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-044",
+  "repository": "apache/answer",
+  "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "internal/controller/user_controller.go",
+  "loop_line": 299,
+  "call_line": 300,
+  "column": 21,
+  "kind": "static",
+  "callee": "translator.Tr",
+  "expression": "translator. Tr(handler.GetLangByCtx(ctx), field.ErrorMsg)",
+  "source_sha256": "8e5adfae5b60d90c7391b54be3ca2e065eb2fb1adc9d6ec717618f8da7af8913",
+  "code_excerpt": "284: \tisAdmin := middleware.GetUserIsAdminModerator(ctx)\n285: \tif !isAdmin {\n286: \t\tcaptchaPass := uc.actionService.ActionRecordVerifyCaptcha(ctx, entity.CaptchaActionEmail, req.IP, req.CaptchaID, req.CaptchaCode)\n287: \t\tif !captchaPass {\n288: \t\t\terrFields := append([]*validator.FormErrorField{}, &validator.FormErrorField{\n289: \t\t\t\tErrorField: \"captcha_code\",\n290: \t\t\t\tErrorMsg:   translator.Tr(handler.GetLangByCtx(ctx), reason.CaptchaVerificationFailed),\n291: \t\t\t})\n292: \t\t\thandler.HandleResponse(ctx, errors.BadRequest(reason.CaptchaVerificationFailed), errFields)\n293: \t\t\treturn\n294: \t\t}\n295: \t}\n296: \n297: \tresp, errFields, err := uc.userService.UserRegisterByEmail(ctx, req)\n298: \tif len(errFields) > 0 {\n299: \t\tfor _, field := range errFields {\n300: \t\t\tfield.ErrorMsg = translator.\n301: \t\t\t\tTr(handler.GetLangByCtx(ctx), field.ErrorMsg)\n302: \t\t}\n303: \t\thandler.HandleResponse(ctx, err, errFields)\n304: \t} else {\n305: \t\thandler.HandleResponse(ctx, err, resp)\n306: \t}\n307: }\n308: \n309: // UserVerifyEmail godoc\n310: // @Summary UserVerifyEmail\n311: // @Description UserVerifyEmail\n312: // @Tags User\n313: // @Accept json\n314: // @Produce json\n315: // @Param code query string true \"code\" default()\n316: // @Success 200 {object} handler.RespBody{data=schema.UserLoginResp}\n317: // @Router /answer/api/v1/user/email/verification [post]\n318: func (uc *UserController) UserVerifyEmail(ctx *gin.Context) {\n319: \treq := &schema.UserVerifyEmailReq{}\n320: \tif handler.BindAndCheck(ctx, req) {\n321: \t\treturn\n322: \t}\n323: \n324: \treq.Content = uc.emailService.VerifyUrlExpired(ctx, req.Code)\n325: \tif len(req.Content) == 0 {\n326: \t\thandler.HandleResponse(ctx, errors.Forbidden(reason.EmailVerifyURLExpired),\n327: \t\t\t&schema.ForbiddenResp{Type: schema.ForbiddenReasonTypeURLExpired})\n328: \t\treturn\n329: \t}\n330: \n331: \tresp, err := uc.userService.UserVerifyEmail(ctx, req)\n332: \tif err != nil {\n333: \t\thandler.HandleResponse(ctx, err, nil)\n334: \t\treturn"
+}

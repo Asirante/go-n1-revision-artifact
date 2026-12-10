@@ -1,0 +1,516 @@
+{
+  "packet_id": "C3-051",
+  "C3": "uncertain",
+  "exclusion_kind": "stored_key_domain_not_closed",
+  "proven_bound": null,
+  "variable_source": "Rows.Next consumes stored user_setting rows. Current Store converter accepts six keys, but DB history/raw writes are not proven closed to those keys.",
+  "operating_entrypoints": [
+    "store/db/postgres/user_delete.go:238",
+    "store/user_setting.go:679",
+    "store/db/postgres/user_setting.go:13"
+  ],
+  "evidence_files": [
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/db/postgres/user_delete.go",
+      "loop_line": 246,
+      "call_line": 246,
+      "sha256": "a1afcb588c7013d18b1ab68c6408181f8c884dd0ea85f7d068c521f8d5f8d23c",
+      "packet_hash_match": true
+    }
+  ],
+  "checked_alternative_paths": [
+    "Current conversion rejects unsupported keys and upsert conflicts on(user_id,key); those facts alone do not prove all existing rows lie in six-key domain.",
+    "Complete legacy-migration/direct-driver write closure and DB constraints remain needed before small-bound claim.",
+    "Rows.Next includes terminal false probe beyond number of rows."
+  ],
+  "assumptions": [
+    "Do not substitute a missing call-path/domain proof with a small-bound assertion."
+  ],
+  "C1_structural_observation": "Cursor advancement only; no new driver execution.",
+  "limitations": [
+    "Source-only; no runtime test and no final reference label.",
+    "Not an added execution sample or AI-error-rate denominator."
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "supporting_path_evidence": [
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "proto/gen/api/v1/apiv1connect/user_service.connect.go",
+      "sha256": "157f1db961bb4eb861f2398894aa23bbee18941b0a5e54078cdf091b77f0ba75",
+      "matching_lines": [
+        517,
+        522,
+        527,
+        1039,
+        1043,
+        1047
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "proto/gen/api/v1/user_service.pb.go",
+      "sha256": "6a921ac803164cb59d151fcec005a7afa6ed510220390c8f806d661c0032635b",
+      "matching_lines": [
+        167,
+        173,
+        177,
+        181,
+        185,
+        190,
+        1856,
+        1863,
+        1867,
+        1869,
+        1882,
+        1886,
+        1893,
+        1900,
+        1909,
+        1918,
+        1943,
+        1945,
+        1947,
+        1958,
+        1965,
+        1969,
+        1971,
+        1984,
+        1988,
+        2005,
+        2012,
+        2016,
+        2018,
+        2031,
+        2035,
+        2042,
+        2067,
+        2074,
+        2078,
+        2080,
+        2093,
+        2097,
+        2104,
+        2111,
+        2130,
+        2137,
+        2141,
+        2143,
+        2156,
+        2160,
+        2167,
+        4148,
+        4155,
+        4159,
+        4161,
+        4174,
+        4178,
+        4185,
+        4192,
+        4199,
+        4218,
+        4225,
+        4229,
+        4231,
+        4244,
+        4248,
+        4255,
+        4272,
+        4279,
+        4283,
+        4285,
+        4298,
+        4302,
+        4318,
+        4325,
+        4329,
+        4331,
+        4344,
+        4348
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "proto/gen/api/v1/user_service.pb.gw.go",
+      "sha256": "b7ccc4811deed4fbbe1054a4dcaef15f5f3ceebab0261458c92a1a800ade7f9d",
+      "matching_lines": [
+        500,
+        521,
+        541,
+        582,
+        622,
+        649
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "proto/gen/api/v1/user_service_grpc.pb.go",
+      "sha256": "73e8e3ddf2c9c19c5a2b59633dd388713504b5053079553cca034c760915c947",
+      "matching_lines": [
+        255,
+        265,
+        275,
+        611,
+        614,
+        617,
+        881,
+        899,
+        917
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "proto/gen/store/user_setting.pb.go",
+      "sha256": "e5c6339f8059b09cd06ac3e9fa476cbc397d38e942dc8828cf7647a90e634831",
+      "matching_lines": [
+        66,
+        72,
+        76,
+        80,
+        84,
+        89,
+        110,
+        117,
+        121,
+        123,
+        136,
+        140,
+        147,
+        154,
+        161,
+        170,
+        179,
+        188,
+        197,
+        206,
+        243,
+        245,
+        247,
+        249,
+        251,
+        253,
+        270,
+        277,
+        281,
+        283,
+        296,
+        300,
+        307,
+        314,
+        321,
+        394,
+        401,
+        405,
+        407,
+        420,
+        424,
+        438,
+        445,
+        449,
+        451,
+        464,
+        468,
+        482,
+        489,
+        493,
+        495,
+        508,
+        512,
+        526,
+        533,
+        537,
+        539,
+        552,
+        556,
+        570,
+        577,
+        581,
+        583,
+        596,
+        600,
+        623,
+        630,
+        634,
+        636,
+        649,
+        653,
+        660,
+        667,
+        674,
+        681,
+        704,
+        711,
+        715,
+        717,
+        730,
+        734,
+        741,
+        748,
+        755,
+        762,
+        787,
+        794,
+        798,
+        800,
+        813,
+        817,
+        824,
+        831,
+        838,
+        845,
+        852,
+        869,
+        876,
+        880,
+        882,
+        895,
+        899,
+        906,
+        913,
+        920,
+        938,
+        945,
+        949,
+        951,
+        964,
+        968,
+        975,
+        984,
+        1007,
+        1009,
+        1025,
+        1032,
+        1036,
+        1038,
+        1051,
+        1055,
+        1062,
+        1069,
+        1076
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "server/api/v1/auth_service_session.go",
+      "sha256": "9aa742356ff272fe2d32bb614ee45cc82fd1848fb71e55e97cfc16843d33b7d4",
+      "matching_lines": [
+        306,
+        335
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "server/api/v1/connect_services.go",
+      "sha256": "b7c43523239e74e488104e9a550b0315c09f8e93714e37b220e79d79d31631b0",
+      "matching_lines": [
+        177,
+        185,
+        193
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "server/api/v1/memo_service_webhooks.go",
+      "sha256": "dc780f5a70131a892ab2e90911f0e2518fada5173c52c5f396ced559a5a0d6ee",
+      "matching_lines": [
+        118
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "server/api/v1/memo_view_icon.go",
+      "sha256": "397742f08730f6bb7a2c748c7b8830f43d38670ac5e2b4d3c0ca00280574c35b",
+      "matching_lines": [
+        8,
+        22
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "server/api/v1/user_service.go",
+      "sha256": "b1ae74528c87c332dbf07526e8dd17eec613382d7a5a2026b2d57f950e97cf1c",
+      "matching_lines": [
+        43,
+        527
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "server/api/v1/user_service_converters.go",
+      "sha256": "62360f0e5af8e2dffffff3a1a43fc899bffd2b1f0774f18c4c924eebdbcced54",
+      "matching_lines": [
+        85,
+        99,
+        114,
+        132,
+        151,
+        233
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "server/api/v1/user_service_memo_views.go",
+      "sha256": "184a4cf32a621447c1d268650a3a59243d54441c34751d2b17d949e6d514e584",
+      "matching_lines": [
+        51
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "server/api/v1/user_service_settings.go",
+      "sha256": "e3f824b402456fbd1a601c20c7651a107659f30ebccada1cea0a99e6301f2bf7",
+      "matching_lines": [
+        15,
+        53,
+        174
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "server/api/v1/user_service_webhooks.go",
+      "sha256": "0d7d2267a66d438de4b09440854a9a7bd6b1cd2c3f8acbfe3964be63b24dd181",
+      "matching_lines": [
+        292
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "server/auth/authenticator.go",
+      "sha256": "41853bbd6f7b0760db3e7d7633d3bec9a2309ff91c88c3ee306a89e2ed430755",
+      "matching_lines": [
+        102
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/cache.go",
+      "sha256": "54f25b0e053c0addadbe9bf6c9e6bbfeba5c02650f9d9582af82fe5c4e0e60bf",
+      "matching_lines": [
+        7
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/db/mysql/user_delete.go",
+      "sha256": "0f349e2cf6dd5cf98038df55cd38f0817002007132bd367e21105d38a79eaff8",
+      "matching_lines": [
+        242,
+        243,
+        265,
+        348
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/db/mysql/user_setting.go",
+      "sha256": "225aa29170df58660f42ef1494b705b6f22d823a974993581c862ca3c987e2ac",
+      "matching_lines": [
+        13,
+        21,
+        60
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/db/postgres/user_delete.go",
+      "sha256": "a1afcb588c7013d18b1ab68c6408181f8c884dd0ea85f7d068c521f8d5f8d23c",
+      "matching_lines": [
+        238,
+        239,
+        261,
+        344
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/db/postgres/user_setting.go",
+      "sha256": "6bc4bad6543bd90dd132a9ab6cb5b171c33dc40b3e398f9ca93d384ffebff208",
+      "matching_lines": [
+        13,
+        28,
+        73
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/db/sqlite/user_delete.go",
+      "sha256": "9ff9eb135df0bd3a896ceedf974d22aa7b86dbb205f0414d8d36e35525548d8f",
+      "matching_lines": [
+        236,
+        237,
+        259,
+        342
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/db/sqlite/user_setting.go",
+      "sha256": "d2745b5640353e201abe8d0508491290bfb5041f3d06690203c2a33ec4af5a86",
+      "matching_lines": [
+        13,
+        28,
+        72
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/memo_view_icon.go",
+      "sha256": "e5c6f2ec103588503eb161eb98b1e3b4fdb73c0e8f8fb4335928ff40e9704800",
+      "matching_lines": [
+        10
+      ]
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/user_setting.go",
+      "sha256": "d3471f6da8691b2c9cf65472c2b05b5982a8e858c856f02a031dfe9189459ca7",
+      "matching_lines": [
+        44,
+        65,
+        86,
+        112,
+        150,
+        165,
+        191,
+        258,
+        272,
+        287,
+        383,
+        400,
+        464,
+        491,
+        518,
+        617,
+        630,
+        679
+      ]
+    }
+  ],
+  "supporting_path_artifact": "quality_review/path_traces.json"
+}

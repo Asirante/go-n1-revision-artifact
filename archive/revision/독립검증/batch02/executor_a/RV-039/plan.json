@@ -1,0 +1,23 @@
+{
+  "packet_id": "RV-039",
+  "created_utc": "2026-12-10T08:52:52.488785+00:00",
+  "call_identity": {
+    "packet_id": "RV-039",
+    "file": "internal/artransfer/importer.go",
+    "loop_line": 86,
+    "call_line": 141,
+    "column": 17,
+    "callee": "artransfer.findCreateUser",
+    "expression": "findCreateUser(tx, c.Nick, c.Email, c.Link)",
+    "call_kind": "static",
+    "purpose": "syntax identity only; no prior judgment or detector result"
+  },
+  "caller": "importArtrans",
+  "fixture": "N valid Artran comments, distinct page keys and nick/email pairs, one site, valid dates/URLs, no votes, Assumeyes=true. Real SQLite via repository GORM driver and actual entity AutoMigrate. Start empty pages/users; actual FirstOrCreate branch allowed to create each.",
+  "branch": "Nonempty site/page/user; no URL rewriting; actual importer runs all comments and restores timestamps.",
+  "instrumentation": "GORM after-query/create/update hooks log executed statement SQL,Vars,error,runtime stack only inside importArtrans transaction; count coverage target caller and helper. Reads and writes separated by SQL operation and stack.",
+  "runs": "N1,5,20 twice independent processes",
+  "interpretation": "Target helper is read-or-create; capture write behavior and dependence on prior inserts. Do not relabel as pure read or claim safe eager prefetch.",
+  "retry_policy": "one justified environment/harness repair maximum",
+  "model_identity": "unknown"
+}

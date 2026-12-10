@@ -1,0 +1,198 @@
+{
+  "limits": [
+    "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+    "Same-row writes and cross-iteration independence are separate source facts.",
+    "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+    "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+  ],
+  "logs": [
+    {
+      "N": 1,
+      "attributed_reads": 2,
+      "file": "executor_a/RV-119/n1_r1.log",
+      "rep": 1,
+      "sha256": "e19d11ac04a7842ad79f3eadc4bdb37f2eb61d0a48c1db462102012049261f8c"
+    },
+    {
+      "N": 1,
+      "attributed_reads": 2,
+      "file": "executor_a/RV-119/n1_r2.log",
+      "rep": 2,
+      "sha256": "14e0906a50467165e36e36d0b915b2ca5a9b43c059892ede4bb321f9f23484c5"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 40,
+      "file": "executor_a/RV-119/n20_r1.log",
+      "rep": 1,
+      "sha256": "309eab669b04786682832b0a2c90b97ba5a720a66938d154f8e9ae91298db311"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 40,
+      "file": "executor_a/RV-119/n20_r2.log",
+      "rep": 2,
+      "sha256": "6986879b058d8f45b76cf714ac827905211542ef9c49f1c74e6abb5b412b3044"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 10,
+      "file": "executor_a/RV-119/n5_r1.log",
+      "rep": 1,
+      "sha256": "1696e478f33a0bbf4f9b47d57da050df01b0ed91c9e4e5b345a34e4b13aa3c49"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 10,
+      "file": "executor_a/RV-119/n5_r2.log",
+      "rep": 2,
+      "sha256": "ec4be77839f9765b084e91275c21ff08fb1e94d14cf27f35cff057cdbd7733e2"
+    }
+  ],
+  "no_parsed_reads_logs": [],
+  "packet_id": "RV-119",
+  "qualified_template_ids": [
+    "52ff259cf4f38294"
+  ],
+  "same_read_template_qualifies": true,
+  "same_row_write_review_needed": true,
+  "status": "per_template_verified",
+  "templates": [
+    {
+      "method": "independent_original_stack_filter",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 1,
+          "d5": 1,
+          "distinct_growth": false,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 1,
+          "d5": 1,
+          "distinct_growth": false,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": false,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 1,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 1,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 1,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 1,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT `groups`.`id`, `groups`.`created_at`, `groups`.`updated_at`, `groups`.`name`, `groups`.`currency` FROM `groups` WHERE `groups`.`id` = ? LIMIT 2",
+      "template_id": "d264018336d2237d"
+    },
+    {
+      "method": "independent_original_stack_filter",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT `id`, `created_at`, `updated_at`, `type`, `primary`, `title`, `path`, `mime_type` FROM `attachments` WHERE `id` = ?",
+      "template_id": "52ff259cf4f38294"
+    }
+  ]
+}

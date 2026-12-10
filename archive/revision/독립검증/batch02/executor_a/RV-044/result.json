@@ -1,0 +1,66 @@
+{
+  "packet_id": "RV-044",
+  "status": "unresolved",
+  "C1": "No observed target: fixture failed before cronTask",
+  "C2": "unresolved beyond available partial/source evidence",
+  "C3": "due DB task rows variable by source only",
+  "C4": "Source shows task/project writes within caller; no runtime target evidence.",
+  "observations": [
+    "N due enabled unrun task rows, N distinct valid projects, one real server mapped to all projects, admin user1. Pinned original MySQL schema in unique process database. Actual cronTask marks run, reads bindings/user, publishes project, adds trace and queues all N. Websocket channel buffered N to record notifications; deployment worker intentionally not started, so no remote execution.",
+    "All six independent runs completed successfully: False.",
+    "SQL selection and exact callsite block counts retained in sql_attribution.json and runs below."
+  ],
+  "runs": [
+    {
+      "N": 1,
+      "repetition": 1,
+      "pass": false,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 110,
+          "end": 111,
+          "count": 0,
+          "raw": "github.com/zhenorzz/goploy/cmd/server/task/deploy/deploy.go:110.3,111.1 2 0"
+        }
+      ],
+      "q_target": null,
+      "d_argument_vectors": null,
+      "writes_in_target": null,
+      "evidence": [
+        "n1_r1.log",
+        "n1_r1.cover"
+      ]
+    }
+  ],
+  "proposed_label": "미확정",
+  "evidence_files": [
+    "callsite.json",
+    "n1_r1.cover",
+    "n1_r1.log",
+    "packet.json",
+    "plan.json",
+    "repair.txt",
+    "runs.json",
+    "source_hash.json",
+    "sql_attribution.json",
+    "target_source.go.txt",
+    "../source_integrity.json",
+    "../exposure_log.json"
+  ],
+  "source_hashes": {
+    "expected": "dc341b92c10bf0b109bd039faf6391f4920333a4993df5111e9fb7dab8f0de38",
+    "actual": "dc341b92c10bf0b109bd039faf6391f4920333a4993df5111e9fb7dab8f0de38"
+  },
+  "command_log": [
+    "../goploy/build_command.json",
+    "runs.json"
+  ],
+  "limitations": [
+    "AI-assisted execution/source evidence; not human expert judgment or final study label.",
+    "Fixture-specific evidence; no universal batching semantics claim.",
+    "Initial missing web/dist build repair consumed the single retry. Then pinned schema already seeded admin user1; duplicate user fixture insert failed before target. Requires corrected seed handling in a separately authorized protocol round."
+  ],
+  "execution_type": "actual_original_caller",
+  "model_identity": "unknown",
+  "created_utc": "2026-12-10T09:13:35.591575+00:00"
+}

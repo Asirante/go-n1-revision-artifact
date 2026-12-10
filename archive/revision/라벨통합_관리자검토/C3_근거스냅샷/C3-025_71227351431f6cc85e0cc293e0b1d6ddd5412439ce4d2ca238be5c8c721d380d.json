@@ -1,0 +1,117 @@
+{
+  "C3": "X",
+  "proven_bound": 2,
+  "exclusion_kind": "closed_application_arguments",
+  "bound_scope": "One liteDbImpl.Scopes invocation at its nearest loop",
+  "variable_source": "All found production calls pass explicit fixed arguments. PageScopeQuery passes two scope functions; the other liteDB calls pass one.",
+  "operating_entrypoints": [
+    "GetQueryScopes -> Common/Search/Page/User/Site scope closures; PageScopeQuery calls d.Scopes(CommentsWithinSite, CommentsWithinPage)."
+  ],
+  "checked_alternative_paths": [
+    "Searched all production .Scopes sites and separated GORM.Scopes from this private liteDB receiver.",
+    "ConvertGormScopes returns wrappers invoking fn directly; it does not expand a variable funcs list into the selected Scopes method.",
+    "Nested calls are distinct invocations; the outer request can perform several Scopes invocations."
+  ],
+  "assumptions": [
+    "The unexported liteDB type and current package callers define the operating scope."
+  ],
+  "C1_structural_observation": "Callback behavior is not universally pure: scope closures can consult supplied DAO callbacks. No C1 classification assigned.",
+  "limitations": [
+    "Bound2 applies to the selected nearest loop per call, not all nested scope processing per request.",
+    "C3 supplement only: not a new execution sample, not an AI-error-rate denominator addition, and not a final N+1/reference label."
+  ],
+  "packet_id": "C3-025",
+  "repository": "ArtalkJS/Artalk",
+  "commit": "d25beede911d59a571382c6821cb8e7a7c27850a",
+  "target": {
+    "file": "server/handler/comments_get/lite_db.go",
+    "loop_line": 34,
+    "call_line": 35,
+    "callee": "(함수 값)",
+    "expression": "fn(l)"
+  },
+  "evidence_files": [
+    {
+      "repository": "ArtalkJS/Artalk",
+      "commit": "d25beede911d59a571382c6821cb8e7a7c27850a",
+      "path": "server/handler/comments_get/lite_db.go",
+      "line_start": 34,
+      "line_end": 35,
+      "sha256": "2793ac17940048bc2fbbe35c2d73b02d01ea419157c8cf9a0fa9aecef9c8a56a",
+      "snapshot": "sources/C3-025/server/handler/comments_get/lite_db.go"
+    },
+    {
+      "repository": "ArtalkJS/Artalk",
+      "commit": "d25beede911d59a571382c6821cb8e7a7c27850a",
+      "path": "server/handler/comments_get/lite_db.go",
+      "line_start": 9,
+      "line_end": 37,
+      "sha256": "2793ac17940048bc2fbbe35c2d73b02d01ea419157c8cf9a0fa9aecef9c8a56a",
+      "snapshot": "sources/C3-025/server/handler/comments_get/lite_db.go"
+    },
+    {
+      "repository": "ArtalkJS/Artalk",
+      "commit": "d25beede911d59a571382c6821cb8e7a7c27850a",
+      "path": "server/handler/comments_get/base.go",
+      "line_start": 42,
+      "line_end": 67,
+      "sha256": "54b4f1fff2be421938f196f27630cd600de9c6806c9023d981a542dc24bd9878",
+      "snapshot": "sources/C3-025/server/handler/comments_get/base.go"
+    },
+    {
+      "repository": "ArtalkJS/Artalk",
+      "commit": "d25beede911d59a571382c6821cb8e7a7c27850a",
+      "path": "server/handler/comments_get/scope_page.go",
+      "line_start": 24,
+      "line_end": 41,
+      "sha256": "de035a6155a02543526dbf08182b1fba33466442cf19dba1b18630f10030ef49",
+      "snapshot": "sources/C3-025/server/handler/comments_get/scope_page.go"
+    },
+    {
+      "repository": "ArtalkJS/Artalk",
+      "commit": "d25beede911d59a571382c6821cb8e7a7c27850a",
+      "path": "server/handler/comments_get/expose.go",
+      "line_start": 20,
+      "line_end": 40,
+      "sha256": "c3cb422fc2145a4ce1af361397fe74be14852dc91501f39b8353be88823380e1",
+      "snapshot": "sources/C3-025/server/handler/comments_get/expose.go"
+    },
+    {
+      "repository": "ArtalkJS/Artalk",
+      "commit": "d25beede911d59a571382c6821cb8e7a7c27850a",
+      "path": "server/handler/comments_get/scope_site.go",
+      "line_start": 30,
+      "line_end": 48,
+      "sha256": "5be832ca75da80f8305064b717a0e2ee7d138605ef4aeafa11f8dbc4825cd471",
+      "snapshot": "sources/C3-025/server/handler/comments_get/scope_site.go"
+    },
+    {
+      "repository": "ArtalkJS/Artalk",
+      "commit": "d25beede911d59a571382c6821cb8e7a7c27850a",
+      "path": "server/handler/comments_get/scope_user.go",
+      "line_start": 40,
+      "line_end": 58,
+      "sha256": "4569a0d887f32211ce60f6366353f7ef993cd655e01127ec0fc176caa53a1a71",
+      "snapshot": "sources/C3-025/server/handler/comments_get/scope_user.go"
+    },
+    {
+      "repository": "ArtalkJS/Artalk",
+      "commit": "d25beede911d59a571382c6821cb8e7a7c27850a",
+      "path": "server/handler/comments_get/scoper.go",
+      "line_start": 1,
+      "line_end": 25,
+      "sha256": "7c75a3390de0f909a2ffe01a6844e157b4b3dd199fd14a189626c42872fbb61d",
+      "snapshot": "sources/C3-025/server/handler/comments_get/scoper.go"
+    }
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "execution_performed": false,
+  "model_identity": "unknown",
+  "created_at": "2026-12-10T10:47:24.627082+00:00",
+  "search_evidence": [
+    "C3-025/search_193253597192.json",
+    "C3-025/search_193316155488.json",
+    "C3-025/search_193511107472.json"
+  ]
+}

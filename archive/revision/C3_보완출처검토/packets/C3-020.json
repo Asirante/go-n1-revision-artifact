@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-020",
+  "repository": "gotify/server",
+  "commit": "d02796bd084af7fb6d81168ec0f79d9d496d1dd8",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "auth/authentication.go",
+  "loop_line": 219,
+  "call_line": 220,
+  "column": 21,
+  "kind": "dynamic",
+  "callee": "(함수 값)",
+  "expression": "check(client)",
+  "source_sha256": "92e13faa5b7525c51bd7432b909011fbd66c000d97aae6b9d7e3abb8ca58724d",
+  "code_excerpt": "204: \t\tif client == nil {\n205: \t\t\treturn authStateSkip, nil\n206: \t\t}\n207: \t\tRegisterClient(ctx, client)\n208: \n209: \t\tnow := timeNow()\n210: \t\tif client.LastUsed == nil || client.LastUsed.Add(5*time.Minute).Before(now) {\n211: \t\t\tif err := a.DB.UpdateClientTokensLastUsedAndExpiresAt([]string{client.Token}, &now); err != nil {\n212: \t\t\t\treturn authStateSkip, err\n213: \t\t\t}\n214: \t\t\tif isCookie {\n215: \t\t\t\tSetCookie(ctx.Writer, originalToken, CookieMaxAge, a.SecureCookie)\n216: \t\t\t}\n217: \t\t}\n218: \n219: \t\tfor _, check := range checks {\n220: \t\t\tif state, err := check(client); err != nil || state != authStateOk {\n221: \t\t\t\treturn state, err\n222: \t\t\t}\n223: \t\t}\n224: \n225: \t\treturn authStateOk, nil\n226: \t}\n227: }\n228: \n229: func (a *Auth) handleApplication(ctx *gin.Context) (authState, error) {\n230: \ttoken, isCookie := a.readTokenFromRequest(ctx)\n231: \toriginalToken := token\n232: \tif token == \"\" {\n233: \t\treturn authStateSkip, nil\n234: \t}\n235: \tif strings.HasPrefix(token, enhancedTokenPrefix) {\n236: \t\tcomplexToken, err := ParseEnhancedToken(token)\n237: \t\tif err != nil || !complexToken.ValidateTimestamp(timeNow().Unix()) {\n238: \t\t\treturn authStateSkip, err\n239: \t\t}\n240: \t\ttoken = complexToken.PublicForm()\n241: \t}\n242: \tapp, err := a.DB.GetApplicationByToken(token)\n243: \tif err != nil {\n244: \t\treturn authStateSkip, err\n245: \t}\n246: \tif app == nil {\n247: \t\treturn authStateSkip, nil\n248: \t}\n249: \tRegisterApplication(ctx, app)\n250: \n251: \tnow := timeNow()\n252: \tif app.LastUsed == nil || app.LastUsed.Add(5*time.Minute).Before(now) {\n253: \t\tif err := a.DB.UpdateApplicationTokenLastUsed(app.Token, &now); err != nil {\n254: \t\t\treturn authStateSkip, err"
+}

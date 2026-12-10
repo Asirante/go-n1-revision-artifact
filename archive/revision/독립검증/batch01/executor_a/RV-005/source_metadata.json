@@ -1,0 +1,19 @@
+{
+  "packet": {
+    "packet_id": "RV-005",
+    "repository": "semaphoreui/semaphore",
+    "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+    "file": "db/Event.go",
+    "loop_line": 78,
+    "call_line": 99,
+    "module_dir": ".",
+    "build_tags": "",
+    "code_excerpt": "53: type EventObjectType string\n54: \n55: const (\n56: \tEventTask                    EventObjectType = \"task\"\n57: \tEventEnvironment             EventObjectType = \"environment\"\n58: \tEventInventory               EventObjectType = \"inventory\"\n59: \tEventKey                     EventObjectType = \"key\"\n60: \tEventProject                 EventObjectType = \"project\"\n61: \tEventRepository              EventObjectType = \"repository\"\n62: \tEventHostConfig              EventObjectType = \"host_config\"\n63: \tEventSchedule                EventObjectType = \"schedule\"\n64: \tEventTemplate                EventObjectType = \"template\"\n65: \tEventWorkflow                EventObjectType = \"workflow\"\n66: \tEventUser                    EventObjectType = \"user\"\n67: \tEventView                    EventObjectType = \"view\"\n68: \tEventIntegration             EventObjectType = \"integration\"\n69: \tEventIntegrationExtractValue EventObjectType = \"integrationextractvalue\"\n70: \tEventIntegrationMatcher      EventObjectType = \"integrationmatcher\"\n71: \n72: \tEventTerraformInventoryAlias EventObjectType = \"terraform_inventory_alias\"\n73: )\n74: \n75: func FillEvents(d Store, events []Event) (err error) {\n76: \tusernames := make(map[int]string)\n77: \n78: \tfor i, evt := range events {\n79: \t\tvar objName string\n80: \t\tobjName, err = getEventObjectName(d, evt)\n81: \n82: \t\tif err != nil {\n83: \t\t\treturn\n84: \t\t}\n85: \n86: \t\tif objName != \"\" {\n87: \t\t\tevents[i].ObjectName = objName\n88: \t\t}\n89: \n90: \t\tif evt.UserID == nil {\n91: \t\t\tcontinue\n92: \t\t}\n93: \n94: \t\tvar username string\n95: \n96: \t\tusername, ok := usernames[*evt.UserID]\n97: \n98: \t\tif !ok {\n99: \t\t\tusername, err = getEventUsername(d, evt)\n100: \n101: \t\t\tif err != nil {\n102: \t\t\t\treturn\n103: \t\t\t}\n104: \n105: \t\t\tif username == \"\" {\n106: \t\t\t\tcontinue\n107: \t\t\t}\n108: \n109: \t\t\tusernames[*evt.UserID] = username\n110: \t\t}\n111: \n112: \t\tevents[i].Username = &username\n113: \t}\n114: \n115: \treturn\n116: }\n117: \n118: func getEventObjectName(d Store, evt Event) (string, error) {\n119: \tif evt.ObjectID == nil || evt.ObjectType == nil {\n120: \t\treturn \"\", nil\n121: \t}\n122: \tswitch *evt.ObjectType {\n123: \tcase EventTask:\n124: \t\ttask, err := d.GetTask(*evt.ProjectID, *evt.ObjectID)\n125: \t\tif err != nil {\n126: \t\t\t// Task can be deleted, it is ok, just return empty string\n127: \t\t\treturn \"\", nil\n128: \t\t}\n129: \t\treturn task.Playbook, nil\n130: \tdefault:\n131: \t\treturn \"\", nil\n132: \t}\n133: }\n134: ",
+    "full_source_sha256": "06d3b51b66d6a89f85ba6e90b06e8eae8fe261903d502a2b07fd83d1a9f0e78d",
+    "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+  },
+  "actual_sha256": "06d3b51b66d6a89f85ba6e90b06e8eae8fe261903d502a2b07fd83d1a9f0e78d",
+  "agents": [
+    "AGENTS.md"
+  ]
+}

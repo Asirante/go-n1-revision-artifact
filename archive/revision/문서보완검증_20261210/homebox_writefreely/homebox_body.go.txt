@@ -1,0 +1,56 @@
+func check(t *testing.T,e error){t.Helper();if e!=nil{t.Fatal(e)}}
+func fixture(t *testing.T,target string)(*ent.Client,*followObservation,*eventbus.EventBus,config.Storage){
+ o:=&followObservation{target:target,distinct:map[string]bool{}}
+ sql.Register("document_sqlite",followDriver{&sqlite.Driver{},o})
+ root:=t.TempDir();raw,e:=sql.Open("document_sqlite","file:"+filepath.Join(root,"fixture.db")+"?_pragma=foreign_keys(1)&_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)");check(t,e);raw.SetMaxOpenConns(5)
+ client:=ent.NewClient(ent.Driver(entsql.OpenDB(dialect.SQLite,raw)));check(t,client.Schema.Create(context.Background()));t.Cleanup(func(){client.Close()})
+ storage:=config.Storage{ConnString:"file://"+root+"/",PrefixPath:"blobs"}
+ return client,o,eventbus.New(),storage
+}
+func groupItem(t *testing.T,c *ent.Client,j int)(*ent.Group,*ent.Entity){
+ ctx:=context.Background();g,e:=c.Group.Create().SetName(fmt.Sprintf("Document fixture group %d",j)).Save(ctx);check(t,e)
+ typ,e:=c.EntityType.Create().SetGroup(g).SetName("Document fixture type").Save(ctx);check(t,e)
+ item,e:=c.Entity.Create().SetGroup(g).SetEntityType(typ).SetName(fmt.Sprintf("Document fixture item %d",j)).Save(ctx);check(t,e);return g,item
+}
+func makeImage(t *testing.T,format string,j int)[]byte{
+ im:=image.NewRGBA(image.Rect(0,0,16,16));for y:=0;y<16;y++{for x:=0;x<16;x++{im.Set(x,y,color.RGBA{R:uint8(x*10+j),G:uint8(y*10),B:30,A:255})}}
+ var b bytes.Buffer;var e error;switch format{case "jpeg":e=jpeg.Encode(&b,im,nil);case "gif":e=gif.Encode(&b,im,nil);default:e=png.Encode(&b,im)};check(t,e);return b.Bytes()
+}
+func dimensions(t *testing.T)(int,string){n,e:=strconv.Atoi(os.Getenv("DOC_N"));check(t,e);if n<1{t.Fatal("N")};return n,os.Getenv("DOC_SCENARIO")}
+func emitSummary(o *followObservation,extra map[string]any){o.mu.Lock();defer o.mu.Unlock();extra["event"]="summary";extra["target_read_queries"]=o.reads;extra["target_nonread_queries"]=o.writes;extra["distinct_target_read_args"]=len(o.distinct);extra["all_window_sql"]=o.all;b,_:=json.Marshal(extra);fmt.Println(string(b))}
+func TestDocumentRV015(t *testing.T){
+ n,scenario:=dimensions(t);ctx:=context.Background();c,o,bus,storage:=fixture(t,"(*AttachmentRepo).Delete")
+ bctx,stop:=context.WithCancel(ctx);defer stop();go bus.Run(bctx)
+ repos:=repo.New(c,bus,storage,"mem://{{ .Topic }}",config.Thumbnail{Enabled:false,Width:16,Height:16},nil)
+ g,item:=groupItem(t,c,0);paths:=map[string]bool{};ids:=[]string{}
+ for j:=0;j<n;j++{data:=[]byte(fmt.Sprintf("document local content %d",j));title:=fmt.Sprintf("doc%d.txt",j)
+  if scenario=="shared"{data=[]byte("shared identical bytes")};if scenario=="thumbnail"{data=makeImage(t,"png",j);title=fmt.Sprintf("photo%d.png",j)}
+  att,e:=repos.Attachments.Create(ctx,item.ID,repo.ItemCreateAttachment{Title:title,Content:bytes.NewReader(data)},attachment.TypePhoto,false);check(t,e);paths[att.Path]=true;ids=append(ids,att.ID.String())
+  if scenario=="thumbnail"{check(t,repos.Attachments.CreateThumbnail(ctx,g.ID,att.ID,title,att.Path));a,e:=c.Attachment.Get(ctx,att.ID);check(t,e);thumb,e:=a.QueryThumbnail().Only(ctx);check(t,e);paths[thumb.Path]=true}
+ }
+ if scenario=="shared"&&len(paths)!=1{t.Fatal("shared-path fixture did not deduplicate",len(paths))}
+ bucket,e:=blob.OpenBucket(ctx,storage.ConnString);check(t,e);defer bucket.Close();for path:=range paths{ok,e:=bucket.Exists(ctx,filepath.ToSlash(filepath.Join(storage.PrefixPath,path)));check(t,e);if !ok{t.Fatal("missing fixture blob",path)}}
+ b,_:=json.Marshal(map[string]any{"event":"fixture","packet_id":"RV-015","N":n,"scenario":scenario,"attachment_ids":ids,"unique_blob_paths":len(paths)});fmt.Println(string(b))
+ fmt.Println("WINDOW_START");o.setActive(true);e=repos.Entities.DeleteByGroup(ctx,g.ID,item.ID);o.setActive(false);fmt.Println("WINDOW_END");check(t,e)
+ remaining,e:=c.Attachment.Query().Count(ctx);check(t,e);if remaining!=0{t.Fatal("attachment deletion incomplete",remaining)}
+ for path:=range paths{ok,e:=bucket.Exists(ctx,filepath.ToSlash(filepath.Join(storage.PrefixPath,path)));check(t,e);if ok{t.Fatal("blob deletion incomplete",path)}}
+ emitSummary(o,map[string]any{"packet_id":"RV-015","N":n,"scenario":scenario,"remaining_attachments":remaining,"all_fixture_blobs_deleted":true,"original_caller":"EntityRepository.DeleteByGroup"})
+}
+func TestDocumentRV119(t *testing.T){
+ n,scenario:=dimensions(t);ctx:=context.Background();c,o,bus,storage:=fixture(t,"(*AttachmentRepo).CreateThumbnail")
+ cfg:=&config.Config{};cfg.Thumbnail=config.Thumbnail{Enabled:true,Width:16,Height:16};cfg.Storage=storage;cfg.Database.PubSubConnString="mem://{{ .Topic }}"
+ worker:=repo.New(c,bus,storage,cfg.Database.PubSubConnString,cfg.Thumbnail,nil);producer:=repo.New(c,bus,storage,cfg.Database.PubSubConnString,config.Thumbnail{Enabled:false},nil)
+ groups:=[]*ent.Group{};ids:=[]string{}
+ for j:=0;j<n;j++{g,item:=groupItem(t,c,j);groups=append(groups,g);a,e:=producer.Attachments.Create(ctx,item.ID,repo.ItemCreateAttachment{Title:fmt.Sprintf("image%d.%s",j,scenario),Content:bytes.NewReader(makeImage(t,scenario,j))},attachment.TypePhoto,false);check(t,e);ids=append(ids,a.ID.String())}
+ application:=&app{conf:cfg,db:c,repos:worker,bus:bus,services:services.New(worker)}
+ runner:=graceful.NewRunner();registerRecurringTasks(application,cfg,runner);runctx,cancel:=context.WithCancel(ctx);defer cancel();done:=make(chan error,1);go func(){done<-runner.Start(runctx)}();time.Sleep(time.Second)
+ b,_:=json.Marshal(map[string]any{"event":"fixture","packet_id":"RV-119","N":n,"scenario":scenario,"distinct_groups":n,"attachment_ids":ids});fmt.Println(string(b))
+ fmt.Println("WINDOW_START");o.setActive(true);sent:=0
+ for _,g:=range groups{k,e:=worker.Attachments.CreateMissingThumbnails(ctx,g.ID);check(t,e);sent+=k};if sent!=n{t.Fatal("producer sent",sent,n)}
+ deadline:=time.Now().Add(45*time.Second)
+ for {count,e:=c.Attachment.Query().Where(attachment.TypeEQ(attachment.TypePhoto),attachment.HasThumbnail()).Count(ctx);check(t,e);if count==n{break};if time.Now().After(deadline){t.Fatal("thumbnail completion timeout",count,n)};time.Sleep(20*time.Millisecond)}
+ cancel();select{case e:=<-done:if e!=nil&&!errors.Is(e,context.Canceled){t.Fatal(e)};case <-time.After(7*time.Second):t.Fatal("runner shutdown timeout")};o.setActive(false);fmt.Println("WINDOW_END")
+ photos,e:=c.Attachment.Query().Where(attachment.TypeEQ(attachment.TypePhoto)).WithThumbnail().All(ctx);check(t,e);if len(photos)!=n{t.Fatal("photo count",len(photos))};bucket,e:=blob.OpenBucket(ctx,storage.ConnString);check(t,e);defer bucket.Close();outputHashes:=[]string{}
+ for _,a:=range photos{if a.Edges.Thumbnail==nil{t.Fatal("missing thumbnail edge")};data,e:=bucket.ReadAll(ctx,filepath.ToSlash(filepath.Join(storage.PrefixPath,a.Edges.Thumbnail.Path)));check(t,e);if len(data)<12||string(data[:4])!="RIFF"||string(data[8:12])!="WEBP"{t.Fatal("not actual WebP output")};sum:=sha256.Sum256(data);outputHashes=append(outputHashes,fmt.Sprintf("%x",sum))}
+ emitSummary(o,map[string]any{"packet_id":"RV-119","N":n,"scenario":scenario,"producer_messages":sent,"thumbnail_associations":len(photos),"thumbnail_blob_sha256":outputHashes,"distinct_groups":len(groups),"persistent_consumer_termination":"cancel after N completed message outcomes; raw loop header count separately from coverage"})
+}

@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-075",
+  "repository": "AlistGo/alist",
+  "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "internal/op/role.go",
+  "loop_line": 110,
+  "call_line": 118,
+  "column": 16,
+  "kind": "static",
+  "callee": "(model.Role]).Do",
+  "expression": "roleG.Do(key, func() (*model.Role, error) { _r, err := db.GetRole(uint(roleID)) if err != nil { retu…",
+  "source_sha256": "34c7115feff1d1975617853318853f5b612edf7734d25cf398a59553211dd5a0",
+  "code_excerpt": "95: \t}\n96: \tvar r model.Role\n97: \tif err := db.GetDb().Where(\"`default` = ?\", true).First(&r).Error; err == nil {\n98: \t\treturn int(r.ID)\n99: \t}\n100: \treturn int(model.GUEST)\n101: }\n102: \n103: func GetRolesByUserID(userID uint) ([]model.Role, error) {\n104: \tuser, err := GetUserById(userID)\n105: \tif err != nil {\n106: \t\treturn nil, err\n107: \t}\n108: \n109: \tvar roles []model.Role\n110: \tfor _, roleID := range user.Role {\n111: \t\tkey := fmt.Sprint(roleID)\n112: \n113: \t\tif r, ok := roleCache.Get(key); ok {\n114: \t\t\troles = append(roles, *r)\n115: \t\t\tcontinue\n116: \t\t}\n117: \n118: \t\tr, err, _ := roleG.Do(key, func() (*model.Role, error) {\n119: \t\t\t_r, err := db.GetRole(uint(roleID))\n120: \t\t\tif err != nil {\n121: \t\t\t\treturn nil, err\n122: \t\t\t}\n123: \t\t\tif err := enforceAdminRoleDefaults(_r); err != nil {\n124: \t\t\t\treturn nil, err\n125: \t\t\t}\n126: \t\t\troleCache.Set(key, _r, cache.WithEx[*model.Role](time.Hour))\n127: \t\t\troleCache.Set(_r.Name, _r, cache.WithEx[*model.Role](time.Hour))\n128: \t\t\treturn _r, nil\n129: \t\t})\n130: \t\tif err != nil {\n131: \t\t\treturn nil, err\n132: \t\t}\n133: \t\troles = append(roles, *r)\n134: \t}\n135: \n136: \treturn roles, nil\n137: }\n138: \n139: func GetRoles(pageIndex, pageSize int) ([]model.Role, int64, error) {\n140: \treturn db.GetRoles(pageIndex, pageSize)\n141: }\n142: \n143: func CreateRole(r *model.Role) error {\n144: \tfor i := range r.PermissionScopes {\n145: \t\tr.PermissionScopes[i].Path = utils.FixAndCleanPath(r.PermissionScopes[i].Path)"
+}

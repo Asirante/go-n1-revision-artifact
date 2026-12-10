@@ -1,0 +1,229 @@
+{
+  "packet_id": "RV-072",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "Original GORM Find38 executes SELECT once per original1000-row page including final empty probe."
+  },
+  "C2": {
+    "value": "literal_offset_varies",
+    "basis": "See per-template sql_templates.json and raw SQL/arguments; exact bound/effective query distinction retained."
+  },
+  "C3": {
+    "value": true,
+    "proven_bound": null,
+    "basis": "Variable input/DB/timer source. No enforced normal B<20 established; missing numeric bound is not by itself uncertainty."
+  },
+  "C4": {
+    "basis": "Execution complete for pagination path. Distinct-bound-argument growth fails; effective offsets vary. Ordinary pagination and skipped missing-folder migration branch preserved. Proposed label remains unresolved at argument/growth-definition boundary; no negative inference from duplicate bound args alone.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "branch": "original migration missing-folder skip branch; original actual Find per page, SQL-literal offsets preserved separately from bound args; final empty-page probe included in I",
+        "distinct_effective_query_vectors": 2,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "legacy_rows": 1000,
+        "raw_loop_iterations": 2,
+        "target_calls": 2,
+        "target_read_queries": 2
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "branch": "original migration missing-folder skip branch; original actual Find per page, SQL-literal offsets preserved separately from bound args; final empty-page probe included in I",
+        "distinct_effective_query_vectors": 2,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "legacy_rows": 1000,
+        "raw_loop_iterations": 2,
+        "target_calls": 2,
+        "target_read_queries": 2
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "branch": "original migration missing-folder skip branch; original actual Find per page, SQL-literal offsets preserved separately from bound args; final empty-page probe included in I",
+        "distinct_effective_query_vectors": 21,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "legacy_rows": 20000,
+        "raw_loop_iterations": 21,
+        "target_calls": 21,
+        "target_read_queries": 21
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "branch": "original migration missing-folder skip branch; original actual Find per page, SQL-literal offsets preserved separately from bound args; final empty-page probe included in I",
+        "distinct_effective_query_vectors": 21,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "legacy_rows": 20000,
+        "raw_loop_iterations": 21,
+        "target_calls": 21,
+        "target_read_queries": 21
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "branch": "original migration missing-folder skip branch; original actual Find per page, SQL-literal offsets preserved separately from bound args; final empty-page probe included in I",
+        "distinct_effective_query_vectors": 6,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "legacy_rows": 5000,
+        "raw_loop_iterations": 6,
+        "target_calls": 6,
+        "target_read_queries": 6
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "branch": "original migration missing-folder skip branch; original actual Find per page, SQL-literal offsets preserved separately from bound args; final empty-page probe included in I",
+        "distinct_effective_query_vectors": 6,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "legacy_rows": 5000,
+        "raw_loop_iterations": 6,
+        "target_calls": 6,
+        "target_read_queries": 6
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:36.3,38.85 3 2"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:36.3,38.85 3 2"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:36.3,38.85 3 21"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:36.3,38.85 3 21"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:36.3,38.85 3 6"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/cloudreve/Cloudreve/v4/application/migrator/file.go:36.3,38.85 3 6"
+        ]
+      }
+    ],
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 2,
+          "5": 6,
+          "20": 21
+        },
+        "d_bound_argument_vectors": {
+          "1": 1,
+          "5": 1,
+          "20": 1
+        },
+        "read_growth_predicate": true,
+        "distinct_bound_argument_growth_predicate": false
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 2,
+          "5": 6,
+          "20": 21
+        },
+        "d_bound_argument_vectors": {
+          "1": 1,
+          "5": 1,
+          "20": 1
+        },
+        "read_growth_predicate": true,
+        "distinct_bound_argument_growth_predicate": false
+      }
+    ],
+    "loop_accounting": "Raw I=C=N+1, q=N+1. Bound argument-vector distinctness d=1, SQL-literal offset effective vectors=N+1; do not conflate these."
+  },
+  "proposed_label": "미확정",
+  "not_final_study_label": true,
+  "repair_count": 0,
+  "limitations": [
+    "Raw I=C=N+1, q=N+1. Bound argument-vector distinctness d=1, SQL-literal offset effective vectors=N+1; do not conflate these.",
+    "Execution complete for pagination path. Distinct-bound-argument growth fails; effective offsets vary. Ordinary pagination and skipped missing-folder migration branch preserved. Proposed label remains unresolved at argument/growth-definition boundary; no negative inference from duplicate bound args alone."
+  ],
+  "source_hashes": {
+    "target_sha256": "e5036e7f0e0d42cf2385cd0d3daecc0696e12cb4b3baf31c11e3f095babd7be3",
+    "expected": "e5036e7f0e0d42cf2385cd0d3daecc0696e12cb4b3baf31c11e3f095babd7be3",
+    "matches": true,
+    "harness_sha256": "61581dd397c9bbf91493222bc6ddf2ef65bba35f153e19a6f4c268325f6e9cd6"
+  },
+  "command_log": {
+    "build": "RV-072/build_command.json",
+    "runs": [
+      "RV-072/n1_r1.command.json",
+      "RV-072/n1_r2.command.json",
+      "RV-072/n20_r1.command.json",
+      "RV-072/n20_r2.command.json",
+      "RV-072/n5_r1.command.json",
+      "RV-072/n5_r2.command.json"
+    ]
+  },
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "denominator_retained": true,
+  "blinding_log": "blinding_log.json",
+  "review_status": "pending independent evidence audit",
+  "evidence_files": [
+    "RV-072/build.log",
+    "RV-072/build_command.json",
+    "RV-072/callsite.json",
+    "RV-072/executed_harness.go",
+    "RV-072/harness_design.json",
+    "RV-072/n1_r1.command.json",
+    "RV-072/n1_r1.cover",
+    "RV-072/n1_r1.log",
+    "RV-072/n1_r2.command.json",
+    "RV-072/n1_r2.cover",
+    "RV-072/n1_r2.log",
+    "RV-072/n20_r1.command.json",
+    "RV-072/n20_r1.cover",
+    "RV-072/n20_r1.log",
+    "RV-072/n20_r2.command.json",
+    "RV-072/n20_r2.cover",
+    "RV-072/n20_r2.log",
+    "RV-072/n5_r1.command.json",
+    "RV-072/n5_r1.cover",
+    "RV-072/n5_r1.log",
+    "RV-072/n5_r2.command.json",
+    "RV-072/n5_r2.cover",
+    "RV-072/n5_r2.log",
+    "RV-072/observations.json",
+    "RV-072/orchestration.log",
+    "RV-072/packet.json",
+    "RV-072/plan.json",
+    "RV-072/preflight.log",
+    "RV-072/preflight_command.json",
+    "RV-072/target_source.go"
+  ]
+}

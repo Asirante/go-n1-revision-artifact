@@ -1,0 +1,176 @@
+{
+  "packet_id": "RV-075",
+  "method": "Group actual target READ events by whitespace-normalized emitted SQL, preserving placeholders and SQL literal offsets. Distinctness uses actual serialized argument vectors separately within each template/run. No reruns or synthetic queries.",
+  "runs": [
+    {
+      "N": 1,
+      "rep": 1,
+      "file": "n1_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT m.* FROM project__integration_matcher as m WHERE integration_id = ? AND m.integration_id in (select id from project__integration where project_id=?) ORDER BY m.id",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "\"1:1 2:1\""
+          ]
+        }
+      ]
+    },
+    {
+      "N": 1,
+      "rep": 2,
+      "file": "n1_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT m.* FROM project__integration_matcher as m WHERE integration_id = ? AND m.integration_id in (select id from project__integration where project_id=?) ORDER BY m.id",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "\"1:1 2:1\""
+          ]
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "rep": 1,
+      "file": "n20_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT m.* FROM project__integration_matcher as m WHERE integration_id = ? AND m.integration_id in (select id from project__integration where project_id=?) ORDER BY m.id",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "\"1:1 2:1\"",
+            "\"1:10 2:1\"",
+            "\"1:11 2:1\"",
+            "\"1:12 2:1\"",
+            "\"1:13 2:1\"",
+            "\"1:14 2:1\"",
+            "\"1:15 2:1\"",
+            "\"1:16 2:1\"",
+            "\"1:17 2:1\"",
+            "\"1:18 2:1\"",
+            "\"1:19 2:1\"",
+            "\"1:2 2:1\"",
+            "\"1:20 2:1\"",
+            "\"1:3 2:1\"",
+            "\"1:4 2:1\"",
+            "\"1:5 2:1\"",
+            "\"1:6 2:1\"",
+            "\"1:7 2:1\"",
+            "\"1:8 2:1\"",
+            "\"1:9 2:1\""
+          ]
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "rep": 2,
+      "file": "n20_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT m.* FROM project__integration_matcher as m WHERE integration_id = ? AND m.integration_id in (select id from project__integration where project_id=?) ORDER BY m.id",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "\"1:1 2:1\"",
+            "\"1:10 2:1\"",
+            "\"1:11 2:1\"",
+            "\"1:12 2:1\"",
+            "\"1:13 2:1\"",
+            "\"1:14 2:1\"",
+            "\"1:15 2:1\"",
+            "\"1:16 2:1\"",
+            "\"1:17 2:1\"",
+            "\"1:18 2:1\"",
+            "\"1:19 2:1\"",
+            "\"1:2 2:1\"",
+            "\"1:20 2:1\"",
+            "\"1:3 2:1\"",
+            "\"1:4 2:1\"",
+            "\"1:5 2:1\"",
+            "\"1:6 2:1\"",
+            "\"1:7 2:1\"",
+            "\"1:8 2:1\"",
+            "\"1:9 2:1\""
+          ]
+        }
+      ]
+    },
+    {
+      "N": 5,
+      "rep": 1,
+      "file": "n5_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT m.* FROM project__integration_matcher as m WHERE integration_id = ? AND m.integration_id in (select id from project__integration where project_id=?) ORDER BY m.id",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "\"1:1 2:1\"",
+            "\"1:2 2:1\"",
+            "\"1:3 2:1\"",
+            "\"1:4 2:1\"",
+            "\"1:5 2:1\""
+          ]
+        }
+      ]
+    },
+    {
+      "N": 5,
+      "rep": 2,
+      "file": "n5_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT m.* FROM project__integration_matcher as m WHERE integration_id = ? AND m.integration_id in (select id from project__integration where project_id=?) ORDER BY m.id",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "\"1:1 2:1\"",
+            "\"1:2 2:1\"",
+            "\"1:3 2:1\"",
+            "\"1:4 2:1\"",
+            "\"1:5 2:1\""
+          ]
+        }
+      ]
+    }
+  ],
+  "per_template_growth": [
+    {
+      "sql_template": "SELECT m.* FROM project__integration_matcher as m WHERE integration_id = ? AND m.integration_id in (select id from project__integration where project_id=?) ORDER BY m.id",
+      "rep": 1,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT m.* FROM project__integration_matcher as m WHERE integration_id = ? AND m.integration_id in (select id from project__integration where project_id=?) ORDER BY m.id",
+      "rep": 2,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    }
+  ]
+}

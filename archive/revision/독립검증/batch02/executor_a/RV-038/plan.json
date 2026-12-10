@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-038",
+  "created_utc": "2026-12-10T08:45:33.061856+00:00",
+  "call_identity": "admin.go302 GetCollectionLastPostTime(c.ID)",
+  "caller": "handleViewAdminUser",
+  "inputs": "N=1,5,20 supported unlimited MaxBlogs0, real CreateCollection for same authenticated admin and fresh MySQL database per process. Zero posts is valid; SELECT returns no row, method returns nil time.",
+  "branch": "Actual full handler with username mux param and seeded user; target unconditional inside eager collection loop.",
+  "instrumentation": "Reuse own batch01 RV006 compiled binary read-only with new processes. New logs/count coverage under RV038. Attribute only SELECT created FROM posts WHERE collection_id = ? ORDER BY created DESC LIMIT1, stack GetCollectionLastPostTime.",
+  "reuse_limit": "All fixture checks remain same; previous target was follower query, this target differs. New execution and fresh DB; no prior q used as new evidence.",
+  "runs": "1,5,20 twice independent processes",
+  "model_identity": "unknown",
+  "retry_policy": "one justified repair maximum"
+}

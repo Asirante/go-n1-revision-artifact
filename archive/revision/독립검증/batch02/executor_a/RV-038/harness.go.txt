@@ -1,0 +1,19 @@
+package writefreely
+import("context";"database/sql";"database/sql/driver";"fmt";"html/template";"net/http/httptest";"os";"runtime/debug";"strconv";"testing";"github.com/go-sql-driver/mysql";"github.com/gorilla/mux";"github.com/gorilla/sessions";"github.com/writefreely/writefreely/config")
+type rvDriver struct {inner driver.Driver;t *testing.T;window *bool}
+func(d rvDriver)Open(s string)(driver.Conn,error){c,e:=d.inner.Open(s);if e!=nil{return nil,e};return rvConn{c,d},nil}
+type rvConn struct {driver.Conn;d rvDriver}
+func(c rvConn)Prepare(q string)(driver.Stmt,error){s,e:=c.Conn.Prepare(q);if e!=nil{return nil,e};return rvStmt{s,q,c.d},nil}
+type rvStmt struct {driver.Stmt;q string;d rvDriver}
+func(s rvStmt)Query(a []driver.Value)(driver.Rows,error){if *s.d.window{s.d.t.Logf("SQL query=%q args=%v STACK=%s",s.q,a,debug.Stack())};return s.Stmt.Query(a)}
+func(s rvStmt)Exec(a []driver.Value)(driver.Result,error){if *s.d.window{s.d.t.Logf("WRITE query=%q args=%v STACK=%s",s.q,a,debug.Stack())};return s.Stmt.Exec(a)}
+func rvCheck(t *testing.T,e error){t.Helper();if e!=nil{t.Fatal(e)}}
+func TestRV006(t *testing.T){
+ n,e:=strconv.Atoi(os.Getenv("RV_N"));rvCheck(t,e);root:="root:review-local-only@tcp(127.0.0.1:58306)/";admin,e:=sql.Open("mysql",root+"?parseTime=true");rvCheck(t,e);defer admin.Close();name:=fmt.Sprintf("rv_a_006_%d",os.Getpid());_,e=admin.Exec("CREATE DATABASE "+name+" CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");rvCheck(t,e);defer admin.Exec("DROP DATABASE "+name)
+ window:=false;sql.Register("rvtrace",rvDriver{&mysql.MySQLDriver{},t,&window});conn,e:=sql.Open("rvtrace",root+name+"?parseTime=true&multiStatements=true");rvCheck(t,e);defer conn.Close();conn.SetMaxOpenConns(1);rvCheck(t,conn.PingContext(context.Background()))
+ cfg:=config.New();cfg.Database.Type=driverMySQL;cfg.App.Federation=true;cfg.App.Host="https://example.invalid";cfg.App.MaxBlogs=0
+ app:=&App{db:&datastore{DB:conn,driverName:driverMySQL},cfg:cfg,sessionStore:sessions.NewCookieStore([]byte("rv-local-session-key-32-bytes-long"))};rvCheck(t,adminInitDatabase(app));_,e=conn.Exec("INSERT INTO users (id,username,password,email,created,status) VALUES (1, 'rvadmin', 'fixture', NULL, NOW(), 0)");rvCheck(t,e)
+ for i:=0;i<n;i++ {_,e=app.db.CreateCollection(cfg,fmt.Sprintf("rvblog%d",i),fmt.Sprintf("RV %d",i),1);rvCheck(t,e)}
+ old:=userPages["user/view-user.tmpl"];defer func(){userPages["user/view-user.tmpl"]=old}();userPages["user/view-user.tmpl"]=template.Must(template.New("view-user").Parse("{{len .Colls}}"))
+ r:=mux.SetURLVars(httptest.NewRequest("GET","http://example.invalid/admin/users/rvadmin",nil),map[string]string{"username":"rvadmin"});w:=httptest.NewRecorder();window=true;e=handleViewAdminUser(app,&User{ID:1,Username:"rvadmin"},w,r);window=false;rvCheck(t,e);if w.Body.String()!=strconv.Itoa(n){t.Fatalf("rendered collection count=%s",w.Body.String())};t.Logf("OBS N=%d original_handler_complete=true federation=true max_blogs=0 rendered=%s",n,w.Body.String())
+}

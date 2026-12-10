@@ -1,0 +1,268 @@
+{
+  "limits": [
+    "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+    "Same-row writes and cross-iteration independence are separate source facts.",
+    "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+    "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+  ],
+  "logs": [
+    {
+      "N": 1,
+      "attributed_reads": 3,
+      "file": "executor_a/RV-090/n1_r1.log",
+      "rep": 1,
+      "sha256": "a96b11a8a8efc59dae99b95c4783d275f1b8e75c177e58cf1b7ac23e33e14720"
+    },
+    {
+      "N": 1,
+      "attributed_reads": 3,
+      "file": "executor_a/RV-090/n1_r2.log",
+      "rep": 2,
+      "sha256": "7b01bb3dd92264391b7b9cf5ebca26c751d72e7d02d3fe227dd93e9d24a8bca6"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 60,
+      "file": "executor_a/RV-090/n20_r1.log",
+      "rep": 1,
+      "sha256": "f1b5d705207120847aa2179de985d8c5b548653e1dce851662646e72335a9544"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 60,
+      "file": "executor_a/RV-090/n20_r2.log",
+      "rep": 2,
+      "sha256": "c8e3b40b51ba311e6b49223dd9bdb7f842cfb571ae5514178365e5de7c9af0bd"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 15,
+      "file": "executor_a/RV-090/n5_r1.log",
+      "rep": 1,
+      "sha256": "9ea44f61ca27fd06e0e55ef6f7e5b698fc50f4c4ec151dd450470d6c75e6d16e"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 15,
+      "file": "executor_a/RV-090/n5_r2.log",
+      "rep": 2,
+      "sha256": "3fa48216e5c4ac6340433ba8385d0aeffe010a8b084fa05c11ffe17d1834df4f"
+    }
+  ],
+  "no_parsed_reads_logs": [],
+  "packet_id": "RV-090",
+  "qualified_template_ids": [
+    "72e312c62f7e320b",
+    "65b9e34387c27bb6",
+    "f9ff5366316ae1b2"
+  ],
+  "same_read_template_qualifies": true,
+  "same_row_write_review_needed": false,
+  "status": "per_template_verified",
+  "templates": [
+    {
+      "method": "independent_original_stack_filter",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "with lang_grouped as (select project, language, count(*) as lang_cnt, min(time) as lang_min, max(time) as lang_max from heartbeats where user_id = ? and project != '' and time between ? and ? and language is not null and language != '' group by project, language), ranked as (select project, language, lang_cnt, lang_min, lang_max, sum(lang_cnt) over (partition by project) as total_cnt, min(lang_min) over (partition by project) as overall_first, max(lang_max) over (partition by project) as overall_last, row_number() over (partition by project order by lang_cnt desc) as rn from lang_grouped) select project, overall_first as first, overall_last as last, total_cnt as count, language as top_language, ? as user_id from ranked where rn = 1",
+      "template_id": "72e312c62f7e320b"
+    },
+    {
+      "method": "independent_original_stack_filter",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT * FROM `aliases` WHERE `aliases`.`user_id` = ?",
+      "template_id": "65b9e34387c27bb6"
+    },
+    {
+      "method": "independent_original_stack_filter",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT DISTINCT `project` FROM `heartbeats` WHERE `heartbeats`.`user_id` = ?",
+      "template_id": "f9ff5366316ae1b2"
+    }
+  ]
+}

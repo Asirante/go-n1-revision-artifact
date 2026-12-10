@@ -1,0 +1,20 @@
+{
+  "packet_id": "RV-093",
+  "created_utc": "2026-12-10T09:53:57.729581+00:00",
+  "call_identity": {
+    "packet_id": "RV-093",
+    "file": "internal/database/pg.go",
+    "loop_line": 411,
+    "call_line": 413,
+    "column": 9,
+    "callee": "(sqlx.Stmt).SelectContext",
+    "expression": "stmtGetTags.SelectContext(ctx, &book.Tags, book.ID)",
+    "call_kind": "sink",
+    "purpose": "syntax identity only; no prior judgment or detector result"
+  },
+  "fixture": "Real PostgreSQL unique empty DB original Migrate then original SaveBookmarks seeds Nvalid distinctbookmark/tagpairs. Actual PGDatabase.GetBookmarks no paginationlimit; original prepared stmtGetTags.SelectContext perbook. No mock repository.",
+  "instrumentation": "Delegating realdatabase/sql driver wrapper logs actual Query/Exec arguments/stacks only during original GetBookmarks. sqlx retains postgres dialect. Exact413 coverage andtagcountassertions.",
+  "runs": "N1,5,20 twice independentprocess",
+  "retry_policy": "one justified repair max",
+  "model_identity": "unknown"
+}

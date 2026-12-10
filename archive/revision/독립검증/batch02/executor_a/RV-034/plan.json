@@ -1,0 +1,20 @@
+{
+  "packet_id": "RV-034",
+  "created_utc": "2026-12-10T09:01:42.047715+00:00",
+  "call_identity": {
+    "packet_id": "RV-034",
+    "file": "scim/group_handler.go",
+    "loop_line": 427,
+    "call_line": 429,
+    "column": 17,
+    "callee": "scim.getGroupMember",
+    "expression": "getGroupMember(groupId, id)",
+    "call_kind": "static",
+    "purpose": "syntax identity only; no prior judgment or detector result"
+  },
+  "fixture": "N persisted same-owner users with distinct SCIM IDs; persisted group; actual setGroupMembers new distinct IDs,current empty. Full user group updates and persisted Casbin adapter. Assert post-run members N; target SELECT attribution separated from later writes.",
+  "instrumentation": "Real xorm ShowSQL logger records SQL,args,stacks only around actual caller. Count coverage exact original line. No production method edits; object.RVSetDB only injects real engine/enforcer globals.",
+  "runs": "N1,5,20 twice independent processes, fresh in-memory SQLite",
+  "retry_policy": "one justified repair maximum",
+  "model_identity": "unknown"
+}

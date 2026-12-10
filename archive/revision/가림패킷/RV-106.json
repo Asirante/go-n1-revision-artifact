@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-106",
+  "repository": "AlistGo/alist",
+  "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+  "file": "server/middlewares/auth.go",
+  "loop_line": 179,
+  "call_line": 180,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "154: \tuserClaims, err := common.ParseToken(token)\n155: \tif err != nil {\n156: \t\tcommon.ErrorResp(c, err, 401)\n157: \t\tc.Abort()\n158: \t\treturn\n159: \t}\n160: \tuser, err := op.GetUserByName(userClaims.Username)\n161: \tif err != nil {\n162: \t\tcommon.ErrorResp(c, err, 401)\n163: \t\tc.Abort()\n164: \t\treturn\n165: \t}\n166: \t// validate password timestamp\n167: \tif userClaims.PwdTS != user.PwdTS {\n168: \t\tcommon.ErrorStrResp(c, \"Password has been changed, login please\", 401)\n169: \t\tc.Abort()\n170: \t\treturn\n171: \t}\n172: \tif user.Disabled {\n173: \t\tcommon.ErrorStrResp(c, \"Current user is disabled, replace please\", 401)\n174: \t\tc.Abort()\n175: \t\treturn\n176: \t}\n177: \tif len(user.Role) > 0 {\n178: \t\tvar roles []model.Role\n179: \t\tfor _, roleID := range user.Role {\n180: \t\t\trole, err := op.GetRole(uint(roleID))\n181: \t\t\tif err != nil {\n182: \t\t\t\tcommon.ErrorStrResp(c, fmt.Sprintf(\"load role %d failed\", roleID), 500)\n183: \t\t\t\tc.Abort()\n184: \t\t\t\treturn\n185: \t\t\t}\n186: \t\t\troles = append(roles, *role)\n187: \t\t}\n188: \t\tuser.RolesDetail = roles\n189: \t}\n190: \tc.Set(\"user\", user)\n191: \tlog.Debugf(\"use login token: %+v\", user)\n192: \tc.Next()\n193: }\n194: \n195: func AuthNotGuest(c *gin.Context) {\n196: \tuser := c.MustGet(\"user\").(*model.User)\n197: \tif user.IsGuest() {\n198: \t\tcommon.ErrorStrResp(c, \"You are a guest\", 403)\n199: \t\tc.Abort()\n200: \t} else {\n201: \t\tc.Next()\n202: \t}\n203: }\n204: \n205: func AuthAdmin(c *gin.Context) {\n206: \tuser := c.MustGet(\"user\").(*model.User)\n207: \tif !user.IsAdmin() {\n208: \t\tcommon.ErrorStrResp(c, \"You are not an admin\", 403)\n209: \t\tc.Abort()\n210: \t} else {\n211: \t\tc.Next()\n212: \t}\n213: }",
+  "full_source_sha256": "5d9c7746fa0a2c6c437cee64fbe1625dccab6785a5cd097505a3fedaa2efa480",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

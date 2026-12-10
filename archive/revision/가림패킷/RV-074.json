@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-074",
+  "repository": "flipped-aurora/gin-vue-admin",
+  "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+  "file": "server/plugin/plugin-tool/utils/check.go",
+  "loop_line": 49,
+  "call_line": 50,
+  "module_dir": "server",
+  "build_tags": "",
+  "code_excerpt": "24: \t_, file, _, ok := runtime.Caller(2)\n25: \tpluginName := \"\"\n26: \tif ok {\n27: \t\tfile = filepath.ToSlash(file)\n28: \t\tconst key = \"server/plugin/\"\n29: \t\tif idx := strings.Index(file, key); idx != -1 {\n30: \t\t\tremain := file[idx+len(key):]\n31: \t\t\tparts := strings.Split(remain, \"/\")\n32: \t\t\tif len(parts) > 0 {\n33: \t\t\t\tpluginName = parts[0]\n34: \t\t\t}\n35: \t\t}\n36: \t}\n37: \treturn pluginName\n38: }\n39: \n40: func RegisterApis(apis ...system.SysApi) {\n41: \tname := getPluginName()\n42: \tif name != \"\" {\n43: \t\trw.Lock()\n44: \t\tApiMap[name] = apis\n45: \t\trw.Unlock()\n46: \t}\n47: \n48: \terr := global.GVA_DB.Transaction(func(tx *gorm.DB) error {\n49: \t\tfor _, api := range apis {\n50: \t\t\terr := tx.Model(system.SysApi{}).Where(\"path = ? AND method = ? AND api_group = ? \", api.Path, api.Method, api.ApiGroup).FirstOrCreate(&api).Error\n51: \t\t\tif err != nil {\n52: \t\t\t\tzap.L().Error(\"注册API失败\", zap.Error(err), zap.String(\"api\", api.Path), zap.String(\"method\", api.Method), zap.String(\"apiGroup\", api.ApiGroup))\n53: \t\t\t\treturn err\n54: \t\t\t}\n55: \t\t}\n56: \t\treturn nil\n57: \t})\n58: \tif err != nil {\n59: \t\tzap.L().Error(\"注册API失败\", zap.Error(err))\n60: \t}\n61: }\n62: \n63: func RegisterMenus(menus ...system.SysBaseMenu) {\n64: \tname := getPluginName()\n65: \tif name != \"\" {\n66: \t\trw.Lock()\n67: \t\tMenuMap[name] = menus\n68: \t\trw.Unlock()\n69: \t}\n70: \n71: \tparentMenu := menus[0]\n72: \totherMenus := menus[1:]\n73: \terr := global.GVA_DB.Transaction(func(tx *gorm.DB) error {\n74: \t\terr := tx.Model(system.SysBaseMenu{}).Where(\"name = ? \", parentMenu.Name).FirstOrCreate(&parentMenu).Error\n75: \t\tif err != nil {\n76: \t\t\tzap.L().Error(\"注册菜单失败\", zap.Error(err))\n77: \t\t\treturn errors.Wrap(err, \"注册菜单失败\")\n78: \t\t}\n79: \t\tpid := parentMenu.ID\n80: \t\tfor i := range otherMenus {\n81: \t\t\totherMenus[i].ParentId = pid\n82: \t\t\terr = tx.Model(system.SysBaseMenu{}).Where(\"name = ? \", otherMenus[i].Name).FirstOrCreate(&otherMenus[i]).Error\n83: \t\t\tif err != nil {\n84: \t\t\t\tzap.L().Error(\"注册菜单失败\", zap.Error(err))\n85: \t\t\t\treturn errors.Wrap(err, \"注册菜单失败\")",
+  "full_source_sha256": "f48b21a58f7c385e32b4c19193fab0b9e1d2fd8b9e8c61784124d2a753b6014f",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

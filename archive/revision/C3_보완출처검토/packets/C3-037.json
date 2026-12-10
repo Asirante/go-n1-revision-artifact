@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-037",
+  "repository": "apache/answer",
+  "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "internal/service/content/question_service.go",
+  "loop_line": 1375,
+  "call_line": 1377,
+  "column": 7,
+  "kind": "static",
+  "callee": "copier.Copy",
+  "expression": "copier.Copy(info, item)",
+  "source_sha256": "73f627c59b4bb116ee1b4a8537d5c54b969a886463cd99a6237ea6962d1d45ce",
+  "code_excerpt": "1360: \t}\n1361: \tfor _, item := range answerlist {\n1362: \t\t_, ok := questionMaps[item.QuestionID]\n1363: \t\tif ok {\n1364: \t\t\titem.QuestionInfo = questionMaps[item.QuestionID]\n1365: \t\t}\n1366: \t}\n1367: \n1368: \tfor _, item := range questionlist {\n1369: \t\tinfo := &schema.UserQuestionInfo{}\n1370: \t\t_ = copier.Copy(info, item)\n1371: \t\tinfo.UrlTitle = htmltext.UrlTitle(info.Title)\n1372: \t\tuserQuestionlist = append(userQuestionlist, info)\n1373: \t}\n1374: \n1375: \tfor _, item := range answerlist {\n1376: \t\tinfo := &schema.UserAnswerInfo{}\n1377: \t\t_ = copier.Copy(info, item)\n1378: \t\tinfo.AnswerID = item.ID\n1379: \t\tinfo.QuestionID = item.QuestionID\n1380: \t\tinfo.QuestionInfo.UrlTitle = htmltext.UrlTitle(info.QuestionInfo.Title)\n1381: \t\tuserAnswerlist = append(userAnswerlist, info)\n1382: \t}\n1383: \n1384: \treturn userQuestionlist, userAnswerlist, nil\n1385: }\n1386: \n1387: // GetQuestionsByTitle get questions by title\n1388: func (qs *QuestionService) GetQuestionsByTitle(ctx context.Context, title, userID string, per schema.QuestionPermission) (\n1389: \tresp []*schema.QuestionBaseInfo, err error) {\n1390: \tresp = make([]*schema.QuestionBaseInfo, 0)\n1391: \tif len(title) == 0 {\n1392: \t\treturn resp, nil\n1393: \t}\n1394: \t// check search plugin\n1395: \tvar finder plugin.Search\n1396: \t_ = plugin.CallSearch(func(search plugin.Search) error {\n1397: \t\tfinder = search\n1398: \t\treturn nil\n1399: \t})\n1400: \n1401: \tvar questions []*entity.Question\n1402: \tif finder != nil {\n1403: \t\t// call search plugin if available\n1404: \t\twords := []string{title}\n1405: \t\tres, _, err := finder.SearchQuestions(ctx, &plugin.SearchBasicCond{\n1406: \t\t\tWords:    words,\n1407: \t\t\tPage:     1,\n1408: \t\t\tPageSize: 10,\n1409: \t\t})\n1410: \t\tif err != nil {"
+}

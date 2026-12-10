@@ -1,0 +1,92 @@
+{
+  "packet_id": "C3-053",
+  "C3": "X",
+  "exclusion_kind": "closed_fixed_callsite_arguments",
+  "proven_bound": 3,
+  "bound_scope": "고정 커밋의 확인된 정상 앱 경로에서 해당 반복문 1회 진입의 목록 길이. 다른 커밋·외부 라이브러리 호출·직접 소스 변조로 일반화하지 않음.",
+  "variable_source": "manager.Update의 opts는 정상 앱 호출처에서 0,1,3개의 명시적 옵션.",
+  "operating_entrypoints": [
+    "thumbnail, archive, extract, remote download, upload workflow, WebDAV, explorer → manager.Update"
+  ],
+  "checked_alternative_paths": [
+    "전체 운영 .Update 호출을 검색해 ORM 및 다른 객체 호출과 구분; manager 호출처를 다시 제한 검색.",
+    "최대 3개는 upload/extract의 WithNode, WithStatelessUserID, WithNoEntityType이며 가변 슬라이스 확장 전달 없음.",
+    "변하는 옵션 값이나 바깥 파일 작업 수는 이 옵션 루프 길이를 바꾸지 않는다."
+  ],
+  "evidence_files": [
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/filemanager/manager/upload.go",
+      "lines": [
+        417,
+        426
+      ],
+      "sha256": "bb7dbe374054266e9ebbb20f7ce581f5a6fab57512f63e04fd84db51d75b7f07",
+      "local_copy": "sources\\cloudreve__Cloudreve\\pkg\\filemanager\\manager\\upload.go",
+      "supports": "패킷 지정 반복문 및 지정 호출"
+    },
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/filemanager/workflows/upload.go",
+      "lines": [
+        151,
+        165
+      ],
+      "sha256": "a366c528521bed42e4185a842df6e4af941c24819e2bb5c508261b58f4ce0ebe",
+      "local_copy": "sources\\cloudreve__Cloudreve\\pkg\\filemanager\\workflows\\upload.go",
+      "supports": "3개 옵션 호출"
+    },
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/filemanager/workflows/extract.go",
+      "lines": [
+        790,
+        805
+      ],
+      "sha256": "d3ad48e44850c46bf9aac59403370856a070f7bcc1859490c3c3ea6fd4d898d6",
+      "local_copy": "sources\\cloudreve__Cloudreve\\pkg\\filemanager\\workflows\\extract.go",
+      "supports": "다른 3개 옵션 호출"
+    },
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/filemanager/fs/fs.go",
+      "lines": [
+        432,
+        434
+      ],
+      "sha256": "510bf23cebc9cca42ca3604ebe6203be1ec7641d2b979f90b9ddfc5c80baf7c3",
+      "local_copy": "sources\\cloudreve__Cloudreve\\pkg\\filemanager\\fs\\fs.go",
+      "supports": "OptionFunc 적용 wrapper"
+    }
+  ],
+  "assumptions": [
+    "정상 운영 코드와 패킷의 고정 커밋만 사용; 테스트/mock은 출처·상한 근거에서 제외.",
+    "C3는 반복 목록 출처/길이에 적용하고, 지정 호출의 return/break 상한은 target_call_bound에 별도 기록."
+  ],
+  "target_call_bound": 3,
+  "C1_structural_observation": null,
+  "limitations": [
+    "구조 분석만 수행했으며 앱·DB·테스트를 실행하지 않음. 실제 SQL 횟수나 최종 라벨은 판정하지 않음.",
+    "공개 variadic API의 외부 라이브러리 사용에는 3개 상한이 없다. 여기서는 고정 커밋 앱의 확인된 호출 그래프에만 적용."
+  ],
+  "target": {
+    "file": "pkg/filemanager/manager/upload.go",
+    "loop_line": 420,
+    "call_line": 421,
+    "callee": "(fs.Option).Apply",
+    "expression": "opt.Apply(o)",
+    "column": 3
+  },
+  "search_evidence": [
+    "searches.jsonl",
+    "continuation_searches.jsonl"
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "model_identity": "unknown",
+  "review_session": "continuation_session.json"
+}

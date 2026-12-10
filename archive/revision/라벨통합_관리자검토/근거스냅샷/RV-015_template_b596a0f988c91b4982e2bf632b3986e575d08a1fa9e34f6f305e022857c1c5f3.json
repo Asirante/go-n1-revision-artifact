@@ -1,0 +1,130 @@
+{
+  "limits": [
+    "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+    "Same-row writes and cross-iteration independence are separate source facts.",
+    "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+    "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+  ],
+  "logs": [
+    {
+      "N": 1,
+      "attributed_reads": 1,
+      "file": "executor_b/RV-015/n1_r1.log",
+      "rep": 1,
+      "sha256": "d4c35a90d2309556e36534ff72434a5ac39c17497e62baeb5bd9f6d0d8075a75"
+    },
+    {
+      "N": 1,
+      "attributed_reads": 1,
+      "file": "executor_b/RV-015/n1_r2.log",
+      "rep": 2,
+      "sha256": "9ea122f5a174d9041067b97be025206627d24d944ea2cfe436ed707817a7ec34"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 20,
+      "file": "executor_b/RV-015/n20_r1.log",
+      "rep": 1,
+      "sha256": "da66416ec7c463007afca996d287ed815b1e62eb5079e847ceaa6c79400f26b9"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 20,
+      "file": "executor_b/RV-015/n20_r2.log",
+      "rep": 2,
+      "sha256": "e37f17e06c7ca11241dbe04dc755d0578b2c1d834325e64b807617ea1d979afe"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 5,
+      "file": "executor_b/RV-015/n5_r1.log",
+      "rep": 1,
+      "sha256": "3bccf4ee6f05d8c67ad1ec7dcdc4001e4fa06d45de43fd9b0eb4e3f385263dc4"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 5,
+      "file": "executor_b/RV-015/n5_r2.log",
+      "rep": 2,
+      "sha256": "29a69715d47b401a62528bedd2b598fa69ae85d0e9750afe4aeac063a809bc9f"
+    }
+  ],
+  "no_parsed_reads_logs": [],
+  "packet_id": "RV-015",
+  "qualified_template_ids": [
+    "70bddd5aac19bee3"
+  ],
+  "same_read_template_qualifies": true,
+  "same_row_write_review_needed": true,
+  "status": "per_template_verified",
+  "templates": [
+    {
+      "method": "json_target_stack_flag",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT `attachments`.`id`, `attachments`.`created_at`, `attachments`.`updated_at`, `attachments`.`type`, `attachments`.`primary`, `attachments`.`title`, `attachments`.`path`, `attachments`.`mime_type` FROM `attachments` WHERE `attachments`.`id` = ? AND EXISTS (SELECT `entities`.`id` FROM `entities` WHERE `attachments`.`entity_attachments` = `entities`.`id` AND EXISTS (SELECT `groups`.`id` FROM `groups` WHERE `entities`.`group_entities` = `groups`.`id` AND `groups`.`id` = ?)) LIMIT 2",
+      "template_id": "70bddd5aac19bee3"
+    }
+  ]
+}

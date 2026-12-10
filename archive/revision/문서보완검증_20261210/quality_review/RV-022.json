@@ -1,0 +1,184 @@
+{
+  "packet_id": "RV-022",
+  "accepted": true,
+  "recorded_at": "2026-12-10T13:26:31.805957+00:00",
+  "role": "다른 작성자의 후속 실행 결과에 대한 별도 품질검토",
+  "blinded": false,
+  "human_expert_review": false,
+  "exact_model_identity": "unknown",
+  "new_executions_by_quality_reviewer": 0,
+  "result_file_relative_to_H": "문서보완검증_20261210/cloudreve/RV-022.json",
+  "result_sha256": "e85d1a138dcd3033a473cde9a6df7c7137f5e6afad2032e46fc27a55a12bf889",
+  "proposed_label": "음성",
+  "strict_protocol_success": true,
+  "scope": "원 지정 호출 dbfs.WithRequiredCapabilities 자체의 C1 판단. GetDirectLink 또는 모든 저장소 드라이버 전체의 무SQL 판정이 아니다.",
+  "reason": "원 caller71, 옵션 생성128, 실제 closure 적용129가 N=1/5/20 각 2회 N번 도달했다. 고정 concrete optionFunc의 본문은 requiredCapabilities 필드 대입뿐이며 DB·다른 함수 호출이 없다. 실제 caller의 FS SELECT와 DirectLink INSERT는 따로 관측되므로 옵션 생성에 귀속하지 않는 C1 음성 근거가 충분하다.",
+  "normal_fixture_review": "실제 SQLite/Ent 스키마, persisted policy/group/user/root/file/entity와 임시 로컬 파일 사용. 공식 hashid.New가 dependency.WithHashIDEncoder로 연결되며 실제 NewFileManager.GetDirectLink가 N개의 비어 있지 않은 링크를 반환한다. 지원되는 RedirectedSource=true 설정이며 생성 URL을 요청하지 않는다.",
+  "line_correction_review": {
+    "accepted": true,
+    "original_plan_preserved": true,
+    "original_plan_sha256": "a12235b549f4ed0bc6cf6c12c8aefa7f44920018bc6c5f888eea7e0ec9b4c511",
+    "erratum_sha256": "e2265b3e61ed38a3e4199fa0277ddc85740beadb04219ef9572393a153ddd01c",
+    "wrong_line": 74,
+    "correct_line": 71,
+    "assessment": "원 계획은 처음부터 정확한 함수명 WithRequiredCapabilities와 GetDirectLink를 지정했다. 74행은 인접 오류 처리이며 실제 함수는 고정 원문71행이다. 보존된 계획의 별도 정정은 위치 오타 수정으로 타당하다. 하네스·운영 소스·입력·수용 기준을 사후 변경한 흔적은 없다."
+  },
+  "pinned_source_files_verified": 497,
+  "changed_production_files": [],
+  "pinned_git_source_checks": [
+    {
+      "path": "pkg/filemanager/manager/entity.go",
+      "sha256": "1edd8a59e1f5fd7481bb6053778db7a9b0eba1af7b3e068251cef2fb7e0ebc87",
+      "pinned_git_show_match": true
+    },
+    {
+      "path": "pkg/filemanager/fs/dbfs/options.go",
+      "sha256": "1213c6c89b22a4ffa485bdb3a059b13c4d595222ea3b54307094fc7d4564b9a5",
+      "pinned_git_show_match": true
+    }
+  ],
+  "runs": [
+    {
+      "N": 1,
+      "repetition": 1,
+      "pass": true,
+      "target_count": 1,
+      "constructor_count": 1,
+      "closure_apply_count": 1,
+      "actual_distinct_child_name_arguments": [
+        "file0000.txt"
+      ],
+      "caller_select_count": 6,
+      "caller_insert_count": 1,
+      "constructor_database_calls": 0,
+      "hashes_match": true
+    },
+    {
+      "N": 1,
+      "repetition": 2,
+      "pass": true,
+      "target_count": 1,
+      "constructor_count": 1,
+      "closure_apply_count": 1,
+      "actual_distinct_child_name_arguments": [
+        "file0000.txt"
+      ],
+      "caller_select_count": 6,
+      "caller_insert_count": 1,
+      "constructor_database_calls": 0,
+      "hashes_match": true
+    },
+    {
+      "N": 5,
+      "repetition": 1,
+      "pass": true,
+      "target_count": 5,
+      "constructor_count": 5,
+      "closure_apply_count": 5,
+      "actual_distinct_child_name_arguments": [
+        "file0000.txt",
+        "file0001.txt",
+        "file0002.txt",
+        "file0003.txt",
+        "file0004.txt"
+      ],
+      "caller_select_count": 18,
+      "caller_insert_count": 5,
+      "constructor_database_calls": 0,
+      "hashes_match": true
+    },
+    {
+      "N": 5,
+      "repetition": 2,
+      "pass": true,
+      "target_count": 5,
+      "constructor_count": 5,
+      "closure_apply_count": 5,
+      "actual_distinct_child_name_arguments": [
+        "file0000.txt",
+        "file0001.txt",
+        "file0002.txt",
+        "file0003.txt",
+        "file0004.txt"
+      ],
+      "caller_select_count": 18,
+      "caller_insert_count": 5,
+      "constructor_database_calls": 0,
+      "hashes_match": true
+    },
+    {
+      "N": 20,
+      "repetition": 1,
+      "pass": true,
+      "target_count": 20,
+      "constructor_count": 20,
+      "closure_apply_count": 20,
+      "actual_distinct_child_name_arguments": [
+        "file0000.txt",
+        "file0001.txt",
+        "file0002.txt",
+        "file0003.txt",
+        "file0004.txt",
+        "file0005.txt",
+        "file0006.txt",
+        "file0007.txt",
+        "file0008.txt",
+        "file0009.txt",
+        "file0010.txt",
+        "file0011.txt",
+        "file0012.txt",
+        "file0013.txt",
+        "file0014.txt",
+        "file0015.txt",
+        "file0016.txt",
+        "file0017.txt",
+        "file0018.txt",
+        "file0019.txt"
+      ],
+      "caller_select_count": 63,
+      "caller_insert_count": 20,
+      "constructor_database_calls": 0,
+      "hashes_match": true
+    },
+    {
+      "N": 20,
+      "repetition": 2,
+      "pass": true,
+      "target_count": 20,
+      "constructor_count": 20,
+      "closure_apply_count": 20,
+      "actual_distinct_child_name_arguments": [
+        "file0000.txt",
+        "file0001.txt",
+        "file0002.txt",
+        "file0003.txt",
+        "file0004.txt",
+        "file0005.txt",
+        "file0006.txt",
+        "file0007.txt",
+        "file0008.txt",
+        "file0009.txt",
+        "file0010.txt",
+        "file0011.txt",
+        "file0012.txt",
+        "file0013.txt",
+        "file0014.txt",
+        "file0015.txt",
+        "file0016.txt",
+        "file0017.txt",
+        "file0018.txt",
+        "file0019.txt"
+      ],
+      "caller_select_count": 63,
+      "caller_insert_count": 20,
+      "constructor_database_calls": 0,
+      "hashes_match": true
+    }
+  ],
+  "limits": [
+    "이 검토는 과거 결과를 본 뒤 이루어졌으며 가림·사람 전문가 검증이 아니다.",
+    "target q=0은 SQL 로그 누락만으로 결론 내린 것이 아니라 도달한 구체 구현의 완전한 순수 대입 구조와 함께 판단했다.",
+    "지원되는 한 provider 설정의 성공을 다른 provider의 전체 동작이나 다른 RV 항목에 일반화하지 않는다."
+  ],
+  "modified_existing_labels_statistics_manuscripts": false
+}

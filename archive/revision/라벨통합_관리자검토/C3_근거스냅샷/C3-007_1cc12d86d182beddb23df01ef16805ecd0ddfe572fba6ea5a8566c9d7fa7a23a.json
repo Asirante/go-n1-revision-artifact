@@ -1,0 +1,80 @@
+{
+  "C3": "X",
+  "proven_bound": 1,
+  "exclusion_kind": "closed_application_arguments",
+  "bound_scope": "Per CheckCapability invocation on the pinned production call path",
+  "variable_source": "CheckCapability iterates its variadic opts. The sole found production consumer passes exactly one WithRequiredCapabilities option.",
+  "operating_entrypoints": [
+    "FileManager thumbnail fallback -> m.fs.CheckCapability(ctx, uri, dbfs.WithRequiredCapabilities(NavigatorCapabilityGenerateThumb))"
+  ],
+  "checked_alternative_paths": [
+    "Production search covers CheckCapability declarations, interface and consumers; no forwarding opts slice or additional production call was found.",
+    "Other dbfs methods also apply options but do not establish this selected call's count."
+  ],
+  "assumptions": [
+    "Bound applies to visible application wiring, not arbitrary external implementations or callers of the exported filesystem interface."
+  ],
+  "C1_structural_observation": "For the observed producer, apply dispatches the option closure assigning requiredCapabilities; downstream navigation/database work is outside this selected apply call.",
+  "limitations": [
+    "The variadic API has no intrinsic numeric limit. No execution or thumbnail workflow was performed in this review.",
+    "C3 supplement only: not a new execution sample, not an AI-error-rate denominator addition, and not a final N+1/reference label."
+  ],
+  "packet_id": "C3-007",
+  "repository": "cloudreve/Cloudreve",
+  "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+  "target": {
+    "file": "pkg/filemanager/fs/dbfs/dbfs.go",
+    "loop_line": 511,
+    "call_line": 512,
+    "callee": "(dbfs.dbfsOption).apply",
+    "expression": "o.apply(opt)"
+  },
+  "evidence_files": [
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/filemanager/fs/dbfs/dbfs.go",
+      "line_start": 511,
+      "line_end": 512,
+      "sha256": "38be446269da9e375f72ff8ca35937240f4d0049c389eaa58e1253470560d7eb",
+      "snapshot": "sources/C3-007/pkg/filemanager/fs/dbfs/dbfs.go"
+    },
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/filemanager/manager/thumbnail.go",
+      "line_start": 61,
+      "line_end": 86,
+      "sha256": "c2095f46654efc4230170d4bde8a24058610c0bb5770aef2e58ac7360782ab5c",
+      "snapshot": "sources/C3-007/pkg/filemanager/manager/thumbnail.go"
+    },
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/filemanager/fs/dbfs/options.go",
+      "line_start": 33,
+      "line_end": 54,
+      "sha256": "1213c6c89b22a4ffa485bdb3a059b13c4d595222ea3b54307094fc7d4564b9a5",
+      "snapshot": "sources/C3-007/pkg/filemanager/fs/dbfs/options.go"
+    },
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/filemanager/fs/dbfs/options.go",
+      "line_start": 126,
+      "line_end": 131,
+      "sha256": "1213c6c89b22a4ffa485bdb3a059b13c4d595222ea3b54307094fc7d4564b9a5",
+      "snapshot": "sources/C3-007/pkg/filemanager/fs/dbfs/options.go"
+    }
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "execution_performed": false,
+  "model_identity": "unknown",
+  "created_at": "2026-12-10T10:46:30.131071+00:00",
+  "search_evidence": [
+    "C3-007/search_193253605906.json",
+    "C3-007/search_193315961831.json",
+    "C3-007/search_193510734910.json"
+  ]
+}

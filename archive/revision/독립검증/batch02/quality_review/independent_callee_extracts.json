@@ -1,0 +1,158 @@
+[
+  {
+    "packet_id": "RV-014",
+    "path": "usememos__memos/store/attachment.go",
+    "definition_line": 165,
+    "source": "165: func (s *Store) GetAttachment(ctx context.Context, find *FindAttachment) (*Attachment, error) {\n166: \tattachments, err := s.ListAttachments(ctx, find)\n167: \tif err != nil {\n168: \t\treturn nil, err\n169: \t}\n170: \n171: \tif len(attachments) == 0 {\n172: \t\treturn nil, nil\n173: \t}\n174: \n175: \treturn attachments[0], nil\n176: }\n177: "
+  },
+  {
+    "packet_id": "RV-014",
+    "path": "usememos__memos/store/db/mysql/attachment.go",
+    "definition_line": 220,
+    "source": "220: func (d *DB) GetAttachment(ctx context.Context, find *store.FindAttachment) (*store.Attachment, error) {\n221: \tlist, err := d.ListAttachments(ctx, find)\n222: \tif err != nil {\n223: \t\treturn nil, err\n224: \t}\n225: \tif len(list) == 0 {\n226: \t\treturn nil, nil\n227: \t}\n228: \n229: \treturn list[0], nil\n230: }\n231: "
+  },
+  {
+    "packet_id": "RV-015",
+    "path": "sysadminsmedia__homebox/backend/internal/data/repo/repo_item_attachments.go",
+    "definition_line": 538,
+    "source": "538: func (r *AttachmentRepo) Delete(ctx context.Context, gid uuid.UUID, id uuid.UUID) error {\n539: \tctx, span := otel.Tracer(\"data\").Start(ctx, \"repo.AttachmentRepo.Delete\")\n540: \tdefer span.End()\n541: \n542: \t// Validate that the attachment belongs to the specified group\n543: \tdoc, err := r.db.Attachment.Query().\n544: \t\tWhere(\n545: \t\t\tattachment.ID(id),\n546: \t\t\tattachment.HasEntityWith(entity.HasGroupWith(group.ID(gid))),\n547: \t\t).\n548: \t\tOnly(ctx)\n549: \tif err != nil {\n550: \t\treturn err\n551: \t}\n552: \n553: \tif isExternalLink(doc.MimeType) {\n554: \t\treturn r.db.Attachment.DeleteOneID(id).Exec(ctx)\n555: \t}\n556: \n557: \tall, err := r.db.Attachment.Query().Where(attachment.Path(doc.Path)).All(ctx)\n558: \tif err != nil {\n559: \t\treturn err\n560: \t}\n561: \t// If this is the last attachment for this path, delete the file\n562: \tif len(all) == 1 {\n563: \t\tthumb, err := doc.QueryThumbnail().First(ctx)\n564: \t\tif err != nil && !ent.IsNotFound(err) {\n565: \t\t\tlog.Err(err).Msg(\"failed to query thumbnail for attachment\")\n566: \t\t\treturn err\n567: \t\t}\n568: \t\tif thumb != nil {\n569: \t\t\tthumbBucket, err := blob.OpenBucket(ctx, r.GetConnString())\n570: \t\t\tif err != nil {\n571: \t\t\t\tlog.Err(err).Msg(\"failed to open bucket for thumbnail deletion\")\n572: \t\t\t\treturn err\n573: \t\t\t}\n574: \t\t\terr = thumbBucket.Delete(ctx, r.fullPath(thumb.Path))\n575: \t\t\tif err != nil {\n576: \t\t\t\treturn err\n577: \t\t\t}\n578: \t\t\t_ = doc.Update().SetNillableThumbnailID(nil).SaveX(ctx)\n579: \t\t\t_ = thumb.Update().SetNillableThumbnailID(nil).SaveX(ctx)\n580: \t\t\terr = r.db.Attachment.DeleteOneID(thumb.ID).Exec(ctx)\n581: \t\t\tif err != nil {\n582: \t\t\t\treturn err\n583: \t\t\t}\n584: \t\t}\n585: \t\tbucket, err := blob.OpenBucket(ctx, r.GetConnString())\n586: \t\tif err != nil {\n587: \t\t\tlog.Err(err).Msg(\"failed to open bucket\")\n588: \t\t\treturn err\n589: \t\t}\n590: \t\tdefer func(bucket *blob.Bucket) {\n591: \t\t\terr := bucket.Close()\n592: \t\t\tif err != nil {\n593: \t\t\t\tlog.Err(err).Msg(\"failed to close bucket\")\n594: \t\t\t}\n595: \t\t}(bucket)\n596: \t\terr = bucket.Delete(ctx, r.fullPath(doc.Path))\n597: \t\tif err != nil {\n598: \t\t\treturn err\n599: \t\t}\n600: \t}\n601: \n602: \treturn r.db.Attachment.DeleteOneID(id).Exec(ctx)\n603: }\n604: "
+  },
+  {
+    "packet_id": "RV-016",
+    "path": "flipped-aurora__gin-vue-admin/server/service/system/sys_version.go",
+    "definition_line": 104,
+    "source": "104: func (sysVersionService *SysVersionService) createMenusRecursively(tx *gorm.DB, menus []system.SysBaseMenu, parentId uint) error {\n105: \tfor _, menu := range menus {\n106: \t\t// 检查菜单是否已存在\n107: \t\tvar existingMenu system.SysBaseMenu\n108: \t\tif err := tx.Where(\"name = ? AND path = ?\", menu.Name, menu.Path).First(&existingMenu).Error; err == nil {\n109: \t\t\t// 菜单已存在，使用现有菜单ID继续处理子菜单\n110: \t\t\tif len(menu.Children) > 0 {\n111: \t\t\t\tif err := sysVersionService.createMenusRecursively(tx, menu.Children, existingMenu.ID); err != nil {\n112: \t\t\t\t\treturn err\n113: \t\t\t\t}\n114: \t\t\t}\n115: \t\t\tcontinue\n116: \t\t}\n117: \n118: \t\t// 保存参数和按钮数据，稍后处理\n119: \t\tparameters := menu.Parameters\n120: \t\tmenuBtns := menu.MenuBtn\n121: \t\tchildren := menu.Children\n122: \n123: \t\t// 创建新菜单（不包含关联数据）\n124: \t\tnewMenu := system.SysBaseMenu{\n125: \t\t\tParentId:  parentId,\n126: \t\t\tPath:      menu.Path,\n127: \t\t\tName:      menu.Name,\n128: \t\t\tHidden:    menu.Hidden,\n129: \t\t\tComponent: menu.Component,\n130: \t\t\tSort:      menu.Sort,\n131: \t\t\tMeta:      menu.Meta,\n132: \t\t}\n133: \n134: \t\tif err := tx.Create(&newMenu).Error; err != nil {\n135: \t\t\treturn err\n136: \t\t}\n137: \n138: \t\t// 创建参数\n139: \t\tif len(parameters) > 0 {\n140: \t\t\tfor _, param := range parameters {\n141: \t\t\t\tnewParam := system.SysBaseMenuParameter{\n142: \t\t\t\t\tSysBaseMenuID: newMenu.ID,\n143: \t\t\t\t\tType:          param.Type,\n144: \t\t\t\t\tKey:           param.Key,\n145: \t\t\t\t\tValue:         param.Value,\n146: \t\t\t\t}\n147: \t\t\t\tif err := tx.Create(&newParam).Error; err != nil {\n148: \t\t\t\t\treturn err\n149: \t\t\t\t}\n150: \t\t\t}\n151: \t\t}\n152: \n153: \t\t// 创建菜单按钮\n154: \t\tif len(menuBtns) > 0 {\n155: \t\t\tfor _, btn := range menuBtns {\n156: \t\t\t\tnewBtn := system.SysBaseMenuBtn{\n157: \t\t\t\t\tSysBaseMenuID: newMenu.ID,\n158: \t\t\t\t\tName:          btn.Name,\n159: \t\t\t\t\tDesc:          btn.Desc,\n160: \t\t\t\t}\n161: \t\t\t\tif err := tx.Create(&newBtn).Error; err != nil {\n162: \t\t\t\t\treturn err\n163: \t\t\t\t}\n164: \t\t\t}\n165: \t\t}\n166: \n167: \t\t// 递归处理子菜单\n168: \t\tif len(children) > 0 {\n169: \t\t\tif err := sysVersionService.createMenusRecursively(tx, children, newMenu.ID); err != nil {\n170: \t\t\t\treturn err\n171: \t\t\t}\n172: \t\t}\n173: \t}\n174: \treturn nil\n175: }\n176: \n177: // ImportApis 导入API数据"
+  },
+  {
+    "packet_id": "RV-017",
+    "path": "AlistGo__alist/pkg/utils/hash.go",
+    "definition_line": 19,
+    "source": "19: func GetMD5EncodeStr(data string) string {\n20: \treturn HashData(MD5, []byte(data))\n21: }\n22: \n23: //inspired by \"github.com/rclone/rclone/fs/hash\"\n24: \n25: // ErrUnsupported should be returned by filesystem,\n26: // if it is requested to deliver an unsupported hash type.\n27: var ErrUnsupported = errors.New(\"hash type not supported\")\n28: \n29: // HashType indicates a standard hashing algorithm\n30: type HashType struct {\n31: \tWidth   int\n32: \tName    string\n33: \tAlias   string\n34: \tNewFunc func(...any) hash.Hash\n35: }\n36: "
+  },
+  {
+    "packet_id": "RV-018",
+    "path": "apache__answer/internal/service/activity/activity.go",
+    "definition_line": 433,
+    "source": "433: func formatActivity(activityType string) (isHidden bool, formattedActivityType string) {\n434: \tif activityType == constant.ActVotedUp ||\n435: \t\tactivityType == constant.ActVotedDown ||\n436: \t\tactivityType == constant.ActFollow {\n437: \t\treturn true, \"\"\n438: \t}\n439: \tif activityType == constant.ActVoteUp {\n440: \t\treturn false, constant.ActUpVote\n441: \t}\n442: \tif activityType == constant.ActVoteDown {\n443: \t\treturn false, constant.ActDownVote\n444: \t}\n445: \tif activityType == constant.ActAccepted {\n446: \t\treturn false, constant.ActAccept\n447: \t}\n448: \treturn false, activityType\n449: }"
+  },
+  {
+    "packet_id": "RV-020",
+    "path": "semaphoreui__semaphore/db/sql/integration_alias.go",
+    "definition_line": 26,
+    "source": "26: func (d *SqlDb) GetIntegrationAliases(projectID int, integrationID *int) (res []db.IntegrationAlias, err error) {\n27: \n28: \tq := squirrel.Select(\"*\").From(db.IntegrationAliasProps.TableName)\n29: \n30: \tif integrationID == nil {\n31: \t\tq = q.Where(\"project_id=? AND integration_id is null\", projectID)\n32: \t} else {\n33: \t\tq = q.Where(\"project_id=? AND integration_id=?\", projectID, integrationID)\n34: \t}\n35: \n36: \tquery, args, err := q.ToSql()\n37: \n38: \tif err != nil {\n39: \t\treturn\n40: \t}\n41: \n42: \t_, err = d.selectAll(&res, query, args...)\n43: \n44: \treturn\n45: }\n46: "
+  },
+  {
+    "packet_id": "RV-021",
+    "path": "AlistGo__alist/drivers/wukong/driver.go",
+    "definition_line": 970,
+    "source": "970: func hasMore(v any) bool {\n971: \tswitch val := v.(type) {\n972: \tcase bool:\n973: \t\treturn val\n974: \tcase float64:\n975: \t\treturn val != 0\n976: \tcase int:\n977: \t\treturn val != 0\n978: \tcase int64:\n979: \t\treturn val != 0\n980: \tcase string:\n981: \t\treturn val == \"1\" || strings.EqualFold(val, \"true\")\n982: \tdefault:\n983: \t\treturn false\n984: \t}\n985: }\n986: "
+  },
+  {
+    "packet_id": "RV-022",
+    "path": "cloudreve__Cloudreve/pkg/filemanager/fs/dbfs/options.go",
+    "definition_line": 127,
+    "source": "127: func WithRequiredCapabilities(capabilities ...NavigatorCapability) fs.Option {\n128: \treturn optionFunc(func(o *dbfsOption) {\n129: \t\to.requiredCapabilities = capabilities\n130: \t})\n131: }\n132: \n133: // WithNoChainedCreation sets to disable chained creation for the create operation. This\n134: // will require parent folder existed before creating new files under it."
+  },
+  {
+    "packet_id": "RV-024",
+    "path": "cloudreve__Cloudreve/pkg/filemanager/chunk/chunk.go",
+    "definition_line": 154,
+    "source": "154: func (c *ChunkGroup) Index() int {\n155: \treturn c.currentIndex\n156: }\n157: \n158: // Next switch to next chunk, returns whether all chunks are processed"
+  },
+  {
+    "packet_id": "RV-025",
+    "path": "mlogclub__bbs-go/internal/handlers/render/category_render.go",
+    "definition_line": 11,
+    "source": "11: func BuildCategory(category *models.Category) *resp.CategoryResponse {\n12: \tif category == nil {\n13: \t\treturn nil\n14: \t}\n15: \tif strs.IsBlank(category.Logo) {\n16: \t\tcategory.Logo = \"/res/images/category_default.svg\"\n17: \t}\n18: \treturn &resp.CategoryResponse{\n19: \t\tId:          category.Id,\n20: \t\tParentId:    category.ParentId,\n21: \t\tName:        category.Name,\n22: \t\tType:        category.Type,\n23: \t\tLogo:        category.Logo,\n24: \t\tDescription: category.Description,\n25: \t}\n26: }\n27: "
+  },
+  {
+    "packet_id": "RV-027",
+    "path": "casdoor__casdoor/object/openclaw_session_graph.go",
+    "definition_line": 778,
+    "source": "778: func appendUniqueString(values []string, value string) []string {\n779: \tvalue = strings.TrimSpace(value)\n780: \tif value == \"\" {\n781: \t\treturn values\n782: \t}\n783: \tfor _, existing := range values {\n784: \t\tif strings.TrimSpace(existing) == value {\n785: \t\t\treturn values\n786: \t\t}\n787: \t}\n788: \treturn append(values, value)\n789: }\n790: "
+  },
+  {
+    "packet_id": "RV-028",
+    "path": "apache__answer/internal/service/activity/activity.go",
+    "definition_line": 199,
+    "source": "199: func (as *ActivityService) getTimelineActivityComment(ctx context.Context, objectID, objectType,\n200: \tactivityType, revisionID string) (comment string) {\n201: \tif objectType == constant.CommentObjectType {\n202: \t\tcommentInfo, err := as.commentCommonService.GetComment(ctx, objectID)\n203: \t\tif err != nil {\n204: \t\t\tlog.Error(err)\n205: \t\t} else {\n206: \t\t\treturn commentInfo.ParsedText\n207: \t\t}\n208: \t\treturn\n209: \t}\n210: \n211: \tif activityType == constant.ActEdited {\n212: \t\trevision, err := as.revisionService.GetRevision(ctx, revisionID)\n213: \t\tif err != nil {\n214: \t\t\tlog.Error(err)\n215: \t\t} else {\n216: \t\t\treturn converter.Markdown2HTML(revision.Log)\n217: \t\t}\n218: \t\treturn\n219: \t}\n220: \tif activityType == constant.ActClosed {\n221: \t\t// only question can be closed\n222: \t\tmetaInfo, err := as.metaService.GetMetaByObjectIdAndKey(ctx, objectID, entity.QuestionCloseReasonKey)\n223: \t\tif err != nil {\n224: \t\t\tlog.Error(err)\n225: \t\t} else {\n226: \t\t\tcloseMsg := &schema.CloseQuestionMeta{}\n227: \t\t\tif err := json.Unmarshal([]byte(metaInfo.Value), closeMsg); err == nil {\n228: \t\t\t\treturn converter.Markdown2HTML(closeMsg.CloseMsg)\n229: \t\t\t}\n230: \t\t}\n231: \t}\n232: \treturn \"\"\n233: }\n234: "
+  },
+  {
+    "packet_id": "RV-029",
+    "path": "ArtalkJS__Artalk/internal/dao/query_find_create.go",
+    "definition_line": 86,
+    "source": "86: func (dao *Dao) FindCreateNotify(userID uint, commentID uint) entity.Notify {\n87: \tr, _ := FindCreateAction(fmt.Sprintf(NotifyByUserCommentKey, userID, commentID), func() (entity.Notify, error) {\n88: \t\treturn dao.FindNotify(userID, commentID), nil\n89: \t}, func() (entity.Notify, error) {\n90: \t\treturn dao.NewNotify(userID, commentID), nil\n91: \t})\n92: \treturn r\n93: }"
+  },
+  {
+    "packet_id": "RV-033",
+    "path": "casdoor__casdoor/ldap/util.go",
+    "definition_line": 329,
+    "source": "329: func (q *userSearchFilter) buildCondition(filter interface{}, conjunctive bool) (builder.Cond, error) {\n330: \tswitch f := filter.(type) {\n331: \tcase message.FilterAnd:\n332: \t\tconditions := make([]builder.Cond, len(f))\n333: \t\tfor i, v := range f {\n334: \t\t\tcond, err := q.buildCondition(v, conjunctive)\n335: \t\t\tif err != nil {\n336: \t\t\t\treturn nil, err\n337: \t\t\t}\n338: \t\t\tconditions[i] = cond\n339: \t\t}\n340: \t\treturn builder.And(conditions...), nil\n341: \tcase message.FilterOr:\n342: \t\tconditions := make([]builder.Cond, len(f))\n343: \t\tfor i, v := range f {\n344: \t\t\tcond, err := q.buildCondition(v, false)\n345: \t\t\tif err != nil {\n346: \t\t\t\treturn nil, err\n347: \t\t\t}\n348: \t\t\tconditions[i] = cond\n349: \t\t}\n350: \t\treturn builder.Or(conditions...), nil\n351: \tcase message.FilterNot:\n352: \t\tcond, err := q.buildCondition(f.Filter, false)\n353: \t\tif err != nil {\n354: \t\t\treturn nil, err\n355: \t\t}\n356: \t\treturn builder.Not{cond}, nil\n357: \tcase message.FilterEqualityMatch:\n358: \t\tattr := string(f.AttributeDesc())\n359: \n360: \t\tif strings.EqualFold(attr, \"objectclass\") && isUserObjectClass(string(f.AssertionValue())) {\n361: \t\t\treturn builder.Expr(\"1 = 1\"), nil\n362: \t\t}\n363: \n364: \t\tif attribute, ok := syntheticUserAttributes[strings.ToLower(attr)]; ok {\n365: \t\t\tif !conjunctive {\n366: \t\t\t\treturn nil, fmt.Errorf(\"attribute %s is only supported in an AND filter\", attr)\n367: \t\t\t}\n368: \n369: \t\t\tvalue := string(f.AssertionValue())\n370: \t\t\tq.predicates = append(q.predicates, func(user *object.User) bool {\n371: \t\t\t\treturn attribute.getValue(user) == value\n372: \t\t\t})\n373: \t\t\treturn attribute.buildCoarseCondition(value), nil\n374: \t\t}\n375: \n376: \t\tif attr == ldapMemberOfAttr {\n377: \t\t\tvar names []string\n378: \t\t\tgroupId := string(f.AssertionValue())\n379: \t\t\t// Accept the DN form (cn=name,ou=owner,...) emitted by memberOf and\n380: \t\t\t// map it back to the Casdoor group id \"owner/name\" for the lookup.\n381: \t\t\tif strings.Contains(strings.ToLower(groupId), \"cn=\") {\n382: \t\t\t\tif name, org, err := getNameAndOrgFromDN(groupId); err == nil {\n383: \t\t\t\t\tgroupId = util.GetId(org, name)\n384: \t\t\t\t}\n385: \t\t\t}\n386: \t\t\tusers := object.GetGroupUsersWithoutError(groupId)\n387: \t\t\tfor _, user := range users {\n388: \t\t\t\tnames = append(names, user.Name)\n389: \t\t\t}\n390: \t\t\treturn builder.In(\"name\", names), nil\n391: \t\t}\n392: \n393: \t\tfield, err := getUserFieldFromAttribute(attr)\n394: \t\tif err != nil {\n395: \t\t\treturn nil, err\n396: \t\t}\n397: \t\treturn builder.Eq{field: string(f.AssertionValue())}, nil\n398: \tcase message.FilterPresent:\n399: \t\tif strings.EqualFold(string(f), \"objectclass\") {\n400: \t\t\treturn builder.Expr(\"1 = 1\"), nil\n401: \t\t}\n402: \t\t// Synthetic attributes are computed for every user, so they always exist.\n403: \t\tif _, ok := syntheticUserAttributes[strings.ToLower(string(f))]; ok {\n404: \t\t\treturn builder.Expr(\"1 = 1\"), nil\n405: \t\t}\n406: \t\tfield, err := getUserFieldFromAttribute(string(f))\n407: \t\tif err != nil {\n408: \t\t\treturn nil, err\n409: \t\t}\n410: \t\treturn builder.NotNull{field}, nil\n411: \tcase message.FilterGreaterOrEqual:\n412: \t\tfield, err := getUserFieldFromAttribute(string(f.AttributeDesc()))\n413: \t\tif err != nil {\n414: \t\t\treturn nil, err\n415: \t\t}\n416: \t\treturn builder.Gte{field: string(f.AssertionValue())}, nil\n417: \tcase message.FilterLessOrEqual:\n418: \t\tfield, err := getUserFieldFromAttribute(string(f.AttributeDesc()))\n419: \t\tif err != nil {\n420: \t\t\treturn nil, err\n421: \t\t}\n422: \t\treturn builder.Lte{field: string(f.AssertionValue())}, nil\n423: \tcase message.FilterSubstrings:\n424: \t\tfield, err := getUserFieldFromAttribute(string(f.Type_()))\n425: \t\tif err != nil {\n426: \t\t\treturn nil, err\n427: \t\t}\n428: \t\tvar expr string\n429: \t\tfor _, substring := range f.Substrings() {\n430: \t\t\tswitch s := substring.(type) {\n431: \t\t\tcase message.SubstringInitial:\n432: \t\t\t\texpr += string(s) + \"%\"\n433: \t\t\t\tcontinue\n434: \t\t\tcase message.SubstringAny:\n435: \t\t\t\texpr += string(s) + \"%\"\n436: \t\t\t\tcontinue\n437: \t\t\tcase message.SubstringFinal:\n438: \t\t\t\texpr += string(s)\n439: \t\t\t\tcontinue\n440: \t\t\t}\n441: \t\t}\n442: \t\treturn builder.Expr(field+\" LIKE ?\", expr), nil\n443: \tdefault:\n444: \t\treturn nil, fmt.Errorf(\"LDAP filter operation %#v not supported\", f)\n445: \t}\n446: }\n447: "
+  },
+  {
+    "packet_id": "RV-034",
+    "path": "casdoor__casdoor/scim/group_handler.go",
+    "definition_line": 387,
+    "source": "387: func getGroupMember(groupId string, userId string) (*object.User, error) {\n388: \tuser, err := object.GetUserByUserIdOnly(userId)\n389: \tif err != nil || user == nil {\n390: \t\treturn nil, err\n391: \t}\n392: \tgroupOwner, _ := util.GetOwnerAndNameFromIdNoCheck(groupId)\n393: \tif user.Owner != groupOwner {\n394: \t\treturn nil, nil\n395: \t}\n396: \treturn user, nil\n397: }\n398: \n399: // addGroupMembers adds users (identified by SCIM/Casdoor user ID) to the group."
+  },
+  {
+    "packet_id": "RV-036",
+    "path": "usememos__memos/store/db/mysql/reaction_policy.go",
+    "definition_line": 41,
+    "source": "41: func mysqlSpaceMemberActive(ctx context.Context, tx *sql.Tx, spaceID, userID int32) (bool, error) {\n42: \tvar role store.SpaceMemberRole\n43: \terr := tx.QueryRowContext(ctx, `SELECT role FROM space_member\n44: \t\tWHERE space_id = ? AND user_id = ? AND status = 'ACTIVE' AND role IN ('ADMIN', 'USER')`, spaceID, userID).Scan(&role)\n45: \tif errors.Is(err, sql.ErrNoRows) {\n46: \t\treturn false, nil\n47: \t}\n48: \tif err != nil {\n49: \t\treturn false, err\n50: \t}\n51: \treturn role.IsActiveMember(), nil\n52: }"
+  },
+  {
+    "packet_id": "RV-037",
+    "path": "ArtalkJS__Artalk/internal/artransfer/importer_query.go",
+    "definition_line": 24,
+    "source": "24: func findCreatePage(db *gorm.DB, pageKey string, pageTitle string, siteName string) (entity.Page, error) {\n25: \tvar page entity.Page\n26: \terr := db.Where(&entity.Page{SiteName: siteName, Key: pageKey}).Attrs(entity.Page{\n27: \t\tTitle: pageTitle,\n28: \t}).FirstOrCreate(&page).Error\n29: \tif err != nil {\n30: \t\treturn entity.Page{}, err\n31: \t}\n32: \treturn page, nil\n33: }\n34: "
+  },
+  {
+    "packet_id": "RV-038",
+    "path": "writefreely__writefreely/database.go",
+    "definition_line": 3015,
+    "source": "3015: func (db *datastore) GetCollectionLastPostTime(id int64) (*time.Time, error) {\n3016: \tvar t time.Time\n3017: \terr := db.QueryRow(\"SELECT created FROM posts WHERE collection_id = ? ORDER BY created DESC LIMIT 1\", id).Scan(&t)\n3018: \tswitch {\n3019: \tcase err == sql.ErrNoRows:\n3020: \t\treturn nil, nil\n3021: \tcase err != nil:\n3022: \t\tlog.Error(\"Failed selecting last post time from posts: %v\", err)\n3023: \t\treturn nil, err\n3024: \t}\n3025: \treturn &t, nil\n3026: }\n3027: "
+  },
+  {
+    "packet_id": "RV-039",
+    "path": "ArtalkJS__Artalk/internal/artransfer/importer_query.go",
+    "definition_line": 11,
+    "source": "11: func findCreateUser(db *gorm.DB, name string, email string, link string) (entity.User, error) {\n12: \tvar user entity.User\n13: \terr := db.Where(\"LOWER(name) = LOWER(?) AND LOWER(email) = LOWER(?)\", name, email).Attrs(entity.User{\n14: \t\tName:  name,\n15: \t\tEmail: email,\n16: \t\tLink:  link,\n17: \t}).FirstOrCreate(&user).Error\n18: \tif err != nil {\n19: \t\treturn entity.User{}, err\n20: \t}\n21: \treturn user, nil\n22: }\n23: "
+  },
+  {
+    "packet_id": "RV-040",
+    "path": "cloudreve__Cloudreve/pkg/filemanager/manager/archive.go",
+    "definition_line": 223,
+    "source": "223: func (m *manager) compressFileToArchive(ctx context.Context, parent string, file fs.File, zipWriter *zip.Writer,\n224: \tcompression bool, dryrun fs.CreateArchiveDryRunFunc) error {\n225: \tes, err := m.GetEntitySource(ctx, file.PrimaryEntityID())\n226: \tif err != nil {\n227: \t\treturn fmt.Errorf(\"failed to get entity source for file %s: %w\", file.Uri(false), err)\n228: \t}\n229: \n230: \tzipName := filepath.FromSlash(path.Join(parent, file.DisplayName()))\n231: \tif dryrun != nil {\n232: \t\tdryrun(zipName, es.Entity())\n233: \t\treturn nil\n234: \t}\n235: \n236: \tm.l.Debug(\"Compressing %s to archive...\", file.Uri(false))\n237: \theader := &zip.FileHeader{\n238: \t\tName:               zipName,\n239: \t\tModified:           file.UpdatedAt(),\n240: \t\tUncompressedSize64: uint64(file.Size()),\n241: \t}\n242: \n243: \tif !compression {\n244: \t\theader.Method = zip.Store\n245: \t} else {\n246: \t\theader.Method = zip.Deflate\n247: \t}\n248: \n249: \twriter, err := zipWriter.CreateHeader(header)\n250: \tif err != nil {\n251: \t\treturn fmt.Errorf(\"failed to create zip header for %s: %w\", file.Uri(false), err)\n252: \t}\n253: \n254: \tes.Apply(entitysource.WithContext(ctx))\n255: \t_, err = io.Copy(writer, es)\n256: \treturn err\n257: \n258: }\n259: "
+  },
+  {
+    "packet_id": "RV-042",
+    "path": "semaphoreui__semaphore/db/sql/secret_sync.go",
+    "definition_line": 119,
+    "source": "119: func (d *SqlDb) getSecretSyncPaths(syncID int) (paths []db.SecretSyncPath, err error) {\n120: \tpaths = make([]db.SecretSyncPath, 0)\n121: \t_, err = d.selectAll(\n122: \t\t&paths,\n123: \t\t\"select id, sync_id, path, prefix, `separator` \"+\n124: \t\t\t\"from project__secret_sync_path where sync_id=? order by id\",\n125: \t\tsyncID,\n126: \t)\n127: \treturn\n128: }\n129: "
+  },
+  {
+    "packet_id": "RV-045",
+    "path": "usememos__memos/store/db/mysql/memo_policy.go",
+    "definition_line": 104,
+    "source": "104: func mysqlSpaceExists(ctx context.Context, tx *sql.Tx, spaceID int32) (bool, error) {\n105: \tvar exists bool\n106: \tif err := tx.QueryRowContext(ctx, \"SELECT EXISTS(SELECT 1 FROM space WHERE id = ?)\", spaceID).Scan(&exists); err != nil {\n107: \t\treturn false, err\n108: \t}\n109: \treturn exists, nil\n110: }"
+  },
+  {
+    "packet_id": "RV-046",
+    "path": "sysadminsmedia__homebox/backend/internal/core/services/service_entities.go",
+    "definition_line": 20,
+    "source": "20: func entityServiceTracer() trace.Tracer {\n21: \treturn otel.Tracer(\"service\")\n22: }\n23: "
+  },
+  {
+    "packet_id": "RV-047",
+    "path": "muety__wakapi/models/summary.go",
+    "definition_line": 319,
+    "source": "319: func (s *Summary) TotalTimeBy(entityType uint8) (timeSum time.Duration) {\n320: \tmappedItems := s.MappedItems()\n321: \tif items := mappedItems[entityType]; len(*items) > 0 {\n322: \t\tfor _, item := range *items {\n323: \t\t\ttimeSum = timeSum + item.Total*time.Second\n324: \t\t}\n325: \t}\n326: \treturn timeSum\n327: }\n328: "
+  },
+  {
+    "packet_id": "RV-048",
+    "path": "semaphoreui__semaphore/db/sql/template_vault.go",
+    "definition_line": 10,
+    "source": "10: func (d *SqlDb) GetTemplateVaults(projectID int, templateID int) (vaults []db.TemplateVault, err error) {\n11: \tvaults = []db.TemplateVault{}\n12: \n13: \t_, err = d.selectAll(&vaults, \"select * from project__template_vault where project_id=? and template_id=?\", projectID, templateID)\n14: \tif err != nil {\n15: \t\treturn\n16: \t}\n17: \tfor i := range vaults {\n18: \t\terr = db.FillTemplateVault(d, projectID, &vaults[i])\n19: \t\tif err != nil {\n20: \t\t\treturn\n21: \t\t}\n22: \t}\n23: \treturn\n24: }\n25: "
+  }
+]

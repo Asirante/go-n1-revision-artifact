@@ -1,0 +1,130 @@
+{
+  "limits": [
+    "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+    "Same-row writes and cross-iteration independence are separate source facts.",
+    "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+    "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+  ],
+  "logs": [
+    {
+      "N": 1,
+      "attributed_reads": 1,
+      "file": "executor_a/RV-006/n1_r1.log",
+      "rep": 1,
+      "sha256": "892f39f55757f646c0f0e53a3a1a7a8d23b3ca53c5d199c5301fe67d0cafa319"
+    },
+    {
+      "N": 1,
+      "attributed_reads": 1,
+      "file": "executor_a/RV-006/n1_r2.log",
+      "rep": 2,
+      "sha256": "2dfa6aeeb56266ac287dfc992c13c2215adec90788e8bfb13a4e948fbd7dfd62"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 20,
+      "file": "executor_a/RV-006/n20_r1.log",
+      "rep": 1,
+      "sha256": "04f524a8fba4ce6d0530ad6d795b575fef920f38d1209db1cb768c935ab3e52f"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 20,
+      "file": "executor_a/RV-006/n20_r2.log",
+      "rep": 2,
+      "sha256": "9c844912fd128b40ad84f758a8cc00ba67b0af8cff98723c1027e0fdb3ed3505"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 5,
+      "file": "executor_a/RV-006/n5_r1.log",
+      "rep": 1,
+      "sha256": "0a4e8b7748f51a9a6cc79a885e7da88f77623b38f32e543c5a49421c064ce046"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 5,
+      "file": "executor_a/RV-006/n5_r2.log",
+      "rep": 2,
+      "sha256": "76bd71f3ca10a7638cecf49ddf2c933e50d0416f2982d5e272245b714c0ce6bc"
+    }
+  ],
+  "no_parsed_reads_logs": [],
+  "packet_id": "RV-006",
+  "qualified_template_ids": [
+    "1d8b64c0a96c5816"
+  ],
+  "same_read_template_qualifies": true,
+  "same_row_write_review_needed": false,
+  "status": "per_template_verified",
+  "templates": [
+    {
+      "method": "independent_original_stack_filter",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT actor_id, inbox, shared_inbox, f.created FROM remotefollows f INNER JOIN remoteusers u ON f.remote_user_id = u.id WHERE collection_id = ? ORDER BY created DESC",
+      "template_id": "1d8b64c0a96c5816"
+    }
+  ]
+}

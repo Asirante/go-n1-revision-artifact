@@ -1,0 +1,3 @@
+package v1
+import("fmt";"os";"strconv";"testing";"github.com/muety/wakapi/models")
+func TestRV047(t *testing.T){n,e:=strconv.Atoi(os.Getenv("RV_N"));if e!=nil{t.Fatal(e)};s:=&models.Summary{Entities:make(models.SummaryItems,n)};for i:=0;i<n;i++{s.Entities[i]=&models.SummaryItem{Type:models.SummaryEntity,Key:fmt.Sprintf("/rv/file%d.go",i),Total:60}};got:=newDataFrom(s);if len(got.Entities)!=n{t.Fatalf("entries=%d",len(got.Entities))};for _,item:=range got.Entities{if item==nil{t.Fatal("missing entity conversion")}};t.Logf("OBS N=%d entities_converted=%d original_newDataFrom_completed=true",n,len(got.Entities))}

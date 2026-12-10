@@ -1,0 +1,107 @@
+=== RUN   TestRV099
+    rv_99_test.go:3: SQL query="SELECT * FROM `sys_base_menus` WHERE (name = ? AND path = ?) AND `sys_base_menus`.`deleted_at` IS NULL ORDER BY `sys_base_menus`.`id` LIMIT 1" args=[parent0 /p0] err=record not found STACK=goroutine 22 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.rvDB.func2(0x241b3d6e1560)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/rv_99_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x241b3d37f360, 0x203c5d8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x241b3d5c0537?, {0x1ed3f08, 0x241b3d6ba840}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.(*SysVersionService).createMenusRecursively(0x241b3d695cf8, 0x241b3d6e14d0, {0x241b3d6ba6e0?, 0x0?, 0x0?}, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/sys_version.go:108 +0x1f2
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.(*SysVersionService).ImportMenus.func1(0x241b3d538ed0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/sys_version.go:99 +0x32
+        gorm.io/gorm.(*DB).Transaction(0x241b3d538ed0, 0x241b3d695c80, {0x0?, 0x0?, 0x0?})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:654 +0x29a
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.(*SysVersionService).ImportMenus(0x241b3d695d30?, {0x4?, 0x241b3d695f00?}, {0x241b3d6ba6e0?, 0x20a9660?, 0x49821c?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/sys_version.go:97 +0x70
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.TestRV099(0x241b3d375208)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/rv_99_test.go:4 +0x545
+        testing.tRunner(0x241b3d375208, 0x20dc0e8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+
+2026/12/10 18:33:36 [31;1m/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/sys_version.go:108 [35;1mrecord not found
+[0m[33m[0.684ms] [34;1m[rows:0][0m SELECT * FROM `sys_base_menus` WHERE (name = "parent0" AND path = "/p0") AND `sys_base_menus`.`deleted_at` IS NULL ORDER BY `sys_base_menus`.`id` LIMIT 1
+    rv_99_test.go:3: SQL query="INSERT INTO `sys_base_menus` (`created_at`,`updated_at`,`deleted_at`,`menu_level`,`parent_id`,`path`,`name`,`hidden`,`component`,`sort`,`active_name`,`keep_alive`,`default_menu`,`title`,`icon`,`close_tab`,`transition_type`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING `id`" args=[2026-12-10 18:33:36.701541719 +0900 KST 2026-12-10 18:33:36.701541719 +0900 KST {0001-01-01 00:00:00 +0000 UTC false} 0 0 /p0 parent0 false  0  false false   false ] err=<nil> STACK=goroutine 22 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.rvDB.func2(0x241b3d6e17a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/rv_99_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x241b3d37f310, 0x427c85?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Create(0x241b3d5c0537?, {0x1ed3f08, 0x241b3d6ba9a0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:26 +0xac
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.(*SysVersionService).createMenusRecursively(0x241b3d695cf8, 0x241b3d6e14d0, {0x241b3d6ba6e0?, 0x0?, 0x0?}, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/sys_version.go:134 +0x470
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.(*SysVersionService).ImportMenus.func1(0x241b3d538ed0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/sys_version.go:99 +0x32
+        gorm.io/gorm.(*DB).Transaction(0x241b3d538ed0, 0x241b3d695c80, {0x0?, 0x0?, 0x0?})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:654 +0x29a
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.(*SysVersionService).ImportMenus(0x241b3d695d30?, {0x4?, 0x241b3d695f00?}, {0x241b3d6ba6e0?, 0x20a9660?, 0x49821c?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/sys_version.go:97 +0x70
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.TestRV099(0x241b3d375208)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/rv_99_test.go:4 +0x545
+        testing.tRunner(0x241b3d375208, 0x20dc0e8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_99_test.go:3: SQL query="SELECT * FROM `sys_base_menus` WHERE (name = ? AND path = ?) AND `sys_base_menus`.`deleted_at` IS NULL ORDER BY `sys_base_menus`.`id` LIMIT 1" args=[child0 /c0] err=record not found STACK=goroutine 22 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.rvDB.func2(0x241b3d6e1a40)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/rv_99_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x241b3d37f360, 0x203c5d8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).First(0x241b3d5c0540?, {0x1ed3f08, 0x241b3d6bac60}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:131 +0x127
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.(*SysVersionService).createMenusRecursively(0x241b3d695cf8, 0x241b3d6e14d0, {0x241b3d6ba580?, 0x0?, 0x0?}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/sys_version.go:108 +0x1f2
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.(*SysVersionService).createMenusRecursively(0x241b3d695cf8, 0x241b3d6e14d0, {0x241b3d6ba6e0?, 0x0?, 0x0?}, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/sys_version.go:169 +0x505
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.(*SysVersionService).ImportMenus.func1(0x241b3d538ed0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/sys_version.go:99 +0x32
+        gorm.io/gorm.(*DB).Transaction(0x241b3d538ed0, 0x241b3d695c80, {0x0?, 0x0?, 0x0?})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:654 +0x29a
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.(*SysVersionService).ImportMenus(0x241b3d695d30?, {0x4?, 0x241b3d695f00?}, {0x241b3d6ba6e0?, 0x20a9660?, 0x49821c?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/sys_version.go:97 +0x70
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.TestRV099(0x241b3d375208)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/rv_99_test.go:4 +0x545
+        testing.tRunner(0x241b3d375208, 0x20dc0e8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+
+2026/12/10 18:33:36 [31;1m/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/sys_version.go:108 [35;1mrecord not found
+[0m[33m[0.143ms] [34;1m[rows:0][0m SELECT * FROM `sys_base_menus` WHERE (name = "child0" AND path = "/c0") AND `sys_base_menus`.`deleted_at` IS NULL ORDER BY `sys_base_menus`.`id` LIMIT 1
+    rv_99_test.go:3: SQL query="INSERT INTO `sys_base_menus` (`created_at`,`updated_at`,`deleted_at`,`menu_level`,`parent_id`,`path`,`name`,`hidden`,`component`,`sort`,`active_name`,`keep_alive`,`default_menu`,`title`,`icon`,`close_tab`,`transition_type`) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) RETURNING `id`" args=[2026-12-10 18:33:36.701925408 +0900 KST 2026-12-10 18:33:36.701925408 +0900 KST {0001-01-01 00:00:00 +0000 UTC false} 0 1 /c0 child0 false  0  false false   false ] err=<nil> STACK=goroutine 22 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.rvDB.func2(0x241b3d6e1c50)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/rv_99_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x241b3d37f310, 0x427c85?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Create(0x241b3d5c0540?, {0x1ed3f08, 0x241b3d6badc0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:26 +0xac
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.(*SysVersionService).createMenusRecursively(0x241b3d695cf8, 0x241b3d6e14d0, {0x241b3d6ba580?, 0x0?, 0x0?}, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/sys_version.go:134 +0x470
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.(*SysVersionService).createMenusRecursively(0x241b3d695cf8, 0x241b3d6e14d0, {0x241b3d6ba6e0?, 0x0?, 0x0?}, 0x0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/sys_version.go:169 +0x505
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.(*SysVersionService).ImportMenus.func1(0x241b3d538ed0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/sys_version.go:99 +0x32
+        gorm.io/gorm.(*DB).Transaction(0x241b3d538ed0, 0x241b3d695c80, {0x0?, 0x0?, 0x0?})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.1/finisher_api.go:654 +0x29a
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.(*SysVersionService).ImportMenus(0x241b3d695d30?, {0x4?, 0x241b3d695f00?}, {0x241b3d6ba6e0?, 0x20a9660?, 0x49821c?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/sys_version.go:97 +0x70
+        github.com/flipped-aurora/gin-vue-admin/server/service/system.TestRV099(0x241b3d375208)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/flipped-aurora__gin-vue-admin/server/service/system/rv_99_test.go:4 +0x545
+        testing.tRunner(0x241b3d375208, 0x20dc0e8)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_99_test.go:4: OBS N=1 created_menus=2
+--- PASS: TestRV099 (0.02s)
+PASS
+coverage: 0.7% of statements in github.com/flipped-aurora/gin-vue-admin/server/service/system

@@ -1,0 +1,48 @@
+{
+  "decision": "accepted_evidence",
+  "evidence_type": "actual_transaction_helper_callsite_execution",
+  "final_result_consistency_review": "Reviewed executor result.json after runtime/source audit; consistent with the narrow evidence and unresolved limitations. No required correction.",
+  "justification": "Actual PostgreSQL authorizePostgresAttachmentMutation runs with N valid author-owned public memos and matching expected content. Target line93 coverage and store.NullInt32Pointer coverage establish original callsite plus callee reach. Conversion has no SQL in pinned source; N preceding SELECTs are excluded.",
+  "limitations": [
+    "No-space branch is exercised. Pointer conversion for a valid nonnull input is structurally reviewed, not exercised by this fixture.",
+    "Direct enclosing authorization helper is executed; no claim of full attachment deletion API execution."
+  ],
+  "observations": {
+    "N": [
+      1,
+      5,
+      20
+    ],
+    "repetitions": 2,
+    "surrounding_reads": [
+      1,
+      5,
+      20
+    ],
+    "target_calls": [
+      1,
+      5,
+      20
+    ],
+    "target_read_queries": [
+      0,
+      0,
+      0
+    ]
+  },
+  "packet_id": "RV-009",
+  "protocol_compliance": "Evidence accepted only within stated branch and limitations; final study classification remains separate.",
+  "references": [
+    "executor_b/RV-009/plan.json",
+    "executor_b/copies/usememos__memos/store/db/postgres/blind_rv009_test.go",
+    "executor_b/RV-009/n20_r2.log",
+    "executor_b/RV-009/n20_r2.cover",
+    "environment/격리DB_환경기록.json",
+    "quality_review/independent_callee_extracts.json",
+    "quality_review/independent_observations.json",
+    "quality_review/copy_integrity.json",
+    "executor_b/RV-009/result.json"
+  ],
+  "required_next_steps": [],
+  "verification_basis": "actual_transaction_helper_callsite_execution"
+}

@@ -1,0 +1,129 @@
+{
+  "packet_id": "C3-050",
+  "C3": "O",
+  "exclusion_kind": null,
+  "proven_bound": null,
+  "bound_scope": "고정 커밋의 확인된 정상 앱 경로에서 해당 반복문 1회 진입의 목록 길이. 다른 커밋·외부 라이브러리 호출·직접 소스 변조로 일반화하지 않음.",
+  "variable_source": "Delete에 전달된 URI 목록을 navigator 객체별로 묶은 fileNavGroup map.",
+  "operating_entrypoints": [
+    "DBFS.Delete(path []*fs.URI) → getNavigator/getFileByPath → fileNavGroup → deleteFiles → n.Walk"
+  ],
+  "checked_alternative_paths": [
+    "단순 file 수가 아니라 map의 navigator 그룹 수가 목표 루프 길이임을 확인.",
+    "navigatorId는 파일시스템 enum만이 아니라 URI ID도 포함한다. 따라서 파일시스템 enum 4개를 그룹 상한으로 쓰지 않음.",
+    "삭제 capability가 my/trash에 한정되는 것, my의 사용자 ID 검증, trash의 To 경로를 함께 확인했다. 전체 URI ID를 두 canonical 값으로 제한하는 강제 조건을 확인하지 못함.",
+    "Walk의 limit/depth MaxInt는 바깥 map 길이 상한과 별개."
+  ],
+  "evidence_files": [
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/filemanager/fs/dbfs/manage.go",
+      "lines": [
+        827,
+        846
+      ],
+      "sha256": "f6858736ef5634772f276fb75be455b7a0c8d0faafe3fb842a6242e310caa41a",
+      "local_copy": "sources\\cloudreve__Cloudreve\\pkg\\filemanager\\fs\\dbfs\\manage.go",
+      "supports": "패킷 지정 반복문 및 지정 호출"
+    },
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/filemanager/fs/dbfs/manage.go",
+      "lines": [
+        330,
+        399
+      ],
+      "sha256": "f6858736ef5634772f276fb75be455b7a0c8d0faafe3fb842a6242e310caa41a",
+      "local_copy": "sources\\cloudreve__Cloudreve\\pkg\\filemanager\\fs\\dbfs\\manage.go",
+      "supports": "실제 map 생성 및 삭제 전달"
+    },
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/filemanager/fs/dbfs/dbfs.go",
+      "lines": [
+        718,
+        785
+      ],
+      "sha256": "38be446269da9e375f72ff8ca35937240f4d0049c389eaa58e1253470560d7eb",
+      "local_copy": "sources\\cloudreve__Cloudreve\\pkg\\filemanager\\fs\\dbfs\\dbfs.go",
+      "supports": "navigator cache 및 ID 포함 key"
+    },
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/filemanager/fs/dbfs/navigator.go",
+      "lines": [
+        110,
+        149
+      ],
+      "sha256": "915f03f6aaecc39c8e168be78be4554c5fabf24b7fcd81b1bc29d650c7bc8505",
+      "local_copy": "sources\\cloudreve__Cloudreve\\pkg\\filemanager\\fs\\dbfs\\navigator.go",
+      "supports": "파일시스템별 capability"
+    },
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/filemanager/fs/dbfs/my_navigator.go",
+      "lines": [
+        74,
+        87
+      ],
+      "sha256": "f9c89ec44a953500fd7a61826ee56acbd9110ed6a5df2bdf5c809910d56ecd90",
+      "local_copy": "sources\\cloudreve__Cloudreve\\pkg\\filemanager\\fs\\dbfs\\my_navigator.go",
+      "supports": "my ID 검증"
+    },
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/filemanager/fs/dbfs/trash_navigator.go",
+      "lines": [
+        72,
+        97
+      ],
+      "sha256": "b1d82159abd33da6a27222988de708c1cc0fc85105b36c8b09ae7636397bbaf0",
+      "local_copy": "sources\\cloudreve__Cloudreve\\pkg\\filemanager\\fs\\dbfs\\trash_navigator.go",
+      "supports": "trash 경로 처리"
+    },
+    {
+      "repository": "cloudreve/Cloudreve",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "path": "pkg/filemanager/fs/uri.go",
+      "lines": [
+        132,
+        141
+      ],
+      "sha256": "84925404716a06cdbd78d13169635d5287ca62b7ec3e7ee9a4aee1e736cb729a",
+      "local_copy": "sources\\cloudreve__Cloudreve\\pkg\\filemanager\\fs\\uri.go",
+      "supports": "URI ID 출처"
+    }
+  ],
+  "assumptions": [
+    "정상 운영 코드와 패킷의 고정 커밋만 사용; 테스트/mock은 출처·상한 근거에서 제외.",
+    "C3는 반복 목록 출처/길이에 적용하고, 지정 호출의 return/break 상한은 target_call_bound에 별도 기록."
+  ],
+  "target_call_bound": null,
+  "C1_structural_observation": null,
+  "limitations": [
+    "구조 분석만 수행했으며 앱·DB·테스트를 실행하지 않음. 실제 SQL 횟수나 최종 라벨은 판정하지 않음.",
+    "요청·경로 기반 그룹 출처에 대한 수치 상한 미입증. 파일시스템 종류 수나 내부 Walk 대상 파일 수를 바깥 루프 상한으로 대체하지 않았다."
+  ],
+  "target": {
+    "file": "pkg/filemanager/fs/dbfs/manage.go",
+    "loop_line": 830,
+    "call_line": 841,
+    "callee": "(dbfs.Navigator).Walk",
+    "expression": "n.Walk(ctx, files, intsets.MaxInt, intsets.MaxInt, func(targets []*File, level int) error { toBeDele…",
+    "column": 13
+  },
+  "search_evidence": [
+    "searches.jsonl",
+    "continuation_searches.jsonl"
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "model_identity": "unknown",
+  "review_session": "continuation_session.json"
+}

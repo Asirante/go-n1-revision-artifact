@@ -1,0 +1,20 @@
+{
+  "packet_id": "RV-090",
+  "created_utc": "2026-12-10T09:18:27.833958+00:00",
+  "call_identity": {
+    "packet_id": "RV-090",
+    "file": "services/housekeeping.go",
+    "loop_line": 119,
+    "call_line": 129,
+    "column": 14,
+    "callee": "(services.HousekeepingService).WarmUserProjectStatsCache",
+    "expression": "s.WarmUserProjectStatsCache(user)",
+    "call_kind": "static",
+    "purpose": "syntax identity only; no prior judgment or detector result"
+  },
+  "fixture": "N real active users each with100000 actual SQLite heartbeat rows (threshold unchanged); original runWarmProjectStatsCache loads users/counts and dispatches real worker. Real ProjectService/HeartbeatService/AliasService and repositories; wait for every downstream unique-project cache before closing trace. Count row assertion verifies100000*N; cold process caches.",
+  "instrumentation": "GORM actual Query/Row/Raw callbacks capture SQL,args,stack in atomic active window. Original services count coverage. Await actual async completion via real cache state; pure Time.T target attribution uses pinnedbody, surrounding SELECT excluded.",
+  "runs": "N1,5,20 twice independent processes; independent in-memoryDB",
+  "retry_policy": "one justified repair maximum",
+  "model_identity": "unknown"
+}

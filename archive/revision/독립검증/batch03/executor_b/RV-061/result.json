@@ -1,0 +1,197 @@
+{
+  "packet_id": "RV-061",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "Original MatchAllTags expandTags closure runs descendant SELECT per distinct leaf tag."
+  },
+  "C2": {
+    "value": true,
+    "basis": "Measured target bound argument vectors retained separately from surrounding SQL."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Variable input list/group source; no enforced normal B<20 established. N20 test is not a bound proof."
+  },
+  "C4": {
+    "basis": "Leaf-tag fixture only. Descendant expansion, overlap and recursion can alter read and duplicate counts.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "target_read_queries": 5
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "target_read_queries": 5
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:661.4,663.1 2 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:661.4,663.1 2 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:661.4,663.1 2 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:661.4,663.1 2 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "designated_call_containing_blocks": [
+          "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:661.4,663.1 2 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "designated_call_containing_blocks": [
+          "github.com/sysadminsmedia/homebox/backend/internal/data/repo/repo_entities.go:661.4,663.1 2 5"
+        ]
+      }
+    ],
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      }
+    ],
+    "loop_accounting": "For the selected nonrecursive/leaf/distinct-item fixture, raw designated loop body iterations I=N and designated calls C=N; original source blocks retained above. Loop header entry count is not substituted for body iterations. Async completion/other nested loops noted separately when applicable."
+  },
+  "proposed_label": "양성",
+  "not_final_study_label": true,
+  "repair_count": 0,
+  "limitations": [
+    "Leaf-tag fixture only. Descendant expansion, overlap and recursion can alter read and duplicate counts."
+  ],
+  "source_hashes": {
+    "target_sha256": "48953a8ae2ba4e913a790efc34392dddfb811d8721915a09d824e7950ec56b1d",
+    "expected": "48953a8ae2ba4e913a790efc34392dddfb811d8721915a09d824e7950ec56b1d",
+    "matches": true,
+    "harness_sha256": "8d2fe138a48c341ac54eab515a41dd70e1b537fe91a69cec840eeec51481548a"
+  },
+  "evidence_files": [
+    "RV-061/build.log",
+    "RV-061/build_command.json",
+    "RV-061/callsite.json",
+    "RV-061/executed_harness.go",
+    "RV-061/harness_design.json",
+    "RV-061/n1_r1.command.json",
+    "RV-061/n1_r1.cover",
+    "RV-061/n1_r1.log",
+    "RV-061/n1_r2.command.json",
+    "RV-061/n1_r2.cover",
+    "RV-061/n1_r2.log",
+    "RV-061/n20_r1.command.json",
+    "RV-061/n20_r1.cover",
+    "RV-061/n20_r1.log",
+    "RV-061/n20_r2.command.json",
+    "RV-061/n20_r2.cover",
+    "RV-061/n20_r2.log",
+    "RV-061/n5_r1.command.json",
+    "RV-061/n5_r1.cover",
+    "RV-061/n5_r1.log",
+    "RV-061/n5_r2.command.json",
+    "RV-061/n5_r2.cover",
+    "RV-061/n5_r2.log",
+    "RV-061/observations.json",
+    "RV-061/orchestration.log",
+    "RV-061/packet.json",
+    "RV-061/plan.json",
+    "RV-061/preflight.log",
+    "RV-061/preflight_command.json",
+    "RV-061/target_source.go"
+  ],
+  "command_log": {
+    "build": "RV-061/build_command.json",
+    "runs": [
+      "RV-061/n1_r1.command.json",
+      "RV-061/n1_r2.command.json",
+      "RV-061/n20_r1.command.json",
+      "RV-061/n20_r2.command.json",
+      "RV-061/n5_r1.command.json",
+      "RV-061/n5_r2.command.json"
+    ]
+  },
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "denominator_retained": true,
+  "blinding_log": "blinding_log.json",
+  "review_status": "pending independent evidence audit"
+}

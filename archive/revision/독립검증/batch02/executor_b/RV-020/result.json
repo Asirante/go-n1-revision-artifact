@@ -1,0 +1,103 @@
+{
+  "packet_id": "RV-020",
+  "status": "unresolved",
+  "C1": {
+    "value": "unresolved_execution",
+    "basis": "No accepted complete target sequence."
+  },
+  "C2": {
+    "value": "unresolved_execution",
+    "basis": "No accepted target database read sequence."
+  },
+  "C3": {
+    "value": true,
+    "basis": "Caller input/DB/HTTP-derived list variable; no source-enforced B<20 established. Execution size is not a bound proof."
+  },
+  "C4": {
+    "basis": "Backup loads integrations then reads per-integration aliases, matchers and extraction values; no target observation due setup failure.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "loop_and_target_blocks": [
+          "github.com/semaphoreui/semaphore/services/project/backup.go:253.2,256.35 4 0",
+          "github.com/semaphoreui/semaphore/services/project/backup.go:258.3,259.17 2 0"
+        ],
+        "static_serving_nonzero": [],
+        "first_loop_body_block": "github.com/semaphoreui/semaphore/services/project/backup.go:258.3,259.17 2 0"
+      }
+    ],
+    "C4_semantics": "Backup loads integrations then reads per-integration aliases, matchers and extraction values; no target observation due setup failure.",
+    "growth_checks": []
+  },
+  "proposed_label": "미확정",
+  "not_final_study_label": true,
+  "evidence_files": [
+    "RV-020/build.log",
+    "RV-020/build_command.json",
+    "RV-020/callsite.json",
+    "RV-020/executed_harness.go",
+    "RV-020/n1_r1.command.json",
+    "RV-020/n1_r1.cover",
+    "RV-020/n1_r1.log",
+    "RV-020/observations.json",
+    "RV-020/orchestration.log",
+    "RV-020/packet.json",
+    "RV-020/plan.json",
+    "RV-020/preflight_command.json",
+    "RV-020/repair.json",
+    "RV-020/target_source.go",
+    "RV-020/attempt1/build.log",
+    "RV-020/attempt1/build_command.json",
+    "RV-020/attempt1/harness.go",
+    "RV-020/attempt1/n1_r1.command.json",
+    "RV-020/attempt1/n1_r1.log",
+    "RV-020/attempt1/orchestration.log",
+    "RV-020/attempt1/preflight.log"
+  ],
+  "source_hashes": {
+    "target_sha256": "b75c4bb3302b60510bead84552f6af6560d922e6a0469e1ea1ae60bbb43f877c",
+    "expected": "b75c4bb3302b60510bead84552f6af6560d922e6a0469e1ea1ae60bbb43f877c",
+    "matches": true,
+    "harness_sha256": "7fd3014b6d7db635990e32c3c42f0ea906777b3811a5e8a9c04160776e580514"
+  },
+  "command_log": {
+    "build": "RV-020/build_command.json",
+    "runs": [
+      "RV-020/n1_r1.command.json",
+      "RV-020/attempt1/n1_r1.command.json"
+    ],
+    "setup_scripts": [
+      "amend28.py",
+      "finalize.py",
+      "plans.py",
+      "preflight.py",
+      "prepare.py",
+      "repair21.py",
+      "repair_cloud.py",
+      "repair_group2.py",
+      "runner_config.py",
+      "run_group1.py",
+      "run_group2.py",
+      "run_group3.py",
+      "run_harness.py",
+      "run_last.py",
+      "summarize.py",
+      "write_harnesses1.py",
+      "write_harnesses2.py"
+    ]
+  },
+  "limitations": [
+    "Initial zero SqlDb lacked dialect; sole repair used normal CreateDb(sqlite).",
+    "Repaired fresh SQLite migration failed disk I/O error1546 on workspace filesystem before target. No additional retry.",
+    "Next independent validation would require supported SQLite filesystem or isolated MySQL/Postgres with fresh protocol cycle."
+  ],
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "prohibited_exposure": null,
+  "source_integrity_manifest": "production_source_integrity.json",
+  "instrumentation_inventory": "added_instrumentation.json"
+}

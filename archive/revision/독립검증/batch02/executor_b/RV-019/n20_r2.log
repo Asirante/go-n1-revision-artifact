@@ -1,0 +1,13 @@
+=== RUN   TestBlindRV019
+WINDOW_START
+time="2026-12-10T18:09:46+09:00" level=info msg="[139Share-Debug] List called! Type: personal, DirID: root"
+HTTP POST /orchestration/personalCloud/catalog/v1.0/getDisk body={"catalogID":"root","catalogSortType":0,"commonAccountInfo":{"account":"test-account","accountType":1},"contentSortType":0,"endNumber":100,"filterType":0,"sortDirection":1,"startNumber":1}
+HTTP POST /orchestration/personalCloud/content/v1.0/updateContentInfo body={"commonAccountInfo":{"account":"test-account","accountType":1},"contentID":"20","contentName":"targetLMVl"}
+HTTP POST /orchestration/personalCloud/batchOprTask/v1.0/createBatchOprTask body={"createBatchOprTaskReq":{"actionType":201,"commonAccountInfo":{"account":"test-account","accountType":1},"taskInfo":{"catalogInfoList":null,"contentInfoList":["20"],"newCatalogID":""},"taskType":2}}
+HTTP POST /orchestration/personalCloud/uploadAndDownload/v1.0/pcUploadFileRequest body={"commonAccountInfo":{"account":"test-account","accountType":1},"fileCount":1,"manualRename":2,"newCatalogName":"","operation":0,"parentCatalogID":"root","totalSize":0,"uploadContentList":[{"contentName":"target","contentSize":0}]}
+HTTP POST /upload body=x
+WINDOW_END
+{"N":20,"delete_requests":1,"distinct_target_read_args":0,"event":"summary","raw_loop_iterations":20,"rename_requests":1,"target_calls":1,"target_read_queries":0,"upload_requests":1}
+--- PASS: TestBlindRV019 (0.01s)
+PASS
+coverage: 11.4% of statements

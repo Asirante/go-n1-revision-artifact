@@ -1,0 +1,161 @@
+{
+  "packet_id": "RV-044",
+  "status": "execution_complete",
+  "blinded": false,
+  "human_expert_review": false,
+  "proposed_label": "반복쓰기",
+  "criterion_basis": "Project.GetData loads project row; Project.Publish updates same project.id after SetRun. Same-row read/modify/write operational definition applies.",
+  "runs": [
+    {
+      "N": 1,
+      "repetition": 1,
+      "exit": 0,
+      "log": "n1_r1.log",
+      "coverage": "n1_r1.cover",
+      "q": 1,
+      "d": 1,
+      "target_blocks": [
+        "github.com/zhenorzz/goploy/cmd/server/task/deploy/deploy.go:110.3,111.1 2 1"
+      ],
+      "log_sha256": "e686dd58dce244cdd02706506d3bd8d54e5d289430a841a49154d25ee89c24c5",
+      "argument_vectors": [
+        "[1]"
+      ]
+    },
+    {
+      "N": 1,
+      "repetition": 2,
+      "exit": 0,
+      "log": "n1_r2.log",
+      "coverage": "n1_r2.cover",
+      "q": 1,
+      "d": 1,
+      "target_blocks": [
+        "github.com/zhenorzz/goploy/cmd/server/task/deploy/deploy.go:110.3,111.1 2 1"
+      ],
+      "log_sha256": "78f804373954e31fe4eba6bafa5c94c2a922bd9457b288db7896b6063821a5fa",
+      "argument_vectors": [
+        "[1]"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 1,
+      "exit": 0,
+      "log": "n5_r1.log",
+      "coverage": "n5_r1.cover",
+      "q": 5,
+      "d": 5,
+      "target_blocks": [
+        "github.com/zhenorzz/goploy/cmd/server/task/deploy/deploy.go:110.3,111.1 2 5"
+      ],
+      "log_sha256": "67ac5f9debb822c90c8909a43f3e8d51e381ab946ec67495b9c66ba2d544f685",
+      "argument_vectors": [
+        "[1]",
+        "[2]",
+        "[3]",
+        "[4]",
+        "[5]"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 2,
+      "exit": 0,
+      "log": "n5_r2.log",
+      "coverage": "n5_r2.cover",
+      "q": 5,
+      "d": 5,
+      "target_blocks": [
+        "github.com/zhenorzz/goploy/cmd/server/task/deploy/deploy.go:110.3,111.1 2 5"
+      ],
+      "log_sha256": "4a911f71c46cb27dd495eadad04dd553c8ec111ecb418daef2b3012bcf70d8bd",
+      "argument_vectors": [
+        "[1]",
+        "[2]",
+        "[3]",
+        "[4]",
+        "[5]"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 1,
+      "exit": 0,
+      "log": "n20_r1.log",
+      "coverage": "n20_r1.cover",
+      "q": 20,
+      "d": 20,
+      "target_blocks": [
+        "github.com/zhenorzz/goploy/cmd/server/task/deploy/deploy.go:110.3,111.1 2 20"
+      ],
+      "log_sha256": "713bb82d8144c2012707aa526ae9c2b30664fc18637f23bbcc744b3b61943758",
+      "argument_vectors": [
+        "[1]",
+        "[2]",
+        "[3]",
+        "[4]",
+        "[5]",
+        "[6]",
+        "[7]",
+        "[8]",
+        "[9]",
+        "[10]",
+        "[11]",
+        "[12]",
+        "[13]",
+        "[14]",
+        "[15]",
+        "[16]",
+        "[17]",
+        "[18]",
+        "[19]",
+        "[20]"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 2,
+      "exit": 0,
+      "log": "n20_r2.log",
+      "coverage": "n20_r2.cover",
+      "q": 20,
+      "d": 20,
+      "target_blocks": [
+        "github.com/zhenorzz/goploy/cmd/server/task/deploy/deploy.go:110.3,111.1 2 20"
+      ],
+      "log_sha256": "9683eeb684242c2efbc8689e39b3dc4bb99df2bd1c7686d06f7a59115bf51452",
+      "argument_vectors": [
+        "[1]",
+        "[2]",
+        "[3]",
+        "[4]",
+        "[5]",
+        "[6]",
+        "[7]",
+        "[8]",
+        "[9]",
+        "[10]",
+        "[11]",
+        "[12]",
+        "[13]",
+        "[14]",
+        "[15]",
+        "[16]",
+        "[17]",
+        "[18]",
+        "[19]",
+        "[20]"
+      ]
+    }
+  ],
+  "production_go_unchanged": true,
+  "source_integrity": "source_integrity.json",
+  "followup_plan": "plan.json",
+  "C3": "DB project_task list; no enforced B<20",
+  "limitations": [
+    "Queued deployment tasks never executed; observation covers actual cronTask database and enqueue path.",
+    "RMW reclassification is operational interpretation, not automatically original AI inference error."
+  ],
+  "final_reference_label": null
+}

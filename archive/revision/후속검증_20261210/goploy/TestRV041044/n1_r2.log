@@ -1,0 +1,274 @@
+=== RUN   TestRV041044
+    rv_followup_test.go:9: SQL query="SELECT id, project_id, commit, date FROM `project_task` WHERE date <= ? AND is_run = ? AND state = ?" args=[2026-12-10 21:08:51 0 1] STACK=goroutine 6 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.rvStmt.Query({{0xc71868, 0x209ef87fa540}, {0x209ef887e2a0, 0x64}, {{0xc6e3a8, 0xcf9520}, 0x209ef8a438c8, 0x209ef894cc48}}, {0x209ef8c8f530, 0x3, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/rv_followup_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xc71600, 0xcf9520}, {0xc71670, 0x209ef8888280}, {0x209ef8c80180, 0x3, 0x3?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xc71600, 0xcf9520}, {0xc70c68, 0x209ef8c8f290}, 0x209ef88882c0, {0x209ef8c8f500, 0x3, 0x3})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x19ef8c84f01?, {0xc71600, 0xcf9520}, {0x0, 0x0}, 0x209ef8c80100, 0x209ef8c85020, {0x209ef887e2a0, 0x64}, {0x209ef8c8f500, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0x209ef88b4b60, {0xc71600, 0xcf9520}, {0x209ef887e2a0, 0x64}, {0x209ef8c8f500, 0x3, 0x3}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x20?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x0?, 0x209ef8820e18)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0x209ef8820ec0?, {0xc71600?, 0xcf9520?}, {0x209ef887e2a0?, 0xc60a10?}, {0x209ef8c8f500?, 0x3?, 0x209ef8c8f500?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).Query(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1760
+        github.com/Masterminds/squirrel.QueryWith({0x7657293d8a10, 0x209ef8c84f20}, {0xc6ec28?, 0x209ef8c4e140?})
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/squirrel.go:116 +0x5d
+        github.com/Masterminds/squirrel.(*selectData).Query(0x209ef8c4e140?)
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/select.go:40 +0xa5
+        github.com/Masterminds/squirrel.SelectBuilder.Query({{0xc72900, 0x209ef8956690}})
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/select.go:203 +0x190
+        github.com/zhenorzz/goploy/internal/model.ProjectTask.GetNotRunListLTDate({0x0, 0x0, 0x0, {0x0, 0x0}, {0x0, 0x0}, {0x0, 0x0}, 0x0, ...}, ...)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/internal/model/project_task.go:116 +0x339
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.cronTask()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/deploy.go:105 +0x98
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.TestRV041044(0x209ef8a438c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/rv_followup_test.go:15 +0x81a
+        testing.tRunner(0x209ef8a438c8, 0xc72fd0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:9: SQL query="SELECT \n\t\t\tid, \n\t\t\tnamespace_id, \n\t\t\tname, \n\t\t\trepo_type, \n\t\t\turl, \n\t\t\tlabel, \n\t\t\tpath, \n\t\t\tenvironment, \n\t\t\tbranch, \n\t\t\tsymlink_path, \n\t\t\tsymlink_backup_number, \n\t\t\treview, \n\t\t\treview_url,\n\t\t\tscript, \n\t\t\ttransfer_type, \n\t\t\ttransfer_option, \n\t\t\tdeploy_server_mode, \n\t\t\tauto_deploy, \n\t\t\tdeploy_state, \n\t\t\tnotify_type, \n\t\t\tnotify_target, \n\t\t\tproject.\n\t\t\tlast_publish_token, \n\t\t\tinsert_time, \n\t\t\tupdate_time FROM `project` WHERE id = ?" args=[1] STACK=goroutine 6 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.rvStmt.Query({{0xc71868, 0x209ef87faaf8}, {0x209ef8920000, 0x1b0}, {{0xc6e3a8, 0xcf9520}, 0x209ef8a438c8, 0x209ef894cc48}}, {0x209ef8c851c0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/rv_followup_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xc71600, 0xcf9520}, {0xc71670, 0x209ef8888380}, {0x209ef8c8f680, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xc71600, 0xcf9520}, {0xc70c68, 0x209ef8c8f290}, 0x209ef88883c0, {0x209ef8c851a0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x421f01?, {0xc71600, 0xcf9520}, {0x0, 0x0}, 0x209ef8c80100, 0x209ef8c851b0, {0x209ef8920000, 0x1b0}, {0x209ef8c851a0, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0x209ef88b4b60, {0xc71600, 0xcf9520}, {0x209ef8920000, 0x1b0}, {0x209ef8c851a0, 0x1, 0x1}, 0x1?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0xb0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x209ef8c85150?, 0x209ef8820d80)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0x1?, {0xc71600?, 0xcf9520?}, {0x209ef8920000?, 0x0?}, {0x209ef8c851a0?, 0x0?, 0x209ef8c851a0?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1847
+        database/sql.(*DB).QueryRow(0x209ef8c4e500?, {0x209ef8920000?, 0x48b085?}, {0x209ef8c851a0?, 0x1?, 0x209ef8c851a0?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1861 +0x45
+        github.com/Masterminds/squirrel.(*stdsqlCtxRunner).QueryRow(0x209ef8c4e500?, {0x209ef8920000?, 0x209ef8820ee0?}, {0x209ef8c851a0?, 0xc17020?, 0xbb8368?})
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/squirrel_ctx.go:64 +0x25
+        github.com/Masterminds/squirrel.QueryRowWith({0x7657293d8bf0, 0x209ef8c85100}, {0xc6ec28?, 0x209ef8c4e500?})
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/squirrel.go:122 +0x58
+        github.com/Masterminds/squirrel.(*selectData).QueryRow(0x209ef8c4e500?)
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/select.go:51 +0x130
+        github.com/Masterminds/squirrel.SelectBuilder.QueryRow({{0xc72900, 0x209ef8956a10}})
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/select.go:209 +0x190
+        github.com/zhenorzz/goploy/internal/model.Project.GetData({0x1, 0x0, 0x0, {0x0, 0x0}, {0x0, 0x0}, {0x0, 0x0}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/internal/model/project.go:516 +0x2d4
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.cronTask()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/deploy.go:110 +0x2bb
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.TestRV041044(0x209ef8a438c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/rv_followup_test.go:15 +0x81a
+        testing.tRunner(0x209ef8a438c8, 0xc72fd0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:10: WRITE query="UPDATE `project_task` SET is_run = ? WHERE id = ?" args=[1 1] STACK=goroutine 6 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.rvStmt.Exec({{0xc71868, 0x209ef87fb1a0}, {0x209ef8c69940, 0x31}, {{0xc6e3a8, 0xcf9520}, 0x209ef8a438c8, 0x209ef894cc48}}, {0x209ef8c02300, 0x2, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/rv_followup_test.go:10 +0x65
+        database/sql.ctxDriverStmtExec({0xc71600, 0xcf9520}, {0xc71670, 0x209ef8888700}, {0x209ef880c230, 0x2, 0x2?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:77 +0x18a
+        database/sql.resultFromStatement({0xc71600, 0xcf9520}, {0xc70c68, 0x209ef8c8f290}, 0x209ef8820b48, {0x209ef8c022e0, 0x2, 0x2})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2685 +0x125
+        database/sql.(*DB).execDC(0x1?, {0xc71600, 0xcf9520}, 0x209ef8c80100, 0x209ef8c8fa10?, {0x209ef8c69940, 0x31}, {0x209ef8c022e0, 0x2, 0x2})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1737 +0x3c5
+        database/sql.(*DB).exec(0x209ef88b4b60, {0xc71600, 0xcf9520}, {0x209ef8c69940, 0x31}, {0x209ef8c022e0, 0x2, 0x2}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1698 +0xcf
+        database/sql.(*DB).ExecContext.func1(0x40?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1677 +0x4f
+        database/sql.(*DB).retry(0x0?, 0x209ef8820de8)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).ExecContext(0x0?, {0xc71600?, 0xcf9520?}, {0x209ef8c69940?, 0x209ef8c85330?}, {0x209ef8c022e0?, 0x209ef8c022c0?, 0x209ef8c022e0?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1676 +0x9b
+        database/sql.(*DB).Exec(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1690
+        github.com/Masterminds/squirrel.ExecWith({0x76572935d400, 0x209ef8c852b0}, {0xc6ebe8?, 0x209ef8b93d40?})
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/squirrel.go:107 +0x62
+        github.com/Masterminds/squirrel.(*updateData).Exec(0x209ef8b93d40?)
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/update.go:35 +0xab
+        github.com/Masterminds/squirrel.UpdateBuilder.Exec({{0xc72900, 0x209ef8956e00}})
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/update.go:161 +0x165
+        github.com/zhenorzz/goploy/internal/model.ProjectTask.SetRun({0x1, 0x1, 0x0, {0x0, 0x0}, {0x209ef8c82200, 0x7}, {0x209ef88de1e0, 0x13}, 0x0, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/internal/model/project_task.go:162 +0x2a5
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.cronTask()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/deploy.go:117 +0x489
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.TestRV041044(0x209ef8a438c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/rv_followup_test.go:15 +0x81a
+        testing.tRunner(0x209ef8a438c8, 0xc72fd0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:9: SQL query="SELECT \n\t\t\tproject_server.id, \n\t\t\tproject_id, \n\t\t\tserver_id, \n\t\t\tserver.name, \n\t\t\tserver.os, \n\t\t\tserver.ip, \n\t\t\tserver.port, \n\t\t\tserver.owner, \n\t\t\tserver.password, \n\t\t\tserver.path, \n\t\t\tserver.jump_ip, \n\t\t\tserver.jump_port, \n\t\t\tserver.jump_owner, \n\t\t\tserver.jump_password, \n\t\t\tserver.jump_path, \n\t\t\tserver.description,\n\t\t\tproject_server.insert_time, \n\t\t\tproject_server.update_time FROM `project_server` LEFT JOIN `server` ON project_server.server_id = server.id WHERE project_id = ?" args=[1] STACK=goroutine 6 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.rvStmt.Query({{0xc71868, 0x209ef87fb608}, {0x209ef8ba2200, 0x1e1}, {{0xc6e3a8, 0xcf9520}, 0x209ef8a438c8, 0x209ef894cc48}}, {0x209ef8c85540, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/rv_followup_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xc71600, 0xcf9520}, {0xc71670, 0x209ef8888740}, {0x209ef8c8fb60, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xc71600, 0xcf9520}, {0xc70c68, 0x209ef8c8f290}, 0x209ef8888780, {0x209ef8c85520, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1010000000001?, {0xc71600, 0xcf9520}, {0x0, 0x0}, 0x209ef8c80100, 0x209ef8c85530, {0x209ef8ba2200, 0x1e1}, {0x209ef8c85520, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0x209ef88b4b60, {0xc71600, 0xcf9520}, {0x209ef8ba2200, 0x1e1}, {0x209ef8c85520, 0x1, 0x1}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x20?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x0?, 0x209ef8820d28)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0x209ef8820dd0?, {0xc71600?, 0xcf9520?}, {0x209ef8ba2200?, 0xc60a10?}, {0x209ef8c85520?, 0x1?, 0x209ef8c85520?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).Query(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1760
+        github.com/Masterminds/squirrel.QueryWith({0x7657293d8a10, 0x209ef8c85470}, {0xc6ec28?, 0x209ef8c4eb40?})
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/squirrel.go:116 +0x5d
+        github.com/Masterminds/squirrel.(*selectData).Query(0x209ef8c4eb40?)
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/select.go:40 +0xa5
+        github.com/Masterminds/squirrel.SelectBuilder.Query({{0xc72900, 0x209ef8957260}})
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/select.go:203 +0x190
+        github.com/zhenorzz/goploy/internal/model.ProjectServer.GetBindServerListByProjectID({0x0, 0x1, 0x0, 0x0, {0x0, 0x0, 0x0, {0x0, 0x0}, {0x0, ...}, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/internal/model/project_server.go:56 +0x2ed
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.cronTask()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/deploy.go:122 +0x553
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.TestRV041044(0x209ef8a438c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/rv_followup_test.go:15 +0x81a
+        testing.tRunner(0x209ef8a438c8, 0xc72fd0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:9: SQL query="SELECT id, account, password, name, contact, super_manager, state, insert_time, update_time FROM `user` WHERE id = ?" args=[1] STACK=goroutine 6 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.rvStmt.Query({{0xc71868, 0x209ef87fbb78}, {0x209ef8884280, 0x74}, {{0xc6e3a8, 0xcf9520}, 0x209ef8a438c8, 0x209ef894cc48}}, {0x209ef8c856e0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/rv_followup_test.go:9 +0x65
+        database/sql.ctxDriverStmtQuery({0xc71600, 0xcf9520}, {0xc71670, 0x209ef88887c0}, {0x209ef8c8fc80, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0xc71600, 0xcf9520}, {0xc70c68, 0x209ef8c8f290}, 0x209ef8888800, {0x209ef8c856c0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1?, {0xc71600, 0xcf9520}, {0x0, 0x0}, 0x209ef8c80100, 0x209ef8c856d0, {0x209ef8884280, 0x74}, {0x209ef8c856c0, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0x209ef88b4b60, {0xc71600, 0xcf9520}, {0x209ef8884280, 0x74}, {0x209ef8c856c0, 0x1, 0x1}, 0x1?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x74?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x209ef8c85670?, 0x209ef8820e18)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0x1?, {0xc71600?, 0xcf9520?}, {0x209ef8884280?, 0x0?}, {0x209ef8c856c0?, 0x0?, 0x209ef8c856c0?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1847
+        database/sql.(*DB).QueryRow(0x209ef8c4ef00?, {0x209ef8884280?, 0x48af9a?}, {0x209ef8c856c0?, 0x1?, 0x209ef8c856c0?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1861 +0x45
+        github.com/Masterminds/squirrel.(*stdsqlCtxRunner).QueryRow(0x209ef8c4ef00?, {0x209ef8884280?, 0x209ef8820f78?}, {0x209ef8c856c0?, 0xc17020?, 0xbb8368?})
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/squirrel_ctx.go:64 +0x25
+        github.com/Masterminds/squirrel.QueryRowWith({0x7657293d8bf0, 0x209ef8c85620}, {0xc6ec28?, 0x209ef8c4ef00?})
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/squirrel.go:122 +0x58
+        github.com/Masterminds/squirrel.(*selectData).QueryRow(0x209ef8c4ef00?)
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/select.go:51 +0x130
+        github.com/Masterminds/squirrel.SelectBuilder.QueryRow({{0xc72900, 0x209ef8957650}})
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/select.go:209 +0x190
+        github.com/zhenorzz/goploy/internal/model.User.GetData({0x1, {0x0, 0x0}, {0x0, 0x0}, {{0x0, 0x0}, 0x0}, {0x0, 0x0}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/internal/model/user.go:51 +0x2a5
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.cronTask()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/deploy.go:129 +0x6c5
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.TestRV041044(0x209ef8a438c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/rv_followup_test.go:15 +0x81a
+        testing.tRunner(0x209ef8a438c8, 0xc72fd0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:10: WRITE query="UPDATE `project` SET deploy_state = ?, last_publish_token = ?, publisher_id = ?, publisher_name = ? WHERE id = ?" args=[1 0c403df7-ffa3-4a4a-a72b-4bb91e7f0da7 1 超管 1] STACK=goroutine 6 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.rvStmt.Exec({{0xc71868, 0x209ef89c2210}, {0x209ef887e380, 0x70}, {{0xc6e3a8, 0xcf9520}, 0x209ef8a438c8, 0x209ef894cc48}}, {0x209ef880c370, 0x5, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/rv_followup_test.go:10 +0x65
+        database/sql.ctxDriverStmtExec({0xc71600, 0xcf9520}, {0xc71670, 0x209ef8888900}, {0x209ef8936340, 0x5, 0x5?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:77 +0x18a
+        database/sql.resultFromStatement({0xc71600, 0xcf9520}, {0xc70c68, 0x209ef8c8f290}, 0x209ef8820b40, {0x209ef8c80280, 0x5, 0x8})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2685 +0x125
+        database/sql.(*DB).execDC(0x1?, {0xc71600, 0xcf9520}, 0x209ef8c80100, 0x765772282d60?, {0x209ef887e380, 0x70}, {0x209ef8c80280, 0x5, 0x8})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1737 +0x3c5
+        database/sql.(*DB).exec(0x209ef88b4b60, {0xc71600, 0xcf9520}, {0x209ef887e380, 0x70}, {0x209ef8c80280, 0x5, 0x8}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1698 +0xcf
+        database/sql.(*DB).ExecContext.func1(0x80?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1677 +0x4f
+        database/sql.(*DB).retry(0xc5bba8?, 0x209ef8820de0)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).ExecContext(0x48af9a?, {0xc71600?, 0xcf9520?}, {0x209ef887e380?, 0x209ef8c85960?}, {0x209ef8c80280?, 0x209ef8c80260?, 0x209ef8c80280?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1676 +0x9b
+        database/sql.(*DB).Exec(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1690
+        github.com/Masterminds/squirrel.ExecWith({0x76572935d400, 0x209ef8c85880}, {0xc6ebe8?, 0x209ef89360d0?})
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/squirrel.go:107 +0x62
+        github.com/Masterminds/squirrel.(*updateData).Exec(0x209ef89360d0?)
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/update.go:35 +0xab
+        github.com/Masterminds/squirrel.UpdateBuilder.Exec({{0xc72900, 0x209ef888a2a0}})
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/update.go:161 +0x165
+        github.com/zhenorzz/goploy/internal/model.Project.Publish({0x1, 0x0, 0x0, {0x209ef8c822eb, 0x3}, {0x209ef8c82390, 0xb}, {0x209ef88d2210, 0x22}, {0x0, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/internal/model/project.go:232 +0x3fd
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.cronTask()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/deploy.go:139 +0x96e
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.TestRV041044(0x209ef8a438c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/rv_followup_test.go:15 +0x81a
+        testing.tRunner(0x209ef8a438c8, 0xc72fd0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:10: WRITE query="INSERT INTO `publish_trace` (token,project_id,project_name,detail,state,publisher_id,publisher_name,type,ext,insert_time) VALUES (?,?,?,?,?,?,?,?,?,?)" args=[0c403df7-ffa3-4a4a-a72b-4bb91e7f0da7 1 project0001  1 1 超管 0 {"script":{"afterPull":{"mode":"","content":""},"afterDeploy":{"mode":"","content":"","scriptNames":null},"deployFinish":{"mode":"","content":""},"customVariables":null}} 20261210210851] STACK=goroutine 6 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.rvStmt.Exec({{0xc71868, 0x209ef89c2708}, {0x209ef88d4140, 0x96}, {{0xc6e3a8, 0xcf9520}, 0x209ef8a438c8, 0x209ef894cc48}}, {0x209ef8c46b40, 0xa, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/rv_followup_test.go:10 +0x65
+        database/sql.ctxDriverStmtExec({0xc71600, 0xcf9520}, {0xc71670, 0x209ef8888ac0}, {0x209ef88a8000, 0xa, 0xa?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:77 +0x18a
+        database/sql.resultFromStatement({0xc71600, 0xcf9520}, {0xc70c68, 0x209ef8c8f290}, 0x209ef8820988, {0x209ef87e4200, 0xa, 0x10})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2685 +0x125
+        database/sql.(*DB).execDC(0x209ef88de401?, {0xc71600, 0xcf9520}, 0x209ef8c80100, 0x439f05?, {0x209ef88d4140, 0x96}, {0x209ef87e4200, 0xa, 0x10})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1737 +0x3c5
+        database/sql.(*DB).exec(0x209ef88b4b60, {0xc71600, 0xcf9520}, {0x209ef88d4140, 0x96}, {0x209ef87e4200, 0xa, 0x10}, 0xd9?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1698 +0xcf
+        database/sql.(*DB).ExecContext.func1(0xc8?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1677 +0x4f
+        database/sql.(*DB).retry(0xc5bcf8?, 0x209ef8820c28)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).ExecContext(0x48af9a?, {0xc71600?, 0xcf9520?}, {0x209ef88d4140?, 0xa?}, {0x209ef87e4200?, 0xc5bcf8?, 0x209ef87e4200?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1676 +0x9b
+        database/sql.(*DB).Exec(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1690
+        github.com/Masterminds/squirrel.ExecWith({0x76572935d400, 0x209ef8c85b40}, {0xc6ec48?, 0x209ef8868180?})
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/squirrel.go:107 +0x62
+        github.com/Masterminds/squirrel.(*insertData).Exec(0x209ef8868180?)
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/insert.go:32 +0xab
+        github.com/Masterminds/squirrel.InsertBuilder.Exec({{0xc72900, 0x209ef888a700}})
+        	/home/researcher/go/pkg/mod/github.com/!masterminds/squirrel@v1.4.0/insert.go:191 +0x147
+        github.com/zhenorzz/goploy/internal/model.PublishTrace.AddRow({0x0, {0x209ef88d2300, 0x24}, 0x0, 0x1, {0x209ef8c82390, 0xb}, {0x0, 0x0}, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/internal/model/publish_trace.go:332 +0x630
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.AddTask({{0x1, {0x209ef8c826eb, 0x5}, {0x209ef8c69a40, 0x3c}, {{0x0, 0x0}, 0x0}, {0x209ef8c82700, 0x6}, ...}, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/deploy.go:184 +0x5f1
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.cronTask()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/deploy.go:145 +0xbdb
+        github.com/zhenorzz/goploy/cmd/server/task/deploy.TestRV041044(0x209ef8a438c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/후속검증_20261210/goploy/copy/cmd/server/task/deploy/rv_followup_test.go:15 +0x81a
+        testing.tRunner(0x209ef8a438c8, 0xc72fd0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_followup_test.go:15: OBS N=1 queued=1 marked_run=1 worker_started=false
+--- PASS: TestRV041044 (0.16s)
+PASS
+coverage: 4.5% of statements in github.com/zhenorzz/goploy/cmd/server/task/deploy, github.com/zhenorzz/goploy/internal/model

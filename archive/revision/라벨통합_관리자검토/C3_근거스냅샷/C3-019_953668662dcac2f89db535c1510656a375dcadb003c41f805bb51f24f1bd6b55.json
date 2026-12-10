@@ -1,0 +1,105 @@
+{
+  "C3": "O",
+  "proven_bound": null,
+  "exclusion_kind": null,
+  "bound_scope": "Project-key list in ScheduleExporter.load; query-local bound recorded separately",
+  "variable_source": "ProjectExporter.load obtains persisted projects through GetAllProjects and appends them to ValueMap. ScheduleExporter iterates the loaded project keys. SQL GetAllProjects has LIMIT200, which is not B<20.",
+  "operating_entrypoints": [
+    "ExporterChain.Load orders dependencies and calls ProjectExporter.load and ScheduleExporter.load; getLoadedKeysInt reads Project ValueMap."
+  ],
+  "checked_alternative_paths": [
+    "Searched production GetAllProjects implementations: the pinned SqlDb implementation limits each fetch to200.",
+    "ValueMap/ExporterChain conversion preserves project-key cardinality. Load does not itself clear prior values, so the query-local200 is not asserted as a universal accumulated-state bound.",
+    "Fixed exporter type names do not bound the number of project instances."
+  ],
+  "assumptions": [
+    "DB rows are the variable source; no need to assume unlimited rows to reject a small-bound exclusion."
+  ],
+  "C1_structural_observation": "Target is the store schedule-read operation for each project; no new runtime measurements.",
+  "limitations": [
+    "Generic Store/custom exporter implementations and repeated Load state are not given an invented total bound.",
+    "C3 supplement only: not a new execution sample, not an AI-error-rate denominator addition, and not a final N+1/reference label."
+  ],
+  "packet_id": "C3-019",
+  "repository": "semaphoreui/semaphore",
+  "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+  "target": {
+    "file": "services/export/Schedule.go",
+    "loop_line": 20,
+    "call_line": 21,
+    "callee": "(db.ScheduleManager).GetProjectSchedules",
+    "expression": "store.GetProjectSchedules(proj, true, true)"
+  },
+  "evidence_files": [
+    {
+      "repository": "semaphoreui/semaphore",
+      "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+      "path": "services/export/Schedule.go",
+      "line_start": 20,
+      "line_end": 21,
+      "sha256": "67cd4e6933dd6e24f7a89a55c7a802bcad0dd947ae709c76d9605995f466a064",
+      "snapshot": "sources/C3-019/services/export/Schedule.go"
+    },
+    {
+      "repository": "semaphoreui/semaphore",
+      "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+      "path": "services/export/Project.go",
+      "line_start": 9,
+      "line_end": 17,
+      "sha256": "4661d49f300fece8ce12c84e57db8cf86d29f16cbe1683e7717218843444581a",
+      "snapshot": "sources/C3-019/services/export/Project.go"
+    },
+    {
+      "repository": "semaphoreui/semaphore",
+      "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+      "path": "services/export/Exporter.go",
+      "line_start": 197,
+      "line_end": 234,
+      "sha256": "952684d4b7429ae2ec2a0e78f48edc724a22c484758a27b82f230753a92a6f8e",
+      "snapshot": "sources/C3-019/services/export/Exporter.go"
+    },
+    {
+      "repository": "semaphoreui/semaphore",
+      "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+      "path": "services/export/Exporter.go",
+      "line_start": 324,
+      "line_end": 354,
+      "sha256": "952684d4b7429ae2ec2a0e78f48edc724a22c484758a27b82f230753a92a6f8e",
+      "snapshot": "sources/C3-019/services/export/Exporter.go"
+    },
+    {
+      "repository": "semaphoreui/semaphore",
+      "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+      "path": "services/export/Exporter.go",
+      "line_start": 474,
+      "line_end": 502,
+      "sha256": "952684d4b7429ae2ec2a0e78f48edc724a22c484758a27b82f230753a92a6f8e",
+      "snapshot": "sources/C3-019/services/export/Exporter.go"
+    },
+    {
+      "repository": "semaphoreui/semaphore",
+      "commit": "a74639670a106d6a832f778b0a0798602602c9c4",
+      "path": "db/sql/project.go",
+      "line_start": 26,
+      "line_end": 39,
+      "sha256": "92f6d2eadfe1bf7fb9761408cdbc4c62db63af79f7c5416eeb7bf82d8a60c9d0",
+      "snapshot": "sources/C3-019/db/sql/project.go"
+    }
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "execution_performed": false,
+  "model_identity": "unknown",
+  "created_at": "2026-12-10T10:46:30.142205+00:00",
+  "search_evidence": [
+    "C3-019/search_193348824019.json",
+    "C3-019/search_194039226806.json",
+    "C3-019/search_194113425721.json"
+  ],
+  "observed_scoped_bounds": [
+    {
+      "bound": 200,
+      "scope": "one SqlDb.GetAllProjects fetch; not proven for arbitrary accumulated ExporterChain state"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "different_row_facts": "Admin/comment rows are separate entities and are not the row returned by this target query.",
+  "packet_id": "RV-029",
+  "read_templates": [
+    {
+      "branches": "Find-or-create lock/cache semantics preserved. Observed distinct admin IDs with one comment use absent/create path; downstream initial status processing retained.",
+      "same_iteration_write": "Absent key creates same notification identity inside FindCreateNotify. Present key returns existing row without target insertion; caller then NotifySetInitial updates that same notification's status in the same admin iteration.",
+      "table_key": "notifies, user_id AND comment_id"
+    }
+  ],
+  "source_refs": [
+    "batch02 Artalk internal/dao/query_find.go:184",
+    "internal/dao/query_find_create.go:86",
+    "internal/dao/query_new.go:109",
+    "internal/notify_pusher/email.go:30"
+  ]
+}

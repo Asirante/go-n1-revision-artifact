@@ -1,0 +1,176 @@
+{
+  "packet_id": "RV-055",
+  "method": "Group actual target READ events by whitespace-normalized emitted SQL, preserving placeholders and SQL literal offsets. Distinctness uses actual serialized argument vectors separately within each template/run. No reruns or synthetic queries.",
+  "runs": [
+    {
+      "N": 1,
+      "rep": 1,
+      "file": "n1_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `owner`, `name`, `created_time`, `update_time`, `display_name`, `products`, `product_infos`, `user`, `payment`, `price`, `currency`, `state`, `message`, `coupon_name`, `coupon_discount` FROM `order` WHERE `name` IN (?) AND `owner`=?",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[\"order\",\"org0\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 1,
+      "rep": 2,
+      "file": "n1_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `owner`, `name`, `created_time`, `update_time`, `display_name`, `products`, `product_infos`, `user`, `payment`, `price`, `currency`, `state`, `message`, `coupon_name`, `coupon_discount` FROM `order` WHERE `name` IN (?) AND `owner`=?",
+          "q": 1,
+          "d": 1,
+          "argument_vectors": [
+            "[\"order\",\"org0\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "rep": 1,
+      "file": "n20_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `owner`, `name`, `created_time`, `update_time`, `display_name`, `products`, `product_infos`, `user`, `payment`, `price`, `currency`, `state`, `message`, `coupon_name`, `coupon_discount` FROM `order` WHERE `name` IN (?) AND `owner`=?",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[\"order\",\"org0\"]",
+            "[\"order\",\"org1\"]",
+            "[\"order\",\"org10\"]",
+            "[\"order\",\"org11\"]",
+            "[\"order\",\"org12\"]",
+            "[\"order\",\"org13\"]",
+            "[\"order\",\"org14\"]",
+            "[\"order\",\"org15\"]",
+            "[\"order\",\"org16\"]",
+            "[\"order\",\"org17\"]",
+            "[\"order\",\"org18\"]",
+            "[\"order\",\"org19\"]",
+            "[\"order\",\"org2\"]",
+            "[\"order\",\"org3\"]",
+            "[\"order\",\"org4\"]",
+            "[\"order\",\"org5\"]",
+            "[\"order\",\"org6\"]",
+            "[\"order\",\"org7\"]",
+            "[\"order\",\"org8\"]",
+            "[\"order\",\"org9\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 20,
+      "rep": 2,
+      "file": "n20_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `owner`, `name`, `created_time`, `update_time`, `display_name`, `products`, `product_infos`, `user`, `payment`, `price`, `currency`, `state`, `message`, `coupon_name`, `coupon_discount` FROM `order` WHERE `name` IN (?) AND `owner`=?",
+          "q": 20,
+          "d": 20,
+          "argument_vectors": [
+            "[\"order\",\"org0\"]",
+            "[\"order\",\"org1\"]",
+            "[\"order\",\"org10\"]",
+            "[\"order\",\"org11\"]",
+            "[\"order\",\"org12\"]",
+            "[\"order\",\"org13\"]",
+            "[\"order\",\"org14\"]",
+            "[\"order\",\"org15\"]",
+            "[\"order\",\"org16\"]",
+            "[\"order\",\"org17\"]",
+            "[\"order\",\"org18\"]",
+            "[\"order\",\"org19\"]",
+            "[\"order\",\"org2\"]",
+            "[\"order\",\"org3\"]",
+            "[\"order\",\"org4\"]",
+            "[\"order\",\"org5\"]",
+            "[\"order\",\"org6\"]",
+            "[\"order\",\"org7\"]",
+            "[\"order\",\"org8\"]",
+            "[\"order\",\"org9\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 5,
+      "rep": 1,
+      "file": "n5_r1.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `owner`, `name`, `created_time`, `update_time`, `display_name`, `products`, `product_infos`, `user`, `payment`, `price`, `currency`, `state`, `message`, `coupon_name`, `coupon_discount` FROM `order` WHERE `name` IN (?) AND `owner`=?",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[\"order\",\"org0\"]",
+            "[\"order\",\"org1\"]",
+            "[\"order\",\"org2\"]",
+            "[\"order\",\"org3\"]",
+            "[\"order\",\"org4\"]"
+          ]
+        }
+      ]
+    },
+    {
+      "N": 5,
+      "rep": 2,
+      "file": "n5_r2.log",
+      "templates": [
+        {
+          "sql_template": "SELECT `owner`, `name`, `created_time`, `update_time`, `display_name`, `products`, `product_infos`, `user`, `payment`, `price`, `currency`, `state`, `message`, `coupon_name`, `coupon_discount` FROM `order` WHERE `name` IN (?) AND `owner`=?",
+          "q": 5,
+          "d": 5,
+          "argument_vectors": [
+            "[\"order\",\"org0\"]",
+            "[\"order\",\"org1\"]",
+            "[\"order\",\"org2\"]",
+            "[\"order\",\"org3\"]",
+            "[\"order\",\"org4\"]"
+          ]
+        }
+      ]
+    }
+  ],
+  "per_template_growth": [
+    {
+      "sql_template": "SELECT `owner`, `name`, `created_time`, `update_time`, `display_name`, `products`, `product_infos`, `user`, `payment`, `price`, `currency`, `state`, `message`, `coupon_name`, `coupon_discount` FROM `order` WHERE `name` IN (?) AND `owner`=?",
+      "rep": 1,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    },
+    {
+      "sql_template": "SELECT `owner`, `name`, `created_time`, `update_time`, `display_name`, `products`, `product_infos`, `user`, `payment`, `price`, `currency`, `state`, `message`, `coupon_name`, `coupon_discount` FROM `order` WHERE `name` IN (?) AND `owner`=?",
+      "rep": 2,
+      "q": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "d": {
+        "1": 1,
+        "5": 5,
+        "20": 20
+      },
+      "read_growth_predicate": true,
+      "distinct_growth_predicate": true
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+package manager
+import("os";"strconv";"testing")
+func TestRV103Helper(t *testing.T){n,e:=strconv.Atoi(os.Getenv("RV_N"));if e!=nil{t.Fatal(e)};for j:=0;j<n;j++{p:=&pipe{};p.Stop(false);if !p.stopped.Load()||p.withErrors.Load(){t.Fatal("unexpected stop flags")}};t.Logf("OBS N=%d direct_helper_calls=%d original_scanCampaigns_481_reached=false",n,n)}

@@ -1,0 +1,3 @@
+package thunder_browser
+import("fmt";"os";"strconv";"strings";"testing")
+func TestRV092(t *testing.T){n,e:=strconv.Atoi(os.Getenv("RV_N"));if e!=nil{t.Fatal(e)};configured:=[]string{};for i:=0;i<n;i++{configured=append(configured,fmt.Sprintf("configured-salt-%04d",i))};c:=Common{Algorithms:strings.Split(strings.Join(configured,","),","),ClientID:"review",ClientVersion:"1",PackageName:"review",DeviceID:"review"};ts,sign:=c.GetCaptchaSign();if ts==""||!strings.HasPrefix(sign,"1.")||len(sign)!=34{t.Fatalf("invalid signing output %q %q",ts,sign)};t.Logf("OBS configured_algorithm_terms=%d generated_sign_length=%d",n,len(sign))}

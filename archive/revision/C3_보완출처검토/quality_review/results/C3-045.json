@@ -1,0 +1,247 @@
+{
+  "packet_id": "C3-045",
+  "C3": "X",
+  "exclusion_kind": "closed_local_branch_lists",
+  "proven_bound": 2,
+  "variable_source": "Local actions is assigned only literals of length2 for question/answer or1 for comment; unsupported object type leaves zero.",
+  "operating_entrypoints": [
+    "VoteService.getActivities internal/service/content/vote_service.go:264"
+  ],
+  "evidence_files": [
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/service/content/vote_service.go",
+      "loop_line": 286,
+      "call_line": 288,
+      "sha256": "7b9e275b33981f510f5ff36d185e4193dd292f4a907b46b869b861ab43e0d3e1",
+      "packet_hash_match": true
+    }
+  ],
+  "checked_alternative_paths": [
+    "All ObjectType and VoteUp switch branches269-284 inspected.",
+    "actions is not appended or externally mutated before/within target loop; successful config reads append to a different activities slice."
+  ],
+  "assumptions": [
+    "Scope is this designated loop in the pinned commit; repeated invocations or nested callback work do not change its per-invocation bound."
+  ],
+  "C1_structural_observation": "GetConfigByKey may consult cache/repository. No execution in this supplement.",
+  "limitations": [
+    "Source-only; no runtime test and no final reference label.",
+    "Not an added execution sample or AI-error-rate denominator."
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "supporting_path_evidence": [
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/base/pager/pager.go",
+      "sha256": "ddc35241ede4b9a94b3872c2c2dc3ecbad5fe31cff4dd0d8c3cefc511a4e87fe",
+      "matching_lines": [
+        30,
+        31
+      ]
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/base/pager/pagination.go",
+      "sha256": "d6622fe7d1b34ff202f643a3cceb7e403b049bc08dbb9649db312a0b0e73d7c1",
+      "matching_lines": [
+        55,
+        56
+      ]
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/controller/comment_controller.go",
+      "sha256": "a27154af8e6d3db25475f3fdfcf52af5236b973ce6a951ef1a1f70e6af468ac1",
+      "matching_lines": [
+        244,
+        264
+      ]
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/controller/mcp_controller.go",
+      "sha256": "c4094b6816fe1a036d8e314a1370a4e080a11e2924da2fda25983cfc857dd17f",
+      "matching_lines": [
+        263
+      ]
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/controller/template_render/comment.go",
+      "sha256": "dc3d0d66f4d864396c9f0aef547b72015a58651ae309c814d353642cfa42485f",
+      "matching_lines": [
+        49
+      ]
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/controller/user_plugin_controller.go",
+      "sha256": "528a78ab8eb6d349cf23d26701e46704d4f813b0f04738c85a86a5d043482d69",
+      "matching_lines": [
+        96
+      ]
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/controller_admin/plugin_controller.go",
+      "sha256": "117a2ed28fde73689c79d88130b4e8d867dc31d85abf40e02041c94a2e097bc8",
+      "matching_lines": [
+        188
+      ]
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/migrations/migrations.go",
+      "sha256": "23eca8e9ac115cb6972ceae47b8055cb84d00d37a7550a877db1cca19ac9cfe6",
+      "matching_lines": [
+        76,
+        116
+      ]
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/repo/activity/vote_repo.go",
+      "sha256": "bdf1c25c519c00ed41249b5b8470b93e99fe483b1ecc42cdf67319013d187626",
+      "matching_lines": [
+        72,
+        99,
+        131,
+        210,
+        239,
+        240,
+        269,
+        312,
+        391
+      ]
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/repo/comment/comment_repo.go",
+      "sha256": "b4f72b254aa35f78c1de8ded34f9a27c6964dbffa66648249ea48c29b9a31449",
+      "matching_lines": [
+        145
+      ]
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/repo/file_record/file_record_repo.go",
+      "sha256": "a1bbca8357b87e3e4d89d6f168a4761a3eb5ef9c087004f4754d90ec79a5417c",
+      "matching_lines": [
+        56
+      ]
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/schema/comment_schema.go",
+      "sha256": "8f776207e17bd1b23152ca52caf7f743309335c4329cae65e663e28f5acc158c",
+      "matching_lines": [
+        142
+      ]
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/schema/plugin_admin_schema.go",
+      "sha256": "77eef26bf957a0d83b01f701c43569242a0fe2d6618edfe7f4ab389378b8dac5",
+      "matching_lines": [
+        71
+      ]
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/schema/plugin_user_schema.go",
+      "sha256": "9ad9e142522348a970421b6be6874ce7d6542b6e80a7a368b5ec8487d1702529",
+      "matching_lines": [
+        48
+      ]
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/schema/vote_schema.go",
+      "sha256": "7a53113001868597cdd4b26a315bf67addecd00b2ff5f697b2a5d3fa05b7be42",
+      "matching_lines": [
+        38,
+        39
+      ]
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/service/activity/answer_activity_service.go",
+      "sha256": "bc9b60dc6f91f1e5546baf3e253b3083e68d66bf5a11cf0760481028298d3963",
+      "matching_lines": [
+        82,
+        91
+      ]
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/service/comment/comment_service.go",
+      "sha256": "01d43c8dbabdd6bd2aebadd70f8375981703e273a40711166f16bf113e1ef9eb",
+      "matching_lines": [
+        59,
+        410,
+        424,
+        539
+      ]
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/service/content/vote_service.go",
+      "sha256": "7b9e275b33981f510f5ff36d185e4193dd292f4a907b46b869b861ab43e0d3e1",
+      "matching_lines": [
+        50,
+        51,
+        108,
+        115,
+        163,
+        171,
+        249,
+        250,
+        252,
+        260,
+        264
+      ]
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/service/file_record/file_record_service.go",
+      "sha256": "3490a9c1b379f7dd72822ead4149b06f071ed54ff2dabf857b64e8122ca38ab8",
+      "matching_lines": [
+        46,
+        98
+      ]
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "plugin/user_config.go",
+      "sha256": "8e111fe338c16513a3bfc63cb1bd49b6ac45c6b15c247cd8181f9660108d4838",
+      "matching_lines": [
+        25,
+        26
+      ]
+    }
+  ],
+  "supporting_path_artifact": "quality_review/path_traces.json"
+}

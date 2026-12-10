@@ -1,0 +1,133 @@
+package main
+
+import (
+ "context"
+ "database/sql"
+ "database/sql/driver"
+ "encoding/csv"
+ "encoding/json"
+ "fmt"
+ "log"
+ "net/http/httptest"
+ "net/url"
+ "os"
+ "path/filepath"
+ "runtime/debug"
+ "strconv"
+ "strings"
+ "sync"
+ "sync/atomic"
+ "testing"
+ "github.com/lib/pq"
+ "github.com/jmoiron/sqlx"
+ "github.com/knadh/goyesql/v2"
+ "github.com/knadh/koanf/v2"
+ "github.com/knadh/listmonk/internal/auth"
+ "github.com/knadh/listmonk/internal/core"
+ "github.com/knadh/listmonk/internal/i18n"
+ "github.com/labstack/echo/v4"
+)
+
+var fuActive atomic.Bool
+var fuMu sync.Mutex
+var fuPacket string
+var fuQ int
+var fuDistinct = map[string]bool{}
+
+func fuEmit(v any) { b,e:=json.Marshal(v);if e!=nil{panic(e)};fmt.Println(string(b)) }
+func fuSQL(q string,args any,err error) {
+ if !fuActive.Load() || err==driver.ErrSkip {return}
+ stack:=string(debug.Stack())
+ target:=strings.Contains(stack,"(*App).GetCampaignViewAnalytics(") && strings.Contains(stack,"(*App).checkCampaignPerm(")
+ if fuPacket=="RV-109" {target=strings.Contains(stack,"(*App).ExportSubscribers(") && strings.Contains(stack,"ExportSubscribers.func")}
+ read:=strings.HasPrefix(strings.ToUpper(strings.TrimSpace(q)),"SELECT")
+ fuMu.Lock();defer fuMu.Unlock()
+ if target && read && err==nil {fuQ++;b,_:=json.Marshal(args);fuDistinct[string(b)]=true}
+ fuEmit(map[string]any{"event":"sql","packet_id":fuPacket,"sql":q,"args":args,"stack":stack,"target":target,"read":read,"success":err==nil,"error":fmt.Sprint(err)})
+}
+type fuDriver struct {driver.Driver}
+type fuConn struct {driver.Conn}
+type fuStmt struct {driver.Stmt;q string}
+func(d fuDriver)Open(s string)(driver.Conn,error){c,e:=d.Driver.Open(s);if e!=nil{return nil,e};return fuConn{c},nil}
+func(c fuConn)Prepare(q string)(driver.Stmt,error){s,e:=c.Conn.Prepare(q);if e!=nil{return nil,e};return fuStmt{s,q},nil}
+func(c fuConn)PrepareContext(ctx context.Context,q string)(driver.Stmt,error){
+ if v,ok:=c.Conn.(driver.ConnPrepareContext);ok{s,e:=v.PrepareContext(ctx,q);if e!=nil{return nil,e};return fuStmt{s,q},nil};return c.Prepare(q)
+}
+func(c fuConn)BeginTx(ctx context.Context,o driver.TxOptions)(driver.Tx,error){return c.Conn.(driver.ConnBeginTx).BeginTx(ctx,o)}
+func(c fuConn)QueryContext(ctx context.Context,q string,a []driver.NamedValue)(driver.Rows,error){r,e:=c.Conn.(driver.QueryerContext).QueryContext(ctx,q,a);fuSQL(q,a,e);return r,e}
+func(c fuConn)ExecContext(ctx context.Context,q string,a []driver.NamedValue)(driver.Result,error){r,e:=c.Conn.(driver.ExecerContext).ExecContext(ctx,q,a);fuSQL(q,a,e);return r,e}
+func(s fuStmt)Query(a []driver.Value)(driver.Rows,error){r,e:=s.Stmt.Query(a);fuSQL(s.q,a,e);return r,e}
+func(s fuStmt)Exec(a []driver.Value)(driver.Result,error){r,e:=s.Stmt.Exec(a);fuSQL(s.q,a,e);return r,e}
+func(s fuStmt)QueryContext(ctx context.Context,a []driver.NamedValue)(driver.Rows,error){
+ if v,ok:=s.Stmt.(driver.StmtQueryContext);ok{r,e:=v.QueryContext(ctx,a);fuSQL(s.q,a,e);return r,e}
+ vals:=make([]driver.Value,len(a));for i,v:=range a{vals[i]=v.Value};return s.Query(vals)
+}
+func(s fuStmt)ExecContext(ctx context.Context,a []driver.NamedValue)(driver.Result,error){
+ if v,ok:=s.Stmt.(driver.StmtExecContext);ok{r,e:=v.ExecContext(ctx,a);fuSQL(s.q,a,e);return r,e}
+ vals:=make([]driver.Value,len(a));for i,v:=range a{vals[i]=v.Value};return s.Exec(vals)
+}
+func fuCheck(t *testing.T,e error){t.Helper();if e!=nil{t.Fatal(e)}}
+
+func fuSetup(t *testing.T,packet string)(*App,func(string,...any),int) {
+ t.Helper();fuPacket=packet
+ n,e:=strconv.Atoi(os.Getenv("FU_N"));fuCheck(t,e)
+ if n!=1&&n!=5&&n!=20{t.Fatal("unsupported N")}
+ base:=os.Getenv("FU_DBBASE");if base==""{t.Fatal("missing local DB configuration")}
+ admin,e:=sql.Open("postgres",base+" dbname=postgres");fuCheck(t,e)
+ name:=fmt.Sprintf("fu_lm_%s_%d_%d",strings.TrimPrefix(packet,"RV-"),os.Getpid(),n)
+ _,e=admin.Exec("CREATE DATABASE "+name);fuCheck(t,e)
+ t.Cleanup(func(){_,err:=admin.Exec("DROP DATABASE "+name);fuEmit(map[string]any{"event":"cleanup","database":name,"success":err==nil,"error":fmt.Sprint(err)});admin.Close();if err!=nil{t.Errorf("owned database cleanup failed: %v",err)}})
+ // Original schema is prepared with the real unwrapped pq connection.
+ setup,e:=sql.Open("postgres",base+" dbname="+name);fuCheck(t,e)
+ schema,e:=os.ReadFile("schema.sql");fuCheck(t,e);_,e=setup.Exec(string(schema));fuCheck(t,e);fuCheck(t,setup.Close())
+ sql.Register("fu_listmonk",fuDriver{&pq.Driver{}})
+ raw,e:=sql.Open("fu_listmonk",base+" dbname="+name);fuCheck(t,e)
+ dbx:=sqlx.NewDb(raw,"postgres");t.Cleanup(func(){fuCheck(t,dbx.Close())})
+ exec:=func(q string,a ...any){t.Helper();_,e:=dbx.Exec(q,a...);fuCheck(t,e)}
+ qmap:=goyesql.Queries{};paths,e:=filepath.Glob("queries/*.sql");fuCheck(t,e)
+ for _,p:=range paths{b,e:=os.ReadFile(p);fuCheck(t,e);qs,e:=goyesql.ParseBytes(b);fuCheck(t,e);for k,v:=range qs{qmap[k]=v}}
+ qs:=prepareQueries(qmap,dbx,koanf.New("."))
+ lang,e:=i18n.New([]byte(`{"_.code":"en","_.name":"English"}`));fuCheck(t,e)
+ logger:=log.New(os.Stdout,"",0)
+ co:=core.New(&core.Opt{DB:dbx,Queries:qs,I18n:lang,Log:logger},&core.Hooks{})
+ return &App{cfg:&Config{DBBatchSize:1},db:dbx,queries:qs,core:co,i18n:lang,log:logger},exec,n
+}
+
+func TestFollowupRV066(t *testing.T) {
+ app,exec,n:=fuSetup(t,"RV-066")
+ exec("INSERT INTO lists(id,uuid,name,type) VALUES(1,'00000000-0000-4000-8000-000000000001','Owned list','private')")
+ exec("INSERT INTO roles(id,type,name,permissions) VALUES(100,'user','followup reader',$1)",pq.Array([]string{auth.PermCampaignsGet}))
+ exec("INSERT INTO roles(id,type,name,permissions) VALUES(101,'list','specific list parent',$1)",pq.Array([]string{}))
+ fuCheck(t,app.core.UpsertListPermissions(101,[]auth.ListPermission{{ID:1,Permissions:pq.StringArray{auth.PermListGet}}}))
+ exec("INSERT INTO users(id,username,email,name,user_role_id,list_role_id,status) VALUES(100,'followup','anon-9e9687dfaa29@example.invalid','Followup',100,101,'enabled')")
+ user,e:=app.core.GetUser(100,"","");fuCheck(t,e)
+ all,ids:=user.GetPermittedLists(auth.PermTypeGet|auth.PermTypeManage)
+ if all||len(ids)!=1||ids[0]!=1||user.HasPerm(auth.PermCampaignsGetAll)||!user.HasPerm(auth.PermCampaignsGet){t.Fatal("normal specific-list fixture not established")}
+ fuEmit(map[string]any{"event":"fixture","packet_id":"RV-066","all_lists":all,"permitted_list_ids":ids,"campaign_get_all":user.HasPerm(auth.PermCampaignsGetAll),"persisted_user_loaded":true,"N":n})
+ params:=url.Values{"from":{"2026-01-01"},"to":{"2026-12-31"}}
+ for i:=1;i<=n;i++ {exec("INSERT INTO campaigns(id,uuid,name,subject,from_email,body,messenger) VALUES($1,$2,'Campaign','Subject','anon-9e9687dfaa29@example.invalid','Body','email')",i,fmt.Sprintf("00000000-0000-4000-8000-%012d",i));exec("INSERT INTO campaign_lists(campaign_id,list_id,list_name) VALUES($1,1,'Owned list')",i);params.Add("id",strconv.Itoa(i))}
+ rec:=httptest.NewRecorder();ctx:=echo.New().NewContext(httptest.NewRequest("GET","/api/campaigns/analytics/views?"+params.Encode(),nil),rec)
+ ctx.SetParamNames("type");ctx.SetParamValues("views");ctx.Set(auth.UserHTTPCtxKey,user)
+ fuEmit(map[string]any{"event":"window_start","packet_id":fuPacket});fuActive.Store(true)
+ e=app.GetCampaignViewAnalytics(ctx)
+ fuActive.Store(false);fuEmit(map[string]any{"event":"window_end","packet_id":fuPacket})
+ fuCheck(t,e);if rec.Code!=200{t.Fatal("HTTP status",rec.Code,rec.Body.String())}
+ fuEmit(map[string]any{"event":"summary","packet_id":fuPacket,"N":n,"target_read_queries":fuQ,"distinct_target_read_args":len(fuDistinct),"http_status":rec.Code,"pid":os.Getpid()})
+}
+
+func TestFollowupRV109(t *testing.T) {
+ app,exec,n:=fuSetup(t,"RV-109")
+ exec("INSERT INTO roles(id,type,name,permissions) VALUES(100,'user','export reader',$1)",pq.Array([]string{auth.PermSubscribersGetAll}))
+ exec("INSERT INTO users(id,username,email,name,user_role_id,status) VALUES(100,'followup','anon-9e9687dfaa29@example.invalid','Followup',100,'enabled')")
+ user,e:=app.core.GetUser(100,"","");fuCheck(t,e)
+ if !user.HasPerm(auth.PermSubscribersGetAll){t.Fatal("export read permission missing")}
+ for i:=1;i<=n;i++ {exec("INSERT INTO subscribers(uuid,email,name) VALUES($1,$2,$3)",fmt.Sprintf("10000000-0000-4000-8000-%012d",i),fmt.Sprintf("anon-115dbdf55cbb@example.invalid",i),fmt.Sprintf("Followup%d",i))}
+ fuEmit(map[string]any{"event":"fixture","packet_id":"RV-109","persisted_user_loaded":true,"subscriber_get_all":true,"batch_size":app.cfg.DBBatchSize,"N":n,"batch_size_support":"frontend/src/views/settings/performance.vue min=1; schema setting app.batch_size; cmd Config.DBBatchSize"})
+ rec:=httptest.NewRecorder();ctx:=echo.New().NewContext(httptest.NewRequest("GET","/api/subscribers/export",nil),rec);ctx.Set(auth.UserHTTPCtxKey,user)
+ fuEmit(map[string]any{"event":"window_start","packet_id":fuPacket});fuActive.Store(true)
+ e=app.ExportSubscribers(ctx)
+ fuActive.Store(false);fuEmit(map[string]any{"event":"window_end","packet_id":fuPacket})
+ fuCheck(t,e);records,e:=csv.NewReader(strings.NewReader(rec.Body.String())).ReadAll();fuCheck(t,e)
+ if rec.Code!=200||len(records)!=n+1{t.Fatalf("invalid export HTTP=%d CSV data rows=%d",rec.Code,len(records)-1)}
+ fuEmit(map[string]any{"event":"summary","packet_id":fuPacket,"N":n,"target_read_queries":fuQ,"distinct_target_read_args":len(fuDistinct),"http_status":rec.Code,"csv_data_rows":len(records)-1,"pid":os.Getpid(),"batch_size":app.cfg.DBBatchSize})
+}

@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-051",
+  "repository": "usememos/memos",
+  "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "store/db/postgres/user_delete.go",
+  "loop_line": 246,
+  "call_line": 246,
+  "column": 6,
+  "kind": "static",
+  "callee": "(sql.Rows).Next",
+  "expression": "rows.Next()",
+  "source_sha256": "a1afcb588c7013d18b1ab68c6408181f8c884dd0ea85f7d068c521f8d5f8d23c",
+  "code_excerpt": "231: \t\t}\n232: \t\tattachment.Payload = payload\n233: \t\t*attachments = append(*attachments, attachment)\n234: \t}\n235: \treturn rows.Err()\n236: }\n237: \n238: func listDeleteUserSettingKeys(ctx context.Context, tx *sql.Tx, userID int32) ([]storepb.UserSetting_Key, error) {\n239: \trows, err := tx.QueryContext(ctx, deleteUserSettingKeysQuery(), userID)\n240: \tif err != nil {\n241: \t\treturn nil, err\n242: \t}\n243: \tdefer rows.Close()\n244: \n245: \tkeys := make([]storepb.UserSetting_Key, 0)\n246: \tfor rows.Next() {\n247: \t\tvar keyString string\n248: \t\tif err := rows.Scan(&keyString); err != nil {\n249: \t\t\treturn nil, err\n250: \t\t}\n251: \t\tkey := storepb.UserSetting_Key(storepb.UserSetting_Key_value[keyString])\n252: \t\tkeys = append(keys, key)\n253: \t}\n254: \tif err := rows.Err(); err != nil {\n255: \t\treturn nil, err\n256: \t}\n257: \n258: \treturn keys, nil\n259: }\n260: \n261: func deleteUserSettingKeysQuery() string {\n262: \treturn `SELECT key FROM user_setting WHERE user_id = ` + deleteUserPlaceholder(1)\n263: }\n264: \n265: func listDeleteUserInboxIDs(ctx context.Context, tx *sql.Tx, userID int32) ([]int32, error) {\n266: \trows, err := tx.QueryContext(ctx, `\n267: \t\tSELECT id\n268: \t\tFROM inbox\n269: \t\tWHERE sender_id = `+deleteUserPlaceholder(1)+`\n270: \t\t\tOR receiver_id = `+deleteUserPlaceholder(2), userID, userID)\n271: \tif err != nil {\n272: \t\treturn nil, err\n273: \t}\n274: \tdefer rows.Close()\n275: \n276: \tinboxIDs := make([]int32, 0)\n277: \tfor rows.Next() {\n278: \t\tvar inboxID int32\n279: \t\tif err := rows.Scan(&inboxID); err != nil {\n280: \t\t\treturn nil, err\n281: \t\t}"
+}

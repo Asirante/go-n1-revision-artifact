@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-087",
+  "repository": "zhenorzz/goploy",
+  "commit": "436d5e3f34718eb53e123e58d46e35857709a9dd",
+  "file": "cmd/server/task/monitor.go",
+  "loop_line": 28,
+  "call_line": 32,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "3: // license that can be found in the LICENSE file.\n4: \n5: package task\n6: \n7: import (\n8: \t\"database/sql\"\n9: \t\"errors\"\n10: \t\"fmt\"\n11: \tlog \"github.com/sirupsen/logrus\"\n12: \t\"github.com/zhenorzz/goploy/cmd/server/ws\"\n13: \t\"github.com/zhenorzz/goploy/internal/model\"\n14: \t\"github.com/zhenorzz/goploy/internal/monitor\"\n15: \t\"github.com/zhenorzz/goploy/internal/notify\"\n16: \t\"strconv\"\n17: \t\"sync\"\n18: \t\"sync/atomic\"\n19: \t\"time\"\n20: )\n21: \n22: var monitorTick = time.Tick(time.Second)\n23: var monitorMutex sync.Mutex\n24: \n25: func startMonitorTask() {\n26: \tatomic.AddInt32(&counter, 1)\n27: \tgo func() {\n28: \t\tfor {\n29: \t\t\tselect {\n30: \t\t\tcase <-monitorTick:\n31: \t\t\t\tif monitorMutex.TryLock() {\n32: \t\t\t\t\tmonitorTask()\n33: \t\t\t\t\tmonitorMutex.Unlock()\n34: \t\t\t\t}\n35: \t\t\tcase <-stop:\n36: \t\t\t\tatomic.AddInt32(&counter, -1)\n37: \t\t\t\treturn\n38: \t\t\t}\n39: \t\t}\n40: \t}()\n41: }\n42: \n43: type monitorMessage struct {\n44: \tMonitorID    int64  `json:\"monitorId\"`\n45: \tErrorContent string `json:\"errorContent\"`\n46: }\n47: \n48: func (monitorMessage) CanSendTo(*ws.Client) error {\n49: \treturn nil\n50: }\n51: \n52: type MonitorCache struct {\n53: \terrorTimes     int\n54: \ttime           int64\n55: \tsilentCycle    int\n56: \titemEditedTime string\n57: }\n58: \n59: var monitorCaches = map[int64]MonitorCache{}\n60: \n61: func monitorTask() {\n62: \tmonitors, err := model.Monitor{State: model.Enable}.GetAllByState()\n63: \tif err != nil && !errors.Is(err, sql.ErrNoRows) {\n64: \t\tlog.Error(\"get monitor list error, detail:\" + err.Error())\n65: \t}\n66: \tmonitorIDs := map[int64]struct{}{}\n67: \tfor _, m := range monitors {",
+  "full_source_sha256": "d942001f95f68a3f1656182c9a6b082d9ae6d044dd7b1bdf85d393aecdb07d65",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

@@ -1,0 +1,196 @@
+{
+  "packet_id": "RV-049",
+  "status": "execution_complete",
+  "C1": {
+    "value": true,
+    "basis": "Actual GORM First performs one SELECT for each distinct existing config key."
+  },
+  "C2": {
+    "value": true,
+    "basis": "Distinct actual bound argument vectors in SQL traces."
+  },
+  "C3": {
+    "value": true,
+    "basis": "No enforced normal B<20 established; tested size is not a bound proof."
+  },
+  "C4": {
+    "basis": "Read-modify-write config update: target First precedes Save. No batching equivalence claimed.",
+    "prefetch_equivalence_proven": false
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 1,
+        "event": "summary",
+        "target_read_queries": 1
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 20,
+        "event": "summary",
+        "target_read_queries": 20
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "target_read_queries": 5
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 5,
+        "event": "summary",
+        "target_read_queries": 5
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "designated_call_containing_blocks": [
+          "go-admin/app/admin/service/sys_config.go:88.3,90.20 3 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "designated_call_containing_blocks": [
+          "go-admin/app/admin/service/sys_config.go:88.3,90.20 3 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "designated_call_containing_blocks": [
+          "go-admin/app/admin/service/sys_config.go:88.3,90.20 3 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "designated_call_containing_blocks": [
+          "go-admin/app/admin/service/sys_config.go:88.3,90.20 3 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "designated_call_containing_blocks": [
+          "go-admin/app/admin/service/sys_config.go:88.3,90.20 3 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "designated_call_containing_blocks": [
+          "go-admin/app/admin/service/sys_config.go:88.3,90.20 3 5"
+        ]
+      }
+    ],
+    "growth_checks": [
+      {
+        "rep": 1,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      },
+      {
+        "rep": 2,
+        "q": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "d": {
+          "1": 1,
+          "5": 5,
+          "20": 20
+        },
+        "read_growth_predicate": true,
+        "distinct_growth_predicate": true
+      }
+    ],
+    "loop_accounting": "Original loop body and designated call count N; selected coverage blocks plus unchanged source establish attribution. Loop header entry count is not substituted for body iterations."
+  },
+  "proposed_label": "반복쓰기",
+  "not_final_study_label": true,
+  "repair_count": 0,
+  "limitations": [
+    "Read-modify-write config update: target First precedes Save. No batching equivalence claimed."
+  ],
+  "source_hashes": {
+    "target_sha256": "966a4dc6af85c2b2bae75f6d2673ac62678fff69b6c6532f1d191b0e3a48dfcc",
+    "expected": "966a4dc6af85c2b2bae75f6d2673ac62678fff69b6c6532f1d191b0e3a48dfcc",
+    "matches": true,
+    "harness_sha256": "e469ba897fed117a3851741e31cb6bb8d46b34e049e5034f619fdf8e2a529bd8"
+  },
+  "model_identity": "unknown",
+  "human_expert_review": false,
+  "denominator_retained": true,
+  "prohibited_exposure": "No old labels/results read; prior batch02 incidental NEW fixture-type exposure documented in its exposure_log.json.",
+  "evidence_files": [
+    "RV-049/build.log",
+    "RV-049/build_command.json",
+    "RV-049/callsite.json",
+    "RV-049/executed_harness.go",
+    "RV-049/n1_r1.command.json",
+    "RV-049/n1_r1.cover",
+    "RV-049/n1_r1.log",
+    "RV-049/n1_r2.command.json",
+    "RV-049/n1_r2.cover",
+    "RV-049/n1_r2.log",
+    "RV-049/n20_r1.command.json",
+    "RV-049/n20_r1.cover",
+    "RV-049/n20_r1.log",
+    "RV-049/n20_r2.command.json",
+    "RV-049/n20_r2.cover",
+    "RV-049/n20_r2.log",
+    "RV-049/n5_r1.command.json",
+    "RV-049/n5_r1.cover",
+    "RV-049/n5_r1.log",
+    "RV-049/n5_r2.command.json",
+    "RV-049/n5_r2.cover",
+    "RV-049/n5_r2.log",
+    "RV-049/observations.json",
+    "RV-049/orchestration.log",
+    "RV-049/packet.json",
+    "RV-049/plan.json",
+    "RV-049/preflight.log",
+    "RV-049/preflight_command.json",
+    "RV-049/target_source.go"
+  ],
+  "command_log": {
+    "preflight": "RV-049/preflight_command.json",
+    "build": "RV-049/build_command.json",
+    "runs": [
+      "RV-049/n1_r1.command.json",
+      "RV-049/n1_r2.command.json",
+      "RV-049/n20_r1.command.json",
+      "RV-049/n20_r2.command.json",
+      "RV-049/n5_r1.command.json",
+      "RV-049/n5_r2.command.json"
+    ]
+  }
+}

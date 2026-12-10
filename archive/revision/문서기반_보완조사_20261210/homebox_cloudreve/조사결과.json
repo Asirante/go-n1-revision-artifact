@@ -1,0 +1,759 @@
+{
+  "time": "2026-12-10T12:53:05.423854+00:00",
+  "scope_packets": [
+    "RV-015",
+    "RV-119",
+    "RV-022",
+    "RV-035",
+    "RV-050"
+  ],
+  "status": "읽기 조사 완료; 실행 검증 성공 0건; 기존 미확정 유지",
+  "actions": {
+    "review_type": "read_only_official_documentation_and_pinned_source_review",
+    "application_execution_performed": false,
+    "new_runtime_observations": 0,
+    "server_started": false,
+    "network_dependency_downloaded": false,
+    "reference_labels_modified": false,
+    "statistics_modified": false,
+    "manuscript_modified": false,
+    "count_as_validation_success": false,
+    "previous_results_accessed": true,
+    "blinded": false,
+    "human_expert_review": false,
+    "administrative_status": "미확정 유지; 재검증 선행조건 조사만"
+  },
+  "version_scope": {
+    "homebox": {
+      "commit": "3d84c421a225e78eb9d71a533c5601a0b76aceb9",
+      "go_directive": "1.26.0",
+      "ent": "v0.14.6",
+      "note": "고정 CONTRIBUTING의 Go1.19+와 Node16+는 오래된 일반 안내. 실제 커밋 go.mod/Taskfile를 우선하고 현재 main 지침을 동일 버전으로 가정하지 않는다."
+    },
+    "cloudreve": {
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "module_major": "v4",
+      "go_directive": "1.26.0",
+      "toolchain": "go1.26.5",
+      "note": "현재 웹 build의 Go>=1.23 안내는 이 커밋의 구체 요구를 대체하지 못한다. main.go의 주석 처리된 옛 bootstrap이 아니라 cmd/server.go를 따른다."
+    }
+  },
+  "official_web_sources": [
+    {
+      "id": "H-README",
+      "url": "https://github.com/sysadminsmedia/homebox",
+      "scope": "현재 main README; 고정 커밋과 동일하다고 가정하지 않음",
+      "finding": "SQLite와 내장 웹 UI, 이미지·문서 첨부 기능을 안내한다."
+    },
+    {
+      "id": "H-DEV",
+      "url": "https://raw.githubusercontent.com/sysadminsmedia/homebox/main/docs/src/content/docs/en/contribute/development/index.mdx",
+      "scope": "현재 main 공식 개발 문서",
+      "finding": "Task 기반 준비, backend와 frontend의 별도 개발 서버, API 포트 7745를 안내한다."
+    },
+    {
+      "id": "H-CONTRIB",
+      "url": "https://raw.githubusercontent.com/sysadminsmedia/homebox/main/CONTRIBUTING.md",
+      "scope": "현재 main; 고정 CONTRIBUTING.md와 내용 차이 있음",
+      "finding": "Go 단위테스트와 TypeScript 클라이언트 통합테스트를 구분하고 후자는 API 서버가 필요하다고 설명한다."
+    },
+    {
+      "id": "H-STORAGE",
+      "url": "https://github.com/sysadminsmedia/homebox/blob/main/docs/src/content/docs/en/quick-start/configure/storage.mdx",
+      "scope": "현재 main; 핵심 local-storage 설정은 고정 소스와 대조",
+      "finding": "HBOX_STORAGE_CONN_STRING의 file:// 경로와 prefix, 사용자 지정 디렉터리의 존재·쓰기 권한을 요구한다."
+    },
+    {
+      "id": "C-README",
+      "url": "https://github.com/cloudreve/Cloudreve",
+      "scope": "현재 master README; v4 공식 문서로 연결",
+      "finding": "로컬 저장소 지원과 quick start/build/contributing 안내 경로를 제공한다."
+    },
+    {
+      "id": "C-QUICK",
+      "url": "https://docs.cloudreve.org/en/overview/quickstart",
+      "scope": "현재 v4 공식 문서",
+      "finding": "기본 포트 5212와 초기 사용자 등록 절차를 안내한다. 이번 조사에서 실행하지 않았다."
+    },
+    {
+      "id": "C-CONFIG",
+      "url": "https://docs.cloudreve.org/en/overview/configure",
+      "scope": "현재 v4 공식 문서",
+      "finding": "운영 설정 파일과 DB 저장 애플리케이션 설정을 구분하며 SQLite 기본 지원을 설명한다."
+    },
+    {
+      "id": "C-BUILD",
+      "url": "https://docs.cloudreve.org/en/overview/build",
+      "scope": "현재 v4 공식 문서, 고정 go.mod보다 느슨한 도구 버전 설명",
+      "finding": "백엔드/프런트엔드 분리와 frontend assets.zip 빌드를 안내한다. 웹 최소 Go 1.23 설명보다 고정 go.mod의 1.26.0/toolchain 1.26.5가 우선한다."
+    },
+    {
+      "id": "C-DEV",
+      "url": "https://docs.cloudreve.org/en/api/contributing",
+      "scope": "현재 v4 공식 개발 문서",
+      "finding": "개발 백엔드 API와 별도 프런트엔드 서버를 구분한다. 명령을 이번에 실행하거나 의존성을 다운로드하지 않았다."
+    },
+    {
+      "id": "C-LOCAL",
+      "url": "https://docs.cloudreve.org/en/usage/storage/local",
+      "scope": "현재 v4 공식 문서",
+      "finding": "로컬 Blob 저장 디렉터리와 상대 경로 기준, site URL 확인 항목을 설명한다."
+    },
+    {
+      "id": "C-URI",
+      "url": "https://docs.cloudreve.org/en/api/file-uri",
+      "scope": "현재 v4 공식 API 문서",
+      "finding": "cloudreve scheme과 my/shared_with_me/trash 파일시스템 authority를 설명한다. 허용 URI와 사용자 문맥은 고정 소스로 다시 확인해야 한다."
+    },
+    {
+      "id": "C-HASH-PINNED",
+      "url": "https://raw.githubusercontent.com/cloudreve/Cloudreve/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/hashid/hash.go",
+      "scope": "고정 커밋 웹 원문 열람 성공",
+      "finding": "생성자 명칭은 hashid.New(salt)이며 Encoder를 반환한다. NewHashID라는 이름을 고정 API로 사용하지 않는다."
+    }
+  ],
+  "web_limitations": [
+    "일부 고정 커밋 GitHub/Raw URL은 브라우징 도구에서 접근 오류였다. 원문 파일·행·SHA는 로컬 git show COMMIT:path로 확인했다.",
+    "웹 응답은 줄바꿈/공백 정규화가 있어 원바이트 SHA로 사용하지 않았다. manifest SHA는 고정 Git blob 사본의 해시다.",
+    "현재 웹 문서는 조회시점 자료이며 고정 커밋의 내용과 동일하다고 주장하지 않는다."
+  ],
+  "cases": [
+    {
+      "packet_id": "RV-015",
+      "repository": "homebox",
+      "target": "backend/internal/data/repo/repo_entities.go:1563 AttachmentRepo.Delete",
+      "conclusion": "보완에 직접 도움이 되는 공식 원 호출 테스트를 찾음. 실행 성공을 확인한 것은 아님.",
+      "previous_gap": "이전 실행은 external-link 삭제 범위였고 local path·공유 path·thumbnail 분기는 실행되지 않았다.",
+      "required_changes": [
+        "공식 TestEntityRepository_DeleteByGroupWithAttachments의 정상 EntityRepository.DeleteByGroup 경로를 새 fixture 설계의 기준으로 삼는다. 하위 AttachmentRepo.Delete 직접 호출만으로 대체하지 않는다.",
+        "공식 TestMain의 실제 SQLite/Ent schema, group/user, eventbus, file:// 저장소 초기화를 참고하되 새 작업 전용 임시 디렉터리·DB로 격리한다.",
+        "N별 로컬 첨부를 정상 업로드 경로로 만들고 실제 파일 존재·DB 첨부 관계를 확인한 뒤 원 1563줄 도달과 인자·실제 SQL을 기록할 설계가 필요하다.",
+        "고유 path, 같은 path의 복수 참조, 마지막 참조, thumbnail 유무를 구분한다. 원본+thumbnail 파일과 FK관계의 정상 상태가 필요하다."
+      ],
+      "uncertainties": [
+        "공식 직접 테스트는 첨부 1개이고 TestMain에서 thumbnail이 비활성이다. N=1/5/20 각2회 및 thumbnail 분기를 검증한 자료가 아니다.",
+        "공유 path 참조수는 앞선 삭제에 따라 달라진다. 일부 성공만으로 전체 호출을 음성 또는 반복쓰기로 확정하지 않는다.",
+        "SetNillableThumbnailID(nil)를 실제 FK 해제로 가정하면 안 된다. 이전 고정 generated-source 검토 한계가 유지된다."
+      ],
+      "evidence": [
+        {
+          "path": "backend/internal/data/repo/repo_entities_test.go",
+          "line_start": 606,
+          "line_end": 642,
+          "sha256": "149e1d1dbcb44195e9f924f5d8f9fbd27a164d7d9abb56b04be8954c7296d426",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\backend\\internal\\data\\repo\\repo_entities_test.go",
+          "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/repo_entities_test.go#L606-L642",
+          "observation": "공식 DeleteByGroupWithAttachments 테스트와 실제 원 caller 호출630줄"
+        },
+        {
+          "path": "backend/internal/data/repo/main_test.go",
+          "line_start": 27,
+          "line_end": 80,
+          "sha256": "ca3afdc0175d618363bc8e9e4215b4269ac8eb6a5aff675114e95ca6af721bfc",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\backend\\internal\\data\\repo\\main_test.go",
+          "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/main_test.go#L27-L80",
+          "observation": "실제 SQLite schema/group/user/file:// bootstrap, thumbnail 비활성"
+        },
+        {
+          "path": "backend/internal/data/repo/repo_item_attachments_test.go",
+          "line_start": 131,
+          "line_end": 138,
+          "sha256": "6c871f00c5d713983a0297fbd383c4b7871498c408df6d1f8f2fde91fb1df3f5",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\backend\\internal\\data\\repo\\repo_item_attachments_test.go",
+          "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/repo_item_attachments_test.go#L131-L138",
+          "observation": "로컬 첨부 직접 삭제 테스트"
+        },
+        {
+          "path": "backend/internal/data/repo/repo_item_attachments.go",
+          "line_start": 538,
+          "line_end": 602,
+          "sha256": "0a78a48d3cd34b5d1d32055cd3c6a99d85f359ed2cf09a2253eb059096a90d5f",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\backend\\internal\\data\\repo\\repo_item_attachments.go",
+          "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/repo_item_attachments.go#L538-L602",
+          "observation": "원 target 전체의 local/shared-path/thumbnail 분기"
+        },
+        {
+          "path": "backend/app/api/handlers/v1/v1_ctrl_entities.go",
+          "line_start": 282,
+          "line_end": 295,
+          "sha256": "e1857cfce91a51d460c13bf110cf8719d2cd8f52c36553ebfbe005bc9737a6dd",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\backend\\app\\api\\handlers\\v1\\v1_ctrl_entities.go",
+          "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/app/api/handlers/v1/v1_ctrl_entities.go#L282-L295",
+          "observation": "실제 API handler에서 DeleteByGroup 호출"
+        },
+        {
+          "path": "docs/src/content/docs/en/quick-start/configure/storage.mdx",
+          "line_start": 6,
+          "line_end": 17,
+          "sha256": "2be86cd23cd86fc62a58af239223c0951961f92f178b0e0b73cc9914768690b4",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\docs\\src\\content\\docs\\en\\quick-start\\configure\\storage.mdx",
+          "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/docs/src/content/docs/en/quick-start/configure/storage.mdx#L6-L17",
+          "observation": "로컬 저장소 설정·권한 요구"
+        }
+      ],
+      "review_type": "read_only_official_documentation_and_pinned_source_review",
+      "application_execution_performed": false,
+      "new_runtime_observations": 0,
+      "server_started": false,
+      "network_dependency_downloaded": false,
+      "reference_labels_modified": false,
+      "statistics_modified": false,
+      "manuscript_modified": false,
+      "count_as_validation_success": false,
+      "previous_results_accessed": true,
+      "blinded": false,
+      "human_expert_review": false,
+      "administrative_status": "미확정 유지; 재검증 선행조건 조사만",
+      "commit": "3d84c421a225e78eb9d71a533c5601a0b76aceb9",
+      "callsite_identity": {
+        "path": "가림패킷\\RV-015_callsite.json",
+        "sha256": "0cbe856dc8431dfc49ba74080905ba3489077bfcdf399b0ef63c815822848efb"
+      },
+      "web_sources": [
+        {
+          "id": "H-README",
+          "url": "https://github.com/sysadminsmedia/homebox",
+          "scope": "현재 main README; 고정 커밋과 동일하다고 가정하지 않음",
+          "finding": "SQLite와 내장 웹 UI, 이미지·문서 첨부 기능을 안내한다."
+        },
+        {
+          "id": "H-DEV",
+          "url": "https://raw.githubusercontent.com/sysadminsmedia/homebox/main/docs/src/content/docs/en/contribute/development/index.mdx",
+          "scope": "현재 main 공식 개발 문서",
+          "finding": "Task 기반 준비, backend와 frontend의 별도 개발 서버, API 포트 7745를 안내한다."
+        },
+        {
+          "id": "H-CONTRIB",
+          "url": "https://raw.githubusercontent.com/sysadminsmedia/homebox/main/CONTRIBUTING.md",
+          "scope": "현재 main; 고정 CONTRIBUTING.md와 내용 차이 있음",
+          "finding": "Go 단위테스트와 TypeScript 클라이언트 통합테스트를 구분하고 후자는 API 서버가 필요하다고 설명한다."
+        },
+        {
+          "id": "H-STORAGE",
+          "url": "https://github.com/sysadminsmedia/homebox/blob/main/docs/src/content/docs/en/quick-start/configure/storage.mdx",
+          "scope": "현재 main; 핵심 local-storage 설정은 고정 소스와 대조",
+          "finding": "HBOX_STORAGE_CONN_STRING의 file:// 경로와 prefix, 사용자 지정 디렉터리의 존재·쓰기 권한을 요구한다."
+        }
+      ],
+      "version_scope": {
+        "commit": "3d84c421a225e78eb9d71a533c5601a0b76aceb9",
+        "go_directive": "1.26.0",
+        "ent": "v0.14.6",
+        "note": "고정 CONTRIBUTING의 Go1.19+와 Node16+는 오래된 일반 안내. 실제 커밋 go.mod/Taskfile를 우선하고 현재 main 지침을 동일 버전으로 가정하지 않는다."
+      }
+    },
+    {
+      "packet_id": "RV-119",
+      "repository": "homebox",
+      "target": "backend/app/api/recurring.go:160 AttachmentRepo.CreateThumbnail",
+      "conclusion": "공식 저장소·queue 초기화 문서는 도움이 되지만 동일 소비자 성공경로를 보장하는 공식 테스트는 찾지 못함.",
+      "previous_gap": "기존 partial 실행의 소비자 도달과 별도로 실제 이미지 변환·저장·thumbnail 관계 갱신까지의 정상 성공 증거가 부족하다.",
+      "required_changes": [
+        "정상 app startup의 repo/storage/thumbnail 설정과 recurring task 등록을 참고하고, 실제 업로드가 발행하는 thumbnails 메시지를 같은 in-memory pubsub 인스턴스에서 소비하도록 설계한다.",
+        "존재하는 group와 attachment, 유효한 작은 이미지, 저장소 root/prefix와 일치하는 path, 양의 thumbnail width/height가 필요하다. 메시지의 group_id/attachment_id/title/path를 정상 업로드와 일치시킨다.",
+        "외부 객체 저장소 없이 공식 file:// provider와 mem:// pubsub를 사용할 수 있으나 실제 worker의 160줄 및 SQL·파일·관계 생성 결과를 모두 관측해야 한다.",
+        "종료를 위한 Receive 실패나 취소 반복은 실제 메시지 처리 수와 별도로 기록해야 한다. 단순 하위 함수 직접 호출은 원 소비자 검증을 대신하지 않는다."
+      ],
+      "uncertainties": [
+        "고정 Go 테스트 bootstrap은 thumbnail Enabled:false이고 공식 attachment API 테스트도 text 파일이다. 그대로 실행해도 이미지 thumbnail 성공을 증명하지 않는다.",
+        "공식 export 테스트는 thumbnail row를 직접 만들어 export를 검사한다. 실제 CreateThumbnail 변환 실행 근거가 아니다.",
+        "PNG/JPEG 등 하나의 정상 경로 성공을 다른 codec·크기 제한·오류·rollback 분기 전체 성공으로 확대할 수 없다.",
+        "이미지 출력은 WebP encoder를 거친다. 정확한 로컬 도구·codec 의존성 지원 여부는 이번 읽기 조사로 실행 확인하지 않았다."
+      ],
+      "evidence": [
+        {
+          "path": "backend/app/api/recurring.go",
+          "line_start": 125,
+          "line_end": 167,
+          "sha256": "764d9c17d7f75bed95351fea70dc7dd308b0f1d16f687cf4ea6cfab5fb0fb1cb",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\backend\\app\\api\\recurring.go",
+          "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/app/api/recurring.go#L125-L167",
+          "observation": "실제 subscription 소비자와 지정160줄"
+        },
+        {
+          "path": "backend/internal/data/repo/repo_item_attachments.go",
+          "line_start": 398,
+          "line_end": 429,
+          "sha256": "0a78a48d3cd34b5d1d32055cd3c6a99d85f359ed2cf09a2253eb059096a90d5f",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\backend\\internal\\data\\repo\\repo_item_attachments.go",
+          "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/repo_item_attachments.go#L398-L429",
+          "observation": "정상 첨부 생성의 thumbnail 메시지 발행·metadata"
+        },
+        {
+          "path": "backend/internal/data/repo/repo_item_attachments.go",
+          "line_start": 621,
+          "line_end": 665,
+          "sha256": "0a78a48d3cd34b5d1d32055cd3c6a99d85f359ed2cf09a2253eb059096a90d5f",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\backend\\internal\\data\\repo\\repo_item_attachments.go",
+          "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/repo_item_attachments.go#L621-L665",
+          "observation": "transaction·실제 blob provider 초기화"
+        },
+        {
+          "path": "backend/internal/data/repo/repo_item_attachments.go",
+          "line_start": 848,
+          "line_end": 866,
+          "sha256": "0a78a48d3cd34b5d1d32055cd3c6a99d85f359ed2cf09a2253eb059096a90d5f",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\backend\\internal\\data\\repo\\repo_item_attachments.go",
+          "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/repo_item_attachments.go#L848-L866",
+          "observation": "thumbnail INSERT·관계 UPDATE·commit 결과 확인 지점"
+        },
+        {
+          "path": "backend/internal/data/repo/repo_item_attachments.go",
+          "line_start": 1028,
+          "line_end": 1073,
+          "sha256": "0a78a48d3cd34b5d1d32055cd3c6a99d85f359ed2cf09a2253eb059096a90d5f",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\backend\\internal\\data\\repo\\repo_item_attachments.go",
+          "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/repo_item_attachments.go#L1028-L1073",
+          "observation": "실제 resize·WebP encode·group조회·UploadFile"
+        },
+        {
+          "path": "backend/internal/sys/config/conf.go",
+          "line_start": 138,
+          "line_end": 142,
+          "sha256": "018f5b763d53220cdc91df80b2d375c0762c5b3e3653f4711aede0aa7f100a30",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\backend\\internal\\sys\\config\\conf.go",
+          "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/sys/config/conf.go#L138-L142",
+          "observation": "thumbnail 기본 활성·500x500 설정"
+        },
+        {
+          "path": "backend/internal/data/repo/main_test.go",
+          "line_start": 60,
+          "line_end": 67,
+          "sha256": "ca3afdc0175d618363bc8e9e4215b4269ac8eb6a5aff675114e95ca6af721bfc",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\backend\\internal\\data\\repo\\main_test.go",
+          "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/data/repo/main_test.go#L60-L67",
+          "observation": "공식 테스트 thumbnail 비활성"
+        },
+        {
+          "path": "backend/internal/core/services/service_exports_test.go",
+          "line_start": 73,
+          "line_end": 101,
+          "sha256": "e9991fc299aa1d8381e37198e5f5348700ec2374afb46bf0a9a73ee0daebd23b",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\homebox\\backend\\internal\\core\\services\\service_exports_test.go",
+          "url": "https://github.com/sysadminsmedia/homebox/blob/3d84c421a225e78eb9d71a533c5601a0b76aceb9/backend/internal/core/services/service_exports_test.go#L73-L101",
+          "observation": "직접 만든 thumbnail fixture이며 codec 성공 테스트가 아님"
+        }
+      ],
+      "review_type": "read_only_official_documentation_and_pinned_source_review",
+      "application_execution_performed": false,
+      "new_runtime_observations": 0,
+      "server_started": false,
+      "network_dependency_downloaded": false,
+      "reference_labels_modified": false,
+      "statistics_modified": false,
+      "manuscript_modified": false,
+      "count_as_validation_success": false,
+      "previous_results_accessed": true,
+      "blinded": false,
+      "human_expert_review": false,
+      "administrative_status": "미확정 유지; 재검증 선행조건 조사만",
+      "commit": "3d84c421a225e78eb9d71a533c5601a0b76aceb9",
+      "callsite_identity": {
+        "path": "가림패킷\\RV-119_callsite.json",
+        "sha256": "7624907e221d4297438dd9d341e3f45a6c5dc0109706baa60e07ec688d506fa1"
+      },
+      "web_sources": [
+        {
+          "id": "H-DEV",
+          "url": "https://raw.githubusercontent.com/sysadminsmedia/homebox/main/docs/src/content/docs/en/contribute/development/index.mdx",
+          "scope": "현재 main 공식 개발 문서",
+          "finding": "Task 기반 준비, backend와 frontend의 별도 개발 서버, API 포트 7745를 안내한다."
+        },
+        {
+          "id": "H-CONTRIB",
+          "url": "https://raw.githubusercontent.com/sysadminsmedia/homebox/main/CONTRIBUTING.md",
+          "scope": "현재 main; 고정 CONTRIBUTING.md와 내용 차이 있음",
+          "finding": "Go 단위테스트와 TypeScript 클라이언트 통합테스트를 구분하고 후자는 API 서버가 필요하다고 설명한다."
+        },
+        {
+          "id": "H-STORAGE",
+          "url": "https://github.com/sysadminsmedia/homebox/blob/main/docs/src/content/docs/en/quick-start/configure/storage.mdx",
+          "scope": "현재 main; 핵심 local-storage 설정은 고정 소스와 대조",
+          "finding": "HBOX_STORAGE_CONN_STRING의 file:// 경로와 prefix, 사용자 지정 디렉터리의 존재·쓰기 권한을 요구한다."
+        }
+      ],
+      "version_scope": {
+        "commit": "3d84c421a225e78eb9d71a533c5601a0b76aceb9",
+        "go_directive": "1.26.0",
+        "ent": "v0.14.6",
+        "note": "고정 CONTRIBUTING의 Go1.19+와 Node16+는 오래된 일반 안내. 실제 커밋 go.mod/Taskfile를 우선하고 현재 main 지침을 동일 버전으로 가정하지 않는다."
+      }
+    },
+    {
+      "packet_id": "RV-022",
+      "repository": "cloudreve",
+      "target": "pkg/filemanager/manager/entity.go:71 dbfs.WithRequiredCapabilities",
+      "conclusion": "nil encoder를 정상 초기화로 보완할 구체 API 근거를 찾음. 실제 반복 실행은 수행하지 않음.",
+      "previous_gap": "과거 unsupported authority fixture에서 첫 옵션 호출 뒤 DBFS navigatorId의 nil hash encoder로 중단되었다.",
+      "required_changes": [
+        "고정 API 명칭은 hashid.New(salt)이다. dependency.HashIDEncoder는 설정 provider의 HashIDSalt를 읽어 생성·캐시하고 WithHashIDEncoder는 명시 주입 지점이다.",
+        "실제 dependency/config/DB/schema·설정 및 user/group 문맥을 갖춘 manager.NewFileManager를 사용하도록 새 harness 초기화 설계를 보완한다. 이 생성자가 DBFS와 manager 모두에 encoder를 전달한다.",
+        "공식 cloudreve URI 규칙과 고정 DBFS navigator가 지원하는 authority·소유권을 사용하여 정상 파일 목록을 제공한다. unsupported authority 실패를 정상 lookup 성공으로 대체 해석하지 않는다.",
+        "공식 backend build 문서의 frontend assets 절차와 API-only 개발 방식을 고정 코드에 맞춰 구분한다. 과거 inert assets.zip은 정상 bootstrap 완성 근거가 아니다."
+      ],
+      "uncertainties": [
+        "encoder 누락 해결은 다음 의존성·권한·DB fixture까지 모두 해결됨을 뜻하지 않는다.",
+        "지정71줄은 옵션 생성이고 주변 fs.Get의 SQL과 구별해야 한다. 소스 C1 보조검토는 유지하되 새 실행성공으로 계상하지 않는다.",
+        "고정 official *_test.go 검색에서 GetDirectLink/GetEntitySource 직접 통합테스트를 찾지 못했다. 미발견은 다른 이름의 간접 테스트가 없다는 증명은 아니다."
+      ],
+      "evidence": [
+        {
+          "path": "pkg/hashid/hash.go",
+          "line_start": 47,
+          "line_end": 55,
+          "sha256": "a57485d99e33183a7b04ebc604db5cb024a21b45846e74ad2069aa5873f9a87a",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\hashid\\hash.go",
+          "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/hashid/hash.go#L47-L55",
+          "observation": "실제 hashid.New 생성자"
+        },
+        {
+          "path": "application/dependency/dependency.go",
+          "line_start": 839,
+          "line_end": 850,
+          "sha256": "4881bccea08394097b287503c80f40a829a2d71c224c67ff04b4f3ebdab0642f",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\application\\dependency\\dependency.go",
+          "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/application/dependency/dependency.go#L839-L850",
+          "observation": "정상 lazy HashIDEncoder 초기화"
+        },
+        {
+          "path": "application/dependency/options.go",
+          "line_start": 135,
+          "line_end": 139,
+          "sha256": "bab8a340bf860dca567a4f17969bc1115def04ff8bec32c2e1c1dfd95a99fdd1",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\application\\dependency\\options.go",
+          "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/application/dependency/options.go#L135-L139",
+          "observation": "WithHashIDEncoder 주입점"
+        },
+        {
+          "path": "pkg/filemanager/manager/manager.go",
+          "line_start": 154,
+          "line_end": 172,
+          "sha256": "4b5fd30b310673f5cb78f96069fc472a9df003c2e0f620797561692ba34f9993",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\filemanager\\manager\\manager.go",
+          "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/manager.go#L154-L172",
+          "observation": "정상 user manager와 DBFS에 encoder 전달"
+        },
+        {
+          "path": "cmd/server.go",
+          "line_start": 20,
+          "line_end": 39,
+          "sha256": "650ae9486b32b81cbe0428576f16e3bd349043c6651976c13abb79bdd02c889d",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\cmd\\server.go",
+          "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/cmd/server.go#L20-L39",
+          "observation": "정상 CLI dependency→NewServer→Start 흐름; 읽기만 수행"
+        },
+        {
+          "path": "pkg/filemanager/manager/entity.go",
+          "line_start": 60,
+          "line_end": 75,
+          "sha256": "1edd8a59e1f5fd7481bb6053778db7a9b0eba1af7b3e068251cef2fb7e0ebc87",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\filemanager\\manager\\entity.go",
+          "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/entity.go#L60-L75",
+          "observation": "정확한 원 옵션 호출과 surrounding Get 구분"
+        }
+      ],
+      "review_type": "read_only_official_documentation_and_pinned_source_review",
+      "application_execution_performed": false,
+      "new_runtime_observations": 0,
+      "server_started": false,
+      "network_dependency_downloaded": false,
+      "reference_labels_modified": false,
+      "statistics_modified": false,
+      "manuscript_modified": false,
+      "count_as_validation_success": false,
+      "previous_results_accessed": true,
+      "blinded": false,
+      "human_expert_review": false,
+      "administrative_status": "미확정 유지; 재검증 선행조건 조사만",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "callsite_identity": {
+        "path": "가림패킷\\RV-022_callsite.json",
+        "sha256": "7dc3fae19e682a321c04eef8867e31313627a56a1717f2295f55cb371a85d1c3"
+      },
+      "web_sources": [
+        {
+          "id": "C-README",
+          "url": "https://github.com/cloudreve/Cloudreve",
+          "scope": "현재 master README; v4 공식 문서로 연결",
+          "finding": "로컬 저장소 지원과 quick start/build/contributing 안내 경로를 제공한다."
+        },
+        {
+          "id": "C-QUICK",
+          "url": "https://docs.cloudreve.org/en/overview/quickstart",
+          "scope": "현재 v4 공식 문서",
+          "finding": "기본 포트 5212와 초기 사용자 등록 절차를 안내한다. 이번 조사에서 실행하지 않았다."
+        },
+        {
+          "id": "C-CONFIG",
+          "url": "https://docs.cloudreve.org/en/overview/configure",
+          "scope": "현재 v4 공식 문서",
+          "finding": "운영 설정 파일과 DB 저장 애플리케이션 설정을 구분하며 SQLite 기본 지원을 설명한다."
+        },
+        {
+          "id": "C-BUILD",
+          "url": "https://docs.cloudreve.org/en/overview/build",
+          "scope": "현재 v4 공식 문서, 고정 go.mod보다 느슨한 도구 버전 설명",
+          "finding": "백엔드/프런트엔드 분리와 frontend assets.zip 빌드를 안내한다. 웹 최소 Go 1.23 설명보다 고정 go.mod의 1.26.0/toolchain 1.26.5가 우선한다."
+        },
+        {
+          "id": "C-DEV",
+          "url": "https://docs.cloudreve.org/en/api/contributing",
+          "scope": "현재 v4 공식 개발 문서",
+          "finding": "개발 백엔드 API와 별도 프런트엔드 서버를 구분한다. 명령을 이번에 실행하거나 의존성을 다운로드하지 않았다."
+        },
+        {
+          "id": "C-URI",
+          "url": "https://docs.cloudreve.org/en/api/file-uri",
+          "scope": "현재 v4 공식 API 문서",
+          "finding": "cloudreve scheme과 my/shared_with_me/trash 파일시스템 authority를 설명한다. 허용 URI와 사용자 문맥은 고정 소스로 다시 확인해야 한다."
+        },
+        {
+          "id": "C-HASH-PINNED",
+          "url": "https://raw.githubusercontent.com/cloudreve/Cloudreve/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/hashid/hash.go",
+          "scope": "고정 커밋 웹 원문 열람 성공",
+          "finding": "생성자 명칭은 hashid.New(salt)이며 Encoder를 반환한다. NewHashID라는 이름을 고정 API로 사용하지 않는다."
+        }
+      ],
+      "version_scope": {
+        "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+        "module_major": "v4",
+        "go_directive": "1.26.0",
+        "toolchain": "go1.26.5",
+        "note": "현재 웹 build의 Go>=1.23 안내는 이 커밋의 구체 요구를 대체하지 못한다. main.go의 주석 처리된 옛 bootstrap이 아니라 cmd/server.go를 따른다."
+      }
+    },
+    {
+      "packet_id": "RV-035",
+      "repository": "cloudreve",
+      "target": "pkg/filemanager/manager/entity.go:117 fs.URI.String",
+      "conclusion": "정상 bootstrap만으로 지정117줄을 보장하지 못함. 문서 기반 보완 가능성과 도달 문제를 분리해야 함.",
+      "previous_gap": "URI.String 보조 직접 실행은 있었으나 GetDirectLink 안의 정확한 정책/driver 오류분기117줄 실행이 없었다.",
+      "required_changes": [
+        "RV022와 같은 정상 encoder·DBFS·user/group/파일/primary entity 초기화가 선행되어야 한다.",
+        "RedirectedSource=false의 direct-source 경로에서 getEntityPolicyDriver가 오류를 반환하는 실제 지원 조건이 무엇인지 근거가 필요하다. 정상 local policy 성공은117줄을 건너뛴다.",
+        "정상 API 입력·정책 상태로 원117줄이 도달하는 사례를 설명할 수 없으면 원 미확정을 유지한다. URI.String 직접 호출이나 unsupported URI의74줄 오류를117줄 증거로 바꾸지 않는다."
+      ],
+      "uncertainties": [
+        "현재 공식 로컬 저장소/URI 문서는 정상 성공 설정을 설명하며 특정117줄 오류 발생을 보장하지 않는다.",
+        "인위적인 unsupported policy·깨진 외래키 fixture를 정상 앱 자료로 간주할 근거를 확보하지 않았다.",
+        "소스상 문자열 변환의 C1 보조근거와 원 caller 실행 검증은 별개다. 이번 조사로 라벨을 변경하지 않는다."
+      ],
+      "evidence": [
+        {
+          "path": "pkg/filemanager/manager/entity.go",
+          "line_start": 99,
+          "line_end": 129,
+          "sha256": "1edd8a59e1f5fd7481bb6053778db7a9b0eba1af7b3e068251cef2fb7e0ebc87",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\filemanager\\manager\\entity.go",
+          "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/entity.go#L99-L129",
+          "observation": "정확한117줄은 direct-source 정책/driver 오류 분기에만 있음"
+        },
+        {
+          "path": "pkg/filemanager/manager/fs.go",
+          "line_start": 65,
+          "line_end": 89,
+          "sha256": "c8ed3f97fea8e339bc69ff74c78ad4d12bc49717d400993251701218ae757e15",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\filemanager\\manager\\fs.go",
+          "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/fs.go#L65-L89",
+          "observation": "local driver 성공과 provider별 생성자 분기"
+        },
+        {
+          "path": "pkg/filemanager/manager/fs.go",
+          "line_start": 92,
+          "line_end": 116,
+          "sha256": "c8ed3f97fea8e339bc69ff74c78ad4d12bc49717d400993251701218ae757e15",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\filemanager\\manager\\fs.go",
+          "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/fs.go#L92-L116",
+          "observation": "정책조회/driver 생성 오류 반환 경로"
+        },
+        {
+          "path": "pkg/filemanager/manager/manager.go",
+          "line_start": 154,
+          "line_end": 172,
+          "sha256": "4b5fd30b310673f5cb78f96069fc472a9df003c2e0f620797561692ba34f9993",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\filemanager\\manager\\manager.go",
+          "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/manager.go#L154-L172",
+          "observation": "정상 user manager bootstrap"
+        }
+      ],
+      "review_type": "read_only_official_documentation_and_pinned_source_review",
+      "application_execution_performed": false,
+      "new_runtime_observations": 0,
+      "server_started": false,
+      "network_dependency_downloaded": false,
+      "reference_labels_modified": false,
+      "statistics_modified": false,
+      "manuscript_modified": false,
+      "count_as_validation_success": false,
+      "previous_results_accessed": true,
+      "blinded": false,
+      "human_expert_review": false,
+      "administrative_status": "미확정 유지; 재검증 선행조건 조사만",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "callsite_identity": {
+        "path": "가림패킷\\RV-035_callsite.json",
+        "sha256": "d94ca335312a4596059412b0f9b7df79be5d21dc50959978a0a2637d3f97544e"
+      },
+      "web_sources": [
+        {
+          "id": "C-DEV",
+          "url": "https://docs.cloudreve.org/en/api/contributing",
+          "scope": "현재 v4 공식 개발 문서",
+          "finding": "개발 백엔드 API와 별도 프런트엔드 서버를 구분한다. 명령을 이번에 실행하거나 의존성을 다운로드하지 않았다."
+        },
+        {
+          "id": "C-LOCAL",
+          "url": "https://docs.cloudreve.org/en/usage/storage/local",
+          "scope": "현재 v4 공식 문서",
+          "finding": "로컬 Blob 저장 디렉터리와 상대 경로 기준, site URL 확인 항목을 설명한다."
+        },
+        {
+          "id": "C-URI",
+          "url": "https://docs.cloudreve.org/en/api/file-uri",
+          "scope": "현재 v4 공식 API 문서",
+          "finding": "cloudreve scheme과 my/shared_with_me/trash 파일시스템 authority를 설명한다. 허용 URI와 사용자 문맥은 고정 소스로 다시 확인해야 한다."
+        },
+        {
+          "id": "C-HASH-PINNED",
+          "url": "https://raw.githubusercontent.com/cloudreve/Cloudreve/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/hashid/hash.go",
+          "scope": "고정 커밋 웹 원문 열람 성공",
+          "finding": "생성자 명칭은 hashid.New(salt)이며 Encoder를 반환한다. NewHashID라는 이름을 고정 API로 사용하지 않는다."
+        }
+      ],
+      "version_scope": {
+        "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+        "module_major": "v4",
+        "go_directive": "1.26.0",
+        "toolchain": "go1.26.5",
+        "note": "현재 웹 build의 Go>=1.23 안내는 이 커밋의 구체 요구를 대체하지 못한다. main.go의 주석 처리된 옛 bootstrap이 아니라 cmd/server.go를 따른다."
+      }
+    },
+    {
+      "packet_id": "RV-050",
+      "repository": "cloudreve",
+      "target": "pkg/filemanager/workflows/archive.go:624 manager.GetEntitySource",
+      "conclusion": "공식 local provider는 한정된 추가 환경 확인에 도움. 미확정 사유인 전체 provider·설정 분기 범위를 닫지는 못함.",
+      "previous_gap": "기존 slave task의 entity/policy 제공 경로에서는 실제 SQL0이지만 모든 provider·설정 조회 경로까지 입증되지 않았다.",
+      "required_changes": [
+        "원 SlaveCreateArchiveTask.Do의 entity/policy state와 Node 문맥을 유지한다. manager를 임의로 다른 caller로 교체하지 않는다.",
+        "공식 local policy와 작업 전용 임시 Blob 디렉터리를 사용하면 외부 저장소 없이 local driver 경로를 구성할 수 있다. 다만 master-local/slave-remote 정책 변환 규칙을 먼저 일치시켜야 한다.",
+        "원624줄이 WithEntity와 WithPolicy를 함께 전달하므로 GetEntitySource의 DB 재조회 생략 여부는 실제 전달 policy ID와 entity PolicyID의 일치에 의존한다.",
+        "정상 dependency의 Settings/MimeDetector/EncryptorFactory 등 lazy dependency 초기화가 실행 구간 안에서 DB를 읽는지 별도로 구분할 관측 설계가 필요하다."
+      ],
+      "uncertainties": [
+        "공식 local-storage 문서는 모든 cloud provider 생성자가 SQL을 읽지 않는다는 보장이 아니다.",
+        "하나의 local 또는 slave 경로 추가 성공을 전체 지정 호출의 음성으로 확대하지 않는다. 기존 범위 미확정 이유를 그대로 유지한다.",
+        "공식 직접 통합테스트 검색에서 이 target을 다루는 테스트를 찾지 못했다. 외부 provider나 운영자료에 접근하지 않았다."
+      ],
+      "evidence": [
+        {
+          "path": "pkg/filemanager/workflows/archive.go",
+          "line_start": 565,
+          "line_end": 577,
+          "sha256": "53a59fc01e8400b7b99348beb795a9a8f90175f25c5810e961afdbfdbee1faa4",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\filemanager\\workflows\\archive.go",
+          "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/workflows/archive.go#L565-L577",
+          "observation": "원 slave task와 nil-user stateless manager"
+        },
+        {
+          "path": "pkg/filemanager/workflows/archive.go",
+          "line_start": 615,
+          "line_end": 631,
+          "sha256": "53a59fc01e8400b7b99348beb795a9a8f90175f25c5810e961afdbfdbee1faa4",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\filemanager\\workflows\\archive.go",
+          "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/workflows/archive.go#L615-L631",
+          "observation": "원624줄 entity/policy 전달"
+        },
+        {
+          "path": "pkg/filemanager/manager/entity.go",
+          "line_start": 315,
+          "line_end": 345,
+          "sha256": "1edd8a59e1f5fd7481bb6053778db7a9b0eba1af7b3e068251cef2fb7e0ebc87",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\filemanager\\manager\\entity.go",
+          "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/entity.go#L315-L345",
+          "observation": "Entity 제공 시 재조회 생략과 후속 dependency 생성"
+        },
+        {
+          "path": "pkg/filemanager/manager/fs.go",
+          "line_start": 31,
+          "line_end": 62,
+          "sha256": "c8ed3f97fea8e339bc69ff74c78ad4d12bc49717d400993251701218ae757e15",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\filemanager\\manager\\fs.go",
+          "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/fs.go#L31-L62",
+          "observation": "slave policy 변환 규칙"
+        },
+        {
+          "path": "pkg/filemanager/manager/fs.go",
+          "line_start": 65,
+          "line_end": 116,
+          "sha256": "c8ed3f97fea8e339bc69ff74c78ad4d12bc49717d400993251701218ae757e15",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\pkg\\filemanager\\manager\\fs.go",
+          "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/pkg/filemanager/manager/fs.go#L65-L116",
+          "observation": "provider 선택과 policy override 일치조건"
+        },
+        {
+          "path": "application/dependency/dependency.go",
+          "line_start": 231,
+          "line_end": 242,
+          "sha256": "4881bccea08394097b287503c80f40a829a2d71c224c67ff04b4f3ebdab0642f",
+          "local_copy": "문서기반_보완조사_20261210\\homebox_cloudreve\\pinned_sources\\cloudreve\\application\\dependency\\dependency.go",
+          "url": "https://github.com/cloudreve/Cloudreve/blob/9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3/application/dependency/dependency.go#L231-L242",
+          "observation": "EncryptorFactory의 설정 공급자 의존"
+        }
+      ],
+      "review_type": "read_only_official_documentation_and_pinned_source_review",
+      "application_execution_performed": false,
+      "new_runtime_observations": 0,
+      "server_started": false,
+      "network_dependency_downloaded": false,
+      "reference_labels_modified": false,
+      "statistics_modified": false,
+      "manuscript_modified": false,
+      "count_as_validation_success": false,
+      "previous_results_accessed": true,
+      "blinded": false,
+      "human_expert_review": false,
+      "administrative_status": "미확정 유지; 재검증 선행조건 조사만",
+      "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+      "callsite_identity": {
+        "path": "가림패킷\\RV-050_callsite.json",
+        "sha256": "fb4898261217c7b0b95fddb8c6f47dafff8284006fb881f815817d1325db05c8"
+      },
+      "web_sources": [
+        {
+          "id": "C-CONFIG",
+          "url": "https://docs.cloudreve.org/en/overview/configure",
+          "scope": "현재 v4 공식 문서",
+          "finding": "운영 설정 파일과 DB 저장 애플리케이션 설정을 구분하며 SQLite 기본 지원을 설명한다."
+        },
+        {
+          "id": "C-DEV",
+          "url": "https://docs.cloudreve.org/en/api/contributing",
+          "scope": "현재 v4 공식 개발 문서",
+          "finding": "개발 백엔드 API와 별도 프런트엔드 서버를 구분한다. 명령을 이번에 실행하거나 의존성을 다운로드하지 않았다."
+        },
+        {
+          "id": "C-LOCAL",
+          "url": "https://docs.cloudreve.org/en/usage/storage/local",
+          "scope": "현재 v4 공식 문서",
+          "finding": "로컬 Blob 저장 디렉터리와 상대 경로 기준, site URL 확인 항목을 설명한다."
+        }
+      ],
+      "version_scope": {
+        "commit": "9f1e0b8333f5c7304a09e1dcb3f9c170dddd63f3",
+        "module_major": "v4",
+        "go_directive": "1.26.0",
+        "toolchain": "go1.26.5",
+        "note": "현재 웹 build의 Go>=1.23 안내는 이 커밋의 구체 요구를 대체하지 못한다. main.go의 주석 처리된 옛 bootstrap이 아니라 cmd/server.go를 따른다."
+      }
+    }
+  ],
+  "pinned_source_manifest": "고정출처_목록.json",
+  "pinned_source_count": 53,
+  "official_test_search": "공식테스트_검색기록.json",
+  "licenses_preserved": [
+    "pinned_sources/homebox/LICENSE",
+    "pinned_sources/cloudreve/LICENSE"
+  ],
+  "excluded_work": "RV054/076/086/113/117 및 동일 실행경로 재실행·우회 없음. 이번 범위의 앱/테스트/서버도 실행하지 않음."
+}

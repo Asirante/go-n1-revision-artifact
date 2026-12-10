@@ -1,0 +1,177 @@
+{
+  "packet_id": "RV-007",
+  "status": "execution_complete",
+  "C1": {
+    "value": false,
+    "basis": "Reached actual driver.Result.RowsAffected N times; actual mysqlResult.RowsAffected returns affectedRows array element and performs no SQL."
+  },
+  "C2": {
+    "value": "not_applicable",
+    "basis": "No designated-call SQL."
+  },
+  "C3": {
+    "value": true,
+    "basis": "RemovedAttachmentIDs are variable caller input; facade validates positive unique sorted IDs without a B<20 bound."
+  },
+  "C4": {
+    "type": "write_result_metadata",
+    "basis": "Surrounding loop deletes attachments and checks affected rows transactionally. Neighboring DELETE is not the target call; cannot batch metadata getter into a read query."
+  },
+  "observations": {
+    "summaries": [
+      {
+        "file": "n1_r1.log",
+        "N": 1,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "target_calls": 1,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n1_r2.log",
+        "N": 1,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "target_calls": 1,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n20_r1.log",
+        "N": 20,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "target_calls": 20,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n20_r2.log",
+        "N": 20,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "target_calls": 20,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n5_r1.log",
+        "N": 5,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "target_calls": 5,
+        "target_read_queries": 0
+      },
+      {
+        "file": "n5_r2.log",
+        "N": 5,
+        "distinct_target_read_args": 0,
+        "event": "summary",
+        "target_calls": 5,
+        "target_read_queries": 0
+      }
+    ],
+    "coverage": [
+      {
+        "file": "n1_r1.cover",
+        "target_blocks": [
+          "github.com/usememos/memos/store/db/mysql/memo_attachment.go:114.3,114.53 1 1"
+        ]
+      },
+      {
+        "file": "n1_r2.cover",
+        "target_blocks": [
+          "github.com/usememos/memos/store/db/mysql/memo_attachment.go:114.3,114.53 1 1"
+        ]
+      },
+      {
+        "file": "n20_r1.cover",
+        "target_blocks": [
+          "github.com/usememos/memos/store/db/mysql/memo_attachment.go:114.3,114.53 1 20"
+        ]
+      },
+      {
+        "file": "n20_r2.cover",
+        "target_blocks": [
+          "github.com/usememos/memos/store/db/mysql/memo_attachment.go:114.3,114.53 1 20"
+        ]
+      },
+      {
+        "file": "n5_r1.cover",
+        "target_blocks": [
+          "github.com/usememos/memos/store/db/mysql/memo_attachment.go:114.3,114.53 1 5"
+        ]
+      },
+      {
+        "file": "n5_r2.cover",
+        "target_blocks": [
+          "github.com/usememos/memos/store/db/mysql/memo_attachment.go:114.3,114.53 1 5"
+        ]
+      }
+    ],
+    "notes": [
+      "Real MySQL 8.4 in fresh per-process databases.",
+      "Caller coverage and result-wrapper stacks independently establish C(N)=I(N)=N."
+    ]
+  },
+  "proposed_label": "음성",
+  "not_final_study_label": true,
+  "evidence_files": [
+    "RV-007/AGENTS__AGENTS.md",
+    "RV-007/build.log",
+    "RV-007/build_command.json",
+    "RV-007/callsite.json",
+    "RV-007/copy_manifest.json",
+    "RV-007/mysql_driver_result.go",
+    "RV-007/n1_r1.command.json",
+    "RV-007/n1_r1.cover",
+    "RV-007/n1_r1.log",
+    "RV-007/n1_r2.command.json",
+    "RV-007/n1_r2.cover",
+    "RV-007/n1_r2.log",
+    "RV-007/n20_r1.command.json",
+    "RV-007/n20_r1.cover",
+    "RV-007/n20_r1.log",
+    "RV-007/n20_r2.command.json",
+    "RV-007/n20_r2.cover",
+    "RV-007/n20_r2.log",
+    "RV-007/n5_r1.command.json",
+    "RV-007/n5_r1.cover",
+    "RV-007/n5_r1.log",
+    "RV-007/n5_r2.command.json",
+    "RV-007/n5_r2.cover",
+    "RV-007/n5_r2.log",
+    "RV-007/observations.json",
+    "RV-007/plan.json",
+    "RV-007/target_source.go",
+    "RV-007/tree_paths.json"
+  ],
+  "source_hashes": {
+    "target_sha256": "9b1a09b198ce51253edee0997c1137c3a61e337f35668101bf7be396992f00e0",
+    "packet_expected": "9b1a09b198ce51253edee0997c1137c3a61e337f35668101bf7be396992f00e0",
+    "matches": true
+  },
+  "command_log": {
+    "build": "RV-007/build_command.json",
+    "runs": [
+      "RV-007/n1_r1.command.json",
+      "RV-007/n1_r2.command.json",
+      "RV-007/n20_r1.command.json",
+      "RV-007/n20_r2.command.json",
+      "RV-007/n5_r1.command.json",
+      "RV-007/n5_r2.command.json"
+    ],
+    "setup_scripts": [
+      "inspect.py",
+      "prepare.py",
+      "run_harness.py",
+      "repair.py",
+      "amend12.py",
+      "driver_source.py"
+    ],
+    "environment_access": "environment_access.log"
+  },
+  "limitations": [
+    "Fixture directly invokes the driver app method with a valid nil-policy owner mutation; Store validation permits nil policy. HTTP/auth layer is outside scope."
+  ],
+  "model_identity": "unknown",
+  "prohibited_exposure": null,
+  "human_expert_review": false
+}

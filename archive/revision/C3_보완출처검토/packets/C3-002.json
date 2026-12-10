@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-002",
+  "repository": "apache/answer",
+  "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "internal/migrations/init.go",
+  "loop_line": 141,
+  "call_line": 142,
+  "column": 13,
+  "kind": "static",
+  "callee": "(xorm.Engine).Context",
+  "expression": "m.engine.Context(m.ctx)",
+  "source_sha256": "898f8a4e9e2254624418eedfdfdc0c2be7f600f584655d6049e1127a446f81b5",
+  "code_excerpt": "126: \t\tEMail:        m.userData.AdminEmail,\n127: \t\tMailStatus:   1,\n128: \t\tNoticeStatus: 1,\n129: \t\tStatus:       1,\n130: \t\tRank:         1,\n131: \t\tDisplayName:  m.userData.AdminName,\n132: \t})\n133: }\n134: \n135: func (m *Mentor) initConfig() {\n136: \t_, m.err = m.engine.Context(m.ctx).Insert(defaultConfigTable)\n137: }\n138: \n139: func (m *Mentor) initDefaultRankPrivileges() {\n140: \tchooseOption := schema.DefaultPrivilegeOptions.Choose(schema.PrivilegeLevel2)\n141: \tfor _, privilege := range chooseOption.Privileges {\n142: \t\t_, err := m.engine.Context(m.ctx).Update(\n143: \t\t\t&entity.Config{Value: fmt.Sprintf(\"%d\", privilege.Value)},\n144: \t\t\t&entity.Config{Key: privilege.Key},\n145: \t\t)\n146: \t\tif err != nil {\n147: \t\t\tlog.Error(err)\n148: \t\t}\n149: \t}\n150: }\n151: \n152: func (m *Mentor) initRole() {\n153: \t_, m.err = m.engine.Context(m.ctx).Insert(roles)\n154: }\n155: \n156: func (m *Mentor) initPower() {\n157: \t_, m.err = m.engine.Context(m.ctx).Insert(powers)\n158: }\n159: \n160: func (m *Mentor) initRolePowerRel() {\n161: \t_, m.err = m.engine.Context(m.ctx).Insert(rolePowerRels)\n162: }\n163: \n164: func (m *Mentor) initAdminUserRoleRel() {\n165: \t_, m.err = m.engine.Context(m.ctx).Insert(adminUserRoleRel)\n166: }\n167: \n168: func (m *Mentor) initSiteInfoInterface() {\n169: \tnow := time.Now()\n170: \tzoneName, offset := now.In(time.Local).Zone()\n171: \n172: \tlocalTimezone := \"UTC\"\n173: \tfor _, tz := range constant.Timezones {\n174: \t\tloc, err := time.LoadLocation(tz)\n175: \t\tif err != nil {\n176: \t\t\tcontinue"
+}

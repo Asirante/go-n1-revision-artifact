@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-025",
+  "repository": "mlogclub/bbs-go",
+  "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+  "file": "internal/handlers/render/category_render.go",
+  "loop_line": 55,
+  "call_line": 59,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "30: \tif r == nil {\n31: \t\treturn nil\n32: \t}\n33: \tif category.ParentId == 0 {\n34: \t\tchildren := services.CategoryService.GetChildren(category.Id)\n35: \t\tif len(children) > 0 {\n36: \t\t\tr.Children = BuildCategoryResponses(children)\n37: \t\t}\n38: \t}\n39: \treturn r\n40: }\n41: \n42: func BuildCategoryResponses(categories []models.Category) []resp.CategoryResponse {\n43: \tif len(categories) == 0 {\n44: \t\treturn nil\n45: \t}\n46: \tvar ret []resp.CategoryResponse\n47: \tfor _, category := range categories {\n48: \t\tret = append(ret, *BuildCategory(&category))\n49: \t}\n50: \treturn ret\n51: }\n52: \n53: func BuildCategoryResponseTree(parentId int64, list []models.Category) []resp.CategoryResponse {\n54: \tvar ret []resp.CategoryResponse\n55: \tfor _, category := range list {\n56: \t\tif category.ParentId != parentId {\n57: \t\t\tcontinue\n58: \t\t}\n59: \t\titem := BuildCategory(&category)\n60: \t\tif item == nil {\n61: \t\t\tcontinue\n62: \t\t}\n63: \t\tchildren := BuildCategoryResponseTree(category.Id, list)\n64: \t\tif len(children) > 0 {\n65: \t\t\titem.Children = children\n66: \t\t}\n67: \t\tret = append(ret, *item)\n68: \t}\n69: \treturn ret\n70: }\n71: \n72: func BuildCategoryTree(parentId int64, list []models.Category) []resp.CategoryTreeItem {\n73: \tvar ret []resp.CategoryTreeItem\n74: \tfor _, category := range list {\n75: \t\tif category.ParentId == parentId {\n76: \t\t\tchildren := BuildCategoryTree(category.Id, list)\n77: \t\t\tlogo := category.Logo\n78: \t\t\tif strs.IsBlank(logo) {\n79: \t\t\t\tlogo = \"/res/images/category_default.svg\"\n80: \t\t\t}\n81: \t\t\tret = append(ret, resp.CategoryTreeItem{\n82: \t\t\t\tId:          category.Id,\n83: \t\t\t\tParentId:    category.ParentId,\n84: \t\t\t\tName:        category.Name,\n85: \t\t\t\tType:        category.Type,\n86: \t\t\t\tLogo:        logo,\n87: \t\t\t\tDescription: category.Description,\n88: \t\t\t\tSortNo:      category.SortNo,\n89: \t\t\t\tStatus:      category.Status,\n90: \t\t\t\tCreateTime:  category.CreateTime,\n91: \t\t\t\tChildren:    children,\n92: \t\t\t})\n93: \t\t}\n94: \t}",
+  "full_source_sha256": "5ea9d8a3c3ba0b78543644971be79c7c33889f880b75fd35f03020a85985299a",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

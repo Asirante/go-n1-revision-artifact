@@ -1,0 +1,29 @@
+--- prior_harness
++++ executed_harness
+@@ -24,8 +24,8 @@
+ func blindSQL(q string,a any,e error){if !blindActive{return};st:=string(debug.Stack());target:=strings.Contains(st,"(*Collection).EmailSubsEnabled");if target{blindReads++;blindDistinct[fmt.Sprint(a)]=true};b,_:=json.Marshal(map[string]any{"event":"sql","sql":q,"args":a,"stack":st,"target":target,"error":fmt.Sprint(e)});fmt.Println(string(b))}
+ func(c blindConn)QueryContext(ctx context.Context,q string,a []driver.NamedValue)(driver.Rows,error){r,e:=c.Conn.(driver.QueryerContext).QueryContext(ctx,q,a);blindSQL(q,a,e);return r,e}
+ func(c blindConn)ExecContext(ctx context.Context,q string,a []driver.NamedValue)(driver.Result,error){r,e:=c.Conn.(driver.ExecerContext).ExecContext(ctx,q,a);blindSQL(q,a,e);return r,e}
+-func TestBlindRV012(t *testing.T){
+- n,e:=strconv.Atoi(os.Getenv("BLIND_N"));if e!=nil{t.Fatal(e)};sql.Register("blind_sqlite",blindDriver{&sqlite3.SQLiteDriver{}});db,e:=sql.Open("blind_sqlite",":memory:");if e!=nil{t.Fatal(e)};defer db.Close();db.SetMaxOpenConns(1)
++func TestDocumentRV012(t *testing.T){
++ n,e:=strconv.Atoi(os.Getenv("DOC_N"));if e!=nil{t.Fatal(e)};sql.Register("blind_sqlite",blindDriver{&sqlite3.SQLiteDriver{}});db,e:=sql.Open("blind_sqlite",":memory:");if e!=nil{t.Fatal(e)};defer db.Close();db.SetMaxOpenConns(1)
+  exec:=func(q string,a ...any){if _,e:=db.Exec(q,a...);e!=nil{t.Fatal(e)}}
+  schema,e:=os.ReadFile("sqlite.sql");if e!=nil{t.Fatal(e)};exec(string(schema));exec("ALTER TABLE users ADD COLUMN status INTEGER NOT NULL DEFAULT 0");exec("ALTER TABLE collections ADD COLUMN post_signature TEXT NULL")
+  exec("INSERT INTO users(id,username,password) VALUES(1,'blind','unused')")
+@@ -34,6 +34,14 @@
+  for i:=0;i<n;i++{alias:=fmt.Sprintf("blind-%d",i);id:=fmt.Sprintf("post%08d",i);edit:=fmt.Sprintf("edit-%d",i);exec("INSERT INTO collections(id,alias,title,description,privacy,owner_id,view_count) VALUES(?,?,?,'',1,1,0)",i+1,alias,alias);exec("INSERT INTO posts(id,modify_token,privacy,view_count,title,content) VALUES(?,?,0,0,'Title','Body')",id,edit);claims=append(claims,map[string]any{"id":id,"token":edit,"collection":alias})}
+  body,_:=json.Marshal(claims);cfg:=&config.Config{};cfg.Database.Type="sqlite3";cfg.App.Host="http://localhost";cfg.App.Federation=false;cfg.Email.Domain="example.invalid";cfg.Email.MailgunPrivate="local-fixture-unused"
+  app:=&App{db:&datastore{DB:db,driverName:driverSQLite},cfg:cfg};w:=httptest.NewRecorder();r:=httptest.NewRequest("POST","/api/posts/claim",strings.NewReader(string(body)));r.Header.Set("Authorization",header)
+- fmt.Println("FIXTURE",string(body));fmt.Println("WINDOW_START");blindActive=true;e=addPost(app,w,r);blindActive=false;fmt.Println("WINDOW_END");if e!=nil{t.Fatal(e)};fmt.Println("RESPONSE",w.Code,w.Body.String());if blindReads!=n{t.Fatalf("target reached %d of %d",blindReads,n)}
++ fmt.Println("FIXTURE",string(body));fmt.Println("WINDOW_START");blindActive=true;e=addPost(app,w,r);blindActive=false;fmt.Println("WINDOW_END");if e!=nil{t.Fatal(e)};fmt.Println("RESPONSE",w.Code,w.Body.String());if w.Code!=200{t.Fatal("http status",w.Code)};var claimed int; if err:=db.QueryRow("SELECT COUNT(*) FROM posts WHERE collection_id IS NOT NULL").Scan(&claimed);err!=nil||claimed!=n{t.Fatal("claim postcondition",claimed,err)};if blindReads!=n{t.Fatalf("target reached %d of %d",blindReads,n)}
+  b,_:=json.Marshal(map[string]any{"event":"summary","N":n,"target_read_queries":blindReads,"distinct_target_read_args":len(blindDistinct)});fmt.Println(string(b))
+ }
++
++type blindStmt struct {driver.Stmt;q string}
++func(c blindConn)Prepare(q string)(driver.Stmt,error){s,e:=c.Conn.Prepare(q);if e!=nil{return nil,e};return blindStmt{s,q},nil}
++func(c blindConn)PrepareContext(ctx context.Context,q string)(driver.Stmt,error){s,e:=c.Conn.(driver.ConnPrepareContext).PrepareContext(ctx,q);if e!=nil{return nil,e};return blindStmt{s,q},nil}
++func(s blindStmt)Exec(a []driver.Value)(driver.Result,error){r,e:=s.Stmt.Exec(a);blindSQL(s.q,a,e);return r,e}
++func(s blindStmt)Query(a []driver.Value)(driver.Rows,error){r,e:=s.Stmt.Query(a);blindSQL(s.q,a,e);return r,e}
++func(s blindStmt)ExecContext(ctx context.Context,a []driver.NamedValue)(driver.Result,error){r,e:=s.Stmt.(driver.StmtExecContext).ExecContext(ctx,a);blindSQL(s.q,a,e);return r,e}
++func(s blindStmt)QueryContext(ctx context.Context,a []driver.NamedValue)(driver.Rows,error){r,e:=s.Stmt.(driver.StmtQueryContext).QueryContext(ctx,a);blindSQL(s.q,a,e);return r,e}

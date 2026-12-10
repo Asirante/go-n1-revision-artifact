@@ -1,0 +1,28 @@
+{
+  "packet_id": "RV-007",
+  "saved_before_execution": true,
+  "entrypoint": "ApplyMemoMutation",
+  "inputs": "RemovedAttachmentIDs referring to attachments owned by the memo author and currently attached; matching expected memo content; no bindings/new relations. MySQL isolated server required.",
+  "sizes": [
+    1,
+    5,
+    20
+  ],
+  "independent_process_repetitions": 2,
+  "instrumentation": "Wrap actual MySQL driver connection/result, log result.RowsAffected entry stacks and SQL separately; do not attribute preceding DELETE or SELECT to RowsAffected.",
+  "observations_to_collect": [
+    "actual target reachability",
+    "loop iteration count",
+    "SQL text and arguments excluding setup/teardown",
+    "query provenance stack",
+    "distinct read arguments",
+    "branch validity",
+    "source hashes",
+    "actual errors"
+  ],
+  "no_expected_label": true,
+  "repair_policy": "One justified environment/harness repair retry maximum after initial app test attempt; otherwise unresolved.",
+  "metadata_addition": "Syntax-only callsite sidecar supplied by administrator before harness execution; no old labels.",
+  "model_identity": "unknown",
+  "prohibited_exposure": null
+}

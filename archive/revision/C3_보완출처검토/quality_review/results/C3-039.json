@@ -1,0 +1,37 @@
+{
+  "packet_id": "C3-039",
+  "C3": "X",
+  "exclusion_kind": "enforced_numeric_loop_bound",
+  "proven_bound": 3,
+  "variable_source": "maxRetries is assigned local constant3 at101 and never changed; callback or DB state affects early return/retry only.",
+  "operating_entrypoints": [
+    "SQLiteDatabase.withTxRetry internal/database/sqlite.go:100"
+  ],
+  "evidence_files": [
+    {
+      "repository": "go-shiori/shiori",
+      "commit": "9a9a426acaca0e57e205bf20266a44954aaa8264",
+      "path": "internal/database/sqlite.go",
+      "loop_line": 104,
+      "call_line": 105,
+      "sha256": "addc6ad1faf6c7e54a358c271766037acca4a677e983daa45ac385ea39cf4180",
+      "packet_hash_match": true
+    }
+  ],
+  "checked_alternative_paths": [
+    "Success106 and non-lock error116 exit earlier; locked error continues within i<3.",
+    "Caller-supplied fn cannot access/reassign local maxRetries; any callback-internal loops are outside designated loop scope."
+  ],
+  "assumptions": [
+    "Scope is this designated loop in the pinned commit; repeated invocations or nested callback work do not change its per-invocation bound."
+  ],
+  "C1_structural_observation": "withTx executes supplied callback in a transaction; C1 depends on that callback and is not declared pure.",
+  "limitations": [
+    "Source-only; no runtime test and no final reference label.",
+    "Not an added execution sample or AI-error-rate denominator."
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "supporting_path_evidence": [],
+  "supporting_path_artifact": "quality_review/path_traces.json"
+}

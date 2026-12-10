@@ -1,0 +1,210 @@
+{
+  "packet_id": "RV-112",
+  "status": "execution_complete",
+  "C1": "Cold real getPermissionEnforcer performs three adapter SQLite metadata SELECTs and one filtered policy SELECT per permission: q=4N, business policy reads=N, metadata reads=3N. All are actual SQL reads and separately visible.",
+  "C2": "d=N+2: N distinct policy vectors plus empty metadata vector and repeated permission_rule metadata vector.",
+  "C3": "Variable enabled Approved Application permission rows.",
+  "C4": "Real persisted policy adapter and source cache retained. Metadata reads distinguished from business policy reads; permission loop original success accumulation retained.",
+  "observations": [
+    "Actual original callsite reached, exact sidecar used.",
+    "Runtime scope is fixture-specific; surrounding operations excluded."
+  ],
+  "runs": [
+    {
+      "N": 1,
+      "repetition": 1,
+      "pass": true,
+      "target_calls": 1,
+      "loop_iterations": 1,
+      "q_target": 4,
+      "d_argument_vectors": 3,
+      "writes_in_target": 0,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 752,
+          "end": 753,
+          "count": 1,
+          "raw": "github.com/casdoor/casdoor/object/check.go:752.3,753.17 2 1"
+        }
+      ],
+      "observed_assertions": [
+        "rv_blind_test.go:7: OBS N=1 permission_allowed=true"
+      ],
+      "evidence": [
+        "n1_r1.log",
+        "n1_r1.cover"
+      ]
+    },
+    {
+      "N": 1,
+      "repetition": 2,
+      "pass": true,
+      "target_calls": 1,
+      "loop_iterations": 1,
+      "q_target": 4,
+      "d_argument_vectors": 3,
+      "writes_in_target": 0,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 752,
+          "end": 753,
+          "count": 1,
+          "raw": "github.com/casdoor/casdoor/object/check.go:752.3,753.17 2 1"
+        }
+      ],
+      "observed_assertions": [
+        "rv_blind_test.go:7: OBS N=1 permission_allowed=true"
+      ],
+      "evidence": [
+        "n1_r2.log",
+        "n1_r2.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 1,
+      "pass": true,
+      "target_calls": 5,
+      "loop_iterations": 5,
+      "q_target": 20,
+      "d_argument_vectors": 7,
+      "writes_in_target": 0,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 752,
+          "end": 753,
+          "count": 5,
+          "raw": "github.com/casdoor/casdoor/object/check.go:752.3,753.17 2 5"
+        }
+      ],
+      "observed_assertions": [
+        "rv_blind_test.go:7: OBS N=5 permission_allowed=true"
+      ],
+      "evidence": [
+        "n5_r1.log",
+        "n5_r1.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 2,
+      "pass": true,
+      "target_calls": 5,
+      "loop_iterations": 5,
+      "q_target": 20,
+      "d_argument_vectors": 7,
+      "writes_in_target": 0,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 752,
+          "end": 753,
+          "count": 5,
+          "raw": "github.com/casdoor/casdoor/object/check.go:752.3,753.17 2 5"
+        }
+      ],
+      "observed_assertions": [
+        "rv_blind_test.go:7: OBS N=5 permission_allowed=true"
+      ],
+      "evidence": [
+        "n5_r2.log",
+        "n5_r2.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 1,
+      "pass": true,
+      "target_calls": 20,
+      "loop_iterations": 20,
+      "q_target": 80,
+      "d_argument_vectors": 22,
+      "writes_in_target": 0,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 752,
+          "end": 753,
+          "count": 20,
+          "raw": "github.com/casdoor/casdoor/object/check.go:752.3,753.17 2 20"
+        }
+      ],
+      "observed_assertions": [
+        "rv_blind_test.go:7: OBS N=20 permission_allowed=true"
+      ],
+      "evidence": [
+        "n20_r1.log",
+        "n20_r1.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 2,
+      "pass": true,
+      "target_calls": 20,
+      "loop_iterations": 20,
+      "q_target": 80,
+      "d_argument_vectors": 22,
+      "writes_in_target": 0,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 752,
+          "end": 753,
+          "count": 20,
+          "raw": "github.com/casdoor/casdoor/object/check.go:752.3,753.17 2 20"
+        }
+      ],
+      "observed_assertions": [
+        "rv_blind_test.go:7: OBS N=20 permission_allowed=true"
+      ],
+      "evidence": [
+        "n20_r2.log",
+        "n20_r2.cover"
+      ]
+    }
+  ],
+  "proposed_label": "양성",
+  "execution_type": "actual_original_caller",
+  "limitations": [
+    "AI-assisted evidence, not human expert review or final study label.",
+    "Real persisted policy adapter and source cache retained. Metadata reads distinguished from business policy reads; permission loop original success accumulation retained."
+  ],
+  "source_hashes": {
+    "expected": "51a9b9468cc1c621e2f7b41f91042eec461a9086e0937c880628a851cc3a8b79",
+    "actual": "51a9b9468cc1c621e2f7b41f91042eec461a9086e0937c880628a851cc3a8b79",
+    "command": [
+      "git",
+      "-C",
+      "/home/researcher/projects/go-n1/repos/casdoor__casdoor",
+      "show",
+      "8eb7b2ec0ae4a90593d5be4bf4abeb48aa0390de:object/check.go"
+    ]
+  },
+  "command_log": [
+    "runs.json",
+    "../casdoor/build_command.json"
+  ],
+  "model_identity": "unknown",
+  "created_utc": "2026-12-10T10:22:48.352963+00:00",
+  "evidence_files": [
+    "callsite.json",
+    "harness.go.txt",
+    "n1_r1.cover",
+    "n1_r1.log",
+    "n1_r2.cover",
+    "n1_r2.log",
+    "n20_r1.cover",
+    "n20_r1.log",
+    "n20_r2.cover",
+    "n20_r2.log",
+    "n5_r1.cover",
+    "n5_r1.log",
+    "n5_r2.cover",
+    "n5_r2.log",
+    "packet.json",
+    "plan.json",
+    "repair.txt",
+    "runs.json",
+    "source_hash.json",
+    "sql_attribution.json",
+    "target_source.go.txt"
+  ]
+}

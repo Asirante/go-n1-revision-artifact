@@ -1,0 +1,181 @@
+{
+  "packet_id": "RV-034",
+  "status": "execution_complete",
+  "C1": "getGroupMember -> GetUserByUserIdOnly SELECT by SCIM ID",
+  "C2": "Distinct actual SQL argument vectors recorded per run.",
+  "C3": "variable deduplicated newSet user IDs",
+  "C4": "Read-modify-write caller: each member lookup precedes actual UpdateUser/group-policy writes. Target itself read-only; classify as RMW context, not pure repeated write. Safe prefetch semantics not established for all workloads.",
+  "observations": [
+    "N persisted same-owner users with distinct SCIM IDs; persisted group; actual setGroupMembers new distinct IDs,current empty. Full user group updates and persisted Casbin adapter. Assert post-run members N; target SELECT attribution separated from later writes.",
+    "All six independent runs completed successfully: True.",
+    "SQL selection and exact callsite block counts retained in sql_attribution.json and runs below."
+  ],
+  "runs": [
+    {
+      "N": 1,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 429,
+          "end": 430,
+          "count": 1,
+          "raw": "github.com/casdoor/casdoor/scim/group_handler.go:429.4,430.33 2 1"
+        }
+      ],
+      "q_target": 1,
+      "d_argument_vectors": 1,
+      "writes_in_target": null,
+      "evidence": [
+        "n1_r1.log",
+        "n1_r1.cover"
+      ]
+    },
+    {
+      "N": 1,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 429,
+          "end": 430,
+          "count": 1,
+          "raw": "github.com/casdoor/casdoor/scim/group_handler.go:429.4,430.33 2 1"
+        }
+      ],
+      "q_target": 1,
+      "d_argument_vectors": 1,
+      "writes_in_target": null,
+      "evidence": [
+        "n1_r2.log",
+        "n1_r2.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 429,
+          "end": 430,
+          "count": 5,
+          "raw": "github.com/casdoor/casdoor/scim/group_handler.go:429.4,430.33 2 5"
+        }
+      ],
+      "q_target": 5,
+      "d_argument_vectors": 5,
+      "writes_in_target": null,
+      "evidence": [
+        "n5_r1.log",
+        "n5_r1.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 429,
+          "end": 430,
+          "count": 5,
+          "raw": "github.com/casdoor/casdoor/scim/group_handler.go:429.4,430.33 2 5"
+        }
+      ],
+      "q_target": 5,
+      "d_argument_vectors": 5,
+      "writes_in_target": null,
+      "evidence": [
+        "n5_r2.log",
+        "n5_r2.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 1,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 429,
+          "end": 430,
+          "count": 20,
+          "raw": "github.com/casdoor/casdoor/scim/group_handler.go:429.4,430.33 2 20"
+        }
+      ],
+      "q_target": 20,
+      "d_argument_vectors": 20,
+      "writes_in_target": null,
+      "evidence": [
+        "n20_r1.log",
+        "n20_r1.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 2,
+      "pass": true,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 429,
+          "end": 430,
+          "count": 20,
+          "raw": "github.com/casdoor/casdoor/scim/group_handler.go:429.4,430.33 2 20"
+        }
+      ],
+      "q_target": 20,
+      "d_argument_vectors": 20,
+      "writes_in_target": null,
+      "evidence": [
+        "n20_r2.log",
+        "n20_r2.cover"
+      ]
+    }
+  ],
+  "proposed_label": "미확정",
+  "evidence_files": [
+    "attempt1_harness.go.txt",
+    "attempt1_n1_r1.cover",
+    "attempt1_n1_r1.log",
+    "attempt1_runs.json",
+    "callsite.json",
+    "harness.go.txt",
+    "n1_r1.cover",
+    "n1_r1.log",
+    "n1_r2.cover",
+    "n1_r2.log",
+    "n20_r1.cover",
+    "n20_r1.log",
+    "n20_r2.cover",
+    "n20_r2.log",
+    "n5_r1.cover",
+    "n5_r1.log",
+    "n5_r2.cover",
+    "n5_r2.log",
+    "packet.json",
+    "plan.json",
+    "repair.txt",
+    "runs.json",
+    "source_hash.json",
+    "sql_attribution.json",
+    "target_source.go.txt",
+    "../source_integrity.json",
+    "../exposure_log.json"
+  ],
+  "source_hashes": {
+    "expected": "e9d77058bb806a8b0929990c12fb986462be4c208150d79407564bf7ecfc17d2",
+    "actual": "e9d77058bb806a8b0929990c12fb986462be4c208150d79407564bf7ecfc17d2"
+  },
+  "command_log": [
+    "../casdoor34/build_command.json",
+    "runs.json"
+  ],
+  "limitations": [
+    "AI-assisted execution/source evidence; not human expert judgment or final study label.",
+    "Fixture-specific evidence; no universal batching semantics claim.",
+    "Target SELECT growth established; final pure-read versus RMW treatment intentionally unresolved."
+  ],
+  "execution_type": "actual_original_caller",
+  "model_identity": "unknown",
+  "created_utc": "2026-12-10T09:13:34.008052+00:00"
+}

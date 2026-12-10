@@ -1,0 +1,16 @@
+{
+  "packet_id": "C3-052",
+  "repository": "mlogclub/bbs-go",
+  "commit": "bdb641af4d8ef7f9d5d1a2e9fb8a7000c432c79d",
+  "module_dir": ".",
+  "build_tags": "",
+  "file": "internal/handlers/admin/article_handlers.go",
+  "loop_line": 29,
+  "call_line": 33,
+  "column": 33,
+  "kind": "static",
+  "callee": "render.BuildUserInfoDefaultIfNull",
+  "expression": "render.BuildUserInfoDefaultIfNull(article.UserId)",
+  "source_sha256": "13c54549023ce5a5227479b67798a4925783cfd01d7664aa5f9b121fda4b79a7",
+  "code_excerpt": "14: \t\"bbs-go/internal/pkg/ginx\"\n15: \t\"bbs-go/internal/pkg/params\"\n16: \n17: \t\"github.com/mlogclub/simple/common/dates\"\n18: \t\"github.com/mlogclub/simple/web\"\n19: \n20: \t\"bbs-go/internal/cache\"\n21: \t\"bbs-go/internal/handlers/render\"\n22: \t\"bbs-go/internal/pkg/common\"\n23: \t\"bbs-go/internal/services\"\n24: )\n25: \n26: // 构建文章列表返回数据\n27: func articleBuildArticles(articles []models.Article) []map[string]interface{} {\n28: \tvar results []map[string]interface{}\n29: \tfor _, article := range articles {\n30: \t\tbuilder := web.NewRspBuilderExcludes(article, \"content\")\n31: \n32: \t\t// 用户\n33: \t\tbuilder = builder.Put(\"user\", render.BuildUserInfoDefaultIfNull(article.UserId))\n34: \n35: \t\t// 简介\n36: \t\tbuilder.Put(\"summary\", common.GetSummary(article.ContentType, article.Content))\n37: \n38: \t\t// 标签\n39: \t\ttagIds := cache.ArticleTagCache.Get(article.Id)\n40: \t\ttags := cache.TagCache.GetList(tagIds)\n41: \t\tbuilder.Put(\"tags\", render.BuildTags(tags))\n42: \n43: \t\t// 封面\n44: \t\tbuilder.Put(\"cover\", render.BuildImage(article.Cover))\n45: \n46: \t\tresults = append(results, builder.Build())\n47: \t}\n48: \treturn results\n49: }\n50: \n51: func ArticleDetail(ctx *gin.Context) {\n52: \tid, err := strconv.ParseInt(ctx.Param(\"id\"), 10, 64)\n53: \tif err != nil {\n54: \t\tginx.WriteJSON(ctx, err)\n55: \t\treturn\n56: \t}\n57: \n58: \tt := services.ArticleService.Get(id)\n59: \tif t == nil {\n60: \t\tginx.WriteJSON(ctx, ginx.ErrorMessage(\"Not found, id=\"+strconv.FormatInt(id, 10)))\n61: \t\treturn\n62: \t}\n63: \tginx.WriteJSON(ctx, t)\n64: "
+}

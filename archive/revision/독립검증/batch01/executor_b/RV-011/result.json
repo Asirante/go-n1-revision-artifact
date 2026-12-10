@@ -1,0 +1,78 @@
+{
+  "packet_id": "RV-011",
+  "status": "unresolved",
+  "C1": {
+    "value": "unresolved_execution",
+    "structural_basis": "CheckRef -> Ent Entity.Query(...).Exist executes a read in code, but target not reached."
+  },
+  "C2": {
+    "value": "unresolved_execution",
+    "structural_basis": "Arguments use gid and each nonempty ImportRef."
+  },
+  "C3": {
+    "value": true,
+    "basis": "CSV rows are variable input and IOSheet.Read populates len(sheet)-1 rows; no B<20 bound established."
+  },
+  "C4": {
+    "type": "read_modify_write_import",
+    "basis": "CheckRef selects create vs existing record path; each row may create/update entities, affecting repeated refs in later rows."
+  },
+  "observations": {
+    "summaries": [],
+    "coverage": [],
+    "notes": [
+      "Initial build succeeded; first run failed unsupported Ent dialect sqlite.",
+      "One repair mapped modernc database/sql sqlite to Ent dialect.SQLite.",
+      "Repaired run failed before target because generated Client.Sql asserts concrete *sql.Driver but instrumentation supplied *blindDriver."
+    ]
+  },
+  "proposed_label": "미확정",
+  "not_final_study_label": true,
+  "evidence_files": [
+    "RV-011/build.log",
+    "RV-011/build_command.json",
+    "RV-011/callsite.json",
+    "RV-011/copy_manifest.json",
+    "RV-011/n1_r1.command.json",
+    "RV-011/n1_r1.log",
+    "RV-011/observations.json",
+    "RV-011/plan.json",
+    "RV-011/repair.json",
+    "RV-011/target_source.go",
+    "RV-011/tree_paths.json",
+    "RV-011/attempt1/build.log",
+    "RV-011/attempt1/build_command.json",
+    "RV-011/attempt1/n1_r1.command.json",
+    "RV-011/attempt1/n1_r1.cover",
+    "RV-011/attempt1/n1_r1.log"
+  ],
+  "source_hashes": {
+    "target_sha256": "d250987604786f3d032ae1bf1b6975f534f774dcd1a7b897e0a962d22a0e1dc1",
+    "packet_expected": "d250987604786f3d032ae1bf1b6975f534f774dcd1a7b897e0a962d22a0e1dc1",
+    "matches": true
+  },
+  "command_log": {
+    "build": "RV-011/build_command.json",
+    "runs": [
+      "RV-011/n1_r1.command.json",
+      "RV-011/attempt1/n1_r1.command.json"
+    ],
+    "setup_scripts": [
+      "inspect.py",
+      "prepare.py",
+      "run_harness.py",
+      "repair.py",
+      "amend12.py",
+      "driver_source.py"
+    ],
+    "environment_access": "environment_access.log"
+  },
+  "limitations": [
+    "Retry cap reached; no further attempt.",
+    "No positive or negative execution judgment; target coverage zero.",
+    "Required next action: instrument database/sql driver beneath concrete Ent *sql.Driver, then conduct a separately authorized fresh validation cycle."
+  ],
+  "model_identity": "unknown",
+  "prohibited_exposure": null,
+  "human_expert_review": false
+}

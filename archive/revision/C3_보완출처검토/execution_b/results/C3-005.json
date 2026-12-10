@@ -1,0 +1,78 @@
+{
+  "packet_id": "C3-005",
+  "C3": "O",
+  "exclusion_kind": null,
+  "proven_bound": null,
+  "bound_scope": "고정 커밋의 확인된 정상 앱 경로에서 해당 반복문 1회 진입의 목록 길이. 다른 커밋·외부 라이브러리 호출·직접 소스 변조로 일반화하지 않음.",
+  "variable_source": "요청 바인딩으로 채우는 optinReq.ListUUIDs []string; 개수 검증 없음.",
+  "operating_entrypoints": [
+    "GET/POST /subscription/optin/:subUUID → App.OptinPage → c.Bind(&req)"
+  ],
+  "checked_alternative_paths": [
+    "요청 l 필드 정의와 Bind부터 검증 루프까지 확인.",
+    "잘못된 UUID의 Render는 즉시 return하므로 지정 호출 최대 1회이나, 유효 UUID들을 순회하는 목록 길이는 제한하지 않는다."
+  ],
+  "evidence_files": [
+    {
+      "repository": "knadh/listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "cmd/public.go",
+      "lines": [
+        362,
+        372
+      ],
+      "sha256": "021d9f53439a090db103c79f11a066c30ccbdb2ffc6750c42cfc594e280ceccd",
+      "local_copy": "sources\\knadh__listmonk\\cmd\\public.go",
+      "supports": "패킷 지정 반복문 및 지정 호출"
+    },
+    {
+      "repository": "knadh/listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "cmd/public.go",
+      "lines": [
+        73,
+        77
+      ],
+      "sha256": "021d9f53439a090db103c79f11a066c30ccbdb2ffc6750c42cfc594e280ceccd",
+      "local_copy": "sources\\knadh__listmonk\\cmd\\public.go",
+      "supports": "요청 배열 출처"
+    },
+    {
+      "repository": "knadh/listmonk",
+      "commit": "c13bba4e2f840b3d2628eb636202a878fd91e984",
+      "path": "cmd/public.go",
+      "lines": [
+        353,
+        371
+      ],
+      "sha256": "021d9f53439a090db103c79f11a066c30ccbdb2ffc6750c42cfc594e280ceccd",
+      "local_copy": "sources\\knadh__listmonk\\cmd\\public.go",
+      "supports": "바인딩 및 호출 뒤 즉시 return"
+    }
+  ],
+  "assumptions": [
+    "정상 운영 코드와 패킷의 고정 커밋만 사용; 테스트/mock은 출처·상한 근거에서 제외.",
+    "C3는 반복 목록 출처/길이에 적용하고, 지정 호출의 return/break 상한은 target_call_bound에 별도 기록."
+  ],
+  "target_call_bound": 1,
+  "C1_structural_observation": null,
+  "limitations": [
+    "구조 분석만 수행했으며 앱·DB·테스트를 실행하지 않음. 실제 SQL 횟수나 최종 라벨은 판정하지 않음."
+  ],
+  "target": {
+    "file": "cmd/public.go",
+    "loop_line": 365,
+    "call_line": 367,
+    "callee": "(v4.Context).Render",
+    "expression": "c.Render(http.StatusBadRequest, tplMessage, makeMsgTpl(a.i18n.T(\"public.errorTitle\"), \"\", a.i18n.T(\"…",
+    "column": 12
+  },
+  "search_evidence": [
+    "searches.jsonl",
+    "continuation_searches.jsonl"
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "model_identity": "unknown",
+  "review_session": "continuation_session.json"
+}

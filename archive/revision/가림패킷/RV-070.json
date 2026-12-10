@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-070",
+  "repository": "writefreely/writefreely",
+  "commit": "5d1bc057e86aafb6888bf301376b46ea5e0620e7",
+  "file": "posts.go",
+  "loop_line": 1007,
+  "call_line": 1014,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "982: \tif err != nil {\n983: \t\tlog.Error(\"add post: %v\", err)\n984: \t}\n985: \tif silenced {\n986: \t\treturn ErrUserSilenced\n987: \t}\n988: \n989: \t// Parse claimed posts in format:\n990: \t// [{\"id\": \"...\", \"token\": \"...\"}]\n991: \tvar claims *[]ClaimPostRequest\n992: \tdecoder := json.NewDecoder(r.Body)\n993: \terr = decoder.Decode(&claims)\n994: \tif err != nil {\n995: \t\treturn ErrBadJSONArray\n996: \t}\n997: \n998: \tvars := mux.Vars(r)\n999: \tcollAlias := vars[\"alias\"]\n1000: \n1001: \t// Update all given posts\n1002: \tres, err := app.db.ClaimPosts(app.cfg, ownerID, collAlias, claims)\n1003: \tif err != nil {\n1004: \t\treturn err\n1005: \t}\n1006: \n1007: \tfor _, pRes := range *res {\n1008: \t\tif pRes.Code != http.StatusOK {\n1009: \t\t\tcontinue\n1010: \t\t}\n1011: \t\tif !app.cfg.App.Private && app.cfg.App.Federation {\n1012: \t\t\tif !pRes.Post.Created.After(time.Now()) {\n1013: \t\t\t\tpRes.Post.Collection.hostName = app.cfg.App.Host\n1014: \t\t\t\tgo federatePost(app, pRes.Post, pRes.Post.Collection.ID, false)\n1015: \t\t\t}\n1016: \t\t}\n1017: \t\tif app.cfg.Email.Enabled() && pRes.Post.Collection.EmailSubsEnabled() {\n1018: \t\t\tgo app.db.InsertJob(&PostJob{\n1019: \t\t\t\tPostID: pRes.Post.ID,\n1020: \t\t\t\tAction: \"email\",\n1021: \t\t\t\tDelay:  emailSendDelay,\n1022: \t\t\t})\n1023: \t\t}\n1024: \t}\n1025: \treturn impart.WriteSuccess(w, res, http.StatusOK)\n1026: }\n1027: \n1028: func dispersePost(app *App, w http.ResponseWriter, r *http.Request) error {\n1029: \tvar ownerID int64\n1030: \n1031: \t// Authenticate user\n1032: \tat := r.Header.Get(\"Authorization\")\n1033: \tif at != \"\" {\n1034: \t\townerID = app.db.GetUserID(at)\n1035: \t\tif ownerID == -1 {\n1036: \t\t\treturn ErrBadAccessToken\n1037: \t\t}\n1038: \t} else {\n1039: \t\tu := getUserSession(app, r)\n1040: \t\tif u == nil {\n1041: \t\t\treturn ErrNotLoggedIn\n1042: \t\t}\n1043: \t\townerID = u.ID\n1044: \t}\n1045: \n1046: \t// Parse posts in format:\n1047: \t// [\"...\"]\n1048: \tvar postIDs []string\n1049: \tdecoder := json.NewDecoder(r.Body)",
+  "full_source_sha256": "2c0df3e887e96c4fdb8ae3c8daba23317a0065653bb74de9637971d17454f7fc",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

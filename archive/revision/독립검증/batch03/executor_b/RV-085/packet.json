@@ -1,0 +1,13 @@
+{
+  "packet_id": "RV-085",
+  "repository": "AlistGo/alist",
+  "commit": "c0caa562d90dd5f716b72c40f628dbc8b6c577d8",
+  "file": "server/common/role_perm.go",
+  "loop_line": 130,
+  "call_line": 131,
+  "module_dir": ".",
+  "build_tags": "",
+  "code_excerpt": "105: \t\treturn false\n106: \t}\n107: \tif reqPath == \"/\" || utils.PathEqual(reqPath, u.BasePath) {\n108: \t\treturn len(u.Role) > 0\n109: \t}\n110: \tfor _, rid := range u.Role {\n111: \t\trole, err := op.GetRole(uint(rid))\n112: \t\tif err != nil {\n113: \t\t\tcontinue\n114: \t\t}\n115: \t\tfor _, entry := range role.PermissionScopes {\n116: \t\t\tif utils.PathEqual(entry.Path, reqPath) || utils.IsSubPath(entry.Path, reqPath) || utils.IsSubPath(reqPath, entry.Path) {\n117: \t\t\t\treturn true\n118: \t\t\t}\n119: \t\t}\n120: \t}\n121: \treturn false\n122: }\n123: \n124: // HasChildPermission checks whether any child path under reqPath grants the\n125: // specified permission bit.\n126: func HasChildPermission(u *model.User, reqPath string, bit uint) bool {\n127: \tif u == nil {\n128: \t\treturn false\n129: \t}\n130: \tfor _, rid := range u.Role {\n131: \t\trole, err := op.GetRole(uint(rid))\n132: \t\tif err != nil {\n133: \t\t\tcontinue\n134: \t\t}\n135: \t\tfor _, entry := range role.PermissionScopes {\n136: \t\t\tif utils.IsSubPath(reqPath, entry.Path) && HasPermission(entry.Permission, bit) {\n137: \t\t\t\treturn true\n138: \t\t\t}\n139: \t\t}\n140: \t}\n141: \treturn false\n142: }\n143: \n144: // CheckPathLimitWithRoles checks whether the path is allowed when the user has\n145: // the `PermPathLimit` permission for the target path. When the user does not\n146: // have this permission, the check passes by default.\n147: func CheckPathLimitWithRoles(u *model.User, reqPath string) bool {\n148: \tperm := MergeRolePermissions(u, reqPath)\n149: \tif HasPermission(perm, PermPathLimit) {\n150: \t\treturn CanReadPathByRole(u, reqPath)\n151: \t}\n152: \treturn true\n153: }",
+  "full_source_sha256": "46944a488497b0b5e01d41860c94997131faa15a12fda33cc644c750f8793953",
+  "instructions": "검증 프로토콜 v1의 C1~C4와 실행 도달 여부를 원 코드·실제 로그로 확인. 호출/간접 경로의 전체 코드는 고정 커밋에서 추가 확인. 실행 실패나 증거 부족을 음성으로 처리하지 말 것."
+}

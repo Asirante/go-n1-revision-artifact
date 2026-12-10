@@ -1,0 +1,104 @@
+{
+  "packet_id": "C3-038",
+  "C3": "O",
+  "exclusion_kind": null,
+  "proven_bound": 1000,
+  "bound_scope": "고정 커밋의 확인된 정상 앱 경로에서 해당 반복문 1회 진입의 목록 길이. 다른 커밋·외부 라이브러리 호출·직접 소스 변조로 일반화하지 않음.",
+  "variable_source": "DB file_record 페이지; pageSize=1000이며 페이지를 계속 바꾸어 전체 DB 결과를 처리.",
+  "operating_entrypoints": [
+    "예약 정리 작업 → FileRecordService.CleanOrphanUploadFiles → fileRecordRepo.GetFileRecordPage"
+  ],
+  "checked_alternative_paths": [
+    "GetFileRecordPage는 DB 세션을 pager.Help에 전달.",
+    "48시간/브랜딩/아바타/기존 revision 분기는 호출 가능 항목을 거르지만 개수 상한을 만들지 않는다.",
+    "ObjectID가 0인지에 따라 두 revision 조회 분기를 구분했고 외부 page 루프는 page++로 계속된다."
+  ],
+  "evidence_files": [
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/service/file_record/file_record_service.go",
+      "lines": [
+        105,
+        143
+      ],
+      "sha256": "3490a9c1b379f7dd72822ead4149b06f071ed54ff2dabf857b64e8122ca38ab8",
+      "local_copy": "sources\\apache__answer\\internal\\service\\file_record\\file_record_service.go",
+      "supports": "패킷 지정 반복문 및 지정 호출"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/service/file_record/file_record_service.go",
+      "lines": [
+        94,
+        158
+      ],
+      "sha256": "3490a9c1b379f7dd72822ead4149b06f071ed54ff2dabf857b64e8122ca38ab8",
+      "local_copy": "sources\\apache__answer\\internal\\service\\file_record\\file_record_service.go",
+      "supports": "페이지 루프 및 각 지정 조회 분기"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/repo/file_record/file_record_repo.go",
+      "lines": [
+        55,
+        65
+      ],
+      "sha256": "a1bbca8357b87e3e4d89d6f168a4761a3eb5ef9c087004f4754d90ec79a5417c",
+      "local_copy": "sources\\apache__answer\\internal\\repo\\file_record\\file_record_repo.go",
+      "supports": "DB 페이지 생성"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/base/pager/pager.go",
+      "lines": [
+        30,
+        39
+      ],
+      "sha256": "ddc35241ede4b9a94b3872c2c2dc3ecbad5fe31cff4dd0d8c3cefc511a4e87fe",
+      "local_copy": "sources\\apache__answer\\internal\\base\\pager\\pager.go",
+      "supports": "Limit(pageSize,startNum)으로 DB 페이지 제한"
+    },
+    {
+      "repository": "apache/answer",
+      "commit": "6744295fa888e0621fc9f9a8ace04f1a4daf8554",
+      "path": "internal/base/pager/pagination.go",
+      "lines": [
+        56,
+        64
+      ],
+      "sha256": "d6622fe7d1b34ff202f643a3cceb7e403b049bc08dbb9649db312a0b0e73d7c1",
+      "local_copy": "sources\\apache__answer\\internal\\base\\pager\\pagination.go",
+      "supports": "양수 pageSize=1000 보존"
+    }
+  ],
+  "assumptions": [
+    "정상 운영 코드와 패킷의 고정 커밋만 사용; 테스트/mock은 출처·상한 근거에서 제외.",
+    "C3는 반복 목록 출처/길이에 적용하고, 지정 호출의 return/break 상한은 target_call_bound에 별도 기록."
+  ],
+  "target_call_bound": null,
+  "C1_structural_observation": null,
+  "limitations": [
+    "구조 분석만 수행했으며 앱·DB·테스트를 실행하지 않음. 실제 SQL 횟수나 최종 라벨은 판정하지 않음.",
+    "한 내부 페이지 반복의 상한은 1000이며 B<20이 아니다. 바깥 페이지 순회 전체 호출 수의 상한으로 일반화하지 않음."
+  ],
+  "target": {
+    "file": "internal/service/file_record/file_record_service.go",
+    "loop_line": 108,
+    "call_line": 138,
+    "callee": "(revision.RevisionRepo).GetLastRevisionByFileURL",
+    "expression": "fs.revisionRepo.GetLastRevisionByFileURL(ctx, fileRecord.FileURL)",
+    "column": 33
+  },
+  "search_evidence": [
+    "searches.jsonl",
+    "continuation_searches.jsonl"
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "model_identity": "unknown",
+  "review_session": "continuation_session.json"
+}

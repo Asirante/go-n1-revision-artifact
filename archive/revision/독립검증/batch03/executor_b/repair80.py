@@ -1,0 +1,6 @@
+import pathlib,json,shutil,datetime
+B=pathlib.Path(__file__).resolve().parent;d=B/'RV-080';h=B/'copies/cloudreve__Cloudreve/pkg/filemanager/driver/onedrive/blind_rv080_test.go';a=d/'attempt1';a.mkdir(exist_ok=False);shutil.copy2(h,a/'executed_harness.go')
+for p in list(d.iterdir()):
+ if p.name in ('build.log','build_command.json','harness.test','orchestration.log') or p.name.startswith('n1_r1'):shutil.move(str(p),a/p.name)
+s=h.read_text().replace('"os";','"os";"path/filepath";').replace('"github.com/cloudreve/Cloudreve/v4/pkg/cache";','"github.com/cloudreve/Cloudreve/v4/pkg/cache";"github.com/cloudreve/Cloudreve/v4/pkg/conf";');s=s.replace('c:=NewClient(', 'cfg,e:=conf.NewIniConfigProvider(filepath.Join(t.TempDir(),"conf.ini"),l);if e!=nil{t.Fatal(e)};c:=NewClient(').replace('request.NewClientDeprecated()','request.NewClient(cfg)');h.write_text(s)
+(d/'repair.json').write_text(json.dumps({'repair_number':1,'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'initial_failure':'Deprecated request constructor leaves config nil; actual request dereferences config.System at request.go159 after original target option iteration','repair':'original current request.NewClient using original fresh local IniConfigProvider; loopback endpoint/one original option/real credentials unchanged','no_further_retry':True},indent=2))

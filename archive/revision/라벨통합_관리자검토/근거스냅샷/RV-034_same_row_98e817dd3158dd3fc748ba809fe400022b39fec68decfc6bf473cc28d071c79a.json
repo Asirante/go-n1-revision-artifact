@@ -1,0 +1,14 @@
+{
+  "different_row_facts": "Owner check compares returned user's Owner to parsed group owner; it is not a separate owner-table lookup. Casbin/group-policy and syncer work belongs to subsequent UpdateUser, not target read.",
+  "packet_id": "RV-034",
+  "read_templates": [
+    {
+      "branches": "Absent user, owner mismatch or already-contained group leads to no current-user update. Observed distinct valid users lack group initially and take same-row update branch.",
+      "same_iteration_write": "getGroupMember itself reads/checks owner only. For a valid user missing the requested group, caller appends group and UpdateUser updates that SAME user row's groups during the same selected iteration.",
+      "table_key": "user, external SCIM/Casdoor user id via GetUserByUserIdOnly"
+    }
+  ],
+  "source_refs": [
+    "batch02 casdoor scim/group_handler.go:387-396,417-458"
+  ]
+}

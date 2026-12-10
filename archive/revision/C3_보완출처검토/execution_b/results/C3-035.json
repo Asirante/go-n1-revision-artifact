@@ -1,0 +1,66 @@
+{
+  "packet_id": "C3-035",
+  "C3": "X",
+  "exclusion_kind": "closed_fixed_list",
+  "proven_bound": 1,
+  "bound_scope": "고정 커밋의 확인된 정상 앱 경로에서 해당 반복문 1회 진입의 목록 길이. 다른 커밋·외부 라이브러리 호출·직접 소스 변조로 일반화하지 않음.",
+  "variable_source": "함수 지역 builders []SQLBuilder 리터럴 1개. DB dialect 선택은 원소 수를 바꾸지 않는다.",
+  "operating_entrypoints": [
+    "oauthAttach"
+  ],
+  "checked_alternative_paths": [
+    "builders 선언부터 반복까지 append·외부 전달·대입으로 개수를 늘리는 경로 없음.",
+    "SQL 생성 ToSQL과 뒤의 tx.ExecContext는 별개 지정 호출이다."
+  ],
+  "evidence_files": [
+    {
+      "repository": "writefreely/writefreely",
+      "commit": "5d1bc057e86aafb6888bf301376b46ea5e0620e7",
+      "path": "migrations/v7.go",
+      "lines": [
+        32,
+        41
+      ],
+      "sha256": "a33fe0c355fc2370762259d65b37966d68f07e855218d2596cfe1b8f7c015f47",
+      "local_copy": "sources\\writefreely__writefreely\\migrations\\v7.go",
+      "supports": "패킷 지정 반복문 및 지정 호출"
+    },
+    {
+      "repository": "writefreely/writefreely",
+      "commit": "5d1bc057e86aafb6888bf301376b46ea5e0620e7",
+      "path": "migrations/v7.go",
+      "lines": [
+        20,
+        44
+      ],
+      "sha256": "a33fe0c355fc2370762259d65b37966d68f07e855218d2596cfe1b8f7c015f47",
+      "local_copy": "sources\\writefreely__writefreely\\migrations\\v7.go",
+      "supports": "지역 singleton builder와 실행 순서"
+    }
+  ],
+  "assumptions": [
+    "정상 운영 코드와 패킷의 고정 커밋만 사용; 테스트/mock은 출처·상한 근거에서 제외.",
+    "C3는 반복 목록 출처/길이에 적용하고, 지정 호출의 return/break 상한은 target_call_bound에 별도 기록."
+  ],
+  "target_call_bound": 1,
+  "C1_structural_observation": null,
+  "limitations": [
+    "구조 분석만 수행했으며 앱·DB·테스트를 실행하지 않음. 실제 SQL 횟수나 최종 라벨은 판정하지 않음."
+  ],
+  "target": {
+    "file": "migrations/v7.go",
+    "loop_line": 35,
+    "call_line": 36,
+    "callee": "(db.SQLBuilder).ToSQL",
+    "expression": "builder.ToSQL()",
+    "column": 18
+  },
+  "search_evidence": [
+    "searches.jsonl",
+    "continuation_searches.jsonl"
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "model_identity": "unknown",
+  "review_session": "continuation_session.json"
+}

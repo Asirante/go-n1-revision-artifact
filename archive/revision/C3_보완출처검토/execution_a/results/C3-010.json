@@ -1,0 +1,199 @@
+{
+  "C3": "X",
+  "proven_bound": 12,
+  "exclusion_kind": "closed_application_registry",
+  "bound_scope": "Maximum registry length in the pinned application; selected DataInserted branch can visit a subset",
+  "variable_source": "Twelve production package-init registrations populate initializers: ensureTables plus eleven source initializers. The registry is sorted and passed to InitData, then cleared after successful initialization.",
+  "operating_entrypoints": [
+    "server/main imports initialize; initialize/register_init blank-imports source/example and source/system; package init functions call RegisterInit; InitDB selects SqliteInitHandler.InitData."
+  ],
+  "checked_alternative_paths": [
+    "Searched RegisterInit calls and registry assignments in all pinned production Go. No request-driven registration loop was found.",
+    "Other database handlers consume the same registry but are not the selected SQLite line75.",
+    "The selected line75 is the DataInserted=true branch, distinct from success line83."
+  ],
+  "assumptions": [
+    "Current compiled application imports and production init registrations are the scope; external code adding new initializer types is outside this closed wiring."
+  ],
+  "C1_structural_observation": "InitializerName on these concrete registrations returns names; no runtime C1 finding is claimed.",
+  "limitations": [
+    "The exported RegisterInit API supports extension with distinct names; bound12 is application-specific, not an inherent API maximum.",
+    "C3 supplement only: not a new execution sample, not an AI-error-rate denominator addition, and not a final N+1/reference label."
+  ],
+  "packet_id": "C3-010",
+  "repository": "flipped-aurora/gin-vue-admin",
+  "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+  "target": {
+    "file": "server/service/system/sys_initdb_sqlite.go",
+    "loop_line": 73,
+    "call_line": 75,
+    "callee": "(system.SubInitializer).InitializerName",
+    "expression": "init.InitializerName()"
+  },
+  "evidence_files": [
+    {
+      "repository": "flipped-aurora/gin-vue-admin",
+      "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+      "path": "server/service/system/sys_initdb_sqlite.go",
+      "line_start": 73,
+      "line_end": 75,
+      "sha256": "031dbfc0838b0b3cc1b5b21b318cc6c0ac35a27ea7f6173fce14ea60e4d3dd1a",
+      "snapshot": "sources/C3-010/server/service/system/sys_initdb_sqlite.go"
+    },
+    {
+      "repository": "flipped-aurora/gin-vue-admin",
+      "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+      "path": "server/main.go",
+      "line_start": 3,
+      "line_end": 9,
+      "sha256": "2e1da2366b8319a5836fb63cf8a05b4a7a780a05ee64eab0e3d948bd5416158b",
+      "snapshot": "sources/C3-010/server/main.go"
+    },
+    {
+      "repository": "flipped-aurora/gin-vue-admin",
+      "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+      "path": "server/initialize/register_init.go",
+      "line_start": 1,
+      "line_end": 10,
+      "sha256": "48869564868ddb146c0bcf0ef7699afd4617ae5e29ae2aacbe74358a46799b23",
+      "snapshot": "sources/C3-010/server/initialize/register_init.go"
+    },
+    {
+      "repository": "flipped-aurora/gin-vue-admin",
+      "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+      "path": "server/initialize/ensure_tables.go",
+      "line_start": 13,
+      "line_end": 24,
+      "sha256": "20dcdeae4f5cdffc9fd80ccb16ea1fc30edc917e2eafaa439fe9c40a23d87fa4",
+      "snapshot": "sources/C3-010/server/initialize/ensure_tables.go"
+    },
+    {
+      "repository": "flipped-aurora/gin-vue-admin",
+      "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+      "path": "server/service/system/sys_initdb.go",
+      "line_start": 71,
+      "line_end": 90,
+      "sha256": "f733bf75e598f57669d882ba7d6fa1249d8f6a8cca83ff7c52fe6c279e0a1aa4",
+      "snapshot": "sources/C3-010/server/service/system/sys_initdb.go"
+    },
+    {
+      "repository": "flipped-aurora/gin-vue-admin",
+      "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+      "path": "server/service/system/sys_initdb.go",
+      "line_start": 98,
+      "line_end": 145,
+      "sha256": "f733bf75e598f57669d882ba7d6fa1249d8f6a8cca83ff7c52fe6c279e0a1aa4",
+      "snapshot": "sources/C3-010/server/service/system/sys_initdb.go"
+    },
+    {
+      "repository": "flipped-aurora/gin-vue-admin",
+      "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+      "path": "server/source/example/file_upload_download.go",
+      "line_start": 12,
+      "line_end": 30,
+      "sha256": "129c3f3a9edf7e8f82e7c2adb727260eb5409d50df3d9b81f89cb544602c9092",
+      "snapshot": "sources/C3-010/server/source/example/file_upload_download.go"
+    },
+    {
+      "repository": "flipped-aurora/gin-vue-admin",
+      "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+      "path": "server/source/system/api.go",
+      "line_start": 12,
+      "line_end": 30,
+      "sha256": "93d4c51c7c66b0b058a23fb38c509845e2858a48489d273a6704f811501658f2",
+      "snapshot": "sources/C3-010/server/source/system/api.go"
+    },
+    {
+      "repository": "flipped-aurora/gin-vue-admin",
+      "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+      "path": "server/source/system/api_ignore.go",
+      "line_start": 12,
+      "line_end": 30,
+      "sha256": "a6e6879fc9eab19e7c08b1f426510f2dd416ece69c8ebd878f41089ef5ec4cc3",
+      "snapshot": "sources/C3-010/server/source/system/api_ignore.go"
+    },
+    {
+      "repository": "flipped-aurora/gin-vue-admin",
+      "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+      "path": "server/source/system/authorities_menus.go",
+      "line_start": 12,
+      "line_end": 30,
+      "sha256": "430bfde524a4d9d375bfd116492da5f75b5bd915c123198a42d86c71a0a13ad9",
+      "snapshot": "sources/C3-010/server/source/system/authorities_menus.go"
+    },
+    {
+      "repository": "flipped-aurora/gin-vue-admin",
+      "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+      "path": "server/source/system/authority.go",
+      "line_start": 12,
+      "line_end": 30,
+      "sha256": "0dd1b1a71a4f2d78414fdcdc80b030e2038ecf52045ce9391ca5e39e3a665b61",
+      "snapshot": "sources/C3-010/server/source/system/authority.go"
+    },
+    {
+      "repository": "flipped-aurora/gin-vue-admin",
+      "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+      "path": "server/source/system/casbin.go",
+      "line_start": 12,
+      "line_end": 30,
+      "sha256": "798a29c6613bc5b885e88662008f87eb00fa7c68219d50adc3de13da9b5495ae",
+      "snapshot": "sources/C3-010/server/source/system/casbin.go"
+    },
+    {
+      "repository": "flipped-aurora/gin-vue-admin",
+      "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+      "path": "server/source/system/dictionary.go",
+      "line_start": 12,
+      "line_end": 30,
+      "sha256": "79ebba5049c8129faa7398eb3a8b6546074ce6fb17aa87a4e27c4538dab0a393",
+      "snapshot": "sources/C3-010/server/source/system/dictionary.go"
+    },
+    {
+      "repository": "flipped-aurora/gin-vue-admin",
+      "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+      "path": "server/source/system/dictionary_detail.go",
+      "line_start": 12,
+      "line_end": 30,
+      "sha256": "fcfe64a4e748b73a7b1ba9eedeccbae96609d7d1099abd4b3dd3e4913fde7714",
+      "snapshot": "sources/C3-010/server/source/system/dictionary_detail.go"
+    },
+    {
+      "repository": "flipped-aurora/gin-vue-admin",
+      "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+      "path": "server/source/system/excel_template.go",
+      "line_start": 12,
+      "line_end": 30,
+      "sha256": "9512c401f08388599b113badce8cc567e47416567f164bae159124ad0c7bcd50",
+      "snapshot": "sources/C3-010/server/source/system/excel_template.go"
+    },
+    {
+      "repository": "flipped-aurora/gin-vue-admin",
+      "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+      "path": "server/source/system/menu.go",
+      "line_start": 12,
+      "line_end": 30,
+      "sha256": "cb8251ef7c75c308294631f5b53cc0fb12248daf7294230e82a251b61b9bc9f6",
+      "snapshot": "sources/C3-010/server/source/system/menu.go"
+    },
+    {
+      "repository": "flipped-aurora/gin-vue-admin",
+      "commit": "e8d675c8911c78e4aa602c023d41f3486d3a61d9",
+      "path": "server/source/system/user.go",
+      "line_start": 12,
+      "line_end": 30,
+      "sha256": "7015b425c10ebd6609caa4eb06cc5c800c71858bbebcb5af483f06f6d1bfdfb2",
+      "snapshot": "sources/C3-010/server/source/system/user.go"
+    }
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "execution_performed": false,
+  "model_identity": "unknown",
+  "created_at": "2026-12-10T10:47:24.618071+00:00",
+  "search_evidence": [
+    "C3-010/search_193254192077.json",
+    "C3-010/search_193316019639.json",
+    "C3-010/search_193510854519.json",
+    "C3-010/search_194038925461.json"
+  ]
+}

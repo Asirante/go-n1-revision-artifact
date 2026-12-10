@@ -1,0 +1,20 @@
+{
+  "packet_id": "RV-106",
+  "created_utc": "2026-12-10T09:26:15.729415+00:00",
+  "call_identity": {
+    "packet_id": "RV-106",
+    "file": "server/middlewares/auth.go",
+    "loop_line": 179,
+    "call_line": 180,
+    "column": 17,
+    "callee": "op.GetRole",
+    "expression": "op.GetRole(uint(roleID))",
+    "call_kind": "static",
+    "purpose": "syntax identity only; no prior judgment or detector result"
+  },
+  "fixture": "Actual Authn middleware with valid locally generated JWT and persisted enabled user whose roles are N distinct ordinary role IDs>=100; real GORM SQLite and db.Init full schema, actual role cache initially cold. No fake role repository. Assert hydrated N roles.",
+  "instrumentation": "Exact source count coverage and output assertions. For106 actual SQL callback args/stack, cold role cache. Pure MD5/ID conversion targets use pinned-body attribution, not absence of surrounding operations.",
+  "runs": "N1,5,20 twice independentprocess",
+  "retry_policy": "one justified repair maximum",
+  "model_identity": "unknown"
+}

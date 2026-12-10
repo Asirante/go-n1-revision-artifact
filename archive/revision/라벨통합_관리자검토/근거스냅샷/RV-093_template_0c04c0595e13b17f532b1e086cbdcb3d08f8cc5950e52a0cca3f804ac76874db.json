@@ -1,0 +1,130 @@
+{
+  "limits": [
+    "Qualification is q/d evidence only, not final label or C3/C4 adjudication.",
+    "Same-row writes and cross-iteration independence are separate source facts.",
+    "SQL whitespace normalized only; interpolated SQL literals are not silently converted into bound argument vectors.",
+    "Attribution uses already reviewed JSON target stack flag or independent original-stack filtering; no reruns."
+  ],
+  "logs": [
+    {
+      "N": 1,
+      "attributed_reads": 1,
+      "file": "executor_a/RV-093/n1_r1.log",
+      "rep": 1,
+      "sha256": "7440dfed1adbf887643aa850af81342422fd1efff78a70acfa3100ae9ea4169d"
+    },
+    {
+      "N": 1,
+      "attributed_reads": 1,
+      "file": "executor_a/RV-093/n1_r2.log",
+      "rep": 2,
+      "sha256": "3c78051986e6d29dd357dd6b7e54687c89afec50206e42f5bd39179aff8fc9ae"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 20,
+      "file": "executor_a/RV-093/n20_r1.log",
+      "rep": 1,
+      "sha256": "55e2717dbac3c7ca905d5f2786dca30c3ae6f03b16e75184011a14c294170d9a"
+    },
+    {
+      "N": 20,
+      "attributed_reads": 20,
+      "file": "executor_a/RV-093/n20_r2.log",
+      "rep": 2,
+      "sha256": "497d050dfced07c7869585873e7c0f7c3dd54a2f1da2743e0cf5fa1cb8e80084"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 5,
+      "file": "executor_a/RV-093/n5_r1.log",
+      "rep": 1,
+      "sha256": "355c09e707a5af5a3b9d516ac83e035bfe309f14a5448a22ad17b4334fa30eb4"
+    },
+    {
+      "N": 5,
+      "attributed_reads": 5,
+      "file": "executor_a/RV-093/n5_r2.log",
+      "rep": 2,
+      "sha256": "4c81354ea31cb530ad6411a70884aff28d40be6c927e85858aa166ef426705de"
+    }
+  ],
+  "no_parsed_reads_logs": [],
+  "packet_id": "RV-093",
+  "qualified_template_ids": [
+    "03d11a54e196aae5"
+  ],
+  "same_read_template_qualifies": true,
+  "same_row_write_review_needed": false,
+  "status": "per_template_verified",
+  "templates": [
+    {
+      "method": "independent_original_stack_filter",
+      "per_template_checks": [
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 1
+        },
+        {
+          "d1": 1,
+          "d20": 20,
+          "d5": 5,
+          "distinct_growth": true,
+          "q1": 1,
+          "q20": 20,
+          "q5": 5,
+          "read_growth": true,
+          "rep": 2
+        }
+      ],
+      "qualifies_both_repetitions": true,
+      "runs": [
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 1
+        },
+        {
+          "N": 1,
+          "d": 1,
+          "q": 1,
+          "rep": 2
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 1
+        },
+        {
+          "N": 5,
+          "d": 5,
+          "q": 5,
+          "rep": 2
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 1
+        },
+        {
+          "N": 20,
+          "d": 20,
+          "q": 20,
+          "rep": 2
+        }
+      ],
+      "sql_template": "SELECT t.id, t.name FROM bookmark_tag bt LEFT JOIN tag t ON bt.tag_id = t.id WHERE bt.bookmark_id = $1 ORDER BY t.name",
+      "template_id": "03d11a54e196aae5"
+    }
+  ]
+}

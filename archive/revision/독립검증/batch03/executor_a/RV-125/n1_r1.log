@@ -1,0 +1,50 @@
+=== RUN   TestRV125
+    rv_blind_test.go:3: SQL query="SELECT * FROM `sys_api` WHERE (`sys_api`.`path` = ? AND `sys_api`.`action` = ?) AND `sys_api`.`deleted_at` = ? ORDER BY `sys_api`.`id` LIMIT 1" args=[/review/0 GET 0] err=<nil> STACK=goroutine 3 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        go-admin/app/admin/service.rvDB.func2(0x39c2c7d73dd0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-admin-team__go-admin/app/admin/service/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x39c2c7b76870, 0x39c2c7d73dd0?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Find(0x39c2c7d73da0?, {0x1be02a0, 0x39c2c7cadd90}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:182 +0x107
+        gorm.io/gorm.(*DB).FirstOrCreate(0x39c2c7d73d10, {0x1be02a0, 0x39c2c7cadd90}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:364 +0xd2
+        go-admin/app/admin/service.(*SysApi).CheckStorageSysApi(0x39c2c7efbeb0, 0xa?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-admin-team__go-admin/app/admin/service/sys_api.go:125 +0x2a9
+        go-admin/app/admin/service.TestRV125(0x39c2c7d80248)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-admin-team__go-admin/app/admin/service/rv_blind_test.go:5 +0x31f
+        testing.tRunner(0x39c2c7d80248, 0x1d280b0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+
+2026/12/10 18:49:52 [32m/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-admin-team__go-admin/app/admin/service/sys_api.go:125
+[0m[33m[0.883ms] [34;1m[rows:0][0m SELECT * FROM `sys_api` WHERE (`sys_api`.`path` = "/review/0" AND `sys_api`.`action` = "GET") AND `sys_api`.`deleted_at` = 0 ORDER BY `sys_api`.`id` LIMIT 1
+    rv_blind_test.go:3: SQL query="INSERT INTO `sys_api` (`handle`,`title`,`path`,`action`,`type`,`app_code`,`created_at`,`updated_at`,`deleted_at`,`create_by`,`update_by`) VALUES (?,?,?,?,?,?,?,?,?,?,?) RETURNING `id`" args=[review  /review/0 GET   2026-12-10 18:49:52.345140483 +0900 KST 2026-12-10 18:49:52.345140483 +0900 KST 0 0 0] err=attempt to write a readonly database (8) STACK=goroutine 3 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        go-admin/app/admin/service.rvDB.func2(0x39c2c7d73d10)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-admin-team__go-admin/app/admin/service/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x39c2c7b76820, 0x39c2c7f7def0?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/callbacks.go:136 +0x4b9
+        gorm.io/gorm.(*DB).Create(0x39c2c7d73dd0?, {0x1be02a0, 0x39c2c7cadd90})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:26 +0xac
+        gorm.io/gorm.(*DB).FirstOrCreate(0x39c2c7d73d10, {0x1be02a0, 0x39c2c7cadd90}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.31.2/finisher_api.go:387 +0x36a
+        go-admin/app/admin/service.(*SysApi).CheckStorageSysApi(0x39c2c7efbeb0, 0xa?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-admin-team__go-admin/app/admin/service/sys_api.go:125 +0x2a9
+        go-admin/app/admin/service.TestRV125(0x39c2c7d80248)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-admin-team__go-admin/app/admin/service/rv_blind_test.go:5 +0x31f
+        testing.tRunner(0x39c2c7d80248, 0x1d280b0)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+
+2026/12/10 18:49:52 [31;1m/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/go-admin-team__go-admin/app/admin/service/sys_api.go:125 [35;1mattempt to write a readonly database (8)
+[0m[33m[0.180ms] [34;1m[rows:0][0m INSERT INTO `sys_api` (`handle`,`title`,`path`,`action`,`type`,`app_code`,`created_at`,`updated_at`,`deleted_at`,`create_by`,`update_by`) VALUES ("review","","/review/0","GET","","","2026-12-10 18:49:52.345","2026-12-10 18:49:52.345",0,0,0) RETURNING `id`
+    rv_blind_test.go:5: OBS input_N=1 expected_error=Service CheckStorageSysApi error: attempt to write a readonly database (8) 
+          first_failure_returns=true
+--- PASS: TestRV125 (0.01s)
+PASS
+coverage: 0.3% of statements in go-admin/app/admin/service, go-admin/app/admin/service/dto

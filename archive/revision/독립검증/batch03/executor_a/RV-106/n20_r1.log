@@ -1,0 +1,648 @@
+=== RUN   TestRV106
+    rv_blind_test.go:3: SQL query="SELECT * FROM `setting_items` WHERE `key` = ? ORDER BY `setting_items`.`key` LIMIT 1" args=[token] error=record not found STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c489380)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xec88a8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x9c939b?, {0xe0ca58, 0x1c218c592000}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetSettingItemByKey({0x9c939b, 0x5})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/settingitem.go:20 +0x125
+        github.com/alist-org/alist/v3/internal/op.GetSettingItemByKey.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/setting.go:97 +0x1b
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c22f7c0, 0xfbc000, 0x1c218bff5b40?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c489350?, 0x9c939b?, {0x9c939b?, 0x1c218c135b40?}, 0xa0eae0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d160, {0x9c939b, 0x5}, 0x1c218bff5bf0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetSettingItemByKey({0x9c939b, 0x5})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/setting.go:96 +0x7b
+        github.com/alist-org/alist/v3/internal/setting.GetStr({0x9c939b?, 0x9d052b?}, {0x0, 0x0, 0x1c218c50cb00?})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/setting/setting.go:10 +0x25
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:130 +0x9e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+
+2026/12/10 18:27:37 [31;1m/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/settingitem.go:20 [35;1mrecord not found
+[0m[33m[0.605ms] [34;1m[rows:0][0m SELECT * FROM `setting_items` WHERE `key` = "token" ORDER BY `setting_items`.`key` LIMIT 1
+    rv_blind_test.go:3: SQL query="SELECT * FROM `users` WHERE `users`.`username` = ? ORDER BY `users`.`id` LIMIT 1" args=[rv-user] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c422240)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xec88a8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0xef43c0?, {0xe0cc60, 0x1c218c4420d0}, {0x0, 0x0, 0x0})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetUserByName({0x1c218c314028, 0x7})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/user.go:45 +0xd3
+        github.com/alist-org/alist/v3/internal/op.GetUserByName.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/user.go:92 +0x29
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c440000, 0x79f0cb, 0x1c218c093b58?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422210?, 0x1c218c314028?, {0x1c218c314028?, 0x1c218c135bc0?}, 0xa0e920?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d060, {0x1c218c314028, 0x7}, 0x1c218c093c10)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetUserByName({0x1c218c314028, 0x7})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/user.go:91 +0xba
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:160 +0x20b
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[100] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c4225a0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c4302a0}, {0x1c218c2140e0, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x64)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c440050, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c3155c0?, {0x1c218c3155c0?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c3155c0, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x64)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[101] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c422870)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c430600}, {0x1c218c2141e0, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x65)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c4401e0, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c315888?, {0x1c218c315888?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c315888, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x65)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[102] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c422b40)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c430900}, {0x1c218c2142e0, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x66)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c440370, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c315aec?, {0x1c218c315aec?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c315aec, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x66)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[103] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c422e10)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c430c00}, {0x1c218c2143e0, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x67)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c440500, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c315d1c?, {0x1c218c315d1c?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c315d1c, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x67)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[104] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c4230e0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c430f00}, {0x1c218c2144e0, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x68)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c440690, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c24620c?, {0x1c218c24620c?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c24620c, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x68)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[105] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c4233b0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c431200}, {0x1c218c2145e0, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x69)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c440820, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c2462dc?, {0x1c218c2462dc?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c2462dc, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x69)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[106] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c423680)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c431500}, {0x1c218c2146e0, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x6a)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c4409b0, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c2463ac?, {0x1c218c2463ac?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c2463ac, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x6a)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[107] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c423950)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c431800}, {0x1c218c2147e0, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x6b)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c440b40, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c2464ac?, {0x1c218c2464ac?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c2464ac, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x6b)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[108] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c423c20)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c431b00}, {0x1c218c2148e0, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x6c)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c440cd0, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c2465dc?, {0x1c218c2465dc?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c2465dc, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x6c)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[109] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c488000)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c431e00}, {0x1c218c2149e0, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x6d)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c440e60, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c24672c?, {0x1c218c24672c?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c24672c, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x6d)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[110] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c488300)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c3ea2a0}, {0x1c218c214ae0, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x6e)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c440ff0, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c24688c?, {0x1c218c24688c?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c24688c, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x6e)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[111] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c488600)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c3ea600}, {0x1c218c214c00, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x6f)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c441180, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c246b5c?, {0x1c218c246b5c?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c246b5c, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x6f)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[112] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c488900)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c3ea9c0}, {0x1c218c214d10, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x70)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c441310, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c246c2c?, {0x1c218c246c2c?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c246c2c, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x70)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[113] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c488c00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c3ead20}, {0x1c218c214e10, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x71)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c4414a0, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c246dcc?, {0x1c218c246dcc?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c246dcc, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x71)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[114] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c4894d0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c3eb080}, {0x1c218c214f10, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x72)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c441630, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c246e9c?, {0x1c218c246e9c?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c246e9c, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x72)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[115] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c489920)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c3eb440}, {0x1c218c215110, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x73)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c4417c0, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c246fec?, {0x1c218c246fec?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c246fec, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x73)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[116] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c489bf0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c3eb7a0}, {0x1c218c215210, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x74)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c441950, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c2471ac?, {0x1c218c2471ac?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c2471ac, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x74)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[117] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c489ec0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c3ebaa0}, {0x1c218c215340, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x75)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c441ae0, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c2472ac?, {0x1c218c2472ac?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c2472ac, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x75)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[118] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c480960)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c3ebda0}, {0x1c218c2154b0, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x76)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c441c70, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c24739c?, {0x1c218c24739c?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c24739c, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x76)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: SQL query="SELECT * FROM `roles` WHERE `roles`.`id` = ? ORDER BY `roles`.`id` LIMIT 1" args=[119] error=<nil> STACK=goroutine 15 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106.func1(0x1c218c481170)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0x6b
+        gorm.io/gorm.(*processor).Execute(0x1c218c4063c0, 0xf08bc8?)
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/callbacks.go:130 +0x413
+        gorm.io/gorm.(*DB).First(0x10?, {0xe0c880, 0x1c218c1008a0}, {0x1c218c2155f0, 0x1, 0x1})
+        	/home/researcher/go/pkg/mod/gorm.io/gorm@v1.25.11/finisher_api.go:129 +0x127
+        github.com/alist-org/alist/v3/internal/db.GetRole(0x77)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/db/role.go:12 +0xa5
+        github.com/alist-org/alist/v3/internal/op.GetRole.func1()
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:53 +0x2d
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall.func2(0x1c218c441e00, 0x1c218c432808, 0x1c218bff5b38?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:193 +0x5a
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).doCall(0x1c218c422570?, 0x1c218c24748c?, {0x1c218c24748c?, 0x1c218c135b00?}, 0xa0eca0?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:195 +0x89
+        github.com/alist-org/alist/v3/pkg/singleflight.(*Group[...]).Do(0xa0d260, {0x1c218c24748c, 0x3}, 0x1c218bff5bf8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/pkg/singleflight/singleflight.go:108 +0x16f
+        github.com/alist-org/alist/v3/internal/op.GetRole(0x77)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/internal/op/role.go:52 +0xc8
+        github.com/alist-org/alist/v3/server/middlewares.Authn(0x1c218c4dad00)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/auth.go:180 +0x61a
+        github.com/alist-org/alist/v3/server/middlewares.TestRV106(0x1c218c17ab48)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch03/executor_a/copies/AlistGo__alist/server/middlewares/rv_blind_test.go:3 +0xa71
+        testing.tRunner(0x1c218c17ab48, 0xf0ca18)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:3: OBS N=20 hydrated_roles=20 authenticated=true
+--- PASS: TestRV106 (0.01s)
+PASS
+coverage: 7.5% of statements in github.com/alist-org/alist/v3/server/middlewares

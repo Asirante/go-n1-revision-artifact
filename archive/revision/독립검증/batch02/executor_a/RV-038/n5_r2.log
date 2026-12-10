@@ -1,0 +1,671 @@
+=== RUN   TestRV006
+2026/12/10 17:45:37 Creating table accesstokens...
+2026/12/10 17:45:37 Created.
+2026/12/10 17:45:37 Creating table appcontent...
+2026/12/10 17:45:37 Created.
+2026/12/10 17:45:37 Creating table appmigrations...
+2026/12/10 17:45:37 Created.
+2026/12/10 17:45:37 Creating table collectionattributes...
+2026/12/10 17:45:37 Created.
+2026/12/10 17:45:37 Creating table collectionkeys...
+2026/12/10 17:45:37 Created.
+2026/12/10 17:45:37 Creating table collectionpasswords...
+2026/12/10 17:45:37 Created.
+2026/12/10 17:45:37 Creating table collectionredirects...
+2026/12/10 17:45:37 Created.
+2026/12/10 17:45:37 Creating table collections...
+2026/12/10 17:45:37 Created.
+2026/12/10 17:45:37 Creating table posts...
+2026/12/10 17:45:37 Created.
+2026/12/10 17:45:37 Creating table remotefollows...
+2026/12/10 17:45:37 Created.
+2026/12/10 17:45:37 Creating table remoteuserkeys...
+2026/12/10 17:45:37 Created.
+2026/12/10 17:45:37 Creating table remoteusers...
+2026/12/10 17:45:37 Created.
+2026/12/10 17:45:37 Creating table userattributes...
+2026/12/10 17:45:37 Created.
+2026/12/10 17:45:37 Creating table userinvites...
+2026/12/10 17:45:37 Created.
+2026/12/10 17:45:37 Creating table users...
+2026/12/10 17:45:37 Created.
+2026/12/10 17:45:37 Creating table usersinvited...
+2026/12/10 17:45:37 Created.
+2026/12/10 17:45:37 Initializing appmigrations table...
+2026/12/10 17:45:37 Running migrations...
+2026/12/10 17:45:37 Migrating to V2: support dynamic instance pages
+2026/12/10 17:45:37 Migrating to V3: support users suspension
+2026/12/10 17:45:37 Migrating to V4: support oauth
+2026/12/10 17:45:37 Migrating to V5: support slack oauth
+2026/12/10 17:45:37 Migrating to V6: support ActivityPub mentions
+2026/12/10 17:45:37 Migrating to V7: support oauth attach
+2026/12/10 17:45:37 Migrating to V8: support oauth via invite
+2026/12/10 17:45:37 Migrating to V9: optimize drafts retrieval
+2026/12/10 17:45:37 Migrating to V10: support post signatures
+2026/12/10 17:45:37 Migrating to V11: Widen oauth_users.access_token
+2026/12/10 17:45:37 Migrating to V12: support verifying fedi profile
+2026/12/10 17:45:37 Migrating to V13: support newsletters
+2026/12/10 17:45:37 Migrating to V14: support password resetting
+2026/12/10 17:45:37 Migrating to V15: speed up blog post retrieval
+2026/12/10 17:45:37 Migrating to V16: support ActivityPub likes
+2026/12/10 17:45:37 Migrating to V17: fix post signature character set
+2026/12/10 17:45:37 Done.
+    rv_blind_test.go:8: SQL query="SELECT id, password, email, created, status FROM users WHERE username = ?" args=[rvadmin] STACK=goroutine 28 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/writefreely/writefreely.rvStmt.Query({{0x10226a8, 0xf3f4d3b4d68}, {0xa2af9f, 0x49}, {{0x101e068, 0x1244940}, 0xf3f4d3af8c8, 0xf3f4d5f4330}}, {0xf3f4d542640, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:8 +0x65
+        database/sql.ctxDriverStmtQuery({0x10222b8, 0x1244940}, {0x1022328, 0xf3f4d7d2f40}, {0xf3f4d7d4b40, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x10222b8, 0x1244940}, {0x10212f0, 0xf3f4d7a7410}, 0xf3f4d7d2f80, {0xf3f4d7cb6a0, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x1?, {0x10222b8, 0x1244940}, {0x0, 0x0}, 0xf3f4d77b480, 0xf3f4d542630, {0xa2af9f, 0x49}, {0xf3f4d7cb6a0, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf3f4d4d5930, {0x10222b8, 0x1244940}, {0xa2af9f, 0x49}, {0xf3f4d7cb6a0, 0x1, 0x1}, 0x3c?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x9fee41?, 0xf3f4d7cb518)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0xf3f4d7cb5b0?, {0x10222b8?, 0x1244940?}, {0xa2af9f?, 0xf3f4d7b8dc0?}, {0xf3f4d7cb6a0?, 0xf3f4d7cb5d8?, 0x48fe05?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1847
+        database/sql.(*DB).QueryRow(0x9f9288?, {0xa2af9f?, 0xf3f4d3fd448?}, {0xf3f4d7cb6a0?, 0xf3f4d7cb638?, 0xf3f4d7cb680?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1861 +0x45
+        github.com/writefreely/writefreely.(*datastore).GetUserForAuth(0xf3f4d7b2580, {0x9f9288, 0x7})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/database.go:423 +0xf7
+        github.com/writefreely/writefreely.handleViewAdminUser(0xf3f4d7cbe78, 0xf3f4d7cbde8, {0x10212c0, 0xf3f4d7d2f00}, 0xf3f4d7b8dc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/admin.go:257 +0x208
+        github.com/writefreely/writefreely.TestRV006(0xf3f4d3af8c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:18 +0x9b5
+        testing.tRunner(0xf3f4d3af8c8, 0x1024460)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQL query="SELECT COUNT(*) FROM posts WHERE owner_id = ?" args=[1] STACK=goroutine 28 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/writefreely/writefreely.rvStmt.Query({{0x10226a8, 0xf3f4d3b5200}, {0xa1e8a8, 0x2d}, {{0x101e068, 0x1244940}, 0xf3f4d3af8c8, 0xf3f4d5f4330}}, {0xf3f4d542790, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:8 +0x65
+        database/sql.ctxDriverStmtQuery({0x10222b8, 0x1244940}, {0x1022328, 0xf3f4d7d3280}, {0xf3f4d7d4f90, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x10222b8, 0x1244940}, {0x10212f0, 0xf3f4d7a7410}, 0xf3f4d7d32c0, {0xf3f4d291698, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x101?, {0x10222b8, 0x1244940}, {0x0, 0x0}, 0xf3f4d77b480, 0xf3f4d542780, {0xa1e8a8, 0x2d}, {0xf3f4d291698, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf3f4d4d5930, {0x10222b8, 0x1244940}, {0xa1e8a8, 0x2d}, {0xf3f4d291698, 0x1, 0x1}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x3?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x7?, 0xf3f4d291558)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0xf3f4d2915f0?, {0x10222b8?, 0x1244940?}, {0xa1e8a8?, 0x0?}, {0xf3f4d291698?, 0xf3f4d291618?, 0x4272a5?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1847
+        database/sql.(*DB).QueryRow(0x0?, {0xa1e8a8?, 0x0?}, {0xf3f4d291698?, 0x0?, 0xf3f4d5f4fc8?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1861 +0x45
+        github.com/writefreely/writefreely.(*datastore).GetUserPostsCount(0xf3f4d7b2580, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/database.go:2241 +0xb1
+        github.com/writefreely/writefreely.handleViewAdminUser(0xf3f4d291e78, 0xf3f4d291de8, {0x10212c0, 0xf3f4d7d2f00}, 0xf3f4d7b8dc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/admin.go:274 +0x518
+        github.com/writefreely/writefreely.TestRV006(0xf3f4d3af8c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:18 +0x9b5
+        testing.tRunner(0xf3f4d3af8c8, 0x1024460)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQL query="SELECT created FROM posts WHERE owner_id = ? ORDER BY created DESC LIMIT 1" args=[1] STACK=goroutine 28 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/writefreely/writefreely.rvStmt.Query({{0x10226a8, 0xf3f4d3b5590}, {0xa2b432, 0x4a}, {{0x101e068, 0x1244940}, 0xf3f4d3af8c8, 0xf3f4d5f4330}}, {0xf3f4d542810, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:8 +0x65
+        database/sql.ctxDriverStmtQuery({0x10222b8, 0x1244940}, {0x1022328, 0xf3f4d7d3300}, {0xf3f4d7d4ff0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x10222b8, 0x1244940}, {0x10212f0, 0xf3f4d7a7410}, 0xf3f4d7d3340, {0xf3f4d291698, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0x7fc4ca543701?, {0x10222b8, 0x1244940}, {0x0, 0x0}, 0xf3f4d77b480, 0xf3f4d542800, {0xa2b432, 0x4a}, {0xf3f4d291698, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf3f4d4d5930, {0x10222b8, 0x1244940}, {0xa2b432, 0x4a}, {0xf3f4d291698, 0x1, 0x1}, 0x98?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x40?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0xf3f4d3bcc98?, 0xf3f4d291578)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0x1?, {0x10222b8?, 0x1244940?}, {0xa2b432?, 0x4?}, {0xf3f4d291698?, 0x7fc4ca51c5a8?, 0xf3f4d2916b0?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1847
+        database/sql.(*DB).QueryRow(0x18?, {0xa2b432?, 0x0?}, {0xf3f4d291698?, 0xf3f4d77ef1a?, 0x14?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1861 +0x45
+        github.com/writefreely/writefreely.(*datastore).GetUserLastPostTime(0xf3f4d7b2580, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/database.go:2995 +0xaa
+        github.com/writefreely/writefreely.handleViewAdminUser(0xf3f4d291e78, 0xf3f4d291de8, {0x10212c0, 0xf3f4d7d2f00}, 0xf3f4d7b8dc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/admin.go:275 +0x53c
+        github.com/writefreely/writefreely.TestRV006(0xf3f4d3af8c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:18 +0x9b5
+        testing.tRunner(0xf3f4d3af8c8, 0x1024460)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQL query="SELECT id, alias, title, description, style_sheet, script, privacy, view_count FROM collections WHERE owner_id = ? ORDER BY id ASC" args=[1] STACK=goroutine 28 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/writefreely/writefreely.rvStmt.Query({{0x10226a8, 0xf3f4d3b5908}, {0xa30e23, 0x82}, {{0x101e068, 0x1244940}, 0xf3f4d3af8c8, 0xf3f4d5f4330}}, {0xf3f4d542890, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:8 +0x65
+        database/sql.ctxDriverStmtQuery({0x10222b8, 0x1244940}, {0x1022328, 0xf3f4d7d3380}, {0xf3f4d7d5050, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x10222b8, 0x1244940}, {0x10212f0, 0xf3f4d7a7410}, 0xf3f4d7d33c0, {0xf3f4d2915e8, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xfe9f01?, {0x10222b8, 0x1244940}, {0x0, 0x0}, 0xf3f4d77b480, 0xf3f4d542880, {0xa30e23, 0x82}, {0xf3f4d2915e8, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf3f4d4d5930, {0x10222b8, 0x1244940}, {0xa30e23, 0x82}, {0xf3f4d2915e8, 0x1, 0x1}, 0x90?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x20?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0xf3f4d2914c0?, 0xf3f4d2914f8)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0xf3f4d3bcd48?, {0x10222b8?, 0x1244940?}, {0xa30e23?, 0xf3f4d291568?}, {0xf3f4d2915e8?, 0x87d235?, 0xf3f4d3bcd10?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).Query(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1760
+        github.com/writefreely/writefreely.(*datastore).GetCollections(0xf3f4d7b2580?, 0x1?, {0xa09aa5, 0x17})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/database.go:1957 +0xd6
+        github.com/writefreely/writefreely.handleViewAdminUser(0xf3f4d291e78, 0xf3f4d291de8, {0x10212c0, 0xf3f4d7d2f00}, 0xf3f4d7b8dc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/admin.go:283 +0x64b
+        github.com/writefreely/writefreely.TestRV006(0xf3f4d3af8c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:18 +0x9b5
+        testing.tRunner(0xf3f4d3af8c8, 0x1024460)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQL query="SELECT actor_id, inbox, shared_inbox, f.created\nFROM remotefollows f\nINNER JOIN remoteusers u\n  ON f.remote_user_id = u.id\nWHERE collection_id = ?\nORDER BY created DESC" args=[1] STACK=goroutine 28 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/writefreely/writefreely.rvStmt.Query({{0x10226a8, 0xf3f4d3b5de8}, {0xa31cd1, 0xa8}, {{0x101e068, 0x1244940}, 0xf3f4d3af8c8, 0xf3f4d5f4330}}, {0xf3f4d542990, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:8 +0x65
+        database/sql.ctxDriverStmtQuery({0x10222b8, 0x1244940}, {0x1022328, 0xf3f4d7d3400}, {0xf3f4d7d5080, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x10222b8, 0x1244940}, {0x10212f0, 0xf3f4d7a7410}, 0xf3f4d7d3440, {0xf3f4d291638, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xf3f4d784d01?, {0x10222b8, 0x1244940}, {0x0, 0x0}, 0xf3f4d77b480, 0xf3f4d542980, {0xa31cd1, 0xa8}, {0xf3f4d291638, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf3f4d4d5930, {0x10222b8, 0x1244940}, {0xa31cd1, 0xa8}, {0xf3f4d291638, 0x1, 0x1}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0xf0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0xf3f4d3bcdc0?, 0xf3f4d291548)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0x0?, {0x10222b8?, 0x1244940?}, {0xa31cd1?, 0x87d75b?}, {0xf3f4d291638?, 0xf3f4d3bcdc0?, 0xfa3178?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).Query(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1760
+        github.com/writefreely/writefreely.(*datastore).GetAPFollowers(0xf3f4d7b2580?, 0x1?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/database.go:1570 +0xc6
+        github.com/writefreely/writefreely.handleViewAdminUser(0xf3f4d291e78, 0xf3f4d291de8, {0x10212c0, 0xf3f4d7d2f00}, 0xf3f4d7b8dc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/admin.go:293 +0x8f9
+        github.com/writefreely/writefreely.TestRV006(0xf3f4d3af8c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:18 +0x9b5
+        testing.tRunner(0xf3f4d3af8c8, 0x1024460)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQL query="SELECT COUNT(*) FROM posts WHERE collection_id = ? AND pinned_position IS NULL " args=[1] STACK=goroutine 28 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/writefreely/writefreely.rvStmt.Query({{0x10226a8, 0xf3f4d7fe240}, {0xa2c5c3, 0x4f}, {{0x101e068, 0x1244940}, 0xf3f4d3af8c8, 0xf3f4d5f4330}}, {0xf3f4d5429f0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:8 +0x65
+        database/sql.ctxDriverStmtQuery({0x10222b8, 0x1244940}, {0x1022328, 0xf3f4d7d3500}, {0xf3f4d7d50b0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x10222b8, 0x1244940}, {0x10212f0, 0xf3f4d7a7410}, 0xf3f4d7d3540, {0xf3f4d291680, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xf3f4d291401?, {0x10222b8, 0x1244940}, {0x0, 0x0}, 0xf3f4d77b480, 0xf3f4d5429e0, {0xa2c5c3, 0x4f}, {0xf3f4d291680, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf3f4d4d5930, {0x10222b8, 0x1244940}, {0xa2c5c3, 0x4f}, {0xf3f4d291680, 0x1, 0x1}, 0x98?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x4?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0xf3f4d3bce70?, 0xf3f4d291540)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0xf3f4d2915e0?, {0x10222b8?, 0x1244940?}, {0xa2c5c3?, 0xf3f4d2915e0?}, {0xf3f4d291680?, 0xf3f4d291600?, 0xa2c5c3?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1847
+        database/sql.(*DB).QueryRow(0xf3f4d3bce70?, {0xa2c5c3?, 0xf3f4d3fdb18?}, {0xf3f4d291680?, 0xf3f4d3bce70?, 0xfa3178?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1861 +0x45
+        github.com/writefreely/writefreely.(*datastore).GetPostsCount(0xf3f4d7b2580, 0xf3f4d291860, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/database.go:1297 +0x1af
+        github.com/writefreely/writefreely.handleViewAdminUser(0xf3f4d291e78, 0xf3f4d291de8, {0x10212c0, 0xf3f4d7d2f00}, 0xf3f4d7b8dc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/admin.go:300 +0x934
+        github.com/writefreely/writefreely.TestRV006(0xf3f4d3af8c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:18 +0x9b5
+        testing.tRunner(0xf3f4d3af8c8, 0x1024460)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQL query="SELECT created FROM posts WHERE collection_id = ? ORDER BY created DESC LIMIT 1" args=[1] STACK=goroutine 28 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/writefreely/writefreely.rvStmt.Query({{0x10226a8, 0xf3f4d7fe5d0}, {0xa2c612, 0x4f}, {{0x101e068, 0x1244940}, 0xf3f4d3af8c8, 0xf3f4d5f4330}}, {0xf3f4d542a70, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:8 +0x65
+        database/sql.ctxDriverStmtQuery({0x10222b8, 0x1244940}, {0x1022328, 0xf3f4d7d3580}, {0xf3f4d7d5110, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x10222b8, 0x1244940}, {0x10212f0, 0xf3f4d7a7410}, 0xf3f4d7d35c0, {0xf3f4d291698, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xf3f4d77b401?, {0x10222b8, 0x1244940}, {0x0, 0x0}, 0xf3f4d77b480, 0xf3f4d542a60, {0xa2c612, 0x4f}, {0xf3f4d291698, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf3f4d4d5930, {0x10222b8, 0x1244940}, {0xa2c612, 0x4f}, {0xf3f4d291698, 0x1, 0x1}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x40?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0xf3f4d291578?, 0xf3f4d291578)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0xf3f4d291698?, {0x10222b8?, 0x1244940?}, {0xa2c612?, 0x4?}, {0xf3f4d291698?, 0x7fc4c83dd020?, 0xf3f4d291698?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1847
+        database/sql.(*DB).QueryRow(0x18?, {0xa2c612?, 0xf3dd50?}, {0xf3f4d291698?, 0x0?, 0x0?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1861 +0x45
+        github.com/writefreely/writefreely.(*datastore).GetCollectionLastPostTime(0xf3f4d7b2580, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/database.go:3017 +0xaa
+        github.com/writefreely/writefreely.handleViewAdminUser(0xf3f4d291e78, 0xf3f4d291de8, {0x10212c0, 0xf3f4d7d2f00}, 0xf3f4d7b8dc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/admin.go:302 +0x953
+        github.com/writefreely/writefreely.TestRV006(0xf3f4d3af8c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:18 +0x9b5
+        testing.tRunner(0xf3f4d3af8c8, 0x1024460)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQL query="SELECT actor_id, inbox, shared_inbox, f.created\nFROM remotefollows f\nINNER JOIN remoteusers u\n  ON f.remote_user_id = u.id\nWHERE collection_id = ?\nORDER BY created DESC" args=[2] STACK=goroutine 28 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/writefreely/writefreely.rvStmt.Query({{0x10226a8, 0xf3f4d7fe948}, {0xa31cd1, 0xa8}, {{0x101e068, 0x1244940}, 0xf3f4d3af8c8, 0xf3f4d5f4330}}, {0xf3f4d542af0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:8 +0x65
+        database/sql.ctxDriverStmtQuery({0x10222b8, 0x1244940}, {0x1022328, 0xf3f4d7d3600}, {0xf3f4d7d5170, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x10222b8, 0x1244940}, {0x10212f0, 0xf3f4d7a7410}, 0xf3f4d7d3640, {0xf3f4d291638, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xf3f4d291401?, {0x10222b8, 0x1244940}, {0x0, 0x0}, 0xf3f4d77b480, 0xf3f4d542ae0, {0xa31cd1, 0xa8}, {0xf3f4d291638, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf3f4d4d5930, {0x10222b8, 0x1244940}, {0xa31cd1, 0xa8}, {0xf3f4d291638, 0x1, 0x1}, 0x10?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0xf0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x86b797?, 0xf3f4d291548)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0xf3f4d291610?, {0x10222b8?, 0x1244940?}, {0xa31cd1?, 0x87d75b?}, {0xf3f4d291638?, 0x14000000000018?, 0x7fc4c83de060?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).Query(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1760
+        github.com/writefreely/writefreely.(*datastore).GetAPFollowers(0x1244940?, 0x1?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/database.go:1570 +0xc6
+        github.com/writefreely/writefreely.handleViewAdminUser(0xf3f4d291e78, 0xf3f4d291de8, {0x10212c0, 0xf3f4d7d2f00}, 0xf3f4d7b8dc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/admin.go:293 +0x8f9
+        github.com/writefreely/writefreely.TestRV006(0xf3f4d3af8c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:18 +0x9b5
+        testing.tRunner(0xf3f4d3af8c8, 0x1024460)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQL query="SELECT COUNT(*) FROM posts WHERE collection_id = ? AND pinned_position IS NULL " args=[2] STACK=goroutine 28 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/writefreely/writefreely.rvStmt.Query({{0x10226a8, 0xf3f4d7fec90}, {0xa2c5c3, 0x4f}, {{0x101e068, 0x1244940}, 0xf3f4d3af8c8, 0xf3f4d5f4330}}, {0xf3f4d542b50, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:8 +0x65
+        database/sql.ctxDriverStmtQuery({0x10222b8, 0x1244940}, {0x1022328, 0xf3f4d7d3700}, {0xf3f4d7d51a0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x10222b8, 0x1244940}, {0x10212f0, 0xf3f4d7a7410}, 0xf3f4d7d3740, {0xf3f4d291680, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xf3f4d291401?, {0x10222b8, 0x1244940}, {0x0, 0x0}, 0xf3f4d77b480, 0xf3f4d542b40, {0xa2c5c3, 0x4f}, {0xf3f4d291680, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf3f4d4d5930, {0x10222b8, 0x1244940}, {0xa2c5c3, 0x4f}, {0xf3f4d291680, 0x1, 0x1}, 0x98?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x4?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0xf3f4d3bd080?, 0xf3f4d291540)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0xf3f4d2915e0?, {0x10222b8?, 0x1244940?}, {0xa2c5c3?, 0xf3f4d2915e0?}, {0xf3f4d291680?, 0xf3f4d291600?, 0xa2c5c3?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1847
+        database/sql.(*DB).QueryRow(0xf3f4d3bd080?, {0xa2c5c3?, 0x140?}, {0xf3f4d291680?, 0xf3f4d3bd080?, 0xfa3178?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1861 +0x45
+        github.com/writefreely/writefreely.(*datastore).GetPostsCount(0xf3f4d7b2580, 0xf3f4d291860, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/database.go:1297 +0x1af
+        github.com/writefreely/writefreely.handleViewAdminUser(0xf3f4d291e78, 0xf3f4d291de8, {0x10212c0, 0xf3f4d7d2f00}, 0xf3f4d7b8dc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/admin.go:300 +0x934
+        github.com/writefreely/writefreely.TestRV006(0xf3f4d3af8c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:18 +0x9b5
+        testing.tRunner(0xf3f4d3af8c8, 0x1024460)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQL query="SELECT created FROM posts WHERE collection_id = ? ORDER BY created DESC LIMIT 1" args=[2] STACK=goroutine 28 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/writefreely/writefreely.rvStmt.Query({{0x10226a8, 0xf3f4d7ff020}, {0xa2c612, 0x4f}, {{0x101e068, 0x1244940}, 0xf3f4d3af8c8, 0xf3f4d5f4330}}, {0xf3f4d542bd0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:8 +0x65
+        database/sql.ctxDriverStmtQuery({0x10222b8, 0x1244940}, {0x1022328, 0xf3f4d7d3780}, {0xf3f4d7d5200, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x10222b8, 0x1244940}, {0x10212f0, 0xf3f4d7a7410}, 0xf3f4d7d37c0, {0xf3f4d291698, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xf3f4d77b401?, {0x10222b8, 0x1244940}, {0x0, 0x0}, 0xf3f4d77b480, 0xf3f4d542bc0, {0xa2c612, 0x4f}, {0xf3f4d291698, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf3f4d4d5930, {0x10222b8, 0x1244940}, {0xa2c612, 0x4f}, {0xf3f4d291698, 0x1, 0x1}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x40?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0xf3f4d291578?, 0xf3f4d291578)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0xf3f4d291698?, {0x10222b8?, 0x1244940?}, {0xa2c612?, 0x4?}, {0xf3f4d291698?, 0x7fc4c83dd020?, 0xf3f4d291698?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1847
+        database/sql.(*DB).QueryRow(0x18?, {0xa2c612?, 0xfdd158?}, {0xf3f4d291698?, 0x0?, 0x0?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1861 +0x45
+        github.com/writefreely/writefreely.(*datastore).GetCollectionLastPostTime(0xf3f4d7b2580, 0x2)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/database.go:3017 +0xaa
+        github.com/writefreely/writefreely.handleViewAdminUser(0xf3f4d291e78, 0xf3f4d291de8, {0x10212c0, 0xf3f4d7d2f00}, 0xf3f4d7b8dc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/admin.go:302 +0x953
+        github.com/writefreely/writefreely.TestRV006(0xf3f4d3af8c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:18 +0x9b5
+        testing.tRunner(0xf3f4d3af8c8, 0x1024460)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQL query="SELECT actor_id, inbox, shared_inbox, f.created\nFROM remotefollows f\nINNER JOIN remoteusers u\n  ON f.remote_user_id = u.id\nWHERE collection_id = ?\nORDER BY created DESC" args=[3] STACK=goroutine 28 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/writefreely/writefreely.rvStmt.Query({{0x10226a8, 0xf3f4d7ff398}, {0xa31cd1, 0xa8}, {{0x101e068, 0x1244940}, 0xf3f4d3af8c8, 0xf3f4d5f4330}}, {0xf3f4d542c50, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:8 +0x65
+        database/sql.ctxDriverStmtQuery({0x10222b8, 0x1244940}, {0x1022328, 0xf3f4d7d3800}, {0xf3f4d7d5260, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x10222b8, 0x1244940}, {0x10212f0, 0xf3f4d7a7410}, 0xf3f4d7d3840, {0xf3f4d291638, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xf3f4d291401?, {0x10222b8, 0x1244940}, {0x0, 0x0}, 0xf3f4d77b480, 0xf3f4d542c40, {0xa31cd1, 0xa8}, {0xf3f4d291638, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf3f4d4d5930, {0x10222b8, 0x1244940}, {0xa31cd1, 0xa8}, {0xf3f4d291638, 0x1, 0x1}, 0x20?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0xf0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x86b797?, 0xf3f4d291548)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0xf3f4d2915c8?, {0x10222b8?, 0x1244940?}, {0xa31cd1?, 0x87d75b?}, {0xf3f4d291638?, 0x18?, 0x7fc4c83ddf20?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).Query(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1760
+        github.com/writefreely/writefreely.(*datastore).GetAPFollowers(0xf3f4d7b8f00?, 0x2?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/database.go:1570 +0xc6
+        github.com/writefreely/writefreely.handleViewAdminUser(0xf3f4d291e78, 0xf3f4d291de8, {0x10212c0, 0xf3f4d7d2f00}, 0xf3f4d7b8dc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/admin.go:293 +0x8f9
+        github.com/writefreely/writefreely.TestRV006(0xf3f4d3af8c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:18 +0x9b5
+        testing.tRunner(0xf3f4d3af8c8, 0x1024460)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQL query="SELECT COUNT(*) FROM posts WHERE collection_id = ? AND pinned_position IS NULL " args=[3] STACK=goroutine 28 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/writefreely/writefreely.rvStmt.Query({{0x10226a8, 0xf3f4d7ff6e0}, {0xa2c5c3, 0x4f}, {{0x101e068, 0x1244940}, 0xf3f4d3af8c8, 0xf3f4d5f4330}}, {0xf3f4d542cb0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:8 +0x65
+        database/sql.ctxDriverStmtQuery({0x10222b8, 0x1244940}, {0x1022328, 0xf3f4d7d3900}, {0xf3f4d7d5290, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x10222b8, 0x1244940}, {0x10212f0, 0xf3f4d7a7410}, 0xf3f4d7d3940, {0xf3f4d291680, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xf3f4d291401?, {0x10222b8, 0x1244940}, {0x0, 0x0}, 0xf3f4d77b480, 0xf3f4d542ca0, {0xa2c5c3, 0x4f}, {0xf3f4d291680, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf3f4d4d5930, {0x10222b8, 0x1244940}, {0xa2c5c3, 0x4f}, {0xf3f4d291680, 0x1, 0x1}, 0x98?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x4?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0xf3f4d3bd290?, 0xf3f4d291540)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0xf3f4d2915e0?, {0x10222b8?, 0x1244940?}, {0xa2c5c3?, 0xf3f4d2915e0?}, {0xf3f4d291680?, 0xf3f4d291600?, 0xa2c5c3?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1847
+        database/sql.(*DB).QueryRow(0xf3f4d3bd290?, {0xa2c5c3?, 0x8802e0?}, {0xf3f4d291680?, 0xf3f4d3bd290?, 0xfa3178?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1861 +0x45
+        github.com/writefreely/writefreely.(*datastore).GetPostsCount(0xf3f4d7b2580, 0xf3f4d291860, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/database.go:1297 +0x1af
+        github.com/writefreely/writefreely.handleViewAdminUser(0xf3f4d291e78, 0xf3f4d291de8, {0x10212c0, 0xf3f4d7d2f00}, 0xf3f4d7b8dc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/admin.go:300 +0x934
+        github.com/writefreely/writefreely.TestRV006(0xf3f4d3af8c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:18 +0x9b5
+        testing.tRunner(0xf3f4d3af8c8, 0x1024460)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQL query="SELECT created FROM posts WHERE collection_id = ? ORDER BY created DESC LIMIT 1" args=[3] STACK=goroutine 28 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/writefreely/writefreely.rvStmt.Query({{0x10226a8, 0xf3f4d26c900}, {0xa2c612, 0x4f}, {{0x101e068, 0x1244940}, 0xf3f4d3af8c8, 0xf3f4d5f4330}}, {0xf3f4d3b67b0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:8 +0x65
+        database/sql.ctxDriverStmtQuery({0x10222b8, 0x1244940}, {0x1022328, 0xf3f4d536000}, {0xf3f4d69a420, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x10222b8, 0x1244940}, {0x10212f0, 0xf3f4d7a7410}, 0xf3f4d536040, {0xf3f4d291698, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xf3f4d77b401?, {0x10222b8, 0x1244940}, {0x0, 0x0}, 0xf3f4d77b480, 0xf3f4d3b67a0, {0xa2c612, 0x4f}, {0xf3f4d291698, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf3f4d4d5930, {0x10222b8, 0x1244940}, {0xa2c612, 0x4f}, {0xf3f4d291698, 0x1, 0x1}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x40?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0xf3f4d291578?, 0xf3f4d291578)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0xf3f4d291698?, {0x10222b8?, 0x1244940?}, {0xa2c612?, 0x4?}, {0xf3f4d291698?, 0x7fc5133d54c0?, 0xf3f4d291698?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1847
+        database/sql.(*DB).QueryRow(0x18?, {0xa2c612?, 0xfdd158?}, {0xf3f4d291698?, 0x0?, 0x0?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1861 +0x45
+        github.com/writefreely/writefreely.(*datastore).GetCollectionLastPostTime(0xf3f4d7b2580, 0x3)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/database.go:3017 +0xaa
+        github.com/writefreely/writefreely.handleViewAdminUser(0xf3f4d291e78, 0xf3f4d291de8, {0x10212c0, 0xf3f4d7d2f00}, 0xf3f4d7b8dc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/admin.go:302 +0x953
+        github.com/writefreely/writefreely.TestRV006(0xf3f4d3af8c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:18 +0x9b5
+        testing.tRunner(0xf3f4d3af8c8, 0x1024460)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQL query="SELECT actor_id, inbox, shared_inbox, f.created\nFROM remotefollows f\nINNER JOIN remoteusers u\n  ON f.remote_user_id = u.id\nWHERE collection_id = ?\nORDER BY created DESC" args=[4] STACK=goroutine 28 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/writefreely/writefreely.rvStmt.Query({{0x10226a8, 0xf3f4d26cc78}, {0xa31cd1, 0xa8}, {{0x101e068, 0x1244940}, 0xf3f4d3af8c8, 0xf3f4d5f4330}}, {0xf3f4d3b6880, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:8 +0x65
+        database/sql.ctxDriverStmtQuery({0x10222b8, 0x1244940}, {0x1022328, 0xf3f4d536080}, {0xf3f4d69a480, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x10222b8, 0x1244940}, {0x10212f0, 0xf3f4d7a7410}, 0xf3f4d5360c0, {0xf3f4d291638, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xf3f4d291401?, {0x10222b8, 0x1244940}, {0x0, 0x0}, 0xf3f4d77b480, 0xf3f4d3b6870, {0xa31cd1, 0xa8}, {0xf3f4d291638, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf3f4d4d5930, {0x10222b8, 0x1244940}, {0xa31cd1, 0xa8}, {0xf3f4d291638, 0x1, 0x1}, 0x24?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x0?, 0xf3f4d291548)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0x1246520?, {0x10222b8?, 0x1244940?}, {0xa31cd1?, 0x87d746?}, {0xf3f4d291638?, 0x100000000000018?, 0x7fc4ca51eb28?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).Query(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1760
+        github.com/writefreely/writefreely.(*datastore).GetAPFollowers(0xf3f4d7bcb08?, 0x3?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/database.go:1570 +0xc6
+        github.com/writefreely/writefreely.handleViewAdminUser(0xf3f4d291e78, 0xf3f4d291de8, {0x10212c0, 0xf3f4d7d2f00}, 0xf3f4d7b8dc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/admin.go:293 +0x8f9
+        github.com/writefreely/writefreely.TestRV006(0xf3f4d3af8c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:18 +0x9b5
+        testing.tRunner(0xf3f4d3af8c8, 0x1024460)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQL query="SELECT COUNT(*) FROM posts WHERE collection_id = ? AND pinned_position IS NULL " args=[4] STACK=goroutine 28 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/writefreely/writefreely.rvStmt.Query({{0x10226a8, 0xf3f4d26cfc0}, {0xa2c5c3, 0x4f}, {{0x101e068, 0x1244940}, 0xf3f4d3af8c8, 0xf3f4d5f4330}}, {0xf3f4d3b68e0, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:8 +0x65
+        database/sql.ctxDriverStmtQuery({0x10222b8, 0x1244940}, {0x1022328, 0xf3f4d536180}, {0xf3f4d69a4b0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x10222b8, 0x1244940}, {0x10212f0, 0xf3f4d7a7410}, 0xf3f4d5361c0, {0xf3f4d291680, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xf3f4d291401?, {0x10222b8, 0x1244940}, {0x0, 0x0}, 0xf3f4d77b480, 0xf3f4d3b68d0, {0xa2c5c3, 0x4f}, {0xf3f4d291680, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf3f4d4d5930, {0x10222b8, 0x1244940}, {0xa2c5c3, 0x4f}, {0xf3f4d291680, 0x1, 0x1}, 0x98?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x4?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0xf3f4d69e210?, 0xf3f4d291540)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0xf3f4d2915e0?, {0x10222b8?, 0x1244940?}, {0xa2c5c3?, 0xf3f4d2915e0?}, {0xf3f4d291680?, 0xf3f4d291600?, 0xa2c5c3?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1847
+        database/sql.(*DB).QueryRow(0xf3f4d69e210?, {0xa2c5c3?, 0x8802e0?}, {0xf3f4d291680?, 0xf3f4d69e210?, 0xfa3178?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1861 +0x45
+        github.com/writefreely/writefreely.(*datastore).GetPostsCount(0xf3f4d7b2580, 0xf3f4d291860, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/database.go:1297 +0x1af
+        github.com/writefreely/writefreely.handleViewAdminUser(0xf3f4d291e78, 0xf3f4d291de8, {0x10212c0, 0xf3f4d7d2f00}, 0xf3f4d7b8dc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/admin.go:300 +0x934
+        github.com/writefreely/writefreely.TestRV006(0xf3f4d3af8c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:18 +0x9b5
+        testing.tRunner(0xf3f4d3af8c8, 0x1024460)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQL query="SELECT created FROM posts WHERE collection_id = ? ORDER BY created DESC LIMIT 1" args=[4] STACK=goroutine 28 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/writefreely/writefreely.rvStmt.Query({{0x10226a8, 0xf3f4d26d350}, {0xa2c612, 0x4f}, {{0x101e068, 0x1244940}, 0xf3f4d3af8c8, 0xf3f4d5f4330}}, {0xf3f4d3b6980, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:8 +0x65
+        database/sql.ctxDriverStmtQuery({0x10222b8, 0x1244940}, {0x1022328, 0xf3f4d536200}, {0xf3f4d69a510, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x10222b8, 0x1244940}, {0x10212f0, 0xf3f4d7a7410}, 0xf3f4d536240, {0xf3f4d291698, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xf3f4d77b401?, {0x10222b8, 0x1244940}, {0x0, 0x0}, 0xf3f4d77b480, 0xf3f4d3b6970, {0xa2c612, 0x4f}, {0xf3f4d291698, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf3f4d4d5930, {0x10222b8, 0x1244940}, {0xa2c612, 0x4f}, {0xf3f4d291698, 0x1, 0x1}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x40?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0xf3f4d291578?, 0xf3f4d291578)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0xf3f4d291698?, {0x10222b8?, 0x1244940?}, {0xa2c612?, 0x4?}, {0xf3f4d291698?, 0x7fc5133d54c0?, 0xf3f4d291698?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1847
+        database/sql.(*DB).QueryRow(0x18?, {0xa2c612?, 0xfdd158?}, {0xf3f4d291698?, 0x0?, 0x0?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1861 +0x45
+        github.com/writefreely/writefreely.(*datastore).GetCollectionLastPostTime(0xf3f4d7b2580, 0x4)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/database.go:3017 +0xaa
+        github.com/writefreely/writefreely.handleViewAdminUser(0xf3f4d291e78, 0xf3f4d291de8, {0x10212c0, 0xf3f4d7d2f00}, 0xf3f4d7b8dc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/admin.go:302 +0x953
+        github.com/writefreely/writefreely.TestRV006(0xf3f4d3af8c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:18 +0x9b5
+        testing.tRunner(0xf3f4d3af8c8, 0x1024460)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQL query="SELECT actor_id, inbox, shared_inbox, f.created\nFROM remotefollows f\nINNER JOIN remoteusers u\n  ON f.remote_user_id = u.id\nWHERE collection_id = ?\nORDER BY created DESC" args=[5] STACK=goroutine 28 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/writefreely/writefreely.rvStmt.Query({{0x10226a8, 0xf3f4d26d6c8}, {0xa31cd1, 0xa8}, {{0x101e068, 0x1244940}, 0xf3f4d3af8c8, 0xf3f4d5f4330}}, {0xf3f4d3b6a10, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:8 +0x65
+        database/sql.ctxDriverStmtQuery({0x10222b8, 0x1244940}, {0x1022328, 0xf3f4d536280}, {0xf3f4d69a570, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x10222b8, 0x1244940}, {0x10212f0, 0xf3f4d7a7410}, 0xf3f4d536300, {0xf3f4d291638, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xf3f4d291401?, {0x10222b8, 0x1244940}, {0x0, 0x0}, 0xf3f4d77b480, 0xf3f4d3b6a00, {0xa31cd1, 0xa8}, {0xf3f4d291638, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf3f4d4d5930, {0x10222b8, 0x1244940}, {0xa31cd1, 0xa8}, {0xf3f4d291638, 0x1, 0x1}, 0xb0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0xf0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0x86b797?, 0xf3f4d291548)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0xf3f4d2915c8?, {0x10222b8?, 0x1244940?}, {0xa31cd1?, 0x87d75b?}, {0xf3f4d291638?, 0x18?, 0xfd2528?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).Query(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1760
+        github.com/writefreely/writefreely.(*datastore).GetAPFollowers(0xf3f4d7b2580?, 0x4?)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/database.go:1570 +0xc6
+        github.com/writefreely/writefreely.handleViewAdminUser(0xf3f4d291e78, 0xf3f4d291de8, {0x10212c0, 0xf3f4d7d2f00}, 0xf3f4d7b8dc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/admin.go:293 +0x8f9
+        github.com/writefreely/writefreely.TestRV006(0xf3f4d3af8c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:18 +0x9b5
+        testing.tRunner(0xf3f4d3af8c8, 0x1024460)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQL query="SELECT COUNT(*) FROM posts WHERE collection_id = ? AND pinned_position IS NULL " args=[5] STACK=goroutine 28 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/writefreely/writefreely.rvStmt.Query({{0x10226a8, 0xf3f4d26da10}, {0xa2c5c3, 0x4f}, {{0x101e068, 0x1244940}, 0xf3f4d3af8c8, 0xf3f4d5f4330}}, {0xf3f4d3b6a80, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:8 +0x65
+        database/sql.ctxDriverStmtQuery({0x10222b8, 0x1244940}, {0x1022328, 0xf3f4d5363c0}, {0xf3f4d69a5a0, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x10222b8, 0x1244940}, {0x10212f0, 0xf3f4d7a7410}, 0xf3f4d536400, {0xf3f4d291680, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xf3f4d291401?, {0x10222b8, 0x1244940}, {0x0, 0x0}, 0xf3f4d77b480, 0xf3f4d3b6a70, {0xa2c5c3, 0x4f}, {0xf3f4d291680, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf3f4d4d5930, {0x10222b8, 0x1244940}, {0xa2c5c3, 0x4f}, {0xf3f4d291680, 0x1, 0x1}, 0x98?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x4?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0xf3f4d69e420?, 0xf3f4d291540)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0xf3f4d2915e0?, {0x10222b8?, 0x1244940?}, {0xa2c5c3?, 0xf3f4d2915e0?}, {0xf3f4d291680?, 0xf3f4d291600?, 0xa2c5c3?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1847
+        database/sql.(*DB).QueryRow(0xf3f4d69e420?, {0xa2c5c3?, 0x8802e0?}, {0xf3f4d291680?, 0xf3f4d69e420?, 0xfa3178?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1861 +0x45
+        github.com/writefreely/writefreely.(*datastore).GetPostsCount(0xf3f4d7b2580, 0xf3f4d291860, 0x1)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/database.go:1297 +0x1af
+        github.com/writefreely/writefreely.handleViewAdminUser(0xf3f4d291e78, 0xf3f4d291de8, {0x10212c0, 0xf3f4d7d2f00}, 0xf3f4d7b8dc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/admin.go:300 +0x934
+        github.com/writefreely/writefreely.TestRV006(0xf3f4d3af8c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:18 +0x9b5
+        testing.tRunner(0xf3f4d3af8c8, 0x1024460)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:8: SQL query="SELECT created FROM posts WHERE collection_id = ? ORDER BY created DESC LIMIT 1" args=[5] STACK=goroutine 28 [running]:
+        runtime/debug.Stack()
+        	/home/researcher/.local/go/src/runtime/debug/stack.go:26 +0x5e
+        github.com/writefreely/writefreely.rvStmt.Query({{0x10226a8, 0xf3f4d26dda0}, {0xa2c612, 0x4f}, {{0x101e068, 0x1244940}, 0xf3f4d3af8c8, 0xf3f4d5f4330}}, {0xf3f4d3b6b00, 0x1, ...})
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:8 +0x65
+        database/sql.ctxDriverStmtQuery({0x10222b8, 0x1244940}, {0x1022328, 0xf3f4d536440}, {0xf3f4d69a600, 0x1, 0x1?})
+        	/home/researcher/.local/go/src/database/sql/ctxutil.go:94 +0x18a
+        database/sql.rowsiFromStatement({0x10222b8, 0x1244940}, {0x10212f0, 0xf3f4d7a7410}, 0xf3f4d536480, {0xf3f4d291698, 0x1, 0x1})
+        	/home/researcher/.local/go/src/database/sql/sql.go:2853 +0x14f
+        database/sql.(*DB).queryDC(0xf3f4d77b401?, {0x10222b8, 0x1244940}, {0x0, 0x0}, 0xf3f4d77b480, 0xf3f4d3b6af0, {0xa2c612, 0x4f}, {0xf3f4d291698, ...})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1821 +0x357
+        database/sql.(*DB).query(0xf3f4d4d5930, {0x10222b8, 0x1244940}, {0xa2c612, 0x4f}, {0xf3f4d291698, 0x1, 0x1}, 0x0?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1769 +0x108
+        database/sql.(*DB).QueryContext.func1(0x40?)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1747 +0x4f
+        database/sql.(*DB).retry(0xf3f4d291578?, 0xf3f4d291578)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1581 +0x42
+        database/sql.(*DB).QueryContext(0xf3f4d291698?, {0x10222b8?, 0x1244940?}, {0xa2c612?, 0x4?}, {0xf3f4d291698?, 0x7fc5133d54c0?, 0xf3f4d291698?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1746 +0x98
+        database/sql.(*DB).QueryRowContext(...)
+        	/home/researcher/.local/go/src/database/sql/sql.go:1847
+        database/sql.(*DB).QueryRow(0x18?, {0xa2c612?, 0xfdd158?}, {0xf3f4d291698?, 0x0?, 0x0?})
+        	/home/researcher/.local/go/src/database/sql/sql.go:1861 +0x45
+        github.com/writefreely/writefreely.(*datastore).GetCollectionLastPostTime(0xf3f4d7b2580, 0x5)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/database.go:3017 +0xaa
+        github.com/writefreely/writefreely.handleViewAdminUser(0xf3f4d291e78, 0xf3f4d291de8, {0x10212c0, 0xf3f4d7d2f00}, 0xf3f4d7b8dc0)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/admin.go:302 +0x953
+        github.com/writefreely/writefreely.TestRV006(0xf3f4d3af8c8)
+        	/mnt/d/Portfolio/Projects/Paper Go DB/작성/재심준비_20261209/dashboard/revision/독립검증/batch01/executor_a/copies/writefreely__writefreely/rv_blind_test.go:18 +0x9b5
+        testing.tRunner(0xf3f4d3af8c8, 0x1024460)
+        	/home/researcher/.local/go/src/testing/testing.go:2193 +0xea
+        created by testing.(*T).Run in goroutine 1
+        	/home/researcher/.local/go/src/testing/testing.go:2258 +0x4d4
+    rv_blind_test.go:18: OBS N=5 original_handler_complete=true federation=true max_blogs=0 rendered=5
+--- PASS: TestRV006 (0.18s)
+PASS
+coverage: 1.7% of statements

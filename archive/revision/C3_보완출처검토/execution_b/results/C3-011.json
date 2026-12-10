@@ -1,0 +1,128 @@
+{
+  "packet_id": "C3-011",
+  "C3": "O",
+  "exclusion_kind": null,
+  "proven_bound": null,
+  "bound_scope": "고정 커밋의 확인된 정상 앱 경로에서 해당 반복문 1회 진입의 목록 길이. 다른 커밋·외부 라이브러리 호출·직접 소스 변조로 일반화하지 않음.",
+  "variable_source": "PostgreSQL user_setting에서 user_id로 조회한 모든 DB 행. SELECT에는 LIMIT/키 allowlist가 없다.",
+  "operating_entrypoints": [
+    "DB.DeleteUser → collectDeleteUserTargets → listDeleteUserSettingKeys → rows.Next/Scan"
+  ],
+  "checked_alternative_paths": [
+    "store.UpsertUserSetting → convertUserSettingToRaw는 6개 지원 키 외 입력을 거절한다. 이 경로와 driver.UpsertUserSetting 및 전체 user_setting SQL 참조를 확인.",
+    "LATEST 스키마는 key TEXT와 UNIQUE(user_id,key)만 제공한다. 기존 DB 전체가 현재 converter의 6개 키로만 구성된다는 전제는 삭제 경로에서 검증/강제하지 않는다.",
+    "enum 개수 또는 UNIQUE만으로 전체 저장 행의 상한을 만들지 않았다."
+  ],
+  "evidence_files": [
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/db/postgres/user_delete.go",
+      "lines": [
+        243,
+        253
+      ],
+      "sha256": "a1afcb588c7013d18b1ab68c6408181f8c884dd0ea85f7d068c521f8d5f8d23c",
+      "local_copy": "sources\\usememos__memos\\store\\db\\postgres\\user_delete.go",
+      "supports": "패킷 지정 반복문 및 지정 호출"
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/db/postgres/user_delete.go",
+      "lines": [
+        74,
+        102
+      ],
+      "sha256": "a1afcb588c7013d18b1ab68c6408181f8c884dd0ea85f7d068c521f8d5f8d23c",
+      "local_copy": "sources\\usememos__memos\\store\\db\\postgres\\user_delete.go",
+      "supports": "정상 삭제 호출 연결"
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/db/postgres/user_delete.go",
+      "lines": [
+        238,
+        263
+      ],
+      "sha256": "a1afcb588c7013d18b1ab68c6408181f8c884dd0ea85f7d068c521f8d5f8d23c",
+      "local_copy": "sources\\usememos__memos\\store\\db\\postgres\\user_delete.go",
+      "supports": "무제한 DB 키 조회"
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/db/postgres/user_setting.go",
+      "lines": [
+        13,
+        25
+      ],
+      "sha256": "6bc4bad6543bd90dd132a9ab6cb5b171c33dc40b3e398f9ca93d384ffebff208",
+      "local_copy": "sources\\usememos__memos\\store\\db\\postgres\\user_setting.go",
+      "supports": "실제 upsert 키 저장"
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/user_setting.go",
+      "lines": [
+        44,
+        62
+      ],
+      "sha256": "d3471f6da8691b2c9cf65472c2b05b5982a8e858c856f02a031dfe9189459ca7",
+      "local_copy": "sources\\usememos__memos\\store\\user_setting.go",
+      "supports": "정상 Store writer"
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/user_setting.go",
+      "lines": [
+        679,
+        731
+      ],
+      "sha256": "d3471f6da8691b2c9cf65472c2b05b5982a8e858c856f02a031dfe9189459ca7",
+      "local_copy": "sources\\usememos__memos\\store\\user_setting.go",
+      "supports": "현재 writer의 6개 키 allowlist"
+    },
+    {
+      "repository": "usememos/memos",
+      "commit": "a80576a6def3c241c7c73e07448c8d2d8cd582bd",
+      "path": "store/migration/postgres/LATEST.sql",
+      "lines": [
+        25,
+        31
+      ],
+      "sha256": "45f048f0a0ff5ac2db050ed5d42803e8d25e9ce09a9300c8de327798b3f20ca8",
+      "local_copy": "sources\\usememos__memos\\store\\migration\\postgres\\LATEST.sql",
+      "supports": "TEXT 및 UNIQUE 스키마"
+    }
+  ],
+  "assumptions": [
+    "정상 운영 코드와 패킷의 고정 커밋만 사용; 테스트/mock은 출처·상한 근거에서 제외.",
+    "C3는 반복 목록 출처/길이에 적용하고, 지정 호출의 return/break 상한은 target_call_bound에 별도 기록."
+  ],
+  "target_call_bound": null,
+  "C1_structural_observation": "rows.Scan은 루프 밖 QueryContext로 얻은 결과 행을 읽는 호출이다. 지정 Scan마다 새 DB 읽기 SQL을 실행한다고 입증한 것은 아니다.",
+  "limitations": [
+    "구조 분석만 수행했으며 앱·DB·테스트를 실행하지 않음. 실제 SQL 횟수나 최종 라벨은 판정하지 않음.",
+    "현재 converter만으로 빈 DB를 유지하는 추가 전제 아래에는 사용자당 6개 키라는 조건부 상한이 가능하다. 기존 데이터까지 포함한 정상 삭제 입력의 강제 상한으로 입증하지 않아 proven_bound는 null; 알려진 DB 출처 기본 규칙 O 적용."
+  ],
+  "target": {
+    "file": "store/db/postgres/user_delete.go",
+    "loop_line": 246,
+    "call_line": 248,
+    "callee": "(sql.Rows).Scan",
+    "expression": "rows.Scan(&keyString)",
+    "column": 13
+  },
+  "search_evidence": [
+    "searches.jsonl",
+    "continuation_searches.jsonl"
+  ],
+  "review_type": "source_only",
+  "final_reference_label": null,
+  "model_identity": "unknown",
+  "review_session": "continuation_session.json"
+}

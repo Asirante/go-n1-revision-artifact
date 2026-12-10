@@ -1,0 +1,209 @@
+{
+  "packet_id": "RV-097",
+  "status": "execution_complete",
+  "C1": "SELECT required attachment binding FOR UPDATE per distinct attachment; q=d=N.",
+  "C2": "Actual SQL argument vectors counted perrun; puretargets SQLd=0.",
+  "C3": "Variable RequiredAttachmentIDs.",
+  "C4": "Original binding writes89–108 and deletions109–119 precede selected read loop121–129; later memo/relation writes131+ follow it. No intervening writes within selected loop. A grouped read directly before121 would retain phase order; serializable/per-row locking semantics still must be preserved.",
+  "observations": [
+    "Actual original caller reached; complete planned runs retained.",
+    "Exact syntax sidecar governs target-subtree attribution; surrounding operations excluded."
+  ],
+  "runs": [
+    {
+      "N": 1,
+      "repetition": 1,
+      "pass": true,
+      "target_calls": 1,
+      "loop_iterations": 1,
+      "q_target": 1,
+      "d_argument_vectors": 1,
+      "writes_in_target": 0,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 122,
+          "end": 123,
+          "count": 1,
+          "raw": "github.com/usememos/memos/store/db/mysql/memo_attachment.go:122.3,123.168 2 1"
+        }
+      ],
+      "observed_assertions": [
+        "rv_blind_test.go:13: OBS N=1 required_bound_attachments_verified=1"
+      ],
+      "evidence": [
+        "n1_r1.log",
+        "n1_r1.cover"
+      ]
+    },
+    {
+      "N": 1,
+      "repetition": 2,
+      "pass": true,
+      "target_calls": 1,
+      "loop_iterations": 1,
+      "q_target": 1,
+      "d_argument_vectors": 1,
+      "writes_in_target": 0,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 122,
+          "end": 123,
+          "count": 1,
+          "raw": "github.com/usememos/memos/store/db/mysql/memo_attachment.go:122.3,123.168 2 1"
+        }
+      ],
+      "observed_assertions": [
+        "rv_blind_test.go:13: OBS N=1 required_bound_attachments_verified=1"
+      ],
+      "evidence": [
+        "n1_r2.log",
+        "n1_r2.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 1,
+      "pass": true,
+      "target_calls": 5,
+      "loop_iterations": 5,
+      "q_target": 5,
+      "d_argument_vectors": 5,
+      "writes_in_target": 0,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 122,
+          "end": 123,
+          "count": 5,
+          "raw": "github.com/usememos/memos/store/db/mysql/memo_attachment.go:122.3,123.168 2 5"
+        }
+      ],
+      "observed_assertions": [
+        "rv_blind_test.go:13: OBS N=5 required_bound_attachments_verified=5"
+      ],
+      "evidence": [
+        "n5_r1.log",
+        "n5_r1.cover"
+      ]
+    },
+    {
+      "N": 5,
+      "repetition": 2,
+      "pass": true,
+      "target_calls": 5,
+      "loop_iterations": 5,
+      "q_target": 5,
+      "d_argument_vectors": 5,
+      "writes_in_target": 0,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 122,
+          "end": 123,
+          "count": 5,
+          "raw": "github.com/usememos/memos/store/db/mysql/memo_attachment.go:122.3,123.168 2 5"
+        }
+      ],
+      "observed_assertions": [
+        "rv_blind_test.go:13: OBS N=5 required_bound_attachments_verified=5"
+      ],
+      "evidence": [
+        "n5_r2.log",
+        "n5_r2.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 1,
+      "pass": true,
+      "target_calls": 20,
+      "loop_iterations": 20,
+      "q_target": 20,
+      "d_argument_vectors": 20,
+      "writes_in_target": 0,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 122,
+          "end": 123,
+          "count": 20,
+          "raw": "github.com/usememos/memos/store/db/mysql/memo_attachment.go:122.3,123.168 2 20"
+        }
+      ],
+      "observed_assertions": [
+        "rv_blind_test.go:13: OBS N=20 required_bound_attachments_verified=20"
+      ],
+      "evidence": [
+        "n20_r1.log",
+        "n20_r1.cover"
+      ]
+    },
+    {
+      "N": 20,
+      "repetition": 2,
+      "pass": true,
+      "target_calls": 20,
+      "loop_iterations": 20,
+      "q_target": 20,
+      "d_argument_vectors": 20,
+      "writes_in_target": 0,
+      "target_callsite_coverage_blocks": [
+        {
+          "start": 122,
+          "end": 123,
+          "count": 20,
+          "raw": "github.com/usememos/memos/store/db/mysql/memo_attachment.go:122.3,123.168 2 20"
+        }
+      ],
+      "observed_assertions": [
+        "rv_blind_test.go:13: OBS N=20 required_bound_attachments_verified=20"
+      ],
+      "evidence": [
+        "n20_r2.log",
+        "n20_r2.cover"
+      ]
+    }
+  ],
+  "proposed_label": "양성",
+  "limitations": [
+    "AI-assisted evidence, not human expert review or final study label.",
+    "Fixture-specific scope; no universal batching claim.",
+    "Original binding writes89–108 and deletions109–119 precede selected read loop121–129; later memo/relation writes131+ follow it. No intervening writes within selected loop. A grouped read directly before121 would retain phase order; serializable/per-row locking semantics still must be preserved."
+  ],
+  "execution_type": "actual_original_caller",
+  "evidence_files": [
+    "callsite.json",
+    "n1_r1.cover",
+    "n1_r1.log",
+    "n1_r2.cover",
+    "n1_r2.log",
+    "n20_r1.cover",
+    "n20_r1.log",
+    "n20_r2.cover",
+    "n20_r2.log",
+    "n5_r1.cover",
+    "n5_r1.log",
+    "n5_r2.cover",
+    "n5_r2.log",
+    "packet.json",
+    "plan.json",
+    "runs.json",
+    "source_hash.json",
+    "sql_attribution.json",
+    "target_source.go.txt"
+  ],
+  "source_hashes": {
+    "expected": "9b1a09b198ce51253edee0997c1137c3a61e337f35668101bf7be396992f00e0",
+    "actual": "9b1a09b198ce51253edee0997c1137c3a61e337f35668101bf7be396992f00e0",
+    "command": [
+      "git",
+      "-C",
+      "/home/researcher/projects/go-n1/repos/usememos__memos",
+      "show",
+      "a80576a6def3c241c7c73e07448c8d2d8cd582bd:store/db/mysql/memo_attachment.go"
+    ]
+  },
+  "command_log": [
+    "runs.json",
+    "../memos_mysql/build_command.json"
+  ],
+  "model_identity": "unknown",
+  "created_utc": "2026-12-10T09:54:57.931579+00:00"
+}
